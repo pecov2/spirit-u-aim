@@ -217,7 +217,7 @@ footer .small{color:#b8aca1;font-size:12px}
 @media(max-width:600px){
   header.site .in{min-height:0;padding-block:10px}
   header.site nav{width:100%;margin-inline:-8px}
-  header.site nav a[href="/about/"]{display:none}
+  header.site nav a[href="/about/"],header.site nav a[href="/#feature"],header.site nav a[href="/#apps"]{display:none}
   header.site nav a{padding:7px 10px;font-size:14px}
   .logo-en{font-size:32px}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -310,4 +310,27 @@ header.site nav a.nav-follow:hover{background:var(--red)}
   .app-desc,.app-go{grid-column:1 / -1}
   .appbox{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:20px 18px}
   .appbox .btn{width:100%;justify-content:center}
+}
+
+/* ---- 記事ペアの導線 ---- */
+.pair{margin:28px 0}
+.pair a{position:relative;isolation:isolate;display:grid;grid-template-columns:168px minmax(0,1fr);gap:18px;align-items:center;padding:16px;text-decoration:none!important;color:var(--ink)}
+.pair a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lav);border-radius:30px 20px 34px 22px / 24px 32px 20px 30px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pair-back a::before{background:#FBF1CC}.pair-set a::before{background:#F5C2D6}
+.pair a:hover::before{transform:scale(1.02) rotate(-.6deg)}
+.pair-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;transition:transform .5s}
+.pair a:hover .pair-img img{transform:rotate(-2deg) scale(1.03)}
+.pair-txt{display:flex;flex-direction:column;gap:4px}
+.pair-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:900 13px var(--bd);color:#4a423e}
+.pair-k .en{font-size:18px;color:var(--red)}
+.pair-t{font:900 18px/1.5 var(--bd)}
+.pair-d{font-size:13.5px;line-height:1.7;color:#4a423e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pair-go{align-self:flex-start;margin-top:4px;padding:4px 14px;border-radius:999px;background:var(--ink);color:#fff;font:700 13px var(--bd);transition:background .2s}
+.pair a:hover .pair-go{background:var(--red)}
+.post-wrap>.pair-back{margin:0 0 28px}
+.body .pair a{padding:16px}
+@media(max-width:600px){
+  .pair a{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px}
+  .pair-t{font-size:16px}
+  .pair-d{display:none}
 }

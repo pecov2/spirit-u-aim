@@ -270,6 +270,26 @@ def place_apps(body, p):
     return body[:k] + boxes + body[k:] if k > 0 else body + boxes
 
 
+def pair_card(q, kind):
+    """記事どうしの導線カード。kind: deep(親→子「もっと詳しく」) / back(子→親「元の記事」) / set(記事の最後の「セットで読む」)"""
+    label = {"deep": ("Deep dive", "この話を、もっと詳しく"), "back": ("Main story", "この記事は、こちらの話の続きです"),
+             "set": ("Read together", "あわせて読むと、もっとおもしろい")}[kind]
+    return (f'<aside class="pair pair-{kind}"><a href="/posts/{esc(q["slug"])}/">'
+            f'<span class="pair-img">{eyecatch(q)}</span><span class="pair-txt"><span class="pair-k"><span class="en">{label[0]}</span>{label[1]}</span>'
+            f'<span class="pair-t">{esc(q["title"])}</span><span class="pair-d">{esc(q["description"])}</span>'
+            f'<span class="pair-go">読む →</span></span></a></aside>')
+
+
+def place_pairs(body, p):
+    """親記事: 子記事の「もっと詳しく」を、まとめの前(なければ最後)に入れる。"""
+    kids = p.get("_children") or []
+    if not kids:
+        return body
+    boxes = "".join(pair_card(c, "deep") for c in kids)
+    k = body.rfind("<h2")
+    return body[:k] + boxes + body[k:] if k > 0 else body + boxes
+
+
 def card(p, i=0, big=False):
     """Palette 風: ゆがんだ色の形の上に、引用符・タイトル・絵・日付。"""
     bg, q = BLOBS[i % len(BLOBS)], QUOTES[i % len(QUOTES)]
@@ -528,8 +548,10 @@ def post_page(p, prev, nxt, related):
 <div class="post-wrap">
   {embed}
   {'<p class="pr-note"><span>PR</span>この記事には広告(アフィリエイトリンク)が含まれます。紹介した商品を購入されると、Myon に紹介料が入ることがあります。</p>' if p.get('products') else ''}
-  <div class="body">{place_apps(place_products(p), p)}</div>
+  {pair_card(p['_parent'], 'back') if p.get('_parent') else ''}
+  <div class="body">{place_pairs(place_apps(place_products(p), p), p)}</div>
   <div class="tags">{tags}</div>
+  {''.join(pair_card(q, 'set') for q in ([p['_parent']] if p.get('_parent') else []) + (p.get('_children') or []))}
   {src}
   {follow_cta("post")}
 </div>
@@ -566,12 +588,25 @@ def build():
         write_file(f"img/posts/{p['slug']}.svg", illus.art(p["motif"], CATS[p["category"]][3], p["slug"], uid="p"))
     write_file("img/favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#F5D66D" stroke="#2A2321" stroke-width="5"/><path d="M20 30q4 4 8 0M36 30q4 4 8 0M24 40q8 7 16 0" fill="none" stroke="#2A2321" stroke-width="4" stroke-linecap="round"/></svg>')
 
+    # 親記事と関連記事(related_to)をつなぐ
+    by_slug = {p["slug"]: p for p in posts}
+    for p in posts:
+        r = p.get("related_to")
+        if r:
+            parent = by_slug.get(r)
+            if not parent:
+                print(f"注意: {p['slug']} の related_to «{r}» が見つかりません")
+                continue
+            p["_parent"] = parent
+            parent.setdefault("_children", []).append(p)
     for i, p in enumerate(posts):
         prev = posts[i + 1] if i + 1 < len(posts) else None
         nxt = posts[i - 1] if i > 0 else None
-        related = [q for q in posts if q is not p and (q["category"] == p["category"] or set(q["tags"]) & set(p["tags"]))][:3]
+        pair = ([p["_parent"]] if p.get("_parent") else []) + (p.get("_children") or [])
+        sib = [c for c in (p["_parent"].get("_children", []) if p.get("_parent") else []) if c is not p]
+        related = (sib + [q for q in posts if q is not p and q not in pair and q not in sib and (q["category"] == p["category"] or set(q["tags"]) & set(p["tags"]))])[:3]
         if len(related) < 3:
-            related += [q for q in posts if q is not p and q not in related][: 3 - len(related)]
+            related += [q for q in posts if q is not p and q not in related and q not in pair][: 3 - len(related)]
         write(f"/posts/{p['slug']}/", post_page(p, prev, nxt, related))
 
     pages = max(1, math.ceil(max(0, len(posts) - PICK) / SITE["per_page"]))
