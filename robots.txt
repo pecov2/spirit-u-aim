@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spirit.u-aim.com/sitemap.xml
