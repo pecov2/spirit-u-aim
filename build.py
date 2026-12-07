@@ -33,9 +33,10 @@ SITE = {
     "feed": "https://spirit.u-aim.com/feed.xml",
     # アフィリエイト(商品紹介ボックス)。ID を入れると、各ボタンが紹介リンクになる。空ならふつうの検索リンク
     "aff": {
-        "amazon_tag": "",        # Amazon アソシエイトのトラッキングID 例: myon-22
-        "rakuten_id": "",        # 楽天アフィリエイトID 例: 1a2b3c4d.5e6f7g8h.1a2b3c4d.5e6f7g8h
-        "vc_sid": "", "vc_pid": "",  # バリューコマース(Yahoo!ショッピング)の sid と pid
+        "amazon_tag": "aim01-22",                               # Amazon アソシエイトのトラッキングID
+        "rakuten_id": "1d37b754.97b26f56.1d37b755.887edd0a",    # 楽天アフィリエイトID
+        "vc_sid": "3574134", "vc_pid": "887147799",              # バリューコマース(Yahoo!ショッピング)の sid と pid
+        # ※ ここに入れるのは、リンクに表示されても問題のない公開用の ID だけ。API のシークレットキーは入れない
     },
 }
 # カテゴリー: キー → (英名, 日本語, 説明, 背景色, 代表モチーフ)
