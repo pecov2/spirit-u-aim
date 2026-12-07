@@ -63,6 +63,9 @@ APPS = {
     "check": dict(name="お悩み別ストーン診断", en="Stone Check", url="https://app.u-aim.com/stone-check/",
                   desc="4つの質問に答えるだけで、いまの悩みや気持ちに合うパワーストーンを3つ提案。結果の石でブレスレットも作れます。",
                   cta="診断してみる", bg="#F5C2D6", words=[]),
+    "kaiun": dict(name="開運日カレンダー", en="Lucky Days", url="https://app.u-aim.com/kaiun/",
+                  desc="天赦日・一粒万倍日・寅の日・大安・新月満月を月のカレンダーで確認。次の天赦日までのカウントダウンや、スマホのカレンダーへの追加も。",
+                  cta="開運日を見る", bg="#FBF1CC", words=["天赦日", "一粒万倍日", "寅の日", "巳の日", "己巳の日", "甲子の日", "開運日", "不成就日"]),
     "tesou": dict(name="手相のてならい", en="Palm Reading", url="https://app.u-aim.com/tesou/",
                   desc="手のひらの図をタップして、生命線や感情線、金星丘などの意味を学べる無料アプリ。クイズで復習も。",
                   cta="手相を学んでみる", bg="#F8E27F",
@@ -189,6 +192,18 @@ def app_art(key, seed="a"):
             o += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12.5" fill="{c}" stroke="{illus.B}" stroke-width="2.4"/>'
                   f'<ellipse cx="{x-4:.1f}" cy="{y-4.5:.1f}" rx="4" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-35 {x-4:.1f} {y-4.5:.1f})"/>')
         o += illus.star(100, 100, 14, illus.Y, 2.4)
+        return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
+    if key == "kaiun":
+        rnd = _r.Random(seed)
+        o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
+        o += f'<rect x="40" y="48" width="120" height="112" rx="16" fill="#fff" stroke="{illus.B}" stroke-width="3"/><rect x="40" y="48" width="120" height="28" rx="14" fill="{illus.RED}" stroke="{illus.B}" stroke-width="3"/>'
+        o += f'<path d="M66 40v18M134 40v18" stroke="{illus.B}" stroke-width="5" stroke-linecap="round"/>'
+        cols = {7: illus.RED, 10: illus.Y, 13: "#E87950", 3: "#F5C2D6", 16: illus.LAV}
+        for i in range(20):
+            x, y = 52 + (i % 5) * 24, 88 + (i // 5) * 18
+            c = cols.get(i)
+            o += f'<circle cx="{x}" cy="{y}" r="{7 if c else 3}" fill="{c or "#d9d2c8"}"' + (f' stroke="{illus.B}" stroke-width="2"' if c else '') + '/>'
+        o += illus.star(160, 44, 11, illus.Y, 2.2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
     if key == "birth":
         rnd = _r.Random(seed)
