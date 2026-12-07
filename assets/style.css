@@ -275,3 +275,39 @@ header.site nav a.nav-follow:hover{background:var(--red)}
   .prod-btns{grid-column:1 / -1}
   .prod-btns a{flex:1 1 100%}
 }
+
+/* ---- アプリへの案内 ---- */
+.apps{background:var(--soft)}
+.apps .sec-h{margin-bottom:10px}
+.apps-lead{margin:0 0 32px;color:var(--mute)}
+.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:980px}
+.app-card{position:relative;isolation:isolate;display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:22px;padding:30px 30px 28px;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.app-blob{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:var(--bg)}
+.app-art{grid-row:1 / 5;align-self:center}
+.app-art svg{width:100%;height:auto;display:block;transition:transform .6s}
+.app-en{font:18px/1.2 var(--en);color:var(--red)}
+.app-name{font:900 21px/1.4 var(--bd);margin:2px 0 6px}
+.app-desc{font-size:14px;line-height:1.75;color:#3d3532}
+.app-go{justify-self:start;margin-top:14px;padding:8px 18px;border-radius:999px;background:var(--ink);color:#fff;font:700 14px var(--bd);transition:background .2s}
+.app-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.app-card:hover .app-art svg{transform:rotate(-12deg) scale(1.05)}
+.app-card:hover .app-go{background:var(--red)}
+.js .app-card.rv.shown:hover{transform:translateY(-6px) rotate(-.5deg);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+
+.appbox{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;margin:36px 0;padding:22px 24px;background:var(--bg);border-radius:30px 20px 34px 22px / 24px 32px 20px 30px}
+.appbox-art svg{width:100%;height:auto;display:block}
+.appbox-k{font:17px/1.2 var(--en);color:var(--red);margin:0!important}
+.appbox-k span{font:700 12px var(--bd);color:var(--mute);margin-left:6px}
+.appbox-name{font:900 19px/1.5 var(--bd);margin:2px 0 4px!important}
+.appbox-desc{font-size:14px!important;line-height:1.75!important;margin:0 0 14px!important;color:#3d3532}
+.appbox .btn{min-height:44px;padding:0 20px;font-size:14px;text-decoration:none!important}
+@media(max-width:760px){
+  .app-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .app-card{grid-template-columns:96px minmax(0,1fr);padding:26px 22px 24px;column-gap:16px}
+  .app-art{grid-row:1 / 3;align-self:start}
+  .app-desc,.app-go{grid-column:1 / -1}
+  .appbox{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:20px 18px}
+  .appbox .btn{width:100%;justify-content:center}
+}

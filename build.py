@@ -51,6 +51,21 @@ CATS = {
 BLOBS = ["#DCCFF6", "#F8E27F", "#F5C2D6", "#C9DCB4", "#F8C4A8"]   # カード背景の形の色
 QUOTES = ["#2A2321", "#E5502E", "#3C64C8", "#D94F8C", "#5E7F52"]  # 「“」の色
 CAT_DOT = {"cosmos": "#33305A", "spiritual": "#D985A5", "mythology": "#E87950", "philosophy": "#F5D66D", "nature": "#78966B", "science": "#3C64C8"}
+# U-AIM APP のアプリ。記事の本文にキーワードがあると、記事の中にアプリへの案内が自動で入る
+APPS = {
+    "stone": dict(name="パワーストーン図鑑", en="Power Stones", url="https://app.u-aim.com/stone/",
+                  desc="41種類の石の意味を調べて、手首のサイズに合わせたオリジナルのブレスレットを組み立てられる無料アプリ。",
+                  cta="ブレスレットを作ってみる", bg="#DCCFF6",
+                  words=["パワーストーン", "天然石", "誕生石", "ブレスレット", "水晶", "アメジスト", "ローズクォーツ"]),
+    "tesou": dict(name="手相のてならい", en="Palm Reading", url="https://app.u-aim.com/tesou/",
+                  desc="手のひらの図をタップして、生命線や感情線、金星丘などの意味を学べる無料アプリ。クイズで復習も。",
+                  cta="手相を学んでみる", bg="#F8E27F",
+                  words=["手相", "生命線", "感情線", "頭脳線", "運命線"]),
+}
+STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
+             "moon", "labra", "aven", "jade", "malachite", "peridot", "rutile", "pyrite", "hematite", "smoky", "fluorite", "sodalite",
+             "amazonite", "larimar", "rhodo", "kunzite", "opal", "bloodst", "tenganseki", "bluelace", "prehnite", "chryso", "unakite",
+             "lavender", "apatite", "moldavite", "amber", "agate", "iolite"]
 JST = timezone(timedelta(hours=9))
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -84,6 +99,7 @@ def load_posts():
             raise SystemExit(f"{fn}: motif は {', '.join(illus.MOTIFS)} のどれかにしてください")
         meta["motif"] = mo
         meta["html"] = markdown.markdown(m.group(2), extensions=["extra", "toc", "sane_lists"])
+        meta["_apps"] = apps_for(meta, m.group(2))
         posts.append(meta)
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts
@@ -152,6 +168,67 @@ def place_products(p):
     return body
 
 
+def app_art(key, seed="a"):
+    """アプリの絵: 石はビーズのブレスレット、手相は手のひら。"""
+    import random as _r
+    if key == "stone":
+        cols = ["#9B6FC4", "#F2C3CF", "#EEF3F7", "#F2C14E", "#3FB5B0", "#D9622B", "#25409A", "#4F9E6A"]
+        rnd = _r.Random(seed)
+        o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/><circle cx="100" cy="100" r="62" fill="none" stroke="{illus.B}" stroke-width="2"/>'
+        n = 16
+        for i in range(n):
+            a = 2 * math.pi * i / n - math.pi / 2
+            x, y = 100 + 62 * math.cos(a), 100 + 62 * math.sin(a)
+            c = cols[(i * 3) % len(cols)]
+            o += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12.5" fill="{c}" stroke="{illus.B}" stroke-width="2.4"/>'
+                  f'<ellipse cx="{x-4:.1f}" cy="{y-4.5:.1f}" rx="4" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-35 {x-4:.1f} {y-4.5:.1f})"/>')
+        o += illus.star(100, 100, 14, illus.Y, 2.4)
+        return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
+    rnd = _r.Random(seed)
+    hand = ("M70 182V120C58 112 46 98 40 84C36 74 46 68 54 76L70 94V44C70 34 84 34 84 44V86V30C84 20 98 20 98 30V86V34"
+            "C98 24 112 24 112 34V90V46C112 37 126 37 126 46V122C126 152 116 170 110 182Z")
+    o = (f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
+         f'<path d="{hand}" fill="#F0CDB4" stroke="{illus.B}" stroke-width="3" stroke-linejoin="round"/>'
+         f'<path d="M108 104C96 112 90 132 94 158M110 112C96 118 84 122 76 132M76 100C90 98 104 96 120 92" fill="none" stroke="{illus.RED}" stroke-width="3" stroke-linecap="round"/>')
+    o += illus.star(150, 56, 10, illus.Y, 2.2) + illus.star(160, 120, 7, illus.C, 2)
+    return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
+
+
+def app_url(key, p=None):
+    url = APPS[key]["url"]
+    if key == "stone" and p and p.get("stones"):
+        ids = [x for x in p["stones"] if x in STONE_IDS]
+        if ids:
+            url += "#b=" + ",".join(ids) + "&mm=8&w=15"
+    return url
+
+
+def app_box(key, p):
+    a = APPS[key]
+    lead = a["desc"]
+    if key == "stone" and p.get("stones"):
+        lead = "この記事に出てきた石を並べた状態で開きます。" + lead
+    return (f'<aside class="appbox" style="--bg:{a["bg"]}"><div class="appbox-art">{app_art(key, p["slug"])}</div>'
+            f'<div><p class="appbox-k">{a["en"]} <span>Myonの無料アプリ</span></p><p class="appbox-name">{esc(a["name"])}</p>'
+            f'<p class="appbox-desc">{esc(lead)}</p><a class="btn" href="{esc(app_url(key, p))}">{esc(a["cta"])} <span aria-hidden="true">→</span></a></div></aside>')
+
+
+def apps_for(p, raw):
+    keys = p.get("apps")
+    if keys is None:
+        keys = [k for k, a in APPS.items() if any(w in raw for w in a["words"]) or (k == "stone" and p.get("stones"))]
+    return [k for k in keys if k in APPS]
+
+
+def place_apps(body, p):
+    keys = p.get("_apps") or []
+    if not keys:
+        return body
+    boxes = "".join(app_box(k, p) for k in keys)
+    k = body.rfind("<h2")
+    return body[:k] + boxes + body[k:] if k > 0 else body + boxes
+
+
 def card(p, i=0, big=False):
     """Palette 風: ゆがんだ色の形の上に、引用符・タイトル・絵・日付。"""
     bg, q = BLOBS[i % len(BLOBS)], QUOTES[i % len(QUOTES)]
@@ -194,7 +271,7 @@ def follow_cta(where="post"):
 def header():
     return f"""<header class="site"><div class="in">
   <a class="logo" href="/" aria-label="{esc(SITE['name'])} トップへ"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
-  <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
+  <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/#apps">アプリ</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
 </div></header>"""
 
 
@@ -214,6 +291,7 @@ def footer():
   </div>
   <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats">{cats}</ul></div>
   {sns}
+  <div class="f-col"><h2>APPS</h2><ul class="f-links">{"".join(f'<li><a href="{esc(a["url"])}">{esc(a["name"])}</a></li>' for a in APPS.values())}</ul></div>
   <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="https://app.u-aim.com/">U-AIM APP</a></li></ul></div>
 </div>
 <p class="copy">&copy; {datetime.now(JST).year} {esc(SITE['name'])} — stay curious.</p>
@@ -330,6 +408,12 @@ def home(posts, n, pages):
   </div>
   <a class="feat-art rv" href="/posts/{esc(feat['slug'])}/" tabindex="-1" aria-hidden="true">{eyecatch(feat, 'eye')}</a>
 </div></section>"""
+    apps = "".join(
+        f'<a class="app-card rv" href="{esc(a["url"])}" style="--bg:{a["bg"]}">'
+        f'<svg class="app-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob("app" + k, 300, 400)}"/></svg>'
+        f'<span class="app-art">{app_art(k, "home" + k)}</span><span class="app-en">{a["en"]}</span>'
+        f'<span class="app-name">{esc(a["name"])}</span><span class="app-desc">{esc(a["desc"])}</span><span class="app-go">{esc(a["cta"])} →</span></a>'
+        for k, a in APPS.items())
     latest = ""
     if chunk:
         latest = f"""<section class="band" id="latest"><div class="in">
@@ -356,6 +440,12 @@ def home(posts, n, pages):
 </div></section>
 
 {feature}
+
+<section class="band apps" id="apps"><div class="in">
+  <p class="kicker">Apps</p><h2 class="sec-h">読んだら、ためしてみる</h2>
+  <p class="apps-lead">Myon の記事といっしょに楽しめる、無料のアプリです。登録はいりません。</p>
+  <div class="app-grid">{apps}</div>
+</div></section>
 
 {latest}
 
@@ -397,7 +487,7 @@ def post_page(p, prev, nxt, related):
 <div class="post-wrap">
   {embed}
   {'<p class="pr-note"><span>PR</span>この記事には広告(アフィリエイトリンク)が含まれます。紹介した商品を購入されると、Myon に紹介料が入ることがあります。</p>' if p.get('products') else ''}
-  <div class="body">{place_products(p)}</div>
+  <div class="body">{place_apps(place_products(p), p)}</div>
   <div class="tags">{tags}</div>
   {src}
   {follow_cta("post")}
