@@ -31,6 +31,12 @@ SITE = {
     # 新着のメール通知(follow.it)。サイトの RSS を読んで、新しい記事をメールで届ける
     "mail_action": "https://api.follow.it/subscribe",
     "feed": "https://spirit.u-aim.com/feed.xml",
+    # アフィリエイト(商品紹介ボックス)。ID を入れると、各ボタンが紹介リンクになる。空ならふつうの検索リンク
+    "aff": {
+        "amazon_tag": "",        # Amazon アソシエイトのトラッキングID 例: myon-22
+        "rakuten_id": "",        # 楽天アフィリエイトID 例: 1a2b3c4d.5e6f7g8h.1a2b3c4d.5e6f7g8h
+        "vc_sid": "", "vc_pid": "",  # バリューコマース(Yahoo!ショッピング)の sid と pid
+    },
 }
 # カテゴリー: キー → (英名, 日本語, 説明, 背景色, 代表モチーフ)
 CATS = {
@@ -96,6 +102,53 @@ def cat_label(key, link=True):
 
 def eyecatch(p, cls="eye"):
     return f'<img class="{cls}" src="/img/posts/{esc(p["slug"])}.svg" alt="" width="400" height="300" loading="lazy" decoding="async">'
+
+
+def product_box(prod, p, n):
+    """カエレバ風の商品紹介: 絵・名前・ひとこと・3つのお店のボタン。"""
+    from urllib.parse import quote
+    a = SITE["aff"]
+    kw = prod.get("keyword") or prod["name"]
+    q = quote(kw)
+    amazon = f"https://www.amazon.co.jp/s?k={q}" + (f"&tag={quote(a['amazon_tag'])}" if a["amazon_tag"] else "")
+    rakuten_search = f"https://search.rakuten.co.jp/search/mall/{q}/"
+    rakuten = (f"https://hb.afl.rakuten.co.jp/hgc/{a['rakuten_id']}/?pc={quote(rakuten_search, safe='')}&m={quote(rakuten_search, safe='')}"
+               if a["rakuten_id"] else rakuten_search)
+    yahoo_search = f"https://shopping.yahoo.co.jp/search?p={q}"
+    yahoo = (f"https://ck.jp.ap.valuecommerce.com/servlet/referral?sid={a['vc_sid']}&pid={a['vc_pid']}&vc_url={quote(yahoo_search, safe='')}"
+             if a["vc_sid"] and a["vc_pid"] else yahoo_search)
+    mo = prod.get("motif") if prod.get("motif") in illus.MOTIFS else p["motif"]
+    bg = [illus.Y, illus.P, illus.LAV, illus.G, illus.O][n % 5]
+    art = illus.art(mo, bg, f"{p['slug']}-prod{n}", 200, 200, uid=f"pr{n}", pattern="rays")
+    rel = 'rel="sponsored nofollow noopener" target="_blank"'
+    return (f'<div class="prod"><span class="prod-pr">PR</span>'
+            f'<div class="prod-art" aria-hidden="true">{art}</div>'
+            f'<div class="prod-body"><p class="prod-name">{esc(prod["name"])}</p>'
+            + (f'<p class="prod-note">{esc(prod["note"])}</p>' if prod.get("note") else "") +
+            f'<div class="prod-btns"><a class="pb-amazon" href="{esc(amazon)}" {rel}>Amazonで探す</a>'
+            f'<a class="pb-rakuten" href="{esc(rakuten)}" {rel}>楽天市場で探す</a>'
+            f'<a class="pb-yahoo" href="{esc(yahoo)}" {rel}>Yahoo!ショッピングで探す</a></div></div></div>')
+
+
+def place_products(p):
+    """本文の {{product N}} を商品ボックスに置きかえる。目印がない商品は、最後の見出し(まとめ)の前に入れる。"""
+    prods = p.get("products") or []
+    if not prods:
+        return p["html"]
+    body, used = p["html"], set()
+
+    def sub(m):
+        n = int(m.group(1))
+        if n >= len(prods):
+            return ""
+        used.add(n)
+        return product_box(prods[n], p, n)
+    body = re.sub(r"<p>\s*\{\{\s*product\s+(\d+)\s*\}\}\s*</p>", sub, body)
+    rest = "".join(product_box(prods[n], p, n) for n in range(len(prods)) if n not in used)
+    if rest:
+        k = body.rfind("<h2")
+        body = body[:k] + rest + body[k:] if k > 0 else body + rest
+    return body
 
 
 def card(p, i=0, big=False):
@@ -342,7 +395,8 @@ def post_page(p, prev, nxt, related):
 </div></header>
 <div class="post-wrap">
   {embed}
-  <div class="body">{p['html']}</div>
+  {'<p class="pr-note"><span>PR</span>この記事には広告(アフィリエイトリンク)が含まれます。紹介した商品を購入されると、Myon に紹介料が入ることがあります。</p>' if p.get('products') else ''}
+  <div class="body">{place_products(p)}</div>
   <div class="tags">{tags}</div>
   {src}
   {follow_cta("post")}
@@ -437,7 +491,11 @@ def build():
 <p>スマートフォンのブラウザの共有メニューから「ホーム画面に追加」を選ぶと、アプリのようにすぐ開けます。</p>
 <script>document.querySelectorAll('.copy-btn').forEach(b=>b.onclick=()=>{{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(()=>{{b.textContent='コピーしました'}},()=>{{}})}})</script>
 """, "Myon の新着記事を、メールやRSSリーダーで無料で受け取る方法", "/follow/"))
+    amazon_line = ("<p>Myon は、Amazon.co.jp を宣伝しリンクすることによってサイトが紹介料を獲得できる手段を提供することを目的に設定されたアフィリエイトプログラムである、Amazonアソシエイト・プログラムの参加者です。Amazonのアソシエイトとして、Myon は適格販売により収入を得ています。</p>"
+                   if SITE["aff"]["amazon_tag"] else "")
     write("/privacy/", static_page("プライバシーポリシー", "PRIVACY", """
+<h2>広告(アフィリエイト)について</h2>
+<p>当サイトの一部の記事には、Amazon・楽天市場・Yahoo!ショッピングなどの商品を紹介するアフィリエイトリンクが含まれます。該当する記事には「PR」と表示しています。リンク先で商品を購入されると、当サイトに紹介料が支払われることがありますが、購入者の負担が増えることはありません。商品の価格や在庫、効果については、各販売サイトの情報をご確認ください。</p>""" + amazon_line + """
 <h2>新着メールの登録について</h2>
 <p>新着記事のメール通知には、外部サービスの follow.it を利用しています。ご登録いただいたメールアドレスは、follow.it のプライバシーポリシーに沿って、新着記事のお知らせのためにのみ使われます。配信はいつでも解除できます。</p>
 <h2>アクセス解析・広告について</h2>

@@ -218,6 +218,7 @@ footer .small{color:#b8aca1;font-size:12px}
   header.site .in{min-height:0;padding-block:10px}
   header.site nav{width:100%;margin-inline:-8px}
   header.site nav a[href="/about/"]{display:none}
+  header.site nav a{padding:7px 10px;font-size:14px}
   .logo-en{font-size:32px}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .grid{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -254,4 +255,23 @@ header.site nav a.nav-follow:hover{background:var(--red)}
   .follow{grid-template-columns:minmax(0,1fr);text-align:left;padding:32px 24px}
   .follow-art{width:96px}
   .follow-form .btn{width:100%;justify-content:center}
+}
+
+/* ---- 商品紹介(カエレバ風) ---- */
+.pr-note{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.7;color:var(--mute);background:var(--soft);border-radius:14px;padding:10px 14px;margin:0 0 28px}
+.pr-note span,.prod-pr{flex:none;font:700 11px/1 var(--bd);letter-spacing:.08em;color:#fff;background:var(--mute);border-radius:4px;padding:4px 6px}
+.prod{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;margin:28px 0;padding:18px;border:2px solid var(--ink);border-radius:22px;background:#fff;box-shadow:5px 5px 0 var(--lav)}
+.prod-pr{position:absolute;top:-10px;right:18px}
+.prod-art{border-radius:16px;overflow:hidden;aspect-ratio:1}
+.prod-art svg{width:100%;height:100%;display:block}
+.prod-name{font:900 17px/1.5 var(--bd);margin:0 0 4px}
+.prod-note{font-size:14px;line-height:1.75;color:#4a423e;margin:0 0 12px}
+.prod-btns{display:flex;flex-wrap:wrap;gap:8px}
+.prod-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:999px;font:700 13.5px var(--bd);color:#fff;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.6,.5,1),filter .2s}
+.prod-btns a:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.pb-amazon{background:#E8912D}.pb-rakuten{background:#BF0000}.pb-yahoo{background:#7B3FBF}
+@media(max-width:600px){
+  .prod{grid-template-columns:88px minmax(0,1fr);gap:14px;padding:16px 14px}
+  .prod-btns{grid-column:1 / -1}
+  .prod-btns a{flex:1 1 100%}
 }
