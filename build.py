@@ -69,6 +69,9 @@ APPS = {
     "angel": dict(name="エンジェルナンバー辞典", en="Angel Numbers", url="https://app.u-aim.com/angel/",
                   desc="111・444・1111など、よく見る数字の意味を恋愛・仕事・お金のヒントつきで。辞書にない数字も1けたずつ読み解けます。",
                   cta="数字の意味を調べる", bg="#DCCFF6", words=["エンジェルナンバー", "ゾロ目"]),
+    "tarot": dict(name="タロット占い", en="Tarot", url="https://app.u-aim.com/tarot/",
+                  desc="カードをシャッフルして自分で選ぶ、1枚引きと3枚引き(過去・現在・未来)。大アルカナ22枚の意味を図鑑で調べられます。",
+                  cta="カードを引いてみる", bg="#F8C4A8", words=["タロット"]),
     "tesou": dict(name="手相のてならい", en="Palm Reading", url="https://app.u-aim.com/tesou/",
                   desc="手のひらの図をタップして、生命線や感情線、金星丘などの意味を学べる無料アプリ。クイズで復習も。",
                   cta="手相を学んでみる", bg="#F8E27F",
@@ -195,6 +198,15 @@ def app_art(key, seed="a"):
             o += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12.5" fill="{c}" stroke="{illus.B}" stroke-width="2.4"/>'
                   f'<ellipse cx="{x-4:.1f}" cy="{y-4.5:.1f}" rx="4" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-35 {x-4:.1f} {y-4.5:.1f})"/>')
         o += illus.star(100, 100, 14, illus.Y, 2.4)
+        return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
+    if key == "tarot":
+        rnd = _r.Random(seed)
+        o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
+        for (a, c) in [(-16, "#33305A"), (0, "#33305A"), (16, "#F8E27F")]:
+            o += (f'<g transform="rotate({a} 100 170)"><rect x="70" y="46" width="60" height="96" rx="9" fill="{c}" stroke="{illus.B}" stroke-width="3"/>'
+                  + (f'<circle cx="100" cy="94" r="16" fill="#C9B6F2" stroke="{illus.B}" stroke-width="2.5"/><path d="M105 82a13 13 0 1 0 0 24a10 10 0 1 1 0-24Z" fill="{illus.Y}"/>' if c != "#F8E27F" else
+                     f'<circle cx="100" cy="94" r="18" fill="{illus.O}" stroke="{illus.B}" stroke-width="2.5"/><path d="M93 92q3 3 6 0M101 92q3 3 6 0M95 100q5 4 10 0" fill="none" stroke="{illus.B}" stroke-width="2.2" stroke-linecap="round"/>') + '</g>')
+        o += illus.star(40, 60, 9, illus.Y, 2.2) + illus.star(165, 150, 10, illus.Y, 2.2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
     if key == "angel":
         rnd = _r.Random(seed)
