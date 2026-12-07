@@ -66,6 +66,9 @@ APPS = {
     "kaiun": dict(name="開運日カレンダー", en="Lucky Days", url="https://app.u-aim.com/kaiun/",
                   desc="天赦日・一粒万倍日・寅の日・大安・新月満月を月のカレンダーで確認。次の天赦日までのカウントダウンや、スマホのカレンダーへの追加も。",
                   cta="開運日を見る", bg="#FBF1CC", words=["天赦日", "一粒万倍日", "寅の日", "巳の日", "己巳の日", "甲子の日", "開運日", "不成就日"]),
+    "angel": dict(name="エンジェルナンバー辞典", en="Angel Numbers", url="https://app.u-aim.com/angel/",
+                  desc="111・444・1111など、よく見る数字の意味を恋愛・仕事・お金のヒントつきで。辞書にない数字も1けたずつ読み解けます。",
+                  cta="数字の意味を調べる", bg="#DCCFF6", words=["エンジェルナンバー", "ゾロ目"]),
     "tesou": dict(name="手相のてならい", en="Palm Reading", url="https://app.u-aim.com/tesou/",
                   desc="手のひらの図をタップして、生命線や感情線、金星丘などの意味を学べる無料アプリ。クイズで復習も。",
                   cta="手相を学んでみる", bg="#F8E27F",
@@ -192,6 +195,15 @@ def app_art(key, seed="a"):
             o += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12.5" fill="{c}" stroke="{illus.B}" stroke-width="2.4"/>'
                   f'<ellipse cx="{x-4:.1f}" cy="{y-4.5:.1f}" rx="4" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-35 {x-4:.1f} {y-4.5:.1f})"/>')
         o += illus.star(100, 100, 14, illus.Y, 2.4)
+        return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
+    if key == "angel":
+        rnd = _r.Random(seed)
+        o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
+        for (x, y, r, c, t) in [(62, 78, 30, "#F8E27F", "1"), (128, 70, 34, "#F5C2D6", "1"), (96, 136, 36, "#C9DCB4", "1")]:
+            o += (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="{illus.B}" stroke-width="3"/>'
+                  f'<text x="{x}" y="{y + r*.36:.1f}" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="{r*1.05:.0f}" fill="{illus.B}">{t}</text>')
+        o += f'<path d="M160 120c-18-6-28-20-26-36 12 3 24 13 26 36z" fill="#fff" stroke="{illus.B}" stroke-width="2.6"/><path d="M160 120c7-16 22-25 36-22-3 13-14 22-36 22z" fill="#fff" stroke="{illus.B}" stroke-width="2.6"/>'
+        o += illus.star(40, 150, 9, illus.Y, 2.2) + illus.star(168, 40, 10, illus.Y, 2.2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
     if key == "kaiun":
         rnd = _r.Random(seed)
