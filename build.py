@@ -490,6 +490,8 @@ def home(posts, n, pages):
   <div class="hero-art">{illus.hero()}</div>
 </div></section>
 
+<div class="ticker" aria-hidden="true"><div class="ticker-in"><span>COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ </span><span>COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ </span></div></div>
+
 <section class="band pickup" id="pickup">
   <div class="in"><p class="kicker">Pick up</p><h2 class="sec-h">いま読みたい、ふしぎの話</h2></div>
   {pick}

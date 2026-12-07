@@ -233,10 +233,10 @@ def art(name, bg, seed, w=400, h=300, uid="a", pattern=None):
 def ribbon(d, w, col, inner, ink=None):
     """流れるリボン: 線で縁どった太い帯に、内側の縞。"""
     ink = ink or B
-    return (f'<path d="{d}" fill="none" stroke="{ink}" stroke-width="{w+6}" stroke-linecap="round"/>'
-            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
-            f'<path d="{d}" fill="none" stroke="{inner}" stroke-width="{w*.34:.1f}" stroke-linecap="round"/>'
-            f'<path d="{d}" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/>')
+    return (f'<g class="rib"><path class="rb" pathLength="1" d="{d}" fill="none" stroke="{ink}" stroke-width="{w+6}" stroke-linecap="round"/>'
+            f'<path class="rb" pathLength="1" d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+            f'<path class="rb" pathLength="1" d="{d}" fill="none" stroke="{inner}" stroke-width="{w*.34:.1f}" stroke-linecap="round"/>'
+            f'<path class="rb-dot" d="{d}" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g>')
 
 
 def hero(uid="h"):
@@ -261,8 +261,8 @@ def hero(uid="h"):
     # 点々と小さな飾り
     for _ in range(26):
         x, y = rnd.uniform(20, w - 20), rnd.uniform(20, h - 20)
-        o += f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(rnd.uniform(2,4.5))}" fill="{rnd.choice([RED, BLUE, Y, P])}"/>'
-    o += f'<g class="spin-slow" style="transform-origin:560px 150px">{motif("sun", 560, 150, 62, C, rnd)}</g>'
+        o += f'<circle class="dot" style="animation-delay:-{rnd.uniform(0,4):.1f}s" cx="{f(x)}" cy="{f(y)}" r="{f(rnd.uniform(2,4.5))}" fill="{rnd.choice([RED, BLUE, Y, P])}"/>'
+    o += f'<g class="hero-sun" style="transform-origin:560px 150px">{motif("sun", 560, 150, 62, C, rnd)}</g>'
     o += f'<g class="bob">{motif("flower", 150, 470, 44, C, rnd)}</g>'
     o += f'<g class="bob d2">{motif("eye", 330, 300, 40, C, rnd)}</g>'
     o += f'<g class="bob d3">{motif("planet", 150, 150, 34, C, rnd)}</g>'
