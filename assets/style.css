@@ -217,7 +217,7 @@ footer .small{color:#b8aca1;font-size:12px}
 @media(max-width:600px){
   header.site .in{min-height:0;padding-block:10px}
   header.site nav{width:100%;margin-inline:-8px}
-  header.site nav a[href="/about/"],header.site nav a[href="/#feature"],header.site nav a[href="/#apps"]{display:none}
+  header.site nav a[href="/about/"],header.site nav a[href="/#feature"],header.site nav a[href="/apps/"]{display:none}
   header.site nav a{padding:7px 10px;font-size:14px}
   .logo-en{font-size:32px}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -390,3 +390,4 @@ header.site nav a.nav-follow:hover{background:var(--red)}
 .js .grid .rv.shown:nth-child(3n),.js .cats .rv.shown:nth-child(3n){transition-delay:.16s}
 
 @media (prefers-reduced-motion:reduce){.hero .rb{stroke-dashoffset:0}.hero .rb-dot{opacity:1}.ticker-in{animation:none}}
+.apps-more{margin:28px 0 0;text-align:center}

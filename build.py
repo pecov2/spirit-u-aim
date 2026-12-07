@@ -76,7 +76,32 @@ APPS = {
                   desc="手のひらの図をタップして、生命線や感情線、金星丘などの意味を学べる無料アプリ。クイズで復習も。",
                   cta="手相を学んでみる", bg="#F8E27F",
                   words=["手相", "生命線", "感情線", "頭脳線", "運命線"]),
+    "moon": dict(name="月のカレンダー", en="Moon", url="https://app.u-aim.com/moon/",
+                 desc="今日の月の形と月齢、次の新月・満月までの日数がわかる月のカレンダー。新月に願いを書いて満月にふり返る「願いノート」つき。",
+                 cta="今日の月を見る", bg="#DCCFF6", words=["新月", "満月", "月齢", "スーパームーン", "十五夜", "ブルームーン"]),
+    "yume": dict(name="夢占い辞典", en="Dreams", url="https://app.u-aim.com/yume/",
+                 desc="蛇の夢、歯が抜ける夢、追いかけられる夢など、96の夢の意味を調べられる夢占い辞典。今日のヒントつき。",
+                 cta="夢の意味を調べる", bg="#CFE1F5", words=["夢占い", "夢の意味", "予知夢", "明晰夢"]),
+    "kyusei": dict(name="九星気学チェッカー", en="Nine Star Ki", url="https://app.u-aim.com/kyusei/",
+                   desc="生年月日から本命星・月命星と、今年・今月の運気、今年気をつけたい方位がわかります。立春・節入りで正しく区切ります。",
+                   cta="自分の星を調べる", bg="#F8E27F", words=["九星", "本命星", "吉方位", "五黄", "方位除け"]),
+    "omikuji": dict(name="Myon おみくじ", en="Omikuji", url="https://app.u-aim.com/omikuji/",
+                    desc="1日1回、みくじ筒をふって引けるおみくじ。大吉から凶までの運勢と、恋愛・仕事・金運のヒント、ラッキーアイテムつき。",
+                    cta="おみくじを引く", bg="#F5C2D6", words=["おみくじ", "御神籤", "初詣"]),
+    "eto": dict(name="干支と守り本尊", en="Eto", url="https://app.u-aim.com/eto/",
+                desc="生まれ年から、干支(六十干支)と十二支の守り本尊、ご真言、縁日がわかります。",
+                cta="守り本尊を調べる", bg="#FBF1CC", words=["干支", "守り本尊", "十二支", "還暦"]),
+    "jinja": dict(name="神社のご利益さがし", en="Shrines", url="https://app.u-aim.com/jinja/",
+                  desc="縁結び・金運・合格祈願・厄除けなど、叶えたいお願いから、ご利益のある神さまと代表的な神社がわかります。",
+                  cta="神さまをさがす", bg="#F8C4A8", words=["ご利益", "神社", "参拝", "お参り"]),
+    "breath": dict(name="呼吸と瞑想のタイマー", en="Breathe", url="https://app.u-aim.com/breath/",
+                   desc="ふくらむ円に合わせて呼吸するだけ。ボックス呼吸・4-7-8呼吸・5秒呼吸から選べる、1〜10分の瞑想タイマー。",
+                   cta="呼吸をはじめる", bg="#C9DCB4", words=["瞑想", "呼吸法", "マインドフルネス"]),
+    "oracle": dict(name="オラクルカード", en="Oracle", url="https://app.u-aim.com/oracle/",
+                   desc="Myon オリジナルの36枚から1枚引いて、今のあなたへのやさしいメッセージを受け取ります。今日のアクションつき。",
+                   cta="カードを引く", bg="#EAD3F2", words=["オラクルカード", "オラクル"]),
 }
+HOME_APPS = ["stone", "tarot", "kaiun", "moon", "oracle", "kyusei"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
              "moon", "labra", "aven", "jade", "malachite", "peridot", "rutile", "pyrite", "hematite", "smoky", "fluorite", "sodalite",
              "amazonite", "larimar", "rhodo", "kunzite", "opal", "bloodst", "tenganseki", "bluelace", "prehnite", "chryso", "unakite",
@@ -249,6 +274,43 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle"):
+        rnd = _r.Random(seed)
+        o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
+        B, Y, R = illus.B, illus.Y, illus.RED
+        if key == "moon":
+            o += f'<circle cx="100" cy="100" r="54" fill="{illus.NIGHT}" stroke="{B}" stroke-width="3"/><path d="M100 46A54 54 0 0 1 100 154A30 54 0 0 1 100 46Z" fill="{Y}" stroke="{B}" stroke-width="3"/>'
+            o += illus.star(40, 50, 9, Y, 2.2) + illus.star(165, 150, 8, Y, 2.2) + illus.star(160, 48, 6, illus.C, 2)
+        elif key == "yume":
+            o += f'<path d="M118 44A56 56 0 1 0 150 140A44 44 0 1 1 118 44Z" fill="{Y}" stroke="{B}" stroke-width="3"/><path d="M76 104q6 5 12 0" fill="none" stroke="{B}" stroke-width="3" stroke-linecap="round"/>'
+            o += f'<path d="M96 164c-14 0-14-20 0-18 2-12 22-12 24 0 14-2 14 18 0 18Z" fill="#fff" stroke="{B}" stroke-width="3"/>'
+            o += f'<text x="150" y="70" font-family="Shrikhand,Georgia,serif" font-size="26" fill="{illus.BLUE}">Z</text><text x="168" y="46" font-family="Shrikhand,Georgia,serif" font-size="16" fill="{illus.BLUE}">z</text>'
+        elif key == "kyusei":
+            cols = ["#C9DCB4", "#DCCFF6", "#E9DFD2", "#CFE1F5", Y, "#F5C2D6", "#F4EBD5", "#DDEBF5", "#EEF0F4"]
+            for i, n in enumerate([4, 9, 2, 3, 5, 7, 8, 1, 6]):
+                x, y = 56 + (i % 3) * 44, 56 + (i // 3) * 44
+                o += f'<circle cx="{x}" cy="{y}" r="19" fill="{cols[i]}" stroke="{B}" stroke-width="2.6"/><text x="{x}" y="{y+8}" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="22" fill="{B}">{n}</text>'
+        elif key == "omikuji":
+            o += f'<rect x="88" y="30" width="20" height="60" rx="4" fill="{illus.C}" stroke="{B}" stroke-width="3"/>'
+            o += f'<path d="M62 74h76l-8 96H70Z" fill="{R}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><rect x="84" y="96" width="32" height="50" rx="5" fill="#fff" stroke="{B}" stroke-width="2.6"/>'
+            o += f'<text x="100" y="128" text-anchor="middle" font-size="18" font-weight="900" fill="{B}" font-family="sans-serif">吉</text>' + illus.star(40, 60, 9, Y, 2.2) + illus.star(160, 150, 8, Y, 2.2)
+        elif key == "eto":
+            for i in range(12):
+                a = 2 * math.pi * i / 12 - math.pi / 2
+                o += f'<circle cx="{100 + 66 * math.cos(a):.1f}" cy="{100 + 66 * math.sin(a):.1f}" r="11" fill="{["#C9C2BA", "#F4EBD5", "#F8C26A", "#fff", "#9BD3B0", "#C9DCB4"][i % 6]}" stroke="{B}" stroke-width="2.4"/>'
+            o += f'<circle cx="100" cy="100" r="36" fill="{Y}" stroke="{B}" stroke-width="3"/><text x="100" y="112" text-anchor="middle" font-size="30" font-weight="900" fill="{B}" font-family="sans-serif">干支</text>'
+        elif key == "jinja":
+            o += f'<g stroke="{B}" stroke-width="3" stroke-linejoin="round"><path d="M34 58Q100 46 166 58L163 72Q100 62 37 72Z" fill="{R}"/><rect x="48" y="82" width="104" height="12" rx="2" fill="{R}"/><rect x="62" y="70" width="14" height="104" fill="{R}"/><rect x="124" y="70" width="14" height="104" fill="{R}"/></g>'
+            o += illus.star(100, 132, 16, Y, 2.4) + illus.star(170, 140, 7, illus.C, 2)
+        elif key == "breath":
+            for r, op in [(70, .25), (52, .45)]:
+                o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
+            o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        else:  # oracle
+            for (a, c) in [(-14, "#F5C2D6"), (0, "#C9DCB4"), (14, "#F8E27F")]:
+                o += f'<g transform="rotate({a} 100 170)"><rect x="70" y="44" width="60" height="96" rx="9" fill="{c}" stroke="{B}" stroke-width="3"/></g>'
+            o += illus.star(100, 90, 18, "#fff", 2.6) + illus.star(40, 60, 8, Y, 2.2) + illus.star(165, 150, 9, Y, 2.2)
+        return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
     rnd = _r.Random(seed)
     hand = ("M70 182V120C58 112 46 98 40 84C36 74 46 68 54 76L70 94V44C70 34 84 34 84 44V86V30C84 20 98 20 98 30V86V34"
             "C98 24 112 24 112 34V90V46C112 37 126 37 126 46V122C126 152 116 170 110 182Z")
@@ -281,7 +343,8 @@ def app_box(key, p):
 def apps_for(p, raw):
     keys = p.get("apps")
     if keys is None:
-        keys = [k for k, a in APPS.items() if any(w in raw for w in a["words"]) or (k == "stone" and p.get("stones"))]
+        score = {k: sum(raw.count(w) for w in a["words"]) + (5 if k == "stone" and p.get("stones") else 0) for k, a in APPS.items()}
+        keys = sorted([k for k in score if score[k] >= 2], key=lambda k: -score[k])[:2]
     return [k for k in keys if k in APPS]
 
 
@@ -356,7 +419,7 @@ def follow_cta(where="post"):
 def header():
     return f"""<header class="site"><div class="in">
   <a class="logo" href="/" aria-label="{esc(SITE['name'])} トップへ"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
-  <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/#apps">アプリ</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
+  <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
 </div></header>"""
 
 
@@ -376,7 +439,7 @@ def footer():
   </div>
   <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats">{cats}</ul></div>
   {sns}
-  <div class="f-col"><h2>APPS</h2><ul class="f-links">{"".join(f'<li><a href="{esc(a["url"])}">{esc(a["name"])}</a></li>' for a in APPS.values())}</ul></div>
+  <div class="f-col"><h2>APPS</h2><ul class="f-links">{"".join(f'<li><a href="{esc(APPS[k]["url"])}">{esc(APPS[k]["name"])}</a></li>' for k in HOME_APPS)}<li><a href="/apps/">すべてのアプリ({len(APPS)}) →</a></li></ul></div>
   <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="https://app.u-aim.com/">U-AIM APP</a></li></ul></div>
 </div>
 <p class="copy">&copy; {datetime.now(JST).year} {esc(SITE['name'])} — stay curious.</p>
@@ -462,6 +525,24 @@ def pickup(posts):
 PICK = 6
 
 
+def app_cards(keys):
+    return "".join(
+        f'<a class="app-card rv" href="{esc(APPS[k]["url"])}" style="--bg:{APPS[k]["bg"]}">'
+        f'<svg class="app-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob("app" + k, 300, 400)}"/></svg>'
+        f'<span class="app-art">{app_art(k, "home" + k)}</span><span class="app-en">{APPS[k]["en"]}</span>'
+        f'<span class="app-name">{esc(APPS[k]["name"])}</span><span class="app-desc">{esc(APPS[k]["desc"])}</span><span class="app-go">{esc(APPS[k]["cta"])} →</span></a>'
+        for k in keys)
+
+
+def apps_page():
+    body = f"""<section class="band apps"><div class="in">
+  <p class="kicker">Apps</p><h1 class="sec-h">Myon の無料アプリ</h1>
+  <p class="apps-lead">占い・パワーストーン・暦・こころのアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
+  <div class="app-grid">{app_cards(list(APPS))}</div>
+</div></section>"""
+    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。タロット、オラクルカード、おみくじ、夢占い、九星気学、パワーストーン図鑑、誕生石、開運日カレンダー、月のカレンダーなど。", "/apps/")
+
+
 def home(posts, n, pages):
     per = SITE["per_page"]
     rest = posts[PICK:]
@@ -493,12 +574,7 @@ def home(posts, n, pages):
   </div>
   <a class="feat-art rv" href="/posts/{esc(feat['slug'])}/" tabindex="-1" aria-hidden="true">{eyecatch(feat, 'eye')}</a>
 </div></section>"""
-    apps = "".join(
-        f'<a class="app-card rv" href="{esc(a["url"])}" style="--bg:{a["bg"]}">'
-        f'<svg class="app-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob("app" + k, 300, 400)}"/></svg>'
-        f'<span class="app-art">{app_art(k, "home" + k)}</span><span class="app-en">{a["en"]}</span>'
-        f'<span class="app-name">{esc(a["name"])}</span><span class="app-desc">{esc(a["desc"])}</span><span class="app-go">{esc(a["cta"])} →</span></a>'
-        for k, a in APPS.items())
+    apps = app_cards(HOME_APPS)
     latest = ""
     if chunk:
         latest = f"""<section class="band" id="latest"><div class="in">
@@ -532,6 +608,7 @@ def home(posts, n, pages):
   <p class="kicker">Apps</p><h2 class="sec-h">読んだら、ためしてみる</h2>
   <p class="apps-lead">Myon の記事といっしょに楽しめる、無料のアプリです。登録はいりません。</p>
   <div class="app-grid">{apps}</div>
+  <p class="apps-more"><a class="btn" href="/apps/">すべてのアプリを見る({len(APPS)}) <span aria-hidden="true">→</span></a></p>
 </div></section>
 
 {latest}
@@ -643,6 +720,7 @@ def build():
         else:
             write(f"/page/{n}/", html_)
 
+    write("/apps/", apps_page())
     for k, v in CATS.items():
         ps = [p for p in posts if p["category"] == k]
         write(f"/category/{k}/", list_page(v[1], v[0], v[2], ps, f"/category/{k}/", k, f"{v[1]}({v[0]})の記事一覧。{v[2]}"))
@@ -708,7 +786,7 @@ def build():
         f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{esc(SITE["name"])}</title><atom:link href="{SITE["feed"]}" rel="self" type="application/rss+xml"/>'
         f'<link>{SITE["url"]}/</link><description>{esc(SITE["tagline"])}</description><language>ja</language>'
         f'<lastBuildDate>{now}</lastBuildDate>{items}</channel></rss>\n')
-    urls = [f"{SITE['url']}/", f"{SITE['url']}/about/", f"{SITE['url']}/follow/"] + [f"{SITE['url']}/category/{k}/" for k in CATS] + \
+    urls = [f"{SITE['url']}/", f"{SITE['url']}/about/", f"{SITE['url']}/follow/", f"{SITE['url']}/apps/"] + [f"{SITE['url']}/category/{k}/" for k in CATS] + \
            [f"{SITE['url']}/posts/{p['slug']}/" for p in posts]
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
