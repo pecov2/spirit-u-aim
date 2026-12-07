@@ -31,14 +31,16 @@ SITE = {
 }
 # カテゴリー: キー → (英名, 日本語, 説明, 背景色, 代表モチーフ)
 CATS = {
-    "cosmos": ("COSMOS", "宇宙・天体", "星や月、太陽のめぐりと、空にまつわる物語。", illus.B, "planet"),
+    "cosmos": ("COSMOS", "宇宙・天体", "星や月、太陽のめぐりと、空にまつわる物語。", illus.NIGHT, "planet"),
     "spiritual": ("SPIRITUAL", "精神・意識", "こころと意識、暦と開運、目に見えないものの話。", illus.P, "eye"),
     "mythology": ("MYTHOLOGY", "神話・神道", "神さまと神話、神社と古いならわし。", illus.O, "torii"),
     "philosophy": ("PHILOSOPHY", "哲学・思想", "生き方や考え方を、やさしい言葉で。", illus.Y, "head"),
     "nature": ("NATURE", "自然・生命", "花と木と動物、季節と生命のふしぎ。", illus.G, "flower"),
     "science": ("SCIENCE", "科学・人体", "からだと脳、科学で見るふしぎの正体。", illus.C, "atom"),
 }
-TINTS = ["#FBF4E4", "#F7DFE8", "#E3EBDB", "#FBEDC2", "#F8DED2"]
+BLOBS = ["#DCCFF6", "#F8E27F", "#F5C2D6", "#C9DCB4", "#F8C4A8"]   # カード背景の形の色
+QUOTES = ["#2A2321", "#E5502E", "#3C64C8", "#D94F8C", "#5E7F52"]  # 「“」の色
+CAT_DOT = {"cosmos": "#33305A", "spiritual": "#D985A5", "mythology": "#E87950", "philosophy": "#F5D66D", "nature": "#78966B", "science": "#3C64C8"}
 JST = timezone(timedelta(hours=9))
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -94,13 +96,18 @@ def eyecatch(p, cls="eye"):
 
 
 def card(p, i=0, big=False):
-    tint = TINTS[i % len(TINTS)]
-    return (f'<article class="card rv{" big" if big else ""}" style="--tint:{tint}">'
-            f'<a class="card-img" href="/posts/{esc(p["slug"])}/" tabindex="-1" aria-hidden="true">{eyecatch(p)}</a>'
-            f'<div class="card-body">{cat_label(p["category"])}'
+    """Palette 風: ゆがんだ色の形の上に、引用符・タイトル・絵・日付。"""
+    bg, q = BLOBS[i % len(BLOBS)], QUOTES[i % len(QUOTES)]
+    key = p["category"]
+    return (f'<article class="bc rv{" big" if big else ""}" style="--bg:{bg};--q:{q}">'
+            f'<svg class="bc-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob(p["slug"] + str(i))}"/></svg>'
+            f'<div class="bc-in"><span class="q" aria-hidden="true">&ldquo;</span>'
             f'<h3><a href="/posts/{esc(p["slug"])}/">{esc(p["title"])}</a></h3>'
+            f'<p class="bc-desc">{esc(p["description"])}</p>'
+            f'<a class="bc-img" href="/posts/{esc(p["slug"])}/" tabindex="-1" aria-hidden="true">{eyecatch(p)}</a>'
+            f'<div class="bc-meta"><span class="dot" style="background:{CAT_DOT[key]}"></span>'
             f'<time datetime="{p["date"]}">{fmt_date(p["date"])}</time>'
-            f'<p>{esc(p["description"])}</p></div></article>')
+            f'<a href="/category/{key}/">{CATS[key][0]}</a></div></div></article>')
 
 
 def header():
@@ -117,7 +124,7 @@ def footer():
         sns = '<div class="f-col"><h2>FOLLOW</h2><ul class="f-sns">' + "".join(
             f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in SITE["sns"]) + "</ul></div>"
     return f"""<footer class="site">
-<div class="f-wave" aria-hidden="true"></div>
+<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">{illus.ribbon("M-20 60C200 10 380 90 600 45S1000 0 1220 50", 26, illus.P, "#F3C9DA")}{illus.ribbon("M-20 80C240 40 420 100 640 70S1020 30 1220 75", 18, illus.Y, illus.C)}</svg>
 <div class="in f-grid">
   <div class="f-col f-about">
     <a class="logo" href="/"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
@@ -136,6 +143,7 @@ SCRIPT = """<script>
 {document.documentElement.classList.add('js');
 const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
+const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}
 </script>"""
 
@@ -158,12 +166,12 @@ def page(title, body, desc="", path="/", og_type="website", extra_head=""):
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:site_name" content="{esc(SITE['name'])}">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#F4EBD5">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE['name'])}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=RocknRoll+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 {extra_head}</head>
 <body>
@@ -200,10 +208,20 @@ def grid(posts, start=0, first_big=False):
     return '<div class="grid">' + "".join(card(p, start + i, big=(first_big and i == 0)) for i, p in enumerate(posts)) + "</div>"
 
 
+def pickup(posts):
+    """横にスクロールする注目記事の列。"""
+    return ('<div class="pick-wrap"><div class="pick" id="pick">' + "".join(card(p, i) for i, p in enumerate(posts)) + '</div>'
+            '<div class="pick-nav"><button type="button" data-d="-1" aria-label="前へ">←</button><button type="button" data-d="1" aria-label="次へ">→</button></div></div>')
+
+
 # ---------- ページ ----------
+PICK = 6
+
+
 def home(posts, n, pages):
     per = SITE["per_page"]
-    chunk = posts[(n - 1) * per: n * per]
+    rest = posts[PICK:]
+    chunk = rest[(n - 1) * per: n * per]
     pager = ""
     if pages > 1:
         pager = '<nav class="pager" aria-label="ページ">' + "".join(
@@ -215,42 +233,50 @@ def home(posts, n, pages):
 
     feat = next((p for p in posts if p.get("feature")), posts[0] if posts else None)
     cats = "".join(
-        f'<a class="cat rv" href="/category/{k}/" style="--cc:{v[3]}"><img src="/img/cat/{k}.svg" alt="" width="400" height="300" loading="lazy">'
-        f'<span class="cat-en">{v[0]}</span><span class="cat-ja">{v[1]}</span></a>' for k, v in CATS.items())
+        f'<a class="cat rv" href="/category/{k}/" style="--bg:{BLOBS[i % len(BLOBS)]}">'
+        f'<svg class="cat-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob("cat" + k, 300, 400)}"/></svg>'
+        f'<span class="cat-art"><img src="/img/cat/{k}.svg" alt="" width="400" height="300" loading="lazy"></span>'
+        f'<span class="cat-en">{v[0]}</span><span class="cat-ja">{v[1]}</span></a>' for i, (k, v) in enumerate(CATS.items()))
     feature = ""
     if feat:
         feature = f"""<section class="feature" id="feature"><div class="in feat-grid">
-  <a class="feat-art rv" href="/posts/{esc(feat['slug'])}/" tabindex="-1" aria-hidden="true">{eyecatch(feat, 'eye')}</a>
   <div class="feat-text rv">
-    <p class="feat-k">FEATURE <span>特集</span></p>
-    {cat_label(feat['category'])}
+    <p class="feat-k">Feature</p>
+    <p class="feat-cat"><span class="dot" style="background:{CAT_DOT[feat['category']]}"></span>{CATS[feat['category']][0]}<span>{CATS[feat['category']][1]}</span></p>
     <h2><a href="/posts/{esc(feat['slug'])}/">{esc(feat['title'])}</a></h2>
     <p>{esc(feat['description'])}</p>
-    <a class="btn btn-dark" href="/posts/{esc(feat['slug'])}/">特集を読む <span aria-hidden="true">→</span></a>
+    <a class="btn" href="/posts/{esc(feat['slug'])}/">特集を読む <span aria-hidden="true">→</span></a>
   </div>
+  <a class="feat-art rv" href="/posts/{esc(feat['slug'])}/" tabindex="-1" aria-hidden="true">{eyecatch(feat, 'eye')}</a>
 </div></section>"""
-    latest = grid(chunk, 0, first_big=len(chunk) >= 4) if chunk else '<p class="empty">最初の記事を準備中です。</p>'
+    latest = ""
+    if chunk:
+        latest = f"""<section class="band" id="latest"><div class="in">
+  <p class="kicker">Latest</p><h2 class="sec-h">新着記事</h2>
+  {grid(chunk, PICK)}{pager}
+</div></section>"""
+    pick = pickup(posts[:PICK]) if posts else '<p class="empty in">最初の記事を準備中です。</p>'
     body = f"""<section class="hero"><div class="in hero-grid">
   <div class="hero-text">
-    <p class="kicker">A MAGAZINE OF WONDER <span class="dot">✦</span> since 2026</p>
     <h1>{'<br>'.join('<span class="nw">' + esc(x) + '</span>' for x in SITE['catch'].replace('、', '、|').split('|'))}</h1>
     <p class="hero-sub">{esc(SITE['tagline'])}</p>
-    <div class="hero-btns"><a class="btn" href="#latest">新着記事を読む</a><a class="btn btn-ghost" href="#categories">カテゴリーを見る</a></div>
   </div>
   <div class="hero-art">{illus.hero()}</div>
-</div><div class="hero-wave" aria-hidden="true"></div></section>
+</div></section>
+
+<section class="band pickup" id="pickup">
+  <div class="in"><p class="kicker">Pick up</p><h2 class="sec-h">いま読みたい、ふしぎの話</h2></div>
+  {pick}
+</section>
 
 <section class="band" id="categories"><div class="in">
-  <p class="kicker">CATEGORIES</p><h2 class="sec-h">気になる「ふしぎ」から読む</h2>
+  <p class="kicker">Categories</p><h2 class="sec-h">気になる「ふしぎ」から読む</h2>
   <div class="cats">{cats}</div>
 </div></section>
 
 {feature}
 
-<section class="band" id="latest"><div class="in">
-  <p class="kicker">LATEST STORIES</p><h2 class="sec-h">新着記事</h2>
-  {latest}{pager}
-</div></section>"""
+{latest}"""
     return page(SITE["name"], body, path="/")
 
 
@@ -277,11 +303,13 @@ def post_page(p, prev, nxt, related):
     if related:
         rel = f'<section class="band rel"><div class="in"><p class="kicker">READ NEXT</p><h2 class="sec-h">あわせて読みたい</h2>{grid(related)}</div></section>'
     body = f"""<article class="post">
-<header class="post-head" style="--cc:{CATS[p["category"]][3]}"><div class="in">
+<header class="post-head"><div class="in post-head-grid">
+  <div class="post-head-text">
+    <div class="post-meta"><span class="dot" style="background:{CAT_DOT[p['category']]}"></span><a href="/category/{p['category']}/">{CATS[p['category']][0]}</a><time datetime="{p['date']}">{fmt_date(p['date'])}</time></div>
+    <h1>{esc(p['title'])}</h1>
+    <p class="lede">{esc(p['description'])}</p>
+  </div>
   <div class="post-art">{eyecatch(p, 'eye')}</div>
-  <div class="post-meta">{cat_label(p['category'])}<time datetime="{p['date']}">{fmt_date(p['date'])}</time></div>
-  <h1>{esc(p['title'])}</h1>
-  <p class="lede">{esc(p['description'])}</p>
 </div></header>
 <div class="post-wrap">
   {embed}
@@ -297,7 +325,7 @@ def post_page(p, prev, nxt, related):
 
 
 def list_page(title, kicker, lead, posts, path, art_key=None, desc=""):
-    art = f'<img class="list-art" src="/img/cat/{art_key}.svg" alt="" width="400" height="300">' if art_key else ""
+    art = f'<div class="list-art"><img src="/img/cat/{art_key}.svg" alt="" width="400" height="300"></div>' if art_key else ""
     body = f"""<section class="band list-head"><div class="in list-grid">
   <div><p class="kicker">{esc(kicker)}</p><h1 class="sec-h">{esc(title)}</h1><p class="lead">{esc(lead)}</p></div>{art}
 </div></section>
@@ -320,7 +348,7 @@ def build():
         write_file(f"img/cat/{k}.svg", illus.art(v[4], v[3], "cat-" + k, uid="c" + k, pattern="rays"))
     for p in posts:
         write_file(f"img/posts/{p['slug']}.svg", illus.art(p["motif"], CATS[p["category"]][3], p["slug"], uid="p"))
-    write_file("img/favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#F5D66D" stroke="#493C36" stroke-width="5"/><path d="M20 30q4 4 8 0M36 30q4 4 8 0M24 40q8 7 16 0" fill="none" stroke="#493C36" stroke-width="4" stroke-linecap="round"/></svg>')
+    write_file("img/favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#F5D66D" stroke="#2A2321" stroke-width="5"/><path d="M20 30q4 4 8 0M36 30q4 4 8 0M24 40q8 7 16 0" fill="none" stroke="#2A2321" stroke-width="4" stroke-linecap="round"/></svg>')
 
     for i, p in enumerate(posts):
         prev = posts[i + 1] if i + 1 < len(posts) else None
@@ -330,7 +358,7 @@ def build():
             related += [q for q in posts if q is not p and q not in related][: 3 - len(related)]
         write(f"/posts/{p['slug']}/", post_page(p, prev, nxt, related))
 
-    pages = max(1, math.ceil(len(posts) / SITE["per_page"]))
+    pages = max(1, math.ceil(max(0, len(posts) - PICK) / SITE["per_page"]))
     for n in range(1, pages + 1):
         html_ = home(posts, n, pages)
         if n == 1:

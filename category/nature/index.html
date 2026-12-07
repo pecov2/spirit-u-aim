@@ -12,12 +12,12 @@
 <meta property="og:url" content="https://spirit.u-aim.com/category/nature/">
 <meta property="og:site_name" content="Myon ミュオン">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#F4EBD5">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Myon ミュオン" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=RocknRoll+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -27,12 +27,12 @@
 </div></header>
 <main>
 <section class="band list-head"><div class="in list-grid">
-  <div><p class="kicker">NATURE</p><h1 class="sec-h">自然・生命</h1><p class="lead">花と木と動物、季節と生命のふしぎ。</p></div><img class="list-art" src="/img/cat/nature.svg" alt="" width="400" height="300">
+  <div><p class="kicker">NATURE</p><h1 class="sec-h">自然・生命</h1><p class="lead">花と木と動物、季節と生命のふしぎ。</p></div><div class="list-art"><img src="/img/cat/nature.svg" alt="" width="400" height="300"></div>
 </div></section>
 <section class="band"><div class="in"><p class="empty">このカテゴリーの記事は準備中です。もうしばらくお待ちください。</p></div></section>
 </main>
 <footer class="site">
-<div class="f-wave" aria-hidden="true"></div>
+<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></svg>
 <div class="in f-grid">
   <div class="f-col f-about">
     <a class="logo" href="/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
@@ -49,6 +49,7 @@
 {document.documentElement.classList.add('js');
 const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
+const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}
 </script>
 </body>

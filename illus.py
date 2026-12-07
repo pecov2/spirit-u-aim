@@ -6,8 +6,11 @@ hero(uid)                         トップページのメインビジュアル
 """
 import math, random
 
-Y, O, P, G, C, B = "#F5D66D", "#E87950", "#D985A5", "#78966B", "#F4EBD5", "#493C36"
-SW = 5  # 太いアウトライン
+Y, O, P, G, C = "#F5D66D", "#E87950", "#D985A5", "#78966B", "#F4EBD5"
+B = "#2A2321"      # 線(インク)
+NIGHT = "#33305A"  # 夜空
+RED, BLUE, LAV = "#E5502E", "#3C64C8", "#C9B6F2"
+SW = 3  # 線の太さ(細めの手描き風)
 
 # 背景色ごとの、模様・ずれ(版ずれ)・図柄の配色
 SCHEME = {
@@ -16,7 +19,8 @@ SCHEME = {
     P: dict(alt="#CF7497", off=B, fills=[Y, C, O, G]),
     G: dict(alt="#6B8A5F", off=B, fills=[Y, C, P, O]),
     C: dict(alt="#EDE0C2", off=P, fills=[O, Y, G, P]),
-    B: dict(alt="#584A43", off="#2f2622", fills=[Y, P, O, C]),
+    NIGHT: dict(alt="#3E3A6A", off="#221F3E", fills=[Y, P, O, C]),
+    LAV: dict(alt="#BBA5EC", off=BLUE, fills=[Y, O, P, C]),
 }
 MOTIFS = ["sun", "moon", "planet", "eye", "flower", "tree", "torii", "pyramid", "head", "atom", "galaxy"]
 
@@ -47,8 +51,9 @@ def smooth(pts):
 
 
 def shape(d, fill, off, dx=6, dy=6, sw=SW, extra=""):
-    """版ずれ風: 下に色をずらした影、上に太線の図形。"""
-    return (f'<path d="{d}" fill="{off}" transform="translate({dx} {dy})"/>'
+    """版ずれ風: 下に色を少しずらした影、上に線画の図形。"""
+    dx, dy = dx * .5, dy * .5
+    return (f'<path d="{d}" fill="{off}" opacity=".85" transform="translate({dx} {dy})"/>'
             f'<path d="{d}" fill="{fill}" stroke="{B}" stroke-width="{sw}" stroke-linejoin="round" {extra}/>')
 
 
@@ -85,7 +90,7 @@ def background(kind, w, h, bg, rnd, uid, cx, cy):
             R -= 26
             k += 1
     elif kind == "waves":
-        cols = [Y, O, P, G] if bg in (C, B) else [sc["alt"], C, sc["fills"][0], sc["fills"][2]]
+        cols = [Y, O, P, G] if bg in (C, NIGHT) else [sc["alt"], C, sc["fills"][0], sc["fills"][2]]
         bh = 22
         y0 = h * 0.62
         for i, c in enumerate(cols):
@@ -204,7 +209,7 @@ def motif(name, cx, cy, s, bg, rnd):
 
 def stars(w, h, rnd, n, avoid, bg):
     out = ""
-    fill = Y if bg in (B, P, G, O) else C
+    fill = Y if bg in (NIGHT, P, G, O, LAV) else C
     for _ in range(n):
         for _try in range(10):
             x, y = rnd.uniform(18, w - 18), rnd.uniform(18, h - 18)
@@ -222,39 +227,62 @@ def art(name, bg, seed, w=400, h=300, uid="a", pattern=None):
         cy -= h * .06
     body = background(kind, w, h, bg, rnd, uid, cx, cy) + stars(w, h, rnd, 5, [(cx, cy, s * 2.1)], bg) + motif(name, cx, cy, s, bg, rnd)
     return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
-            f'{body}<rect width="{w}" height="{h}" fill="none" stroke="{B}" stroke-width="6"/></svg>')
+            f'{body}<rect width="{w}" height="{h}" fill="none" stroke="none"/></svg>')
+
+
+def ribbon(d, w, col, inner, ink=None):
+    """流れるリボン: 線で縁どった太い帯に、内側の縞。"""
+    ink = ink or B
+    return (f'<path d="{d}" fill="none" stroke="{ink}" stroke-width="{w+6}" stroke-linecap="round"/>'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+            f'<path d="{d}" fill="none" stroke="{inner}" stroke-width="{w*.34:.1f}" stroke-linecap="round"/>'
+            f'<path d="{d}" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/>')
 
 
 def hero(uid="h"):
-    """メインビジュアル: 虹の波の上にのぼる顔つきの太陽、惑星、目、花。"""
-    w, h = 600, 520
-    rnd = random.Random(7)
-    o = f'<rect width="{w}" height="{h}" fill="{C}"/>'
-    # 後光の放射
-    cx, cy = 300, 250
-    for i in range(0, 24, 2):
-        a1, a2 = 2 * math.pi * i / 24, 2 * math.pi * (i + 1) / 24
-        o += f'<path d="M{cx} {cy}L{f(cx+900*math.cos(a1))} {f(cy+900*math.sin(a1))}L{f(cx+900*math.cos(a2))} {f(cy+900*math.sin(a2))}Z" fill="#EFDFB8"/>'
-    o += f'<g class="spin-slow" style="transform-origin:{cx}px {cy}px">'
-    for r, c in [(230, P), (200, O), (170, Y)]:
-        o += f'<path d="{blob(cx, cy, r, rnd, .025, 18)}" fill="{c}" stroke="{B}" stroke-width="4"/>'
-    o += "</g>"
-    o += motif("sun", cx, cy - 10, 78, C, rnd)
-    # 虹の波
-    cols = [G, Y, O, P]
-    for i, c in enumerate(cols):
-        y = 360 + i * 30
-        d = f"M-10 {y}"
-        for x in range(-10, w + 80, 80):
-            d += f"Q{x+20} {y-18} {x+40} {y}T{x+80} {y}"
-        d += f"V{h}H-10Z"
-        o += f'<path d="{d}" fill="{c}" stroke="{B}" stroke-width="4"/>'
-    # 惑星・目・花・月
-    o += f'<g class="bob">{motif("planet", 92, 110, 34, C, rnd)}</g>'
-    o += f'<g class="bob d2">{motif("moon", 510, 92, 34, C, rnd)}</g>'
-    o += f'<g class="bob d3">{motif("flower", 95, 430, 30, C, rnd)}</g>'
-    o += f'<g class="bob">{motif("eye", 505, 440, 28, C, rnd)}</g>'
-    for (x, y, r) in [(200, 60, 12), (420, 170, 10), (60, 260, 9), (560, 270, 11), (300, 470, 8), (170, 190, 7), (455, 30, 7)]:
-        o += star(x, y, r, Y, 3)
-    return (f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="顔のある太陽、惑星、月、目、花が描かれた70年代風のイラスト">'
-            f'{o}<rect width="{w}" height="{h}" fill="none" stroke="{B}" stroke-width="8"/></svg>')
+    """メインビジュアル: 雑誌の見開きのように、うねるリボンと太陽・花・目・惑星。背景は透明。"""
+    w, h = 720, 600
+    rnd = random.Random(11)
+    o = ""
+    # 背景の大きなやわらかい形
+    o += f'<path d="{blob(470, 250, 230, rnd, .12, 10)}" fill="{LAV}" opacity=".55"/>'
+    o += f'<path d="{blob(190, 420, 150, rnd, .15, 9)}" fill="{Y}" opacity=".6"/>'
+    # うねるリボン(左下から右上へ)
+    rib = [
+        ("M-40 560C120 520 160 380 300 400S520 520 600 380S640 120 760 90", 46, P, "#F3C9DA"),
+        ("M-40 470C90 430 150 300 280 300S470 380 540 260S600 40 700 -20", 34, O, Y),
+        ("M30 620C160 560 260 520 380 470S600 420 760 300", 28, BLUE, LAV),
+        ("M-30 360C60 330 120 220 220 210S330 250 380 170S420 40 470 -20", 22, G, "#CFE0B8"),
+    ]
+    o += '<g class="flow">'
+    for d, wd, c1, c2 in rib:
+        o += ribbon(d, wd, c1, c2)
+    o += '</g>'
+    # 点々と小さな飾り
+    for _ in range(26):
+        x, y = rnd.uniform(20, w - 20), rnd.uniform(20, h - 20)
+        o += f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(rnd.uniform(2,4.5))}" fill="{rnd.choice([RED, BLUE, Y, P])}"/>'
+    o += f'<g class="spin-slow" style="transform-origin:560px 150px">{motif("sun", 560, 150, 62, C, rnd)}</g>'
+    o += f'<g class="bob">{motif("flower", 150, 470, 44, C, rnd)}</g>'
+    o += f'<g class="bob d2">{motif("eye", 330, 300, 40, C, rnd)}</g>'
+    o += f'<g class="bob d3">{motif("planet", 150, 150, 34, C, rnd)}</g>'
+    o += f'<g class="bob">{motif("moon", 640, 470, 30, C, rnd)}</g>'
+    for (x, y, r) in [(300, 90, 12), (420, 420, 10), (60, 300, 9), (690, 300, 11), (250, 560, 8), (470, 40, 8)]:
+        o += star(x, y, r, Y, 2.2)
+    return (f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="うねるリボンと、顔のある太陽・花・目・惑星・月が描かれたサイケデリックなイラスト">{o}</svg>')
+
+
+def card_blob(seed, w=300, h=400):
+    """カードの背景にする、ゆがんだ角丸四角の形(Palette 風)。"""
+    rnd = random.Random(seed)
+    pts = []
+    m = 10
+    for t in [i / 16 for i in range(16)]:
+        a = 2 * math.pi * t
+        # 角丸の四角に近い超楕円
+        cx, cy = math.cos(a), math.sin(a)
+        ex = 2 / 4.5
+        x = w / 2 + (w / 2 - m) * math.copysign(abs(cx) ** ex, cx) + rnd.uniform(-9, 9)
+        y = h / 2 + (h / 2 - m) * math.copysign(abs(cy) ** ex, cy) + rnd.uniform(-12, 12)
+        pts.append((x, y))
+    return smooth(pts)
