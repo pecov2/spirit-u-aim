@@ -56,7 +56,10 @@ APPS = {
     "stone": dict(name="パワーストーン図鑑", en="Power Stones", url="https://app.u-aim.com/stone/",
                   desc="41種類の石の意味を調べて、手首のサイズに合わせたオリジナルのブレスレットを組み立てられる無料アプリ。",
                   cta="ブレスレットを作ってみる", bg="#DCCFF6",
-                  words=["パワーストーン", "天然石", "誕生石", "ブレスレット", "水晶", "アメジスト", "ローズクォーツ"]),
+                  words=["パワーストーン", "天然石", "ブレスレット", "水晶", "アメジスト", "ローズクォーツ"]),
+    "birth": dict(name="誕生石・星座石チェッカー", en="Birthstones", url="https://app.u-aim.com/birthstone/",
+                  desc="生年月日を入れるだけで、2021年改定の誕生石、星座の石、数秘術の石がわかる無料アプリ。月別の誕生石一覧つき。",
+                  cta="自分の石を調べる", bg="#C9DCB4", words=["誕生石", "星座の石", "星座石", "ライフパスナンバー", "数秘術"]),
     "check": dict(name="お悩み別ストーン診断", en="Stone Check", url="https://app.u-aim.com/stone-check/",
                   desc="4つの質問に答えるだけで、いまの悩みや気持ちに合うパワーストーンを3つ提案。結果の石でブレスレットも作れます。",
                   cta="診断してみる", bg="#F5C2D6", words=[]),
@@ -186,6 +189,17 @@ def app_art(key, seed="a"):
             o += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12.5" fill="{c}" stroke="{illus.B}" stroke-width="2.4"/>'
                   f'<ellipse cx="{x-4:.1f}" cy="{y-4.5:.1f}" rx="4" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-35 {x-4:.1f} {y-4.5:.1f})"/>')
         o += illus.star(100, 100, 14, illus.Y, 2.4)
+        return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
+    if key == "birth":
+        rnd = _r.Random(seed)
+        o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
+        cols = ["#8E1F2B", "#9B6FC4", "#A8D8E8", "#E9F1F6", "#1F9E6A", "#F4EEE8", "#C8193C", "#A3C43A", "#1F4FB0", "#E8ECF2", "#E8A03A", "#3FB5B0"]
+        for m in range(12):
+            a = -math.pi / 2 + m * math.pi / 6
+            x, y = 100 + 64 * math.cos(a), 100 + 64 * math.sin(a)
+            o += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="15" fill="{cols[m]}" stroke="{illus.B}" stroke-width="2.4"/>'
+                  f'<text x="{x:.1f}" y="{y+4:.1f}" text-anchor="middle" font-size="11" font-weight="900" fill="{illus.B}" font-family="sans-serif">{m+1}</text>')
+        o += illus.star(100, 100, 16, illus.Y, 2.4)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
     if key == "check":
         rnd = _r.Random(seed)

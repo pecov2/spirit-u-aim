@@ -32,7 +32,7 @@
   - 選び方: 記事で紹介した過ごし方や行事にそのまま使える日用品・本・季節の品(例: 入浴剤、手帳、星座早見盤、神話の本、お香立て、観葉植物)。押し売りにならないよう、本文の流れを止めない場所に置く。
   - 書かないこと: 「これを持てば運気が上がる」「〜が叶う」などの効果の約束、病気・健康への効果、高額な開運グッズや鑑定・セミナー、医薬品・サプリ。
   - 商品ボックスと「PR」表記はテンプレートが自動で付ける。本文に「Amazonで買える」などのリンクを直接書かない。
-- アプリへの案内: 本文に「パワーストーン」「天然石」「誕生石」「水晶」などがあると、パワーストーン図鑑アプリ(https://app.u-aim.com/stone/)の案内が、「手相」「生命線」などがあると手相アプリ(https://app.u-aim.com/tesou/)の案内が、まとめの前に自動で入る。月に数本は、これらのアプリにつながるテーマ(誕生石、季節の石、手相の線など)を選ぶ。
+- アプリへの案内: 本文に「パワーストーン」「天然石」「水晶」などがあると、パワーストーン図鑑アプリ(https://app.u-aim.com/stone/)の案内が、「誕生石」「星座の石」「数秘術」などがあると誕生石・星座石チェッカー(https://app.u-aim.com/birthstone/)の案内が、「手相」「生命線」などがあると手相アプリ(https://app.u-aim.com/tesou/)の案内が、まとめの前に自動で入る。月に数本は、これらのアプリにつながるテーマ(その月の誕生石、星座の石、数秘術、季節の石、手相の線など)を選ぶ。誕生石は2021年改定の日本の一覧(全国宝石卸商協同組合、全29石)に合わせる。
   - stones: 記事に出てくる石を、アプリの ID で並べると、その石を並べた状態でアプリが開く。例 `stones: [garnet, crystal, rose]`。使える ID: crystal(水晶) amethyst rose(ローズクォーツ) citrine tiger(タイガーアイ) onyx btourm(ブラックトルマリン) carnelian garnet lapis(ラピスラズリ) turquoise aqua(アクアマリン) moon(ムーンストーン) labra(ラブラドライト) aven(アベンチュリン) jade(ヒスイ) malachite peridot rutile(ルチルクォーツ) pyrite hematite smoky(スモーキークォーツ) fluorite sodalite amazonite larimar rhodo(インカローズ) kunzite opal bloodst(ブラッドストーン) tenganseki(天眼石) bluelace(ブルーレースアゲート) prehnite chryso(クリソコラ) unakite lavender(ラベンダーアメジスト) apatite moldavite amber agate(レッドアゲート) iolite
   - apps: [] と書くと、アプリの案内を出さない。
 - feature: true を付けると、トップページの「特集」に大きく出る。暦の大きな行事(冬至・節分・春分など)や力を入れた記事にだけ付ける(週1本程度)。
