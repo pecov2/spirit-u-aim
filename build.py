@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""スピリチュアルのしるべ: content/posts/*.md から静的サイトを作る。
+"""Myon ミュオン: content/posts/*.md から静的サイトを作る。
 
 使い方: python3 build.py
 - 記事: content/posts/YYYY-MM-DD-slug.md (先頭に YAML の front matter)
@@ -15,10 +15,10 @@ except ImportError:
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = {
-    "name": "スピリチュアルのしるべ",
+    "name": "Myon ミュオン",
     "tagline": "いま話題のスピリチュアルを、やさしく、地に足をつけて。",
     "url": "https://spirit.u-aim.com",
-    "author": "しるべ編集部",
+    "author": "Myon編集部",
     "per_page": 12,
 }
 JST = timezone(timedelta(hours=9))
@@ -72,7 +72,7 @@ def page(title, body, desc="", path="/", og_type="website", extra_head=""):
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE['name'])}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 {extra_head}</head>
 <body>
@@ -187,14 +187,14 @@ def build():
                                   f"{t}に関する記事の一覧", f"/tags/{t}/"))
 
     write("/about/", page("このサイトについて", """<article class="post"><header><h1>このサイトについて</h1></header><div class="body">
-<p>スピリチュアルのしるべは、YouTube などでいま話題になっているスピリチュアルのテーマを取り上げ、その意味や楽しみ方をやさしくまとめる読みものサイトです。</p>
+<p>Myon(ミュオン)は、YouTube などでいま話題になっているスピリチュアルのテーマを取り上げ、その意味や楽しみ方をやさしくまとめる読みものサイトです。</p>
 <h2>編集の方針</h2>
 <ul><li>動画の内容をそのまま書き写すことはしません。話題のテーマについて、伝統的な解釈や一般的な考え方を編集部が独自にまとめます。</li>
 <li>話題のきっかけになった動画は、出典として記事の最後にリンクで紹介します。</li>
 <li>「必ず〜になる」「病気が治る」「お金が入る」といった断定はしません。</li>
 <li>心身の不調やお金のことは、スピリチュアルだけに頼らず専門家に相談することをおすすめします。</li></ul>
 <p>記事はAIの助けを借りて作成しています。誤りに気づいた場合は、記事の修正に努めます。</p>
-</div></article>""", "スピリチュアルのしるべの編集方針", "/about/"))
+</div></article>""", "Myon ミュオンの編集方針", "/about/"))
     write("/privacy/", page("プライバシーポリシー", """<article class="post"><header><h1>プライバシーポリシー</h1></header><div class="body">
 <h2>アクセス解析・広告について</h2>
 <p>当サイトでは、今後 Google アナリティクスなどのアクセス解析や、Google アドセンスなどの第三者配信の広告サービスを利用する場合があります。これらのサービスは、ユーザーの興味に応じた広告を表示するために Cookie を使用することがあります。Cookie を無効にする方法や Google の広告に関する詳細は、<a href="https://policies.google.com/technologies/ads?hl=ja" rel="noopener">Google の広告に関するポリシー</a>をご覧ください。</p>

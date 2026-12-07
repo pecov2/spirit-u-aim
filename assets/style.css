@@ -1,61 +1,61 @@
-/* スピリチュアルのしるべ: 夜明け前の静かな空。読みやすさ最優先 */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f7f4fa,#17141f);--card:light-dark(#ffffff,#211d2c);--ink:light-dark(#241e33,#ece6f5);
-  --mute:light-dark(#6c6480,#a9a0bb);--acc:light-dark(#6a4c9c,#c3a8f0);--rule:light-dark(#e5def0,#332c42);
-  --glow:light-dark(#efe7fb,#251f33)}
+/* Myon ミュオン: 白ベースのシンプルな読みものサイト */
+:root{color-scheme:light;--bg:#fff;--ink:#222;--mute:#6b6b6b;--rule:#e8e8e8;--soft:#f6f6f6;--acc:#222}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--acc)}
-h1,h2,h3{font-family:"Shippori Mincho B1",serif;line-height:1.35;text-wrap:balance}
-.in{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+h1,h2,h3{line-height:1.4;text-wrap:balance;font-weight:700}
+.in{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-header.site{border-bottom:1px solid var(--rule);background:var(--card)}
+header.site{border-bottom:1px solid var(--rule)}
 header.site .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;min-height:64px}
-.logo{font:800 20px "Shippori Mincho B1",serif;color:var(--ink);text-decoration:none}
+.logo{font-weight:700;font-size:20px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
 header.site nav{display:flex;gap:18px;font-size:14px}
 header.site nav a{color:var(--mute);text-decoration:none;padding:10px 0}
 header.site nav a:hover{color:var(--ink)}
 
-.hero{padding:clamp(36px,7vw,80px) 0 clamp(20px,4vw,36px);background:radial-gradient(ellipse at 20% 0%,var(--glow),transparent 70%)}
-.hero h1{font-size:clamp(32px,5.5vw,50px);margin:0}
-.hero p{color:var(--mute);margin:8px 0 0}
-.ph{font-size:clamp(26px,4vw,34px);margin:36px 0 20px}
+.hero{padding:clamp(32px,6vw,64px) 0 clamp(16px,3vw,28px)}
+.hero h1{font-size:clamp(30px,5vw,44px);margin:0;letter-spacing:.02em}
+.hero p{color:var(--mute);margin:6px 0 0}
+.ph{font-size:clamp(24px,3.6vw,30px);margin:36px 0 20px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:12px 0 40px}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:12px 0 40px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:20px 22px;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:#bbb}
 .card .cl{color:inherit;text-decoration:none;flex:1}
 .card time{font-size:13px;color:var(--mute)}
-.card h2{font-size:20px;margin:4px 0 8px}
+.card h2{font-size:19px;margin:4px 0 8px}
 .card p{font-size:15px;color:var(--mute);margin:0;line-height:1.75}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--glow);color:var(--acc);text-decoration:none}
+.tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mute);text-decoration:none}
+.tag:hover{color:var(--ink)}
 
-.post{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,56px) 0 8px}
-.post header h1{font-size:clamp(28px,4.6vw,40px);margin:6px 0 12px}
+.post{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,52px) 0 8px}
+.post header h1{font-size:clamp(26px,4.4vw,36px);margin:6px 0 12px}
 .post header time{font-size:14px;color:var(--mute)}
-.lede{font-size:18px;color:var(--mute);margin:0}
-.body h2{font-size:clamp(22px,3vw,27px);margin:2.2em 0 .6em;padding-bottom:6px;border-bottom:1px solid var(--rule)}
-.body h3{font-size:20px;margin:1.8em 0 .4em}
+.lede{font-size:17px;color:var(--mute);margin:0}
+.body h2{font-size:clamp(21px,3vw,25px);margin:2.2em 0 .6em;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.body h3{font-size:19px;margin:1.8em 0 .4em}
 .body p,.body li{overflow-wrap:anywhere}
-.body blockquote{margin:1.4em 0;padding:4px 20px;border-inline-start:3px solid var(--acc);background:var(--glow);border-radius:0 10px 10px 0}
+.body a{text-decoration-color:#bbb}
+.body blockquote{margin:1.4em 0;padding:4px 20px;border-inline-start:3px solid #ccc;background:var(--soft)}
 .body table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
 .body th,.body td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
 .body th{white-space:nowrap}
-.yt{position:relative;aspect-ratio:16/9;margin:24px 0;border-radius:12px;overflow:hidden;background:#000}
+.yt{position:relative;aspect-ratio:16/9;margin:24px 0;border-radius:8px;overflow:hidden;background:#000}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.src{margin:44px 0 0;padding:20px 22px;background:var(--card);border:1px solid var(--rule);border-radius:12px;font-size:15px}
-.src h2{font-size:18px;margin:0 0 8px}
+.src{margin:44px 0 0;padding:18px 20px;background:var(--soft);border-radius:8px;font-size:15px}
+.src h2{font-size:17px;margin:0 0 8px}
 .src ul{margin:0;padding-inline-start:1.2em}
 .src li span{color:var(--mute);margin-inline-start:8px;font-size:13px}
 .src .note{color:var(--mute);font-size:13px;margin:10px 0 0}
 .pn{max-width:720px;margin:32px auto;display:flex;justify-content:space-between;gap:16px;font-size:14px}
-.pn a{max-width:48%}
-.rel h2{font-size:22px;margin:40px 0 0}
+.pn a{max-width:48%;color:var(--mute)}
+.rel h2{font-size:21px;margin:40px 0 0}
 .pager{display:flex;gap:8px;justify-content:center;margin:0 0 48px;flex-wrap:wrap}
-.pager a{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:10px;text-decoration:none;background:var(--card)}
-.pager a[aria-current]{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.pager a{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:8px;text-decoration:none}
+.pager a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 footer.site{border-top:1px solid var(--rule);margin-top:40px;padding:28px 0 40px;font-size:13px;color:var(--mute)}
 footer.site p{margin:0 0 8px;max-width:720px}
+footer.site a{color:var(--mute)}
