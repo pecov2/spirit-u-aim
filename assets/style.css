@@ -280,7 +280,7 @@ header.site nav a.nav-follow:hover{background:var(--red)}
 .apps{background:var(--soft)}
 .apps .sec-h{margin-bottom:10px}
 .apps-lead{margin:0 0 32px;color:var(--mute)}
-.app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:980px}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
 .app-card{position:relative;isolation:isolate;display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:22px;padding:30px 30px 28px;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .app-blob{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:var(--bg)}
 .app-art{grid-row:1 / 5;align-self:center}

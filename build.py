@@ -57,6 +57,9 @@ APPS = {
                   desc="41種類の石の意味を調べて、手首のサイズに合わせたオリジナルのブレスレットを組み立てられる無料アプリ。",
                   cta="ブレスレットを作ってみる", bg="#DCCFF6",
                   words=["パワーストーン", "天然石", "誕生石", "ブレスレット", "水晶", "アメジスト", "ローズクォーツ"]),
+    "check": dict(name="お悩み別ストーン診断", en="Stone Check", url="https://app.u-aim.com/stone-check/",
+                  desc="4つの質問に答えるだけで、いまの悩みや気持ちに合うパワーストーンを3つ提案。結果の石でブレスレットも作れます。",
+                  cta="診断してみる", bg="#F5C2D6", words=[]),
     "tesou": dict(name="手相のてならい", en="Palm Reading", url="https://app.u-aim.com/tesou/",
                   desc="手のひらの図をタップして、生命線や感情線、金星丘などの意味を学べる無料アプリ。クイズで復習も。",
                   cta="手相を学んでみる", bg="#F8E27F",
@@ -183,6 +186,15 @@ def app_art(key, seed="a"):
             o += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12.5" fill="{c}" stroke="{illus.B}" stroke-width="2.4"/>'
                   f'<ellipse cx="{x-4:.1f}" cy="{y-4.5:.1f}" rx="4" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-35 {x-4:.1f} {y-4.5:.1f})"/>')
         o += illus.star(100, 100, 14, illus.Y, 2.4)
+        return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
+    if key == "check":
+        rnd = _r.Random(seed)
+        o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
+        for (x, y, r, c) in [(62, 118, 30, "#F2C3CF"), (138, 118, 30, "#9B6FC4"), (100, 84, 38, "#EEF3F7")]:
+            o += (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="{illus.B}" stroke-width="3"/>'
+                  f'<ellipse cx="{x-r*.35:.1f}" cy="{y-r*.4:.1f}" rx="{r*.3:.1f}" ry="{r*.17:.1f}" fill="#fff" opacity=".75" transform="rotate(-35 {x-r*.35:.1f} {y-r*.4:.1f})"/>')
+        o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
+        o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
     rnd = _r.Random(seed)
     hand = ("M70 182V120C58 112 46 98 40 84C36 74 46 68 54 76L70 94V44C70 34 84 34 84 44V86V30C84 20 98 20 98 30V86V34"
