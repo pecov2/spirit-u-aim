@@ -217,6 +217,7 @@ footer .small{color:#b8aca1;font-size:12px}
 @media(max-width:600px){
   header.site .in{min-height:0;padding-block:10px}
   header.site nav{width:100%;margin-inline:-8px}
+  header.site nav a[href="/about/"]{display:none}
   .logo-en{font-size:32px}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .grid{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -225,4 +226,32 @@ footer .small{color:#b8aca1;font-size:12px}
   .body{font-size:16.5px}
   .body h2{padding:14px 18px 14px 50px}
   .body h2::after{left:12px;font-size:44px}
+}
+
+/* ---- 新着通知(ニュースレター) ---- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.site nav a.nav-follow{background:var(--ink);color:#fff;margin-left:4px}
+header.site nav a.nav-follow:hover{background:var(--red)}
+.follow{position:relative;isolation:isolate;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;align-items:center;padding:clamp(28px,4vw,48px) clamp(24px,4vw,56px);margin:56px 0 0}
+.follow.home{margin:0 auto;max-width:980px}
+.follow.page{margin:24px 0 8px}
+.follow-blob{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:#F8E27F}
+.follow.home .follow-blob{fill:var(--lav)}
+.follow-art svg{width:100%;height:auto;display:block;overflow:visible}
+.follow .kicker{margin-bottom:6px}
+.follow h2,.body .follow h2{font:900 clamp(21px,2.6vw,28px)/1.45 var(--bd);margin:0 0 8px;padding:0;background:none}
+.body .follow h2::before,.body .follow h2::after{content:none}
+.follow p{margin:0 0 16px;font-size:15px;line-height:1.85;color:#3d3532}
+.follow-form{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.follow-form input{flex:1 1 220px;min-height:52px;padding:0 20px;font:16px var(--bd);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px}
+.follow-form input:focus{outline:3px solid var(--blue);outline-offset:2px}
+.follow-form .btn{flex:none;border:0;cursor:pointer}
+.follow-alt{font-size:13px!important;margin:0!important;color:var(--mute)!important}
+.follow-alt a{font-weight:700;color:var(--ink)}
+.feed-url{font-size:14px;background:var(--soft);padding:2px 8px;border-radius:6px;overflow-wrap:anywhere}
+.copy-btn{margin-left:6px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 13px var(--bd);cursor:pointer}
+@media(max-width:600px){
+  .follow{grid-template-columns:minmax(0,1fr);text-align:left;padding:32px 24px}
+  .follow-art{width:96px}
+  .follow-form .btn{width:100%;justify-content:center}
 }

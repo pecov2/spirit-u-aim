@@ -28,6 +28,9 @@ SITE = {
     "per_page": 12,
     # SNS のアカウントができたら [("X", "https://x.com/..."), ("Instagram", "https://...")] のように入れる
     "sns": [],
+    # 新着のメール通知(follow.it)。サイトの RSS を読んで、新しい記事をメールで届ける
+    "mail_action": "https://api.follow.it/subscribe",
+    "feed": "https://spirit.u-aim.com/feed.xml",
 }
 # カテゴリー: キー → (英名, 日本語, 説明, 背景色, 代表モチーフ)
 CATS = {
@@ -110,10 +113,34 @@ def card(p, i=0, big=False):
             f'<a href="/category/{key}/">{CATS[key][0]}</a></div></div></article>')
 
 
+def follow_cta(where="post"):
+    """新着通知への誘導。記事の最後・トップ・フッター手前で使う。"""
+    from urllib.parse import quote
+    feedly = "https://feedly.com/i/subscription/feed/" + quote(SITE["feed"], safe="")
+    lead = ("この記事を楽しんでいただけたら、次の「ふしぎ」も届けさせてください。Myon は毎朝1本、宇宙や神話、こころの話を更新しています。"
+            if where == "post" else
+            "Myon は毎朝1本、宇宙や神話、こころのふしぎを更新しています。新しい記事が出たら、メールやRSSリーダーでお知らせします。")
+    return f"""<aside class="follow {where}" aria-labelledby="fl-{where}">
+  <svg class="follow-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob('follow' + where, 300, 400)}"/></svg>
+  <div class="follow-art" aria-hidden="true"><svg viewBox="0 0 160 160">{illus.motif('moon', 80, 84, 46, illus.C, __import__('random').Random(3))}</svg></div>
+  <div class="follow-body">
+    <p class="kicker">Newsletter</p>
+    <h2 id="fl-{where}">新しい「ふしぎ」を、毎朝お届け。</h2>
+    <p>{lead}</p>
+    <form class="follow-form" action="{SITE['mail_action']}" method="post" target="_blank">
+      <label class="vh" for="fm-{where}">メールアドレス</label>
+      <input id="fm-{where}" type="email" name="email" placeholder="メールアドレス" required autocomplete="email">
+      <button type="submit" class="btn">無料で受け取る</button>
+    </form>
+    <p class="follow-alt">登録は無料、いつでも解除できます。<a href="{feedly}" rel="noopener" target="_blank">Feedlyで購読</a>・<a href="/follow/">そのほかの受け取り方</a></p>
+  </div>
+</aside>"""
+
+
 def header():
     return f"""<header class="site"><div class="in">
   <a class="logo" href="/" aria-label="{esc(SITE['name'])} トップへ"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
-  <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/about/">Myonについて</a></nav>
+  <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
 </div></header>"""
 
 
@@ -133,7 +160,7 @@ def footer():
   </div>
   <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats">{cats}</ul></div>
   {sns}
-  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="https://app.u-aim.com/">U-AIM APP</a></li></ul></div>
+  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="https://app.u-aim.com/">U-AIM APP</a></li></ul></div>
 </div>
 <p class="copy">&copy; {datetime.now(JST).year} {esc(SITE['name'])} — stay curious.</p>
 </footer>"""
@@ -276,7 +303,9 @@ def home(posts, n, pages):
 
 {feature}
 
-{latest}"""
+{latest}
+
+<section class="band"><div class="in">{follow_cta("home")}</div></section>"""
     return page(SITE["name"], body, path="/")
 
 
@@ -316,6 +345,7 @@ def post_page(p, prev, nxt, related):
   <div class="body">{p['html']}</div>
   <div class="tags">{tags}</div>
   {src}
+  {follow_cta("post")}
 </div>
 </article>
 {nav}
@@ -386,7 +416,30 @@ def build():
 <li>「必ず〜になる」「病気が治る」「お金が入る」といった断定はしません。</li>
 <li>心身の不調やお金のことは、スピリチュアルだけに頼らず専門家に相談することをおすすめします。</li></ul>
 <p>記事はAIの助けを借りて作成しています。誤りに気づいた場合は、記事の修正に努めます。</p>""", "Myon ミュオンの編集方針", "/about/"))
+    from urllib.parse import quote
+    fq = quote(SITE["feed"], safe="")
+    sns_items = "".join(f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(n)}</a>でフォロー</li>' for n, u in SITE["sns"])
+    write("/follow/", static_page("新着記事を受け取る", "FOLLOW", f"""
+<p>Myon は毎朝1本、新しい記事を公開しています。読みのがさないための受け取り方を、いくつか用意しました。どれも無料です。</p>
+{follow_cta("page")}
+<h2>メールで受け取る</h2>
+<p>上の欄にメールアドレスを入れて「無料で受け取る」を押すと、登録の確認ページが開きます。確認メールのリンクを押すと登録完了です。新しい記事が出るたびに、タイトルと概要がメールで届きます。</p>
+<ul><li>届くのは、新しい記事が出たとき(毎朝1本ほど)です。</li>
+<li>配信はメール通知サービス follow.it から届きます。迷惑メールフォルダに入っていないか確認してください。</li>
+<li>解除は、届いたメールの下にある解除リンクからいつでもできます。</li></ul>
+<h2>RSSリーダーで受け取る</h2>
+<p>ニュースアプリやRSSリーダーを使っている方は、こちらから登録できます。</p>
+<ul><li><a href="https://feedly.com/i/subscription/feed/{fq}" rel="noopener" target="_blank">Feedly で購読する</a></li>
+<li><a href="https://www.inoreader.com/?add_feed={fq}" rel="noopener" target="_blank">Inoreader で購読する</a></li>
+<li>そのほかのアプリでは、このアドレスを登録してください: <code class="feed-url">{SITE['feed']}</code> <button type="button" class="copy-btn" data-copy="{SITE['feed']}">コピー</button></li></ul>
+{('<h2>SNSで受け取る</h2><ul>' + sns_items + '</ul>') if sns_items else ''}
+<h2>ホーム画面に追加する</h2>
+<p>スマートフォンのブラウザの共有メニューから「ホーム画面に追加」を選ぶと、アプリのようにすぐ開けます。</p>
+<script>document.querySelectorAll('.copy-btn').forEach(b=>b.onclick=()=>{{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(()=>{{b.textContent='コピーしました'}},()=>{{}})}})</script>
+""", "Myon の新着記事を、メールやRSSリーダーで無料で受け取る方法", "/follow/"))
     write("/privacy/", static_page("プライバシーポリシー", "PRIVACY", """
+<h2>新着メールの登録について</h2>
+<p>新着記事のメール通知には、外部サービスの follow.it を利用しています。ご登録いただいたメールアドレスは、follow.it のプライバシーポリシーに沿って、新着記事のお知らせのためにのみ使われます。配信はいつでも解除できます。</p>
 <h2>アクセス解析・広告について</h2>
 <p>当サイトでは、今後 Google アナリティクスなどのアクセス解析や、Google アドセンスなどの第三者配信の広告サービスを利用する場合があります。これらのサービスは、ユーザーの興味に応じた広告を表示するために Cookie を使用することがあります。Cookie を無効にする方法や Google の広告に関する詳細は、<a href="https://policies.google.com/technologies/ads?hl=ja" rel="noopener">Google の広告に関するポリシー</a>をご覧ください。</p>
 <h2>埋め込み動画について</h2>
@@ -401,10 +454,10 @@ def build():
         f"<pubDate>{datetime.strptime(p['date'], '%Y-%m-%d').strftime('%a, %d %b %Y')} 07:00:00 +0900</pubDate>"
         f"<description>{esc(p['description'])}</description></item>" for p in posts[:30])
     open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(
-        f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{esc(SITE["name"])}</title>'
+        f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{esc(SITE["name"])}</title><atom:link href="{SITE["feed"]}" rel="self" type="application/rss+xml"/>'
         f'<link>{SITE["url"]}/</link><description>{esc(SITE["tagline"])}</description><language>ja</language>'
         f'<lastBuildDate>{now}</lastBuildDate>{items}</channel></rss>\n')
-    urls = [f"{SITE['url']}/", f"{SITE['url']}/about/"] + [f"{SITE['url']}/category/{k}/" for k in CATS] + \
+    urls = [f"{SITE['url']}/", f"{SITE['url']}/about/", f"{SITE['url']}/follow/"] + [f"{SITE['url']}/category/{k}/" for k in CATS] + \
            [f"{SITE['url']}/posts/{p['slug']}/" for p in posts]
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
