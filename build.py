@@ -143,13 +143,16 @@ APPS = {
     "sado": dict(name="茶道・侘び寂び", en="Wabi Sabi", url="https://app.u-aim.com/sado/",
                  desc="お茶のいただき方、茶道具、月ごとの季節の設え、侘び寂びの思想と利休七則まで。はじめての茶の湯に。",
                  cta="茶の湯を学ぶ", bg="#C9DCB4", words=["茶道", "茶の湯", "侘び寂び", "わび・さび", "千利休", "抹茶", "茶会"]),
+    "chakra": dict(name="チャクラ図鑑", en="Chakras", url="https://app.u-aim.com/chakra/",
+                   desc="7つのチャクラの位置・色・元素・種字と伝統的な意味を、体の図で。7つをめぐるガイドつき瞑想も。",
+                   cta="チャクラを見る", bg="#DCCFF6", words=["チャクラ", "第三の目", "クンダリーニ", "ヨガ"]),
 }
 APP_CATS = [   # アプリの6つのカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占い", "タロット・数秘・九星・易", ["tarot", "oracle", "eki", "sukuyo", "suuhi", "kyusei", "tesou", "angel"]),
     ("Nature & Stones", "自然と石", "パワーストーン・植物・香り", ["stone", "check", "birth", "kodo"]),
     ("Calendar & Sky", "暦と天体", "月・七十二候・二十四節気", ["seasons", "moon", "kaiun"]),
     ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "butsu", "jinja", "omamori", "eto", "omikuji"]),
-    ("Mind", "こころ", "瞑想・夢・呼吸・日記", ["breath", "yume"]),
+    ("Mind", "こころ", "瞑想・夢・呼吸・日記", ["breath", "chakra", "yume"]),
     ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・茶と書", ["zen", "roushi", "gogyo", "inyou", "sado", "shodo"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
@@ -325,7 +328,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -357,6 +360,11 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "chakra":
+            cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
+            o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
+            for i, c in enumerate(cols):
+                o += f'<circle cx="100" cy="{170 - i * 23}" r="{10 if i != 3 else 13}" fill="{c}" stroke="{B}" stroke-width="2.6"/>'
         elif key == "shodo":
             o += f'<rect x="54" y="30" width="92" height="140" rx="4" fill="#FFFDF6" stroke="{B}" stroke-width="3"/><text x="100" y="94" text-anchor="middle" font-size="46" font-weight="900" fill="{B}" font-family="serif">書</text><text x="100" y="146" text-anchor="middle" font-size="46" font-weight="900" fill="{B}" font-family="serif">道</text><rect x="126" y="150" width="14" height="14" fill="{R}"/>'
             o += f'<path d="M150 40l16-22" stroke="#C08A5A" stroke-width="7" stroke-linecap="round"/><path d="M146 46l6-8 6 4-4 10Z" fill="{B}"/>'
