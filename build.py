@@ -100,6 +100,9 @@ APPS = {
     "oracle": dict(name="オラクルカード", en="Oracle", url="https://app.u-aim.com/oracle/",
                    desc="Myon オリジナルの36枚から1枚引いて、今のあなたへのやさしいメッセージを受け取ります。今日のアクションつき。",
                    cta="カードを引く", bg="#EAD3F2", words=["オラクルカード", "オラクル"]),
+    "suuhi": dict(name="数秘術の計算", en="Numerology", url="https://app.u-aim.com/suuhi/",
+                  desc="生年月日とローマ字の名前から、ライフパスナンバーなど7つの数を計算。マスターナンバー11・22・33対応、計算の途中経過つき。",
+                  cta="自分の数を調べる", bg="#F8C4A8", words=["数秘術", "ライフパスナンバー", "マスターナンバー"]),
 }
 HOME_APPS = ["stone", "tarot", "kaiun", "moon", "oracle", "kyusei"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
@@ -274,7 +277,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -306,6 +309,14 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "suuhi":
+            o += f'<circle cx="100" cy="100" r="74" fill="#F6F3EE" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="#fff" stroke="{B}" stroke-width="3"/>'
+            for n in range(1, 10):
+                a = -math.pi / 2 + (n - 1) * 2 * math.pi / 9
+                x, y = 100 + 58 * math.cos(a), 100 + 58 * math.sin(a)
+                f = {5: R, 3: illus.G, 2: illus.P}.get(n, "#fff")
+                o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="{f}" stroke="{B}" stroke-width="2.4"/>'
+            o += f'<text x="100" y="118" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="48" fill="{R}">5</text>'
         else:  # oracle
             for (a, c) in [(-14, "#F5C2D6"), (0, "#C9DCB4"), (14, "#F8E27F")]:
                 o += f'<g transform="rotate({a} 100 170)"><rect x="70" y="44" width="60" height="96" rx="9" fill="{c}" stroke="{B}" stroke-width="3"/></g>'
@@ -540,7 +551,7 @@ def apps_page():
   <p class="apps-lead">占い・パワーストーン・暦・こころのアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
   <div class="app-grid">{app_cards(list(APPS))}</div>
 </div></section>"""
-    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。タロット、オラクルカード、おみくじ、夢占い、九星気学、パワーストーン図鑑、誕生石、開運日カレンダー、月のカレンダーなど。", "/apps/")
+    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。タロット、オラクルカード、おみくじ、夢占い、数秘術、九星気学、パワーストーン図鑑、誕生石、開運日カレンダー、月のカレンダーなど。", "/apps/")
 
 
 def home(posts, n, pages):
