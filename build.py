@@ -113,14 +113,23 @@ APPS = {
     "roushi": dict(name="老子のことば", en="Laozi", url="https://app.u-aim.com/roushi/",
                    desc="「上善は水の若し」「足るを知る者は富む」。老子のことばを一日ひとつ、やさしい意味と今日のヒントつきで。",
                    cta="今日のことばを読む", bg="#DDEBF5", words=["老子", "道徳経", "タオ", "無為自然", "足るを知る", "上善"]),
+    "butsu": dict(name="仏尊・仏像図鑑", en="Buddhas", url="https://app.u-aim.com/butsu/",
+                  desc="如来・菩薩・明王・天部の違いから、32の仏さまの姿・持物・印相・ご利益・真言まで。お寺で仏像に会うのが楽しくなる図鑑。",
+                  cta="仏さまを調べる", bg="#F8E27F", words=["仏像", "如来", "菩薩", "明王", "観音", "不動明王", "真言", "印相"]),
+    "zen": dict(name="禅語辞典", en="Zen Words", url="https://app.u-aim.com/zen/",
+                desc="「日日是好日」「一期一会」「本来無一物」など42の禅語を、原典・意味・日常での実践とともに。毎日ひとつ、今日の禅語つき。",
+                cta="今日の禅語を見る", bg="#F4EBD5", words=["禅語", "坐禅", "一期一会", "日日是好日", "禅僧", "茶の湯"]),
+    "gogyo": dict(name="五行診断", en="Five Elements", url="https://app.u-aim.com/gogyo/",
+                  desc="生年月日から、木・火・土・金・水の五行バランスを計算。あなたの本質の五行と、足りない五行をおぎなう暮らしのヒント。",
+                  cta="五行を調べる", bg="#C9DCB4", words=["五行", "陰陽", "四柱推命", "木火土金水", "相生", "相剋"]),
 }
 APP_CATS = [   # アプリの6つのカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占い", "タロット・数秘・九星・易", ["tarot", "oracle", "suuhi", "kyusei", "tesou", "angel"]),
     ("Nature & Stones", "自然と石", "パワーストーン・植物・香り", ["stone", "check", "birth"]),
     ("Calendar & Sky", "暦と天体", "月・七十二候・二十四節気", ["seasons", "moon", "kaiun"]),
-    ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "jinja", "eto", "omikuji"]),
+    ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "butsu", "jinja", "eto", "omikuji"]),
     ("Mind", "こころ", "瞑想・夢・呼吸・日記", ["breath", "yume"]),
-    ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・易経", ["roushi"]),
+    ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・易経", ["zen", "roushi", "gogyo"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
@@ -295,7 +304,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -327,6 +336,19 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "butsu":
+            o += f'<circle cx="100" cy="88" r="56" fill="{Y}" stroke="{B}" stroke-width="3"/><path d="M58 178c0-40 18-62 42-62s42 22 42 62Z" fill="#E9A46A" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+            o += f'<circle cx="100" cy="64" r="11" fill="#5B4636" stroke="{B}" stroke-width="3"/><circle cx="100" cy="88" r="25" fill="#F4E3C8" stroke="{B}" stroke-width="3"/><path d="M76 82c0-20 48-20 48 0" fill="#5B4636" stroke="{B}" stroke-width="2.5"/>'
+            o += f'<path d="M88 92q4 3 8 0M104 92q4 3 8 0M95 103q5 3 10 0" fill="none" stroke="{B}" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="80" r="2" fill="{B}"/>'
+        elif key == "zen":
+            o += f'<path d="M104 40C60 36 34 74 38 112s44 60 78 54 52-40 46-72c-4-22-18-38-40-46" fill="none" stroke="{B}" stroke-width="12" stroke-linecap="round"/>'
+            o += f'<text x="100" y="114" text-anchor="middle" font-size="40" font-weight="900" fill="{B}" font-family="serif">禅</text><circle cx="152" cy="156" r="8" fill="{R}"/>'
+        elif key == "gogyo":
+            cols = [("木", "#C9DCB4"), ("火", "#F8C4A8"), ("土", "#F4EBD5"), ("金", "#EEF0F4"), ("水", "#CFE1F5")]
+            for i, (t, c) in enumerate(cols):
+                a = -math.pi / 2 + i * 2 * math.pi / 5
+                x, y = 100 + 54 * math.cos(a), 104 + 54 * math.sin(a)
+                o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="22" fill="{c}" stroke="{B}" stroke-width="3"/><text x="{x:.1f}" y="{y + 7:.1f}" text-anchor="middle" font-size="20" font-weight="900" fill="{B}" font-family="serif">{t}</text>'
         elif key == "kami":
             o += f'<circle cx="100" cy="74" r="30" fill="{Y}" stroke="{B}" stroke-width="3"/><path d="M100 30v-10M100 128v10M56 74h-10M154 74h10M70 44l-7-7M130 44l7-7" stroke="{B}" stroke-width="3" stroke-linecap="round"/>'
             o += f'<path d="M40 112Q100 102 160 112L157 122Q100 113 43 122Z" fill="{R}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><rect x="58" y="130" width="84" height="9" fill="{R}" stroke="{B}" stroke-width="3"/><rect x="66" y="120" width="11" height="56" fill="{R}" stroke="{B}" stroke-width="3"/><rect x="123" y="120" width="11" height="56" fill="{R}" stroke="{B}" stroke-width="3"/>'
