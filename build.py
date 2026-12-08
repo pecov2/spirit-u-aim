@@ -251,18 +251,48 @@ APPS = {
     "cosmology": dict(name="宇宙創造・世界観図鑑", en="Cosmology", url="https://app.u-aim.com/cosmology/",
                 desc="世界の創造神話、世界樹と須弥山、死後の世界、円環と直線の時間、科学の宇宙論。",
                 cta="図鑑をひらく", bg="#EAF0F8", words=["創造神話", "創世神話", "世界観", "宇宙観", "世界樹", "須弥山", "死後の世界", "ビッグバン"]),
+    "sennin": dict(name="仙道・仙人思想図鑑", en="Taoist Immortals", url="https://app.u-aim.com/sennin/",
+                desc="精・気・神の三宝、三丹田と小周天、内丹術と気功、仙人の伝説、役行者と修験道。丹田呼吸のやりかたつき。",
+                cta="図鑑をひらく", bg="#EEF4E4", words=["仙道", "仙人", "丹田", "小周天", "内丹", "気功", "導引", "修験道", "役行者"]),
+    "jujutsu": dict(name="呪術・まじない図鑑", en="Charms & Rites", url="https://app.u-aim.com/jujutsu/",
+                desc="陰陽道と安倍晴明、式神、九字、祓い・祝詞・言霊、お札、世界のお守り。歴史と文化として。",
+                cta="図鑑をひらく", bg="#EAE8F4", words=["陰陽道", "陰陽師", "安倍晴明", "式神", "九字", "祓い", "祝詞", "言霊", "まじない", "呪術"]),
+    "shinshi": dict(name="神使・眷属図鑑", en="Divine Messengers", url="https://app.u-aim.com/shinshi/",
+                desc="稲荷の狐、春日の鹿、八幡の鳩、八咫烏、天神の牛。神さまのお使いと、神社の神使クイズ。",
+                cta="クイズに挑戦", bg="#FCE9E4", words=["神使", "眷属", "稲荷", "お稲荷さん", "八咫烏", "狛犬", "神の使い"]),
+    "magic": dict(name="白魔術・黒魔術図鑑", en="White & Black Magic", url="https://app.u-aim.com/magic/",
+                desc="自然魔術と儀式魔術、グリモワール、ヘルメス主義、黄金の夜明け団、魔女術、白と黒という分類の歴史と倫理。",
+                cta="図鑑をひらく", bg="#EAE8F4", words=["魔術", "白魔術", "黒魔術", "魔女", "ウィッカ", "グリモワール", "黄金の夜明け団", "ヘルメス主義"]),
+    "tantra": dict(name="性の神秘・タントラ図鑑", en="Sacred Union", url="https://app.u-aim.com/tantra/",
+                desc="インドのタントラ、シヴァとシャクティ、中国の陰陽と養生思想、聖婚、錬金術、ユング。生命力と創造の思想史。",
+                cta="図鑑をひらく", bg="#FCE9E4", words=["タントラ", "シャクティ", "クンダリニー", "聖婚", "カーマ・スートラ", "歓喜天"]),
+    "shaman": dict(name="シャーマニズム図鑑", en="Shamanism", url="https://app.u-aim.com/shaman/",
+                desc="精霊信仰、トランス、三つの世界と世界樹、イタコ・ユタ・ムーダン、世界のシャーマン。太鼓の音つき。",
+                cta="図鑑をひらく", bg="#F4EAD5", words=["シャーマン", "シャーマニズム", "アニミズム", "精霊", "イタコ", "ユタ", "トランス"]),
+    "herb": dict(name="植物・薬草図鑑", en="Botany & Herbalism", url="https://app.u-aim.com/herb/",
+                desc="日本の野草と薬草、ハーブ、樹木、神聖な植物の花言葉と伝承と育て方。今月の植物も。",
+                cta="図鑑をひらく", bg="#EEF4E4", words=["薬草", "ハーブ", "花言葉", "野草", "植物", "ヨモギ", "ラベンダー"]),
+    "fengshui": dict(name="風水図鑑", en="Feng Shui", url="https://app.u-aim.com/fengshui/",
+                desc="陰陽五行、八卦と方位の羅盤、四神相応と龍脈、玄関・寝室の配置。住まいの気の流れチェックつき。",
+                cta="羅盤を見る", bg="#EEF4E4", words=["風水", "八卦", "羅盤", "四神相応", "龍脈", "気の流れ"]),
+    "kaso": dict(name="家相診断", en="Kaso", url="https://app.u-aim.com/kaso/",
+                desc="鬼門と裏鬼門、張りと欠け、玄関・台所・トイレの方角。間取りを入れて簡易チェック。",
+                cta="間取りをチェック", bg="#F4EAD5", words=["家相", "鬼門", "裏鬼門", "間取り", "張り欠け"]),
+    "ninso": dict(name="人相学図鑑", en="Face Reading", url="https://app.u-aim.com/ninso/",
+                desc="額・眉・目・鼻・口・耳・顎の伝統的な読みかた、三停と十二宮、人相学の歴史。タップできる顔の地図。",
+                cta="顔の地図を見る", bg="#FCE9E4", words=["人相", "人相学", "観相", "顔相", "福耳"]),
 }
 APP_CATS = [   # アプリの10のカテゴリー [英語, 名前, ひとこと, アプリ]
-    ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes"]),
+    ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
     ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々", ["moon", "seiza", "planets"]),
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
     ("Wisdom", "哲学・叡智", "哲学者・ヴェーダ・錬金術・古代文字", ["philosophers", "vedic", "alchemy", "scripts"]),
-    ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo"]),
-    ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行", ["butsu", "zen", "roushi", "gogyo", "inyou"]),
-    ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic"]),
+    ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書・神使・まじない", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo", "shinshi", "jujutsu"]),
+    ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行・仙道", ["butsu", "zen", "roushi", "gogyo", "inyou", "sennin"]),
+    ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使・魔術・シャーマニズム", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic", "magic", "tantra", "shaman"]),
     ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
     ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記・シンクロ日記・願望ノート", ["breath", "yume", "synchro", "manifest"]),
-    ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香", ["seasons", "kaiun", "birth", "stone", "check", "kodo"]),
+    ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香・植物", ["seasons", "kaiun", "birth", "stone", "check", "kodo", "herb"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
@@ -437,7 +467,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -564,6 +594,26 @@ def app_art(key, seed="a"):
             o += f'<path d="M40 140c10-40 40-60 70-56 20 2 30-14 24-30 20 8 26 30 16 46 14 4 20 18 14 30-30-10-60 20-124 10Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="140" cy="92" r="4" fill="{B}"/><path d="M90 100l-10-30 24 20" fill="#F5D66D" stroke="{B}" stroke-width="2.4" stroke-linejoin="round"/>'
         elif key == "cosmology":
             o += f'<path d="M100 30c34 0 54 50 54 86s-24 50-54 50-54-14-54-50 20-86 54-86Z" fill="{Y}" stroke="{B}" stroke-width="3"/><path d="M50 112l16-12 16 12 18-12 18 12 16-12 16 12" fill="none" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+        elif key == "sennin":
+            o += f'<path d="M30 150q30-30 60-10t60-10 40 20" fill="none" stroke="{B}" stroke-width="3"/><path d="M60 150l30-70 20 40 20-60 40 90Z" fill="#B9D19E" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M40 60q20-14 40 0t40 0" fill="#fff" stroke="{B}" stroke-width="3"/><circle cx="160" cy="50" r="12" fill="#F5C2D6" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "jujutsu":
+            o += f'<rect x="70" y="30" width="60" height="140" rx="4" fill="#FFFDF6" stroke="{B}" stroke-width="3"/><text x="100" y="80" text-anchor="middle" font-size="30" font-weight="900" fill="{R}" font-family="serif">急</text><text x="100" y="118" text-anchor="middle" font-size="30" font-weight="900" fill="{B}" font-family="serif">如</text><path d="M100 132l8 16h-16Z" fill="{Y}" stroke="{B}" stroke-width="2"/>'
+        elif key == "shinshi":
+            o += f'<path d="M70 170l10-60-20-40 30 20h20l30-20-20 40 10 60Z" fill="#fff" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M84 110l8 6M116 110l-8 6" stroke="{B}" stroke-width="3" stroke-linecap="round"/><path d="M80 130h40" stroke="{R}" stroke-width="5"/><circle cx="100" cy="140" r="6" fill="{Y}" stroke="{B}" stroke-width="2"/>'
+        elif key == "magic":
+            o += f'<path d="M100 30l16 46h48l-38 28 14 46-40-28-40 28 14-46-38-28h48Z" fill="none" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="100" r="70" fill="none" stroke="#9B6FC4" stroke-width="3"/><circle cx="100" cy="100" r="12" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "tantra":
+            o += f'<circle cx="82" cy="100" r="46" fill="#9B6FC4" fill-opacity=".4" stroke="{B}" stroke-width="3"/><circle cx="118" cy="100" r="46" fill="#F2A33A" fill-opacity=".4" stroke="{B}" stroke-width="3"/><path d="M100 76q14 24 0 48q-14-24 0-48Z" fill="{R}" stroke="{B}" stroke-width="2"/>'
+        elif key == "shaman":
+            o += f'<circle cx="100" cy="100" r="62" fill="#E8C88A" stroke="{B}" stroke-width="4"/><circle cx="100" cy="100" r="44" fill="none" stroke="#8A5A3C" stroke-width="2"/><path d="M100 56v88M56 100h88" stroke="#8A5A3C" stroke-width="2"/><circle cx="100" cy="100" r="10" fill="{R}"/><path d="M152 46l22-18" stroke="{B}" stroke-width="6" stroke-linecap="round"/>'
+        elif key == "herb":
+            o += f'<path d="M100 172V80" stroke="{B}" stroke-width="4"/><path d="M100 140c-28 0-40-20-38-36 22 2 36 14 38 36Zm0-24c26-2 38-22 36-38-22 2-34 16-36 38Z" fill="#7FA05B" stroke="{B}" stroke-width="3"/><circle cx="100" cy="62" r="20" fill="#F5C2D6" stroke="{B}" stroke-width="3"/><circle cx="100" cy="62" r="8" fill="{Y}" stroke="{B}" stroke-width="2"/>'
+        elif key == "fengshui":
+            o += f'<circle cx="100" cy="100" r="70" fill="#E8C88A" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="none" stroke="{B}" stroke-width="2"/><circle cx="100" cy="100" r="24" fill="#33305A" stroke="{B}" stroke-width="3"/><path d="M100 82l6 18-6 18-6-18Z" fill="#fff"/><path d="M100 118l6-18h-12Z" fill="{R}"/><text x="100" y="46" text-anchor="middle" font-size="16" font-weight="900" font-family="serif">離</text>'
+        elif key == "kaso":
+            o += f'<path d="M40 100L100 46l60 54v70H40Z" fill="#F4EAD5" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M40 100h120M100 100v70" stroke="{B}" stroke-width="2"/><rect x="62" y="130" width="22" height="40" fill="#C8A27A" stroke="{B}" stroke-width="2"/><path d="M160 40l14-14M150 30l4 6" stroke="{R}" stroke-width="4" stroke-linecap="round"/><text x="170" y="60" font-size="14" font-weight="900" fill="{R}">鬼門</text>'
+        elif key == "ninso":
+            o += f'<path d="M100 32c40 0 60 30 60 72 0 50-28 70-60 70s-60-20-60-70c0-42 20-72 60-72Z" fill="#F7E1CF" stroke="{B}" stroke-width="3"/><path d="M76 92q12-6 22 0M102 92q12-6 22 0" stroke="{B}" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="86" cy="106" r="4" fill="{B}"/><circle cx="114" cy="106" r="4" fill="{B}"/><path d="M100 108v20q-6 4-8 0M86 146q14 10 28 0" stroke="{B}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 76h120M40 132h120" stroke="#9B6FC4" stroke-width="2" stroke-dasharray="5 5"/>'
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
