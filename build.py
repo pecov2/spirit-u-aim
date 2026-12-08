@@ -103,8 +103,11 @@ APPS = {
     "suuhi": dict(name="数秘術の計算", en="Numerology", url="https://app.u-aim.com/suuhi/",
                   desc="生年月日とローマ字の名前から、ライフパスナンバーなど7つの数を計算。マスターナンバー11・22・33対応、計算の途中経過つき。",
                   cta="自分の数を調べる", bg="#F8C4A8", words=["数秘術", "ライフパスナンバー", "マスターナンバー"]),
+    "seasons": dict(name="七十二候図鑑", en="Seasons", url="https://app.u-aim.com/seasons/",
+                    desc="今日は七十二候のどの季節？ 約5日ごとに移り変わる72の季節を、旬の草花・生き物・味とイラストで。毎日ひらきたくなる季節の図鑑。",
+                    cta="今日の季節を見る", bg="#C9DCB4", words=["七十二候", "二十四節気", "初候", "次候", "末候"]),
 }
-HOME_APPS = ["stone", "tarot", "kaiun", "moon", "oracle", "kyusei"]   # トップページに出すアプリ(全部は /apps/ に)
+HOME_APPS = ["seasons", "stone", "tarot", "kaiun", "moon", "oracle"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
              "moon", "labra", "aven", "jade", "malachite", "peridot", "rutile", "pyrite", "hematite", "smoky", "fluorite", "sodalite",
              "amazonite", "larimar", "rhodo", "kunzite", "opal", "bloodst", "tenganseki", "bluelace", "prehnite", "chryso", "unakite",
@@ -277,7 +280,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -309,6 +312,10 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "seasons":
+            o += f'<path d="M36 150q64-24 128 0" fill="#C08A5A" stroke="{B}" stroke-width="3"/>'
+            o += f'<path d="M100 148V96" stroke="{B}" stroke-width="3.5"/><path d="M100 104q-36-6-40-34 34 0 40 34Z" fill="{illus.G}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M100 96q30-4 34-28-30 0-34 28Z" fill="#9BC27A" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+            o += f'<circle cx="150" cy="52" r="18" fill="{Y}" stroke="{B}" stroke-width="3"/>' + illus.star(48, 52, 8, illus.P, 2.2) + illus.star(160, 116, 6, "#fff", 2)
         elif key == "suuhi":
             o += f'<circle cx="100" cy="100" r="74" fill="#F6F3EE" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="#fff" stroke="{B}" stroke-width="3"/>'
             for n in range(1, 10):
@@ -555,7 +562,7 @@ def apps_page():
   <p class="apps-lead">占い・パワーストーン・暦・こころのアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
   <div class="app-grid">{app_cards(list(APPS))}</div>
 </div></section>"""
-    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。タロット、オラクルカード、おみくじ、夢占い、数秘術、九星気学、パワーストーン図鑑、誕生石、開運日カレンダー、月のカレンダーなど。", "/apps/")
+    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。タロット、オラクルカード、おみくじ、夢占い、数秘術、七十二候、九星気学、パワーストーン図鑑、誕生石、開運日カレンダー、月のカレンダーなど。", "/apps/")
 
 
 def home(posts, n, pages):
