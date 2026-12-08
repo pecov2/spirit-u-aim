@@ -281,8 +281,26 @@ APPS = {
     "ninso": dict(name="人相学図鑑", en="Face Reading", url="https://app.u-aim.com/ninso/",
                 desc="額・眉・目・鼻・口・耳・顎の伝統的な読みかた、三停と十二宮、人相学の歴史。タップできる顔の地図。",
                 cta="顔の地図を見る", bg="#FCE9E4", words=["人相", "人相学", "観相", "顔相", "福耳"]),
+    "vegan": dict(name="ヴィーガン図鑑", en="Vegan Living", url="https://app.u-aim.com/vegan/",
+                desc="ヴィーガンの思想・歴史・動物倫理、食のスタイル、代替食材、暮らしの実践。動物由来の原材料辞典つき。",
+                cta="原材料を調べる", bg="#EEF4E4", words=["ヴィーガン", "ベジタリアン", "プラントベース", "動物倫理", "代替肉", "大豆ミート"]),
+    "macrobi": dict(name="マクロビオティック図鑑", en="Macrobiotics", url="https://app.u-aim.com/macrobi/",
+                desc="桜沢如一と石塚左玄、玄米菜食、身土不二、一物全体、陰陽。日本の食養生の歴史。",
+                cta="図鑑をひらく", bg="#F4EAD5", words=["マクロビ", "マクロビオティック", "玄米菜食", "身土不二", "一物全体", "食養"]),
+    "ayurfood": dict(name="アーユルヴェーダ食養生図鑑", en="Ayurvedic Nutrition", url="https://app.u-aim.com/ayurfood/",
+                desc="ドーシャのかんたんチェック、六つの味、サットヴァ・ラジャス・タマス、季節の食事、スパイス。",
+                cta="ドーシャをチェック", bg="#FDF0DC", words=["アーユルヴェーダ", "ドーシャ", "ヴァータ", "ピッタ", "カパ", "スパイス"]),
+    "shojin": dict(name="精進料理図鑑", en="Shojin Ryori", url="https://app.u-aim.com/shojin/",
+                desc="禅寺の食文化、五観の偈、五味・五色・五法、精進だし、道元。お膳の五色・五法チェックつき。",
+                cta="お膳をつくる", bg="#EEF4E4", words=["精進料理", "五観の偈", "典座", "道元", "精進だし", "禅寺"]),
+    "hakko": dict(name="発酵食図鑑", en="Fermentation", url="https://app.u-aim.com/hakko/",
+                desc="麹菌・乳酸菌・酵母・納豆菌と、味噌・醤油・納豆・甘酒・漬物。微生物から発酵食品を探せる。",
+                cta="微生物で探す", bg="#FBF1CC", words=["発酵", "麹", "味噌", "醤油", "納豆", "甘酒", "ぬか漬け", "乳酸菌"]),
+    "nutrition": dict(name="植物性栄養図鑑", en="Plant Nutrition", url="https://app.u-aim.com/nutrition/",
+                desc="たんぱく質・鉄・亜鉛・カルシウム・オメガ3・ビタミンB12。栄養素から植物性の食べものを探せる。",
+                cta="栄養素で探す", bg="#EEF4E4", words=["栄養", "たんぱく質", "ビタミンB12", "鉄分", "植物性"]),
 }
-APP_CATS = [   # アプリの10のカテゴリー [英語, 名前, ひとこと, アプリ]
+APP_CATS = [   # アプリの11のカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
     ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々", ["moon", "seiza", "planets"]),
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
@@ -293,6 +311,7 @@ APP_CATS = [   # アプリの10のカテゴリー [英語, 名前, ひとこと,
     ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
     ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記・シンクロ日記・願望ノート", ["breath", "yume", "synchro", "manifest"]),
     ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香・植物", ["seasons", "kaiun", "birth", "stone", "check", "kodo", "herb"]),
+    ("Food", "食と暮らし", "ヴィーガン・マクロビ・アーユルヴェーダ・精進料理・発酵・栄養", ["vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
@@ -467,7 +486,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -614,6 +633,18 @@ def app_art(key, seed="a"):
             o += f'<path d="M40 100L100 46l60 54v70H40Z" fill="#F4EAD5" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M40 100h120M100 100v70" stroke="{B}" stroke-width="2"/><rect x="62" y="130" width="22" height="40" fill="#C8A27A" stroke="{B}" stroke-width="2"/><text x="150" y="44" text-anchor="middle" font-size="14" font-weight="900" fill="{R}">鬼門</text><path d="M150 50l-14 14" stroke="{R}" stroke-width="3" stroke-linecap="round"/>'
         elif key == "ninso":
             o += f'<path d="M100 32c40 0 60 30 60 72 0 50-28 70-60 70s-60-20-60-70c0-42 20-72 60-72Z" fill="#F7E1CF" stroke="{B}" stroke-width="3"/><path d="M76 92q12-6 22 0M102 92q12-6 22 0" stroke="{B}" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="86" cy="106" r="4" fill="{B}"/><circle cx="114" cy="106" r="4" fill="{B}"/><path d="M100 108v20q-6 4-8 0M86 146q14 10 28 0" stroke="{B}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 76h120M40 132h120" stroke="#9B6FC4" stroke-width="2" stroke-dasharray="5 5"/>'
+        elif key == "vegan":
+            o += f'<path d="M100 170c-40-10-56-50-40-90 30 4 50 30 40 90Z" fill="#7FA05B" stroke="{B}" stroke-width="3"/><path d="M100 170c40-10 56-50 40-90-30 4-50 30-40 90Z" fill="#B9D19E" stroke="{B}" stroke-width="3"/><path d="M100 170V96" stroke="{B}" stroke-width="3"/><path d="M90 60c0-12 20-12 20 0 0 10-10 16-10 16s-10-6-10-16Z" fill="#F5C2D6" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "macrobi":
+            o += f'<path d="M40 110h120q0 56-60 56t-60-56Z" fill="#fff" stroke="{B}" stroke-width="3"/><path d="M52 110q48-40 96 0" fill="#C8A27A" stroke="{B}" stroke-width="3"/><circle cx="82" cy="96" r="3" fill="{B}"/><circle cx="104" cy="90" r="3" fill="{B}"/><circle cx="122" cy="98" r="3" fill="{B}"/><path d="M80 60l40-22M86 66l40-22" stroke="{B}" stroke-width="4" stroke-linecap="round"/>'
+        elif key == "ayurfood":
+            o += f'<circle cx="100" cy="100" r="62" fill="#F5D66D" stroke="{B}" stroke-width="3"/><circle cx="76" cy="84" r="14" fill="#E5502E" stroke="{B}" stroke-width="2.4"/><circle cx="122" cy="80" r="12" fill="#7FA05B" stroke="{B}" stroke-width="2.4"/><circle cx="100" cy="122" r="16" fill="#C8A27A" stroke="{B}" stroke-width="2.4"/><circle cx="130" cy="118" r="8" fill="#F4F1EA" stroke="{B}" stroke-width="2"/>'
+        elif key == "shojin":
+            o += f'<rect x="36" y="60" width="128" height="100" rx="8" fill="#C84A3A" stroke="{B}" stroke-width="3"/><circle cx="70" cy="90" r="18" fill="#fff" stroke="{B}" stroke-width="2.4"/><circle cx="130" cy="90" r="18" fill="#F4F1EA" stroke="{B}" stroke-width="2.4"/><circle cx="100" cy="132" r="20" fill="#F5D66D" stroke="{B}" stroke-width="2.4"/><path d="M60 90h20M124 86l12 8" stroke="#7FA05B" stroke-width="5" stroke-linecap="round"/>'
+        elif key == "hakko":
+            o += f'<path d="M60 70h80v80q0 20-40 20t-40-20Z" fill="#C8A27A" stroke="{B}" stroke-width="3"/><ellipse cx="100" cy="70" rx="40" ry="10" fill="#E8C88A" stroke="{B}" stroke-width="3"/><circle cx="84" cy="44" r="6" fill="#F5D66D" stroke="{B}" stroke-width="2"/><circle cx="106" cy="32" r="8" fill="#F4F1EA" stroke="{B}" stroke-width="2"/><circle cx="124" cy="46" r="5" fill="#B9D19E" stroke="{B}" stroke-width="2"/><text x="100" y="128" text-anchor="middle" font-size="30" font-weight="900" font-family="serif" fill="{B}">麹</text>'
+        elif key == "nutrition":
+            o += f'<path d="M100 40c34 0 60 26 60 60s-26 60-60 60-60-26-60-60 26-60 60-60Z" fill="#EEF4E4" stroke="{B}" stroke-width="3"/><ellipse cx="80" cy="90" rx="14" ry="10" fill="#E8C88A" stroke="{B}" stroke-width="2.4"/><ellipse cx="116" cy="84" rx="12" ry="9" fill="#F2A33A" stroke="{B}" stroke-width="2.4"/><path d="M90 130c0-16 20-16 20 0" fill="#7FA05B" stroke="{B}" stroke-width="2.4"/><text x="140" y="140" font-size="16" font-weight="900" fill="{R}">B12</text>'
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
