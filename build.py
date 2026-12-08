@@ -299,8 +299,26 @@ APPS = {
     "nutrition": dict(name="植物性栄養図鑑", en="Plant Nutrition", url="https://app.u-aim.com/nutrition/",
                 desc="たんぱく質・鉄・亜鉛・カルシウム・オメガ3・ビタミンB12。栄養素から植物性の食べものを探せる。",
                 cta="栄養素で探す", bg="#EEF4E4", words=["栄養", "たんぱく質", "ビタミンB12", "鉄分", "植物性"]),
+    "psychic": dict(name="超能力図鑑", en="Psychic Abilities", url="https://app.u-aim.com/psychic/",
+                desc="テレパシー・透視・予知・念力・サイコメトリー。超能力の分類図と、歴史に残る事例。",
+                cta="分類図を見る", bg="#EAE8F4", words=["超能力", "テレパシー", "透視", "予知", "念力", "サイコメトリー"]),
+    "reino": dict(name="霊感・霊能力図鑑", en="Clairvoyance & Mediumship", url="https://app.u-aim.com/reino/",
+                desc="霊視・霊聴・霊媒・チャネリング・憑依。世界の霊媒文化と、気をつけたいこと。",
+                cta="図鑑をひらく", bg="#EAE8F4", words=["霊感", "霊能力", "霊視", "霊媒", "憑依", "霊能者"]),
+    "obe": dict(name="体外離脱図鑑", en="Out-of-Body Experiences", url="https://app.u-aim.com/obe/",
+                desc="幽体離脱・アストラル投射・明晰夢・臨死体験・金縛りを、文化の解釈と脳科学でくらべる。",
+                cta="眠りの地図を見る", bg="#EAF0F8", words=["体外離脱", "幽体離脱", "明晰夢", "臨死体験", "金縛り", "アストラル"]),
+    "subtle": dict(name="エネルギー感覚図鑑", en="Subtle Energy", url="https://app.u-aim.com/subtle/",
+                desc="気・プラーナ・プネウマ・マナ・エーテル体。東西の「いのちの力」を横断してくらべる。",
+                cta="図鑑をひらく", bg="#EEF4E4", words=["気", "プラーナ", "エネルギー", "経絡", "エーテル体", "生命力"]),
+    "guide": dict(name="守護霊・ガイド図鑑", en="Spirit Guides", url="https://app.u-aim.com/guide/",
+                desc="守護霊・指導霊・守護天使・祖霊・スピリットガイドを、宗教・民俗・心理学などでくらべる。",
+                cta="図鑑をひらく", bg="#EAE8F4", words=["守護霊", "指導霊", "背後霊", "スピリットガイド", "守護天使", "ご先祖"]),
+    "parapsych": dict(name="超心理学図鑑", en="Parapsychology", url="https://app.u-aim.com/parapsych/",
+                desc="ゼナーカードに挑戦して偶然の確率を体験。超心理学の歴史と、再現性・批判。",
+                cta="カードに挑戦", bg="#EAE8F4", words=["超心理学", "ESP", "ゼナーカード", "千里眼", "サイ"]),
 }
-APP_CATS = [   # アプリの11のカテゴリー [英語, 名前, ひとこと, アプリ]
+APP_CATS = [   # アプリの12のカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
     ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々", ["moon", "seiza", "planets"]),
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
@@ -311,6 +329,7 @@ APP_CATS = [   # アプリの11のカテゴリー [英語, 名前, ひとこと,
     ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
     ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記・シンクロ日記・願望ノート", ["breath", "yume", "synchro", "manifest"]),
     ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香・植物", ["seasons", "kaiun", "birth", "stone", "check", "kodo", "herb"]),
+    ("Unseen", "見えない力", "超能力・霊能力・体外離脱・エネルギー・守護霊・超心理学", ["psychic", "reino", "obe", "subtle", "guide", "parapsych"]),
     ("Food", "食と暮らし", "ヴィーガン・マクロビ・アーユルヴェーダ・精進料理・発酵・栄養", ["vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
@@ -486,7 +505,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -645,6 +664,18 @@ def app_art(key, seed="a"):
             o += f'<path d="M60 70h80v80q0 20-40 20t-40-20Z" fill="#C8A27A" stroke="{B}" stroke-width="3"/><ellipse cx="100" cy="70" rx="40" ry="10" fill="#E8C88A" stroke="{B}" stroke-width="3"/><circle cx="84" cy="44" r="6" fill="#F5D66D" stroke="{B}" stroke-width="2"/><circle cx="106" cy="32" r="8" fill="#F4F1EA" stroke="{B}" stroke-width="2"/><circle cx="124" cy="46" r="5" fill="#B9D19E" stroke="{B}" stroke-width="2"/><text x="100" y="128" text-anchor="middle" font-size="30" font-weight="900" font-family="serif" fill="{B}">麹</text>'
         elif key == "nutrition":
             o += f'<path d="M100 40c34 0 60 26 60 60s-26 60-60 60-60-26-60-60 26-60 60-60Z" fill="#EEF4E4" stroke="{B}" stroke-width="3"/><ellipse cx="80" cy="90" rx="14" ry="10" fill="#E8C88A" stroke="{B}" stroke-width="2.4"/><ellipse cx="116" cy="84" rx="12" ry="9" fill="#F2A33A" stroke="{B}" stroke-width="2.4"/><path d="M90 130c0-16 20-16 20 0" fill="#7FA05B" stroke="{B}" stroke-width="2.4"/><text x="140" y="140" font-size="16" font-weight="900" fill="{R}">B12</text>'
+        elif key == "psychic":
+            o += f'<circle cx="100" cy="100" r="60" fill="#33305A" stroke="{B}" stroke-width="3"/><path d="M58 100q42-34 84 0q-42 34-84 0Z" fill="#fff" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="14" fill="#9B6FC4" stroke="{B}" stroke-width="2.4"/><circle cx="100" cy="100" r="5" fill="{B}"/><path d="M100 30v-14M150 50l10-10M50 50 40 40" stroke="{Y}" stroke-width="4" stroke-linecap="round"/>'
+        elif key == "reino":
+            o += f'<path d="M100 40c30 0 50 26 50 60v70l-12-10-12 10-13-10-13 10-12-10-12 10-12-10-12 10V100c0-34 20-60 48-60Z" fill="#F4F1EA" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="86" cy="96" r="6" fill="{B}"/><circle cx="114" cy="96" r="6" fill="{B}"/><path d="M92 122q8 6 16 0" fill="none" stroke="{B}" stroke-width="3" stroke-linecap="round"/>'
+        elif key == "obe":
+            o += f'<path d="M40 150h120" stroke="{B}" stroke-width="3"/><path d="M56 150q8-18 30-18h40q20 0 24 18" fill="#DDEBF5" stroke="{B}" stroke-width="3"/><circle cx="76" cy="132" r="10" fill="#F0CDB4" stroke="{B}" stroke-width="2.4"/><g opacity=".55"><circle cx="96" cy="62" r="12" fill="#DCCFF6" stroke="{B}" stroke-width="2.4"/><path d="M84 76q12-4 24 0v24q-12 6-24 0Z" fill="#DCCFF6" stroke="{B}" stroke-width="2.4"/></g><path d="M80 124q6-24 14-22" fill="none" stroke="#9B6FC4" stroke-width="2" stroke-dasharray="3 4"/>'
+        elif key == "subtle":
+            o += f'<path d="M100 40c-6 30 30 40 0 70s30 40 0 60" fill="none" stroke="#3FB5B0" stroke-width="6" stroke-linecap="round"/><path d="M70 50c20 20-10 40 10 60s-10 40 10 60M130 50c-20 20 10 40-10 60s10 40-10 60" fill="none" stroke="{B}" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="100" cy="110" r="10" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "guide":
+            o += f'<circle cx="100" cy="120" r="22" fill="#F0CDB4" stroke="{B}" stroke-width="3"/><path d="M70 176q30-40 60 0" fill="#7FA9D9" stroke="{B}" stroke-width="3"/><path d="M60 90q-10-40 40-56 50 16 40 56" fill="none" stroke="#9B6FC4" stroke-width="4" stroke-dasharray="6 6"/><path d="M134 60c18-6 30 4 30 18-14-2-26-6-30-18Z" fill="#fff" stroke="{B}" stroke-width="2.4"/><path d="M66 60c-18-6-30 4-30 18 14-2 26-6 30-18Z" fill="#fff" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "parapsych":
+            o += f'<rect x="40" y="56" width="56" height="80" rx="8" fill="#fff" stroke="{B}" stroke-width="3" transform="rotate(-10 68 96)"/><rect x="104" y="56" width="56" height="80" rx="8" fill="#33305A" stroke="{B}" stroke-width="3" transform="rotate(8 132 96)"/><circle cx="66" cy="96" r="14" fill="none" stroke="{B}" stroke-width="4"/><path d="M122 96h20M132 86v20" stroke="#fff" stroke-width="4"/><text x="100" y="176" text-anchor="middle" font-size="22" font-weight="900" fill="{R}">ψ</text>'
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
