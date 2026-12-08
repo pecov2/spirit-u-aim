@@ -377,8 +377,29 @@ APPS = {
     "budoshin": dict(name="武道哲学・精神修養図鑑", en="Budō Philosophy", url="https://app.u-aim.com/budoshin/",
                 desc="無心・不動心・明鏡止水・残心・守破離・剣禅一如・武士道と禅。今日の心の言葉と小さな練習つき。",
                 cta="今日の言葉を見る", bg="#EDEAE6", words=["武士道", "無心", "不動心", "守破離", "明鏡止水", "残心", "剣禅一如"]),
+    "yoga": dict(name="ヨーガ思想図鑑", en="Yoga Philosophy", url="https://app.u-aim.com/yoga/",
+                desc="八支則、ラージャ・ハタ・カルマ・バクティ・ジュニャーナの道、現代のスタイル、ヨーガ・スートラ。",
+                cta="八支則を見る", bg="#FBEBD3", words=["ヨーガ", "ヨガ", "八支則", "ヨーガ・スートラ", "ハタ・ヨーガ", "パタンジャリ"]),
+    "asana": dict(name="ヨガのポーズ図鑑", en="Yoga Poses", url="https://app.u-aim.com/asana/",
+                desc="山・木・戦士・三角・下向きの犬・コブラ・子ども・屍のポーズなど23種を、絵とやり方で。",
+                cta="ポーズを見る", bg="#FBF1CC", words=["ヨガのポーズ", "アーサナ", "ヨガ", "ストレッチ"]),
+    "yogaday": dict(name="毎日のヨガ・ガイド", en="Daily Yoga", url="https://app.u-aim.com/yogaday/",
+                desc="朝の目ざめヨガ、夜のゆるめヨガ、すきま3分ヨガ。絵と呼吸のガイドでポーズが自動で進みます。",
+                cta="今日のヨガをはじめる", bg="#E2F0EC", words=["朝ヨガ", "夜ヨガ", "ヨガ", "寝る前"]),
+    "uchujin": dict(name="宇宙人・異星人図鑑", en="Extraterrestrials", url="https://app.u-aim.com/uchujin/",
+                desc="グレイ、レプティリアン、プレアデス星人、シリウス星人、アルクトゥルス。ふるさとの星の本当の姿。",
+                cta="星までの距離を見る", bg="#E3E7F3", words=["宇宙人", "異星人", "グレイ", "レプティリアン", "プレアデス星人", "シリウス星人"]),
+    "ufo": dict(name="UFO・未確認飛行現象図鑑", en="UFO & UAP", url="https://app.u-aim.com/ufo/",
+                desc="UAP、ロズウェル事件、アブダクション、ミステリーサークル、古代宇宙飛行士説。見たときのチェックリストつき。",
+                cta="チェックリストを見る", bg="#E8F1FA", words=["UFO", "UAP", "ロズウェル", "アブダクション", "ミステリーサークル", "古代宇宙飛行士"]),
+    "chitei": dict(name="地底人・地下文明図鑑", en="Inner Earth", url="https://app.u-aim.com/chitei/",
+                desc="アガルタ、シャンバラ、空洞地球説、地底王国、デリンクユの地下都市。科学の地球の断面図とくらべて。",
+                cta="地球の断面図を見る", bg="#F4EAD5", words=["アガルタ", "シャンバラ", "空洞地球", "地底人", "地底", "地下都市"]),
+    "kojigen": dict(name="異次元・高次元存在図鑑", en="Higher Dimensions", url="https://app.u-aim.com/kojigen/",
+                desc="アセンデッドマスター、宇宙意識、高次元・多次元存在、精霊。物理学とスピリチュアルの「次元」のちがい。",
+                cta="次元の意味を見る", bg="#EDE6F6", words=["高次元", "異次元", "アセンデッドマスター", "宇宙意識", "多次元", "5次元"]),
 }
-APP_CATS = [   # アプリの17のカテゴリー [英語, 名前, ひとこと, アプリ]
+APP_CATS = [   # アプリの18のカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Quiz", "クイズ", "アプリの図鑑から出題される4択クイズ", ["quiz"]),
     ("Maps", "地図", "神社・世界の聖地・神話・パワースポットを地図で", ["jinjamap", "seichimap", "mythmap", "powermap"]),
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
@@ -391,10 +412,11 @@ APP_CATS = [   # アプリの17のカテゴリー [英語, 名前, ひとこと,
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行・仙道", ["butsu", "zen", "roushi", "gogyo", "inyou", "sennin"]),
     ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使・魔術・シャーマニズム", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic", "magic", "tantra", "shaman"]),
     ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
-    ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記・シンクロ日記・願望ノート", ["breath", "yume", "synchro", "manifest"]),
+    ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記・シンクロ日記・願望ノート", ["breath", "yume", "synchro", "manifest", "yoga", "asana", "yogaday"]),
     ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香・植物", ["seasons", "kaiun", "birth", "stone", "check", "kodo", "herb"]),
     ("Channeling", "チャネリング・宇宙意識", "バシャール・エイブラハム・セス・ラー文書・クライオン・プレアデス・神との対話・ウランティア", ["bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia"]),
     ("Unseen", "見えない力", "超能力・霊能力・体外離脱・エネルギー・守護霊・超心理学", ["psychic", "reino", "obe", "subtle", "guide", "parapsych"]),
+    ("Unknown", "地球外生命・未知の存在", "宇宙人・UFO・地底世界・高次元の存在", ["uchujin", "ufo", "chitei", "kojigen"]),
     ("Food", "食と暮らし", "ヴィーガン・マクロビ・アーユルヴェーダ・精進料理・発酵・栄養", ["vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition"]),
 ]
 HOME_APPS = ["quiz", "seasons", "roushi", "tarot", "kami", "stone"]   # トップページに出すアプリ(全部は /apps/ に)
@@ -570,7 +592,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap"):
+    if key in ("yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -765,6 +787,18 @@ def app_art(key, seed="a"):
             o += f'<path d="M40 56l40-12 40 12 40-12v100l-40 12-40-12-40 12Z" fill="#F4EAD5" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M80 44v100M120 56v100" stroke="{B}" stroke-width="2"/><path d="M56 110l20-30 20 20 26-36 22 30" fill="none" stroke="#E5502E" stroke-width="3" stroke-dasharray="5 5"/><circle cx="144" cy="94" r="7" fill="{Y}" stroke="{B}" stroke-width="2"/>'
         elif key == "powermap":
             o += f'<path d="M30 160l50-90 30 50 20-30 40 70Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M80 70l12 20h-24Z" fill="#fff"/><path d="M150 60v60" stroke="#7FA9D9" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="130" r="10" fill="#DDEBF5" stroke="{B}" stroke-width="2"/>'
+        elif key == "yoga":
+            o += f'<circle cx="100" cy="100" r="64" fill="#FBEBD3" stroke="{B}" stroke-width="3"/>' + "".join(f'<rect x="{46+i*14}" y="{140-i*10}" width="10" height="{20+i*10}" rx="3" fill="#E39B3B" stroke="{B}" stroke-width="1.8"/>' for i in range(8))
+        elif key in ("asana", "yogaday"):
+            o += f'<circle cx="100" cy="100" r="64" fill="{"#FBF1CC" if key == "asana" else "#E2F0EC"}" stroke="{B}" stroke-width="3"/><circle cx="100" cy="58" r="10" fill="#fff" stroke="{B}" stroke-width="4"/><path d="M100 68v46M100 114l-4 40M100 114l18 10-14 6M100 80l-12-30M100 80l12-30" stroke="{B}" stroke-width="6" stroke-linecap="round" fill="none"/>'
+        elif key == "uchujin":
+            o += f'<circle cx="100" cy="100" r="64" fill="#1E2240" stroke="{B}" stroke-width="3"/><ellipse cx="100" cy="96" rx="30" ry="38" fill="#B9C6C9" stroke="{B}" stroke-width="3"/><ellipse cx="88" cy="96" rx="9" ry="13" fill="{B}" transform="rotate(20 88 96)"/><ellipse cx="112" cy="96" rx="9" ry="13" fill="{B}" transform="rotate(-20 112 96)"/>' + illus.star(150, 56, 7, Y, 2)
+        elif key == "ufo":
+            o += f'<circle cx="100" cy="100" r="64" fill="#E8F1FA" stroke="{B}" stroke-width="3"/><path d="M84 150l16-44 16 44Z" fill="#F5D66D" opacity=".6"/><ellipse cx="100" cy="96" rx="52" ry="14" fill="#B9C6C9" stroke="{B}" stroke-width="3"/><path d="M76 92q24-34 48 0" fill="#BFD8EE" stroke="{B}" stroke-width="3"/>'
+        elif key == "chitei":
+            o += f'<circle cx="100" cy="100" r="64" fill="#E9785A" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="44" fill="#1E2240" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="12" fill="{Y}" stroke="{B}" stroke-width="2"/><path d="M100 36v20" stroke="#fff" stroke-width="7"/>'
+        elif key == "kojigen":
+            o += f'<circle cx="100" cy="100" r="64" fill="#EDE6F6" stroke="{B}" stroke-width="3"/>' + "".join(f'<rect x="{60+i*10}" y="{60+i*10}" width="{80-i*20}" height="{80-i*20}" fill="none" stroke="#9B6FC4" stroke-width="3" transform="rotate({i*15} 100 100)"/>' for i in range(3)) + illus.star(100, 100, 9, Y, 2)
         elif key == "kobudo":
             o += f'<circle cx="100" cy="100" r="64" fill="#E3E7F3" stroke="{B}" stroke-width="3"/><path d="M58 142L142 58" stroke="{B}" stroke-width="7" stroke-linecap="round"/><path d="M58 142L142 58" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M72 112l16 16" stroke="{B}" stroke-width="6" stroke-linecap="round"/><path d="M60 64h80M66 74h68" stroke="#E5502E" stroke-width="6" stroke-linecap="round"/>'
         elif key == "naiko":
