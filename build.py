@@ -365,8 +365,20 @@ APPS = {
     "quiz": dict(name="Myonクイズ", en="Myon Quiz", url="https://app.u-aim.com/quiz/",
                 desc="Myonのアプリの図鑑から出題される4択クイズ。今日の10問、ジャンル別、称号つき。友だちと点数をくらべよう。",
                 cta="クイズに挑戦", bg="#E9E7F3", words=["クイズ", "4択", "検定", "腕だめし"]),
+    "kobudo": dict(name="古神道・武術図鑑", en="Ancient Shinto & Martial Arts", url="https://app.u-aim.com/kobudo/",
+                desc="鎮魂法と禊、香取神道流・鹿島神流、大東流と合気道、気・間合い・残心。武と神のつながりを図で。",
+                cta="つながりの図を見る", bg="#E3E7F3", words=["古武術", "武術", "合気道", "大東流", "香取神道流", "鹿島神流", "鎮魂", "間合い"]),
+    "naiko": dict(name="仙道・内功図鑑", en="Daoist Inner Arts", url="https://app.u-aim.com/naiko/",
+                desc="内丹術・気功・導引・易筋経・八段錦・站椿功、太極拳・八卦掌・形意拳。内丹の4つの段階を図で。",
+                cta="内丹の段階を見る", bg="#E2F0EC", words=["気功", "太極拳", "八段錦", "内丹", "導引", "站椿", "八卦掌", "形意拳"]),
+    "shugyo": dict(name="日本の身体修養図鑑", en="Japanese Body Cultivation", url="https://app.u-aim.com/shugyo/",
+                desc="肥田式強健術と聖中心、野口整体、修験道の山の行、滝行、歩行禅、呼吸法と丹田。",
+                cta="体の中心を見る", bg="#F4EAD5", words=["丹田", "滝行", "修験道", "野口整体", "肥田式", "山伏", "歩行禅"]),
+    "budoshin": dict(name="武道哲学・精神修養図鑑", en="Budō Philosophy", url="https://app.u-aim.com/budoshin/",
+                desc="無心・不動心・明鏡止水・残心・守破離・剣禅一如・武士道と禅。今日の心の言葉と小さな練習つき。",
+                cta="今日の言葉を見る", bg="#EDEAE6", words=["武士道", "無心", "不動心", "守破離", "明鏡止水", "残心", "剣禅一如"]),
 }
-APP_CATS = [   # アプリの16のカテゴリー [英語, 名前, ひとこと, アプリ]
+APP_CATS = [   # アプリの17のカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Quiz", "クイズ", "アプリの図鑑から出題される4択クイズ", ["quiz"]),
     ("Maps", "地図", "神社・世界の聖地・神話・パワースポットを地図で", ["jinjamap", "seichimap", "mythmap", "powermap"]),
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
@@ -375,6 +387,7 @@ APP_CATS = [   # アプリの16のカテゴリー [英語, 名前, ひとこと,
     ("Wisdom", "哲学・叡智", "哲学者・ヴェーダ・錬金術・古代文字", ["philosophers", "vedic", "alchemy", "scripts"]),
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書・神使・まじない", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo", "shinshi", "jujutsu"]),
     ("Japanese Mystic", "日本の神秘思想・宗教文化", "教派神道・神示と古史古伝・国学と霊学の思想家", ["kyoha", "koshiden", "shisoka"]),
+    ("Martial Arts & Body", "神秘武術・身体修養", "古神道と武術・仙道と内功・日本の身体修養・武道の心", ["kobudo", "naiko", "shugyo", "budoshin"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行・仙道", ["butsu", "zen", "roushi", "gogyo", "inyou", "sennin"]),
     ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使・魔術・シャーマニズム", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic", "magic", "tantra", "shaman"]),
     ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
@@ -557,7 +570,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap"):
+    if key in ("kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -752,6 +765,14 @@ def app_art(key, seed="a"):
             o += f'<path d="M40 56l40-12 40 12 40-12v100l-40 12-40-12-40 12Z" fill="#F4EAD5" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M80 44v100M120 56v100" stroke="{B}" stroke-width="2"/><path d="M56 110l20-30 20 20 26-36 22 30" fill="none" stroke="#E5502E" stroke-width="3" stroke-dasharray="5 5"/><circle cx="144" cy="94" r="7" fill="{Y}" stroke="{B}" stroke-width="2"/>'
         elif key == "powermap":
             o += f'<path d="M30 160l50-90 30 50 20-30 40 70Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M80 70l12 20h-24Z" fill="#fff"/><path d="M150 60v60" stroke="#7FA9D9" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="130" r="10" fill="#DDEBF5" stroke="{B}" stroke-width="2"/>'
+        elif key == "kobudo":
+            o += f'<circle cx="100" cy="100" r="64" fill="#E3E7F3" stroke="{B}" stroke-width="3"/><path d="M58 142L142 58" stroke="{B}" stroke-width="7" stroke-linecap="round"/><path d="M58 142L142 58" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M72 112l16 16" stroke="{B}" stroke-width="6" stroke-linecap="round"/><path d="M60 64h80M66 74h68" stroke="#E5502E" stroke-width="6" stroke-linecap="round"/>'
+        elif key == "naiko":
+            o += f'<circle cx="100" cy="100" r="64" fill="#fff" stroke="{B}" stroke-width="3"/><path d="M100 36a32 32 0 0 1 0 64a32 32 0 0 0 0 64a64 64 0 0 1 0-128Z" fill="#2A2321"/><circle cx="100" cy="68" r="9" fill="#fff"/><circle cx="100" cy="132" r="9" fill="#2A2321" stroke="{B}" stroke-width="2"/>'
+        elif key == "shugyo":
+            o += f'<path d="M30 160l50-96 26 40 18-26 46 82Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M120 78v74" stroke="#BFD8EE" stroke-width="10" stroke-linecap="round"/><circle cx="62" cy="52" r="14" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "budoshin":
+            o += f'<circle cx="100" cy="100" r="64" fill="#EDEAE6" stroke="{B}" stroke-width="3"/><path d="M70 120q30-70 60-50" fill="none" stroke="{B}" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="100" r="40" fill="none" stroke="{B}" stroke-width="5" stroke-dasharray="210 60"/>'
         elif key == "quiz":
             o += f'<circle cx="100" cy="100" r="66" fill="#33305A" stroke="{B}" stroke-width="3"/><rect x="58" y="58" width="84" height="74" rx="18" fill="#fff" stroke="{B}" stroke-width="3"/><text x="100" y="114" text-anchor="middle" font-size="52" font-weight="900" fill="#E5502E">?</text>' + illus.star(150, 56, 9, Y, 2) + illus.star(48, 140, 7, Y, 2)
         elif key == "kyoha":
