@@ -167,13 +167,19 @@ APPS = {
     "tenshi": dict(name="天使・大天使図鑑", en="Angels", url="https://app.u-aim.com/tenshi/",
                    desc="ミカエル、ガブリエル、ラファエル、ウリエルなど大天使の意味と象徴、天使の九階級、天使学の歴史をイラストで。",
                    cta="天使に会う", bg="#FBF1CC", words=["天使", "大天使", "ミカエル", "ガブリエル", "ラファエル", "守護天使"]),
+    "twinray": dict(name="ツインレイ図鑑", en="Twin Flames", url="https://app.u-aim.com/twinray/",
+                    desc="ツインレイ・ツインソウル・ソウルメイトの違い、出会いから統合までの7つの段階、そのルーツ。いまの関係を見つめる心の整理シートも。",
+                    cta="ツインレイを知る", bg="#F5C2D6", words=["ツインレイ", "ツインソウル", "ソウルメイト", "ツインフレーム", "サイレント期間", "運命の人"]),
+    "starseed": dict(name="スターシード診断", en="Starseed", url="https://app.u-aim.com/starseed/",
+                     desc="10の質問で、あなたの魂に近い星(プレアデス・シリウス・アルクトゥルスなど)を診断。星ごとの特徴と、天文学で見た本当の姿も。",
+                     cta="魂の星を診断する", bg="#DCCFF6", words=["スターシード", "プレアデス", "シリウス", "アルクトゥルス", "ライトワーカー"]),
 }
 APP_CATS = [   # アプリの7つのカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel"]),
     ("Universe", "宇宙・天体", "月・星座・星座神話", ["moon", "seiza"]),
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行", ["butsu", "zen", "roushi", "gogyo", "inyou"]),
-    ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic"]),
+    ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使・ニューエイジ", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic", "twinray", "starseed"]),
     ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記", ["breath", "yume"]),
     ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香", ["seasons", "kaiun", "birth", "stone", "check", "kodo"]),
 ]
@@ -350,7 +356,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -412,6 +418,12 @@ def app_art(key, seed="a"):
             o += f'<ellipse cx="100" cy="40" rx="20" ry="6" fill="none" stroke="#F2A33A" stroke-width="5"/>'
             o += f'<path d="M84 92C48 66 28 78 24 110c18-4 32 0 42 10 6-12 12-20 18-28ZM116 92c36-26 56-14 60 18-18-4-32 0-42 10-6-12-12-20-18-28Z" fill="#fff" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
             o += f'<path d="M84 80h32l14 86H70Z" fill="{illus.LAV}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="64" r="18" fill="#FBE3D0" stroke="{B}" stroke-width="3"/>'
+        elif key == "twinray":
+            o += f'<path d="M80 160c-24 0-38-18-38-40 0-20 14-34 24-50 2 16 10 24 18 26-2-20 6-38 20-52 2 24 16 38 16 62 0 30-18 54-40 54Z" fill="#F2A33A" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+            o += f'<path d="M120 160c24 0 38-18 38-40 0-20-14-34-24-50-2 16-10 24-18 26 2-20-6-38-20-52-2 24-16 38-16 62 0 30 18 54 40 54Z" fill="#9B6FC4" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>' + illus.star(100, 34, 10, Y, 2.2)
+        elif key == "starseed":
+            o += f'<circle cx="100" cy="100" r="72" fill="{illus.NIGHT}" stroke="{B}" stroke-width="3"/><circle cx="100" cy="150" r="30" fill="#7FA9D9" stroke="{B}" stroke-width="3"/>'
+            o += f'<path d="M90 64q10 30 8 56" fill="none" stroke="{Y}" stroke-width="2.6" stroke-dasharray="3 6"/>' + illus.star(88, 58, 12, Y, 2.2) + "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="#fff"/>' for x, y in [(56, 70), (64, 80), (130, 60), (140, 90), (120, 44)])
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
