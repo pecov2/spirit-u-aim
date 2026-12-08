@@ -182,6 +182,27 @@ APPS = {
     "ascension": dict(name="アセンション図鑑", en="Ascension", url="https://app.u-aim.com/ascension/",
                       desc="アセンション(次元上昇)、3次元・5次元の意識、波動の意味をやさしく解説。いまの意識をふりかえる「意識のものさし」つき。",
                       cta="アセンションを知る", bg="#DCCFF6", words=["アセンション", "次元上昇", "5次元", "波動", "風の時代", "水瓶座の時代"]),
+    "geometry": dict(name="神聖幾何学図鑑", en="Sacred Geometry", url="https://app.u-aim.com/geometry/",
+                desc="フラワー・オブ・ライフ、メタトロンキューブ、マカバ、プラトン立体、黄金比を、描かれていく図と回る立体で。",
+                cta="図形を見る", bg="#FBF1CC", words=["神聖幾何学", "フラワーオブライフ", "フラワー・オブ・ライフ", "メタトロンキューブ", "マカバ", "黄金比", "フィボナッチ"]),
+    "akashic": dict(name="アカシックレコード", en="Akashic Records", url="https://app.u-aim.com/akashic/",
+                desc="宇宙の記録・魂の記憶という思想のルーツと、自分の内側をたずねる「魂の図書館」の問いかけワーク・誘導瞑想。",
+                cta="魂の図書館へ", bg="#DCCFF6", words=["アカシックレコード", "アカシック", "魂の記憶", "エドガー・ケイシー"]),
+    "pastlife": dict(name="前世・カルマ診断", en="Past Lives", url="https://app.u-aim.com/pastlife/",
+                desc="輪廻転生とカルマの思想、8つの質問の前世イメージ診断、人生のテーマをふりかえるワーク。",
+                cta="前世を診断する", bg="#F5C2D6", words=["前世", "過去世", "輪廻", "輪廻転生", "カルマ", "生まれ変わり"]),
+    "frequency": dict(name="波動・周波数図鑑", en="Frequency", url="https://app.u-aim.com/frequency/",
+                desc="ソルフェジオ周波数、432Hz、バイノーラルビートを実際に鳴らして、音の物理とスピリチュアルな解釈を分けて学ぶ。",
+                cta="音を聴く", bg="#CFE1F5", words=["ソルフェジオ", "周波数", "528Hz", "432Hz", "バイノーラル", "音叉", "シンギングボウル", "音響療法"]),
+    "divine": dict(name="神聖な男性性・女性性", en="Divine Masculine & Feminine", url="https://app.u-aim.com/divine/",
+                desc="陰陽、シヴァとシャクティ、アニマとアニムスなど東西の思想と、自分のなかのバランスチェック。",
+                cta="バランスを見る", bg="#F5D66D", words=["男性性", "女性性", "ディヴァインフェミニン", "陰陽", "アニマ", "シャクティ"]),
+    "synchro": dict(name="シンクロニシティ日記", en="Synchronicity", url="https://app.u-aim.com/synchro/",
+                desc="意味のある偶然やゾロ目の数字を記録して、自分なりの意味をふりかえる日記。記録は端末の中だけに保存。",
+                cta="日記を書く", bg="#F7F5FB", words=["シンクロニシティ", "シンクロ", "共時性", "ゾロ目", "偶然の一致"]),
+    "manifest": dict(name="引き寄せ・願望ノート", en="Manifestation", url="https://app.u-aim.com/manifest/",
+                desc="願いの設定(WOOP)、アファメーション、ビジョンボード、感謝日記がひとつになった願望ノート。",
+                cta="ノートをひらく", bg="#FBF1CC", words=["引き寄せ", "引き寄せの法則", "アファメーション", "ビジョンボード", "感謝日記", "願望"]),
 }
 APP_CATS = [   # アプリの8つのカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel"]),
@@ -189,8 +210,8 @@ APP_CATS = [   # アプリの8つのカテゴリー [英語, 名前, ひとこ�
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行", ["butsu", "zen", "roushi", "gogyo", "inyou"]),
     ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic"]),
-    ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・ライトワーカー・アセンション", ["twinray", "starseed", "aura", "lightworker", "ascension"]),
-    ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記", ["breath", "yume"]),
+    ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
+    ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記・シンクロ日記・願望ノート", ["breath", "yume", "synchro", "manifest"]),
     ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香", ["seasons", "kaiun", "birth", "stone", "check", "kodo"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
@@ -366,7 +387,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -444,6 +465,23 @@ def app_art(key, seed="a"):
         elif key == "ascension":
             o += "".join(f'<rect x="{40+i*26}" y="{150-i*24}" width="54" height="16" rx="4" fill="#fff" fill-opacity="{1-i*.15:.2f}" stroke="{B}" stroke-width="2.6"/>' for i in range(5))
             o += f'<circle cx="150" cy="44" r="18" fill="{Y}" stroke="{B}" stroke-width="3"/>' + illus.star(50, 60, 9, illus.LAV, 2.2)
+        elif key == "geometry":
+            o += "".join(f'<circle cx="{100+30*math.cos(math.radians(a)):.1f}" cy="{100+30*math.sin(math.radians(a)):.1f}" r="30" fill="none" stroke="#9B6FC4" stroke-width="2.6"/>' for a in range(0, 360, 60))
+            o += f'<circle cx="100" cy="100" r="30" fill="none" stroke="{R}" stroke-width="2.6"/><circle cx="100" cy="100" r="62" fill="none" stroke="{B}" stroke-width="3"/>'
+        elif key == "akashic":
+            o += f'<path d="M40 140c20-12 40-12 60 0 20-12 40-12 60 0V70c-20-12-40-12-60 0-20-12-40-12-60 0Z" fill="#FBF1CC" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M100 70v70" stroke="{B}" stroke-width="2.6"/>' + illus.star(100, 44, 12, Y, 2.2) + illus.star(160, 150, 7, illus.LAV, 2)
+        elif key == "pastlife":
+            o += f'<circle cx="100" cy="100" r="62" fill="none" stroke="{illus.LAV}" stroke-width="10"/><circle cx="100" cy="100" r="62" fill="none" stroke="{B}" stroke-width="2" stroke-dasharray="5 7"/>'
+            o += f'<path d="M100 132c-22-12-34-26-34-40 0-12 10-20 20-20 6 0 12 4 14 9 2-5 8-9 14-9 10 0 20 8 20 20 0 14-12 28-34 40Z" fill="#9B6FC4" stroke="{B}" stroke-width="3"/><circle cx="100" cy="38" r="9" fill="{Y}" stroke="{B}" stroke-width="2.6"/>'
+        elif key == "frequency":
+            o += f'<path d="M30 100' + "".join(f'L{30+i*4} {100+34*math.sin(i*.45)*math.exp(-((i-17)/11)**2):.1f}' for i in range(1, 36)) + f'" fill="none" stroke="{R}" stroke-width="3.5" stroke-linecap="round"/>'
+            o += f'<path d="M92 30v40a8 8 0 0 0 16 0V30h-5v40a3 3 0 0 1-6 0V30Z" fill="#DCE3EA" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "divine":
+            o += f'<circle cx="100" cy="100" r="58" fill="#F4F1EA" stroke="{B}" stroke-width="3"/><path d="M100 42a58 58 0 0 1 0 116a29 29 0 0 1 0-58a29 29 0 0 0 0-58Z" fill="{illus.NIGHT}"/><circle cx="100" cy="71" r="8" fill="{illus.NIGHT}"/><circle cx="100" cy="129" r="8" fill="#F4F1EA"/>' + illus.star(160, 50, 9, Y, 2.2)
+        elif key == "synchro":
+            o += f'<text x="100" y="92" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="44" fill="#9B6FC4">11:11</text><path d="M50 120h100M50 136h80M50 152h90" stroke="{B}" stroke-width="3" stroke-linecap="round" opacity=".5"/>' + illus.star(160, 44, 9, Y, 2.2)
+        elif key == "manifest":
+            o += f'<path d="M100 40l12 26 28 4-20 20 5 28-25-14-25 14 5-28-20-20 28-4Z" fill="{Y}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><rect x="60" y="130" width="80" height="44" rx="8" fill="#fff" stroke="{B}" stroke-width="3"/><path d="M72 146h56M72 160h40" stroke="#9B6FC4" stroke-width="3" stroke-linecap="round"/>'
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
@@ -757,7 +795,7 @@ def apps_page():
   <nav class="cat-nav" aria-label="アプリのカテゴリー">{nav}</nav>
   {secs}
 </div></section>"""
-    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。占術・運命、宇宙・天体、神道・日本文化、仏教・東洋思想、神秘思想、こころ・身体、自然・暦の7つのカテゴリーで、タロット、西洋占星術、星座神話図鑑、日本神話図鑑、神智学図鑑、七十二候図鑑などを公開しています。", "/apps/")
+    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。占術・運命、宇宙・天体、神道・日本文化、仏教・東洋思想、神秘思想、ニューエイジ、こころ・身体、自然・暦の8つのカテゴリーで、タロット、西洋占星術、星座神話図鑑、日本神話図鑑、神智学図鑑、七十二候図鑑などを公開しています。", "/apps/")
 
 
 def home(posts, n, pages):
