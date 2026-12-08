@@ -640,6 +640,7 @@ def page(title, body, desc="", path="/", og_type="website", extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(d)}">
+<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(d)}">
