@@ -143,17 +143,39 @@ APPS = {
     "sado": dict(name="茶道・侘び寂び", en="Wabi Sabi", url="https://app.u-aim.com/sado/",
                  desc="お茶のいただき方、茶道具、月ごとの季節の設え、侘び寂びの思想と利休七則まで。はじめての茶の湯に。",
                  cta="茶の湯を学ぶ", bg="#C9DCB4", words=["茶道", "茶の湯", "侘び寂び", "わび・さび", "千利休", "抹茶", "茶会"]),
-    "chakra": dict(name="チャクラ図鑑", en="Chakras", url="https://app.u-aim.com/chakra/",
-                   desc="7つのチャクラの位置・色・元素・種字と伝統的な意味を、体の図で。7つをめぐるガイドつき瞑想も。",
-                   cta="チャクラを見る", bg="#DCCFF6", words=["チャクラ", "第三の目", "クンダリーニ", "ヨガ"]),
+    "chakra": dict(name="チャクラ・エネルギー図鑑", en="Chakras", url="https://app.u-aim.com/chakra/",
+                   desc="7つのチャクラの位置・色・意味と瞑想、クンダリニー、ナーディー、プラーナと五つの風、ヨーガの伝統まで。",
+                   cta="チャクラを見る", bg="#DCCFF6", words=["チャクラ", "第三の目", "クンダリーニ", "クンダリニー", "ヨガ", "ヨーガ", "プラーナ"]),
+    "astro": dict(name="西洋占星術", en="Astrology", url="https://app.u-aim.com/astro/",
+                  desc="生年月日と時刻から、太陽星座・月星座・アセンダントとホロスコープを計算。12星座の神話、いまの天体配置、相性も。",
+                  cta="ホロスコープを作る", bg="#DCCFF6", words=["占星術", "ホロスコープ", "星座占い", "太陽星座", "月星座", "アセンダント", "水星逆行", "12星座"]),
+    "seiza": dict(name="星座神話図鑑", en="Constellations", url="https://app.u-aim.com/seiza/",
+                  desc="88星座の形とギリシャ神話、星の名前の由来、季節ごとの星空マップ。黄道12星座と占星術のちがいも。",
+                  cta="星空をたどる", bg="#CFE1F5", words=["星座", "ギリシャ神話", "オリオン", "北斗七星", "すばる", "天の川", "七夕", "流星群"]),
+    "theo": dict(name="神智学図鑑", en="Theosophy", url="https://app.u-aim.com/theo/",
+                 desc="ブラヴァツキーの思想、人間の七つの原理、カルマと輪廻、七つの光線、神智学協会の歴史と人物を図で。",
+                 cta="神智学を学ぶ", bg="#C9DCB4", words=["神智学", "ブラヴァツキー", "輪廻", "カルマ", "アカシック", "オーラ"]),
+    "steiner": dict(name="人智学図鑑", en="Anthroposophy", url="https://app.u-aim.com/steiner/",
+                    desc="シュタイナーの四つの構成要素、人生の七年周期、十二感覚、自由の哲学、シュタイナー教育や農業への応用まで。",
+                    cta="人智学を学ぶ", bg="#DCCFF6", words=["シュタイナー", "人智学", "シュタイナー教育", "オイリュトミー", "バイオダイナミック"]),
+    "kabbala": dict(name="生命の樹図鑑", en="Tree of Life", url="https://app.u-aim.com/kabbala/",
+                    desc="ユダヤ神秘主義カバラの生命の樹。10のセフィラ、22のパス、4つの世界、タロットや占星術との対応。",
+                    cta="生命の樹をたどる", bg="#F5D66D", words=["カバラ", "生命の樹", "セフィロト", "セフィラ", "ゴールデン・ドーン"]),
+    "mystic": dict(name="神秘思想人物図鑑", en="Mystics", url="https://app.u-aim.com/mystic/",
+                   desc="プロティノス、ベーメ、スヴェーデンボリ、空海、老子、エックハルト、ユングなど、東西の神秘家21人を年表で。",
+                   cta="人物をたどる", bg="#F8C4A8", words=["神秘主義", "神秘思想", "スヴェーデンボリ", "グノーシス", "エックハルト", "ユング", "グルジェフ", "空海"]),
+    "tenshi": dict(name="天使・大天使図鑑", en="Angels", url="https://app.u-aim.com/tenshi/",
+                   desc="ミカエル、ガブリエル、ラファエル、ウリエルなど大天使の意味と象徴、天使の九階級、天使学の歴史をイラストで。",
+                   cta="天使に会う", bg="#FBF1CC", words=["天使", "大天使", "ミカエル", "ガブリエル", "ラファエル", "守護天使"]),
 }
-APP_CATS = [   # アプリの6つのカテゴリー [英語, 名前, ひとこと, アプリ]
-    ("Divination", "占い", "タロット・数秘・九星・易", ["tarot", "oracle", "eki", "sukuyo", "suuhi", "kyusei", "tesou", "angel"]),
-    ("Nature & Stones", "自然と石", "パワーストーン・植物・香り", ["stone", "check", "birth", "kodo"]),
-    ("Calendar & Sky", "暦と天体", "月・七十二候・二十四節気", ["seasons", "moon", "kaiun"]),
-    ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "butsu", "jinja", "omamori", "eto", "omikuji"]),
-    ("Mind", "こころ", "瞑想・夢・呼吸・日記", ["breath", "chakra", "yume"]),
-    ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・茶と書", ["zen", "roushi", "gogyo", "inyou", "sado", "shodo"]),
+APP_CATS = [   # アプリの7つのカテゴリー [英語, 名前, ひとこと, アプリ]
+    ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel"]),
+    ("Universe", "宇宙・天体", "月・星座・星座神話", ["moon", "seiza"]),
+    ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo"]),
+    ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行", ["butsu", "zen", "roushi", "gogyo", "inyou"]),
+    ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic"]),
+    ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記", ["breath", "yume"]),
+    ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香", ["seasons", "kaiun", "birth", "stone", "check", "kodo"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
@@ -328,7 +350,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -360,6 +382,36 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "astro":
+            cols = ["#E5502E", "#7FA05B", "#F5D66D", "#CFE1F5", "#F2A33A", "#B9D19E", "#F5C2D6", "#9B3A4A", "#9B6FC4", "#6E6258", "#3FB5B0", "#7FA9D9"]
+            for i, c in enumerate(cols):
+                a0, a1 = math.radians(i * 30 - 105), math.radians(i * 30 - 75)
+                o += (f'<path d="M{100+74*math.cos(a0):.1f} {100+74*math.sin(a0):.1f}A74 74 0 0 1 {100+74*math.cos(a1):.1f} {100+74*math.sin(a1):.1f}'
+                      f'L{100+52*math.cos(a1):.1f} {100+52*math.sin(a1):.1f}A52 52 0 0 0 {100+52*math.cos(a0):.1f} {100+52*math.sin(a0):.1f}Z" fill="{c}" stroke="{B}" stroke-width="2.4"/>')
+            o += f'<circle cx="100" cy="100" r="46" fill="{illus.NIGHT}" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="20" fill="{Y}" stroke="{B}" stroke-width="3"/>'
+        elif key == "seiza":
+            pts = [(70, 50), (92, 72), (128, 66), (104, 104), (112, 112), (120, 120), (80, 150), (140, 152)]
+            o += f'<circle cx="100" cy="100" r="72" fill="{illus.NIGHT}" stroke="{B}" stroke-width="3"/>'
+            o += f'<path d="M70 50L92 72L128 66M92 72L104 104M128 66L120 120M104 104L80 150M120 120L140 152" fill="none" stroke="{Y}" stroke-width="2.6" stroke-linecap="round"/>'
+            o += "".join(f'<circle cx="{x}" cy="{y}" r="{6 if i in (0, 7) else 4}" fill="#fff"/>' for i, (x, y) in enumerate(pts))
+        elif key == "theo":
+            o += f'<circle cx="100" cy="100" r="70" fill="none" stroke="#7FA05B" stroke-width="12"/><circle cx="100" cy="100" r="70" fill="none" stroke="{B}" stroke-width="2.4"/>'
+            o += f'<path d="M100 48l46 80H54Z" fill="{Y}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M100 152L54 72h92Z" fill="#9B6FC4" fill-opacity=".75" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+        elif key == "steiner":
+            o += f'<path d="M40 160V118c0-10 6-16 14-18l12-4c6-26 18-40 34-40s28 14 34 40l12 4c8 2 14 8 14 18v42Z" fill="{illus.LAV}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+            o += f'<path d="M88 160v-26a12 12 0 0 1 24 0v26Z" fill="#9B6FC4" stroke="{B}" stroke-width="3"/><path d="M30 160h140" stroke="{B}" stroke-width="3"/>' + illus.star(160, 50, 9, Y, 2.2)
+        elif key == "kabbala":
+            P = [(100, 28), (140, 52), (60, 52), (140, 96), (60, 96), (100, 116), (140, 140), (60, 140), (100, 158), (100, 184)]
+            for a, b in [(0, 1), (0, 2), (1, 2), (0, 5), (1, 3), (2, 4), (3, 4), (3, 5), (4, 5), (5, 6), (5, 7), (6, 7), (5, 8), (6, 8), (7, 8), (8, 9), (6, 9), (7, 9), (1, 5), (2, 5), (3, 6), (4, 7)]:
+                o += f'<line x1="{P[a][0]}" y1="{P[a][1]}" x2="{P[b][0]}" y2="{P[b][1]}" stroke="{B}" stroke-width="2.4"/>'
+            o += "".join(f'<circle cx="{x}" cy="{y}" r="11" fill="{c}" stroke="{B}" stroke-width="2.4"/>' for (x, y), c in zip(P, ["#fff", "#B8B8B8", B, "#4A78C2", R, Y, "#7FA05B", "#F2A33A", "#9B6FC4", "#C9C26B"]))
+        elif key == "mystic":
+            o += f'<rect x="86" y="80" width="28" height="80" rx="4" fill="#FBF1CC" stroke="{B}" stroke-width="3"/><path d="M100 30c-14 18-16 32-4 42 8 6 16 0 16-10 0-12-6-20-12-32Z" fill="#F2A33A" stroke="{B}" stroke-width="3"/>'
+            o += f'<path d="M40 168c22-12 42-12 60 0 18-12 38-12 60 0" fill="none" stroke="{B}" stroke-width="3"/>' + illus.star(46, 60, 9, Y, 2.2) + illus.star(156, 70, 7, illus.C, 2)
+        elif key == "tenshi":
+            o += f'<ellipse cx="100" cy="40" rx="20" ry="6" fill="none" stroke="#F2A33A" stroke-width="5"/>'
+            o += f'<path d="M84 92C48 66 28 78 24 110c18-4 32 0 42 10 6-12 12-20 18-28ZM116 92c36-26 56-14 60 18-18-4-32 0-42 10-6-12-12-20-18-28Z" fill="#fff" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+            o += f'<path d="M84 80h32l14 86H70Z" fill="{illus.LAV}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="64" r="18" fill="#FBE3D0" stroke="{B}" stroke-width="3"/>'
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
@@ -561,7 +613,7 @@ def footer():
   </div>
   <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats">{cats}</ul></div>
   {sns}
-  <div class="f-col"><h2>APPS</h2><ul class="f-cats">{"".join(f'<li><a href="/apps/#{cat_id(en)}"><span class="en">{esc(en)}</span>{esc(ja)}({len(keys)})</a></li>' for en, ja, sub, keys in APP_CATS)}<li><a href="/apps/">すべてのアプリ({len(APPS)}) →</a></li></ul></div>
+  <div class="f-col"><h2>APPS</h2><ul class="f-cats">{"".join(f'<li><a href="/apps/#{cat_id(en)}"><span class="en">{esc(en)}</span>{esc(ja)}</a></li>' for en, ja, sub, keys in APP_CATS)}<li><a href="/apps/">すべてのアプリ({len(APPS)}) →</a></li></ul></div>
   <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="https://app.u-aim.com/">U-AIM APP</a></li></ul></div>
 </div>
 <p class="copy">&copy; {datetime.now(JST).year} {esc(SITE['name'])} — stay curious.</p>
@@ -668,11 +720,11 @@ def apps_page():
     nav = "".join(f'<a href="#{cat_id(en)}">{esc(ja)}<span>{len(keys)}</span></a>' for en, ja, sub, keys in APP_CATS)
     body = f"""<section class="band apps"><div class="in">
   <p class="kicker">Apps · {esc(SITE['motto'])}</p><h1 class="sec-h">Myon の無料アプリ</h1>
-  <p class="apps-lead">毎日の暮らしに、ちいさな知恵を。占い・暦・神話・こころ・東洋の知恵のアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
+  <p class="apps-lead">毎日の暮らしに、ちいさな知恵を。占い・星・神話・こころ・東西の叡智のアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
   <nav class="cat-nav" aria-label="アプリのカテゴリー">{nav}</nav>
   {secs}
 </div></section>"""
-    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。占い、自然と石、暦と天体、神道と仏教、こころ、東洋思想の6つのカテゴリーで、タロット、七十二候図鑑、日本神話図鑑、老子のことば、パワーストーン図鑑などを公開しています。", "/apps/")
+    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。占術・運命、宇宙・天体、神道・日本文化、仏教・東洋思想、神秘思想、こころ・身体、自然・暦の7つのカテゴリーで、タロット、西洋占星術、星座神話図鑑、日本神話図鑑、神智学図鑑、七十二候図鑑などを公開しています。", "/apps/")
 
 
 def home(posts, n, pages):
