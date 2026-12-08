@@ -173,13 +173,23 @@ APPS = {
     "starseed": dict(name="スターシード診断", en="Starseed", url="https://app.u-aim.com/starseed/",
                      desc="10の質問で、あなたの魂に近い星(プレアデス・シリウス・アルクトゥルスなど)を診断。星ごとの特徴と、天文学で見た本当の姿も。",
                      cta="魂の星を診断する", bg="#DCCFF6", words=["スターシード", "プレアデス", "シリウス", "アルクトゥルス", "ライトワーカー"]),
+    "aura": dict(name="オーラ診断", en="Aura", url="https://app.u-aim.com/aura/",
+                 desc="10の質問で、いまのあなたのオーラの色を診断。10色の意味と関連するチャクラ・石、オーラの7つの層、その歴史も。",
+                 cta="オーラを診断する", bg="#F5C2D6", words=["オーラ", "オーラの色", "オーラ診断", "後光"]),
+    "lightworker": dict(name="ライトワーカー図鑑", en="Lightworker", url="https://app.u-aim.com/lightworker/",
+                        desc="ライトワーカー、ヒーラー、ウェイシャワー、エンパス、インディゴ・チルドレンなどの意味と、あなたの光の役割診断。",
+                        cta="光の役割を知る", bg="#FBF1CC", words=["ライトワーカー", "ヒーラー", "エンパス", "インディゴ・チルドレン", "アースエンジェル", "ウェイシャワー"]),
+    "ascension": dict(name="アセンション図鑑", en="Ascension", url="https://app.u-aim.com/ascension/",
+                      desc="アセンション(次元上昇)、3次元・5次元の意識、波動の意味をやさしく解説。いまの意識をふりかえる「意識のものさし」つき。",
+                      cta="アセンションを知る", bg="#DCCFF6", words=["アセンション", "次元上昇", "5次元", "波動", "風の時代", "水瓶座の時代"]),
 }
-APP_CATS = [   # アプリの7つのカテゴリー [英語, 名前, ひとこと, アプリ]
+APP_CATS = [   # アプリの8つのカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel"]),
     ("Universe", "宇宙・天体", "月・星座・星座神話", ["moon", "seiza"]),
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行", ["butsu", "zen", "roushi", "gogyo", "inyou"]),
-    ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使・ニューエイジ", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic", "twinray", "starseed"]),
+    ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic"]),
+    ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・ライトワーカー・アセンション", ["twinray", "starseed", "aura", "lightworker", "ascension"]),
     ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記", ["breath", "yume"]),
     ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香", ["seasons", "kaiun", "birth", "stone", "check", "kodo"]),
 ]
@@ -356,7 +366,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -424,6 +434,16 @@ def app_art(key, seed="a"):
         elif key == "starseed":
             o += f'<circle cx="100" cy="100" r="72" fill="{illus.NIGHT}" stroke="{B}" stroke-width="3"/><circle cx="100" cy="150" r="30" fill="#7FA9D9" stroke="{B}" stroke-width="3"/>'
             o += f'<path d="M90 64q10 30 8 56" fill="none" stroke="{Y}" stroke-width="2.6" stroke-dasharray="3 6"/>' + illus.star(88, 58, 12, Y, 2.2) + "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="#fff"/>' for x, y in [(56, 70), (64, 80), (130, 60), (140, 90), (120, 44)])
+        elif key == "aura":
+            for r, c, op in [(78, "#7FA9D9", .35), (62, "#9B6FC4", .45), (46, "#F5C2D6", .6), (32, Y, .8)]:
+                o += f'<circle cx="100" cy="104" r="{r}" fill="{c}" opacity="{op}"/>'
+            o += f'<g fill="{illus.NIGHT}" stroke="{B}" stroke-width="3"><circle cx="100" cy="80" r="15"/><path d="M74 150c0-34 10-56 26-56s26 22 26 56Z"/></g>'
+        elif key == "lightworker":
+            o += f'<circle cx="100" cy="100" r="60" fill="{Y}" opacity=".35"/><path d="M100 46v10M86 56h28l6 12v40l-6 12H86l-6-12V68Z" fill="#FBF1CC" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M100 76c-8 12-8 20 0 28 8-8 8-16 0-28Z" fill="#F2A33A"/>'
+            o += illus.star(150, 50, 9, Y, 2.2) + illus.star(50, 140, 8, illus.C, 2)
+        elif key == "ascension":
+            o += "".join(f'<rect x="{40+i*26}" y="{150-i*24}" width="54" height="16" rx="4" fill="#fff" fill-opacity="{1-i*.15:.2f}" stroke="{B}" stroke-width="2.6"/>' for i in range(5))
+            o += f'<circle cx="150" cy="44" r="18" fill="{Y}" stroke="{B}" stroke-width="3"/>' + illus.star(50, 60, 9, illus.LAV, 2.2)
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
