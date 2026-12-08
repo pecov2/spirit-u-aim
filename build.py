@@ -21,6 +21,7 @@ import illus  # noqa: E402
 SITE = {
     "name": "Myon ミュオン",
     "logo": "Myon",
+    "motto": "A little wisdom for everyday life.",   # Myon のキャッチコピー
     "tagline": "宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。",
     "catch": "世界は、思ったより不思議。",
     "url": "https://spirit.u-aim.com",
@@ -106,8 +107,22 @@ APPS = {
     "seasons": dict(name="七十二候図鑑", en="Seasons", url="https://app.u-aim.com/seasons/",
                     desc="今日は七十二候のどの季節？ 約5日ごとに移り変わる72の季節を、旬の草花・生き物・味とイラストで。毎日ひらきたくなる季節の図鑑。",
                     cta="今日の季節を見る", bg="#C9DCB4", words=["七十二候", "二十四節気", "初候", "次候", "末候"]),
+    "kami": dict(name="日本神話図鑑", en="Mythology", url="https://app.u-aim.com/kami/",
+                 desc="天照大御神、須佐之男命、大国主神など30柱の神さまのプロフィール・神話・ご神徳。神さま同士のつながりを家系図でたどれます。",
+                 cta="神さまを調べる", bg="#DCCFF6", words=["古事記", "日本書紀", "天照大御神", "須佐之男", "大国主", "伊邪那岐", "伊邪那美"]),
+    "roushi": dict(name="老子のことば", en="Laozi", url="https://app.u-aim.com/roushi/",
+                   desc="「上善は水の若し」「足るを知る者は富む」。老子のことばを一日ひとつ、やさしい意味と今日のヒントつきで。",
+                   cta="今日のことばを読む", bg="#DDEBF5", words=["老子", "道徳経", "タオ", "無為自然", "足るを知る", "上善"]),
 }
-HOME_APPS = ["seasons", "stone", "tarot", "kaiun", "moon", "oracle"]   # トップページに出すアプリ(全部は /apps/ に)
+APP_CATS = [   # アプリの6つのカテゴリー [英語, 名前, ひとこと, アプリ]
+    ("Divination", "占い", "タロット・数秘・九星・易", ["tarot", "oracle", "suuhi", "kyusei", "tesou", "angel"]),
+    ("Nature & Stones", "自然と石", "パワーストーン・植物・香り", ["stone", "check", "birth"]),
+    ("Calendar & Sky", "暦と天体", "月・七十二候・二十四節気", ["seasons", "moon", "kaiun"]),
+    ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "jinja", "eto", "omikuji"]),
+    ("Mind", "こころ", "瞑想・夢・呼吸・日記", ["breath", "yume"]),
+    ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・易経", ["roushi"]),
+]
+HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
              "moon", "labra", "aven", "jade", "malachite", "peridot", "rutile", "pyrite", "hematite", "smoky", "fluorite", "sodalite",
              "amazonite", "larimar", "rhodo", "kunzite", "opal", "bloodst", "tenganseki", "bluelace", "prehnite", "chryso", "unakite",
@@ -280,7 +295,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -312,6 +327,13 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "kami":
+            o += f'<circle cx="100" cy="74" r="30" fill="{Y}" stroke="{B}" stroke-width="3"/><path d="M100 30v-10M100 128v10M56 74h-10M154 74h10M70 44l-7-7M130 44l7-7" stroke="{B}" stroke-width="3" stroke-linecap="round"/>'
+            o += f'<path d="M40 112Q100 102 160 112L157 122Q100 113 43 122Z" fill="{R}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><rect x="58" y="130" width="84" height="9" fill="{R}" stroke="{B}" stroke-width="3"/><rect x="66" y="120" width="11" height="56" fill="{R}" stroke="{B}" stroke-width="3"/><rect x="123" y="120" width="11" height="56" fill="{R}" stroke="{B}" stroke-width="3"/>'
+        elif key == "roushi":
+            o += f'<path d="M30 128l40-56 24 32 18-22 58 46Z" fill="{illus.G}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="146" cy="56" r="16" fill="{Y}" stroke="{B}" stroke-width="3"/>'
+            o += f'<path d="M26 152q14-10 28 0t28 0 28 0 28 0 28 0 28 0" fill="none" stroke="{illus.BLUE}" stroke-width="5" stroke-linecap="round"/>'
+            o += f'<text x="100" y="186" text-anchor="middle" font-size="20" font-weight="900" fill="{B}" font-family="serif">上善若水</text>'
         elif key == "seasons":
             o += f'<path d="M36 150q64-24 128 0" fill="#C08A5A" stroke="{B}" stroke-width="3"/>'
             o += f'<path d="M100 148V96" stroke="{B}" stroke-width="3.5"/><path d="M100 104q-36-6-40-34 34 0 40 34Z" fill="{illus.G}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M100 96q30-4 34-28-30 0-34 28Z" fill="#9BC27A" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
@@ -441,6 +463,7 @@ CSS_V = _hl.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "a
 def header():
     return f"""<header class="site"><div class="in">
   <a class="logo" href="/" aria-label="{esc(SITE['name'])} トップへ"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
+  <span class="motto">{esc(SITE['motto'])}</span>
   <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
 </div></header>"""
 
@@ -456,6 +479,7 @@ def footer():
 <div class="in f-grid">
   <div class="f-col f-about">
     <a class="logo" href="/"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
+    <p class="f-motto">{esc(SITE['motto'])}</p>
     <p>{esc(SITE['tagline'])}<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
     <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
   </div>
@@ -557,12 +581,18 @@ def app_cards(keys):
 
 
 def apps_page():
+    secs = "".join(
+        f'<section class="app-cat" id="{en.lower().split()[0].replace("&", "")}"><h2 class="cat-h"><span class="en">{esc(en)}</span>{esc(ja)}<small>{esc(sub)}</small></h2>'
+        f'<div class="app-grid">{app_cards(keys)}</div></section>'
+        for en, ja, sub, keys in APP_CATS)
+    nav = "".join(f'<a href="#{en.lower().split()[0].replace("&", "")}">{esc(ja)}<span>{len(keys)}</span></a>' for en, ja, sub, keys in APP_CATS)
     body = f"""<section class="band apps"><div class="in">
-  <p class="kicker">Apps</p><h1 class="sec-h">Myon の無料アプリ</h1>
-  <p class="apps-lead">占い・パワーストーン・暦・こころのアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
-  <div class="app-grid">{app_cards(list(APPS))}</div>
+  <p class="kicker">Apps · {esc(SITE['motto'])}</p><h1 class="sec-h">Myon の無料アプリ</h1>
+  <p class="apps-lead">毎日の暮らしに、ちいさな知恵を。占い・暦・神話・こころ・東洋の知恵のアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
+  <nav class="cat-nav" aria-label="アプリのカテゴリー">{nav}</nav>
+  {secs}
 </div></section>"""
-    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。タロット、オラクルカード、おみくじ、夢占い、数秘術、七十二候、九星気学、パワーストーン図鑑、誕生石、開運日カレンダー、月のカレンダーなど。", "/apps/")
+    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。占い、自然と石、暦と天体、神道と仏教、こころ、東洋思想の6つのカテゴリーで、タロット、七十二候図鑑、日本神話図鑑、老子のことば、パワーストーン図鑑などを公開しています。", "/apps/")
 
 
 def home(posts, n, pages):
@@ -606,6 +636,7 @@ def home(posts, n, pages):
     pick = pickup(posts[:PICK]) if posts else '<p class="empty in">最初の記事を準備中です。</p>'
     body = f"""<section class="hero"><div class="in hero-grid">
   <div class="hero-text">
+    <p class="hero-motto">{esc(SITE['motto'])}</p>
     <h1>{'<br>'.join('<span class="nw">' + esc(x) + '</span>' for x in SITE['catch'].replace('、', '、|').split('|'))}</h1>
     <p class="hero-sub">{esc(SITE['tagline'])}</p>
   </div>
