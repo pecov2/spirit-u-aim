@@ -203,10 +203,60 @@ APPS = {
     "manifest": dict(name="引き寄せ・願望ノート", en="Manifestation", url="https://app.u-aim.com/manifest/",
                 desc="願いの設定(WOOP)、アファメーション、ビジョンボード、感謝日記がひとつになった願望ノート。",
                 cta="ノートをひらく", bg="#FBF1CC", words=["引き寄せ", "引き寄せの法則", "アファメーション", "ビジョンボード", "感謝日記", "願望"]),
+    "greek": dict(name="ギリシャ神話図鑑", en="Greek Mythology", url="https://app.u-aim.com/greek/",
+                desc="オリュンポス12神と英雄たち、神々の家系図、星座になった物語を図鑑で。",
+                cta="図鑑をひらく", bg="#EEF3FB", words=["ギリシャ神話", "ゼウス", "オリュンポス", "アテナ", "アポロン", "ヘラクレス"]),
+    "hindu": dict(name="インド神話図鑑", en="Hindu Mythology", url="https://app.u-aim.com/hindu/",
+                desc="ブラフマー・ヴィシュヌ・シヴァの三神一体、ヴィシュヌの10の化身、4つのユガ。",
+                cta="図鑑をひらく", bg="#FDF0DC", words=["インド神話", "ヒンドゥー", "シヴァ", "ヴィシュヌ", "ガネーシャ", "ラーマーヤナ"]),
+    "norse": dict(name="北欧神話図鑑", en="Norse Mythology", url="https://app.u-aim.com/norse/",
+                desc="オーディン・トール・ロキ、世界樹ユグドラシルと九つの世界、ラグナロク。",
+                cta="図鑑をひらく", bg="#EAF0F4", words=["北欧神話", "オーディン", "トール", "ロキ", "ユグドラシル", "ラグナロク"]),
+    "egypt": dict(name="エジプト神話図鑑", en="Egyptian Mythology", url="https://app.u-aim.com/egypt/",
+                desc="ラー・オシリス・イシス、九柱神と、死者の書の「心臓の審判」体験。",
+                cta="図鑑をひらく", bg="#FBF1CC", words=["エジプト神話", "ラー", "オシリス", "イシス", "ホルス", "アヌビス", "死者の書"]),
+    "chinese": dict(name="中国神話図鑑", en="Chinese Mythology", url="https://app.u-aim.com/chinese/",
+                desc="盤古・女媧・西王母、四神と五行、仙人たちの物語。",
+                cta="図鑑をひらく", bg="#FCE9E4", words=["中国神話", "盤古", "女媧", "西王母", "四神", "青龍", "山海経"]),
+    "celtic": dict(name="ケルト神話図鑑", en="Celtic Mythology", url="https://app.u-aim.com/celtic/",
+                desc="ダーナ神族とドルイド、アーサー王伝説、一年の輪の8つの祭り。",
+                cta="図鑑をひらく", bg="#EEF4E4", words=["ケルト神話", "ケルト", "ドルイド", "アーサー王", "サウィン", "ハロウィン"]),
+    "mesopotamia": dict(name="メソポタミア神話図鑑", en="Mesopotamian Mythology", url="https://app.u-aim.com/mesopotamia/",
+                desc="ギルガメシュ叙事詩とイナンナ、人類最古の神話と洪水伝説。",
+                cta="図鑑をひらく", bg="#F4EAD5", words=["メソポタミア", "シュメール", "ギルガメシュ", "イナンナ", "イシュタル", "バビロニア"]),
+    "mesoamerica": dict(name="マヤ・アステカ神話図鑑", en="Maya & Aztec Mythology", url="https://app.u-aim.com/mesoamerica/",
+                desc="ケツァルコアトルと五つの太陽、今日のマヤ暦(ツォルキン・長期暦)。",
+                cta="図鑑をひらく", bg="#E4F4F2", words=["マヤ", "アステカ", "マヤ暦", "ツォルキン", "ケツァルコアトル", "ククルカン"]),
+    "philosophers": dict(name="哲学者図鑑", en="Philosophers", url="https://app.u-aim.com/philosophers/",
+                desc="ソクラテスからニーチェ、孔子・ブッダまで。大きな問いに哲学者たちが答える。",
+                cta="図鑑をひらく", bg="#F4F1EA", words=["哲学", "哲学者", "ソクラテス", "プラトン", "ニーチェ", "ストア派", "カント"]),
+    "vedic": dict(name="ヴェーダ・インド思想図鑑", en="Vedic Wisdom", url="https://app.u-aim.com/vedic/",
+                desc="ウパニシャッドの梵我一如、バガヴァッド・ギーターの四つのヨーガ、六派哲学。",
+                cta="図鑑をひらく", bg="#FDF0DC", words=["ヴェーダ", "ウパニシャッド", "バガヴァッド・ギーター", "梵我一如", "アートマン", "ブラフマン", "ヨーガ・スートラ"]),
+    "alchemy": dict(name="錬金術図鑑", en="Alchemy", url="https://app.u-aim.com/alchemy/",
+                desc="賢者の石、四大元素、三原質、七つの金属と惑星、大いなる業の四段階。",
+                cta="図鑑をひらく", bg="#F1ECF8", words=["錬金術", "賢者の石", "エメラルド板", "ヘルメス", "ウロボロス", "パラケルスス"]),
+    "planets": dict(name="惑星と神々の対応図鑑", en="Planets & Gods", url="https://app.u-aim.com/planets/",
+                desc="七つの惑星と神々・金属・曜日の対応、曜日の順の秘密、今日の惑星。",
+                cta="今日の惑星を見る", bg="#EAF0F8", words=["惑星", "七曜", "曜日の由来", "惑星時間", "カルデア", "九曜"]),
+    "runes": dict(name="ルーン文字図鑑", en="Runes", url="https://app.u-aim.com/runes/",
+                desc="古フサルク24文字の形と意味、ルーンを引く、名前をルーン文字で書く。",
+                cta="ルーンを引く", bg="#EAF0F4", words=["ルーン", "ルーン文字", "フサルク", "ルーン占い", "ルーンストーン"]),
+    "scripts": dict(name="古代文字図鑑", en="Ancient Scripts", url="https://app.u-aim.com/scripts/",
+                desc="ヒエログリフ、楔形文字、甲骨文字、ABCのなりたち。名前をオガム文字で書く。",
+                cta="図鑑をひらく", bg="#F4EAD5", words=["古代文字", "ヒエログリフ", "楔形文字", "甲骨文字", "梵字", "オガム", "ロゼッタ"]),
+    "creatures": dict(name="幻獣・神獣図鑑", en="Mythical Creatures", url="https://app.u-aim.com/creatures/",
+                desc="ドラゴンと竜、フェニックスと鳳凰、ユニコーンと麒麟、日本の妖怪。東西くらべつき。",
+                cta="図鑑をひらく", bg="#EEF4E4", words=["幻獣", "神獣", "ドラゴン", "フェニックス", "麒麟", "鳳凰", "ユニコーン", "妖怪", "天狗", "河童"]),
+    "cosmology": dict(name="宇宙創造・世界観図鑑", en="Cosmology", url="https://app.u-aim.com/cosmology/",
+                desc="世界の創造神話、世界樹と須弥山、死後の世界、円環と直線の時間、科学の宇宙論。",
+                cta="図鑑をひらく", bg="#EAF0F8", words=["創造神話", "創世神話", "世界観", "宇宙観", "世界樹", "須弥山", "死後の世界", "ビッグバン"]),
 }
-APP_CATS = [   # アプリの8つのカテゴリー [英語, 名前, ひとこと, アプリ]
-    ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel"]),
-    ("Universe", "宇宙・天体", "月・星座・星座神話", ["moon", "seiza"]),
+APP_CATS = [   # アプリの10のカテゴリー [英語, 名前, ひとこと, アプリ]
+    ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes"]),
+    ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々", ["moon", "seiza", "planets"]),
+    ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
+    ("Wisdom", "哲学・叡智", "哲学者・ヴェーダ・錬金術・古代文字", ["philosophers", "vedic", "alchemy", "scripts"]),
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行", ["butsu", "zen", "roushi", "gogyo", "inyou"]),
     ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic"]),
@@ -387,7 +437,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -482,6 +532,38 @@ def app_art(key, seed="a"):
             o += f'<text x="100" y="92" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="44" fill="#9B6FC4">11:11</text><path d="M50 120h100M50 136h80M50 152h90" stroke="{B}" stroke-width="3" stroke-linecap="round" opacity=".5"/>' + illus.star(160, 44, 9, Y, 2.2)
         elif key == "manifest":
             o += f'<path d="M100 40l12 26 28 4-20 20 5 28-25-14-25 14 5-28-20-20 28-4Z" fill="{Y}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><rect x="60" y="130" width="80" height="44" rx="8" fill="#fff" stroke="{B}" stroke-width="3"/><path d="M72 146h56M72 160h40" stroke="#9B6FC4" stroke-width="3" stroke-linecap="round"/>'
+        elif key == "greek":
+            o += f'<path d="M50 170h100M60 160h80M64 80v80M86 80v80M114 80v80M136 80v80M56 80h88l-44-30Z" fill="#EEF3FB" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M104 20l-14 26h12l-8 22 22-30h-12l8-18Z" fill="{Y}" stroke="{B}" stroke-width="2.4" stroke-linejoin="round"/>'
+        elif key == "hindu":
+            o += f'<path d="M100 150c-30 0-50-20-50-40 20 0 38 10 50 40Zm0 0c30 0 50-20 50-40-20 0-38 10-50 40Zm0 0c-14-20-14-60 0-90 14 30 14 70 0 90Z" fill="#F5C2D6" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M60 160q40 16 80 0" fill="none" stroke="#3FB5B0" stroke-width="5" stroke-linecap="round"/>'
+        elif key == "norse":
+            o += f'<path d="M100 170V90" stroke="{B}" stroke-width="10"/><circle cx="100" cy="70" r="44" fill="#7FA05B" stroke="{B}" stroke-width="3"/><path d="M100 168l-26 14M100 168l26 14" stroke="{B}" stroke-width="5" stroke-linecap="round"/><path d="M146 36l16 10-16 10" fill="#2A2321"/>'
+        elif key == "egypt":
+            o += f'<path d="M40 170L100 50l60 120Z" fill="{Y}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M70 110q30-20 60 0q-30 20-60 0Z" fill="#fff" stroke="{B}" stroke-width="3"/><circle cx="100" cy="110" r="8" fill="{B}"/><path d="M100 118v24M92 136l8 6" stroke="{B}" stroke-width="3" stroke-linecap="round"/>'
+        elif key == "chinese":
+            o += f'<circle cx="100" cy="100" r="64" fill="#FCE9E4" stroke="{B}" stroke-width="3"/><path d="M50 120q20-50 50-20t50-20" fill="none" stroke="#3FB5B0" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="80" r="7" fill="{R}"/><text x="100" y="168" text-anchor="middle" font-size="22" font-weight="900" font-family="serif" fill="{B}">龍</text>'
+        elif key == "celtic":
+            o += f'<circle cx="100" cy="100" r="58" fill="none" stroke="{B}" stroke-width="3"/><path d="M100 100c0-30 26-40 34-20s-14 30-34 20Zm0 0c-26 14-44-4-30-20s30 0 30 20Zm0 0c26 14 6 40-10 34s-6-30 10-34Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+        elif key == "mesopotamia":
+            o += f'<rect x="54" y="40" width="92" height="124" rx="16" fill="#E8C88A" stroke="{B}" stroke-width="3"/><path d="M70 64l8 8M84 64l8 8M98 64l8 8M70 90l8 8M90 90l8 8M110 90l8 8M76 116l8 8M100 116l8 8M70 140l8 8M92 140l8 8" stroke="{B}" stroke-width="4" stroke-linecap="round"/>'
+        elif key == "mesoamerica":
+            o += f'<path d="M40 170h120l-12-24H52Zm16-24h88l-12-24H68Zm16-24h56l-12-24H84Zm16-24h24l-6-20h-12Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="160" cy="44" r="14" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "philosophers":
+            o += f'<path d="M48 172q48-56 96 0Z" fill="#F4F1EA" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="96" cy="74" r="30" fill="#F0CDB4" stroke="{B}" stroke-width="3"/><path d="M68 82q28 58 56 0q-12 14-28 14t-28-14Z" fill="#fff" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M70 60q26-26 52 0" fill="none" stroke="{B}" stroke-width="3"/><text x="150" y="70" font-size="44" font-weight="900" font-family="serif" fill="{R}">?</text>'
+        elif key == "vedic":
+            o += f'<circle cx="100" cy="100" r="62" fill="#F5D66D" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="30" fill="#F8C4A8" stroke="{B}" stroke-width="3"/><text x="100" y="112" text-anchor="middle" font-size="30" font-weight="900" font-family="serif" fill="{B}">梵</text>'
+        elif key == "alchemy":
+            o += f'<path d="M84 40h32M90 40v40l-34 70a10 10 0 0 0 9 14h70a10 10 0 0 0 9-14l-34-70V40" fill="#DCCFF6" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M66 140h68" stroke="{B}" stroke-width="2"/><circle cx="96" cy="152" r="5" fill="{Y}"/><circle cx="112" cy="146" r="4" fill="{R}"/>'
+        elif key == "planets":
+            o += f'<circle cx="100" cy="100" r="40" fill="#E8C88A" stroke="{B}" stroke-width="3"/><ellipse cx="100" cy="100" rx="76" ry="18" fill="none" stroke="{B}" stroke-width="3" transform="rotate(-18 100 100)"/><circle cx="40" cy="50" r="10" fill="#F5C2D6" stroke="{B}" stroke-width="2.4"/><circle cx="164" cy="156" r="8" fill="{R}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "runes":
+            o += f'<path d="M70 40q30-10 60 0v120q-30 10-60 0Z" fill="#B9AE98" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M90 66v70M90 78l22-12M90 96l22-12" stroke="{B}" stroke-width="6" stroke-linecap="round"/>'
+        elif key == "scripts":
+            o += f'<rect x="44" y="40" width="112" height="124" rx="12" fill="#F4EAD5" stroke="{B}" stroke-width="3"/><path d="M60 64q10-10 20 0t20 0M60 92h18M88 86l6 12 6-12M112 64v30M104 72h16" stroke="{B}" stroke-width="3.4" fill="none" stroke-linecap="round"/><text x="100" y="146" text-anchor="middle" font-size="30" font-weight="900" fill="{R}" font-family="serif">A</text>'
+        elif key == "creatures":
+            o += f'<path d="M40 140c10-40 40-60 70-56 20 2 30-14 24-30 20 8 26 30 16 46 14 4 20 18 14 30-30-10-60 20-124 10Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="140" cy="92" r="4" fill="{B}"/><path d="M90 100l-10-30 24 20" fill="#F5D66D" stroke="{B}" stroke-width="2.4" stroke-linejoin="round"/>'
+        elif key == "cosmology":
+            o += f'<path d="M100 30c34 0 54 50 54 86s-24 50-54 50-54-14-54-50 20-86 54-86Z" fill="{Y}" stroke="{B}" stroke-width="3"/><path d="M50 112l16-12 16 12 18-12 18 12 16-12 16 12" fill="none" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
