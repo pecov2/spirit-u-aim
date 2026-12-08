@@ -603,7 +603,7 @@ def app_art(key, seed="a"):
         elif key == "magic":
             o += f'<path d="M100 30l16 46h48l-38 28 14 46-40-28-40 28 14-46-38-28h48Z" fill="none" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="100" r="70" fill="none" stroke="#9B6FC4" stroke-width="3"/><circle cx="100" cy="100" r="12" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
         elif key == "tantra":
-            o += f'<circle cx="82" cy="100" r="46" fill="#9B6FC4" fill-opacity=".4" stroke="{B}" stroke-width="3"/><circle cx="118" cy="100" r="46" fill="#F2A33A" fill-opacity=".4" stroke="{B}" stroke-width="3"/><path d="M100 76q14 24 0 48q-14-24 0-48Z" fill="{R}" stroke="{B}" stroke-width="2"/>'
+            o += f'<circle cx="82" cy="100" r="46" fill="#9B6FC4" fill-opacity=".4" stroke="{B}" stroke-width="3"/><circle cx="118" cy="100" r="46" fill="#F2A33A" fill-opacity=".4" stroke="{B}" stroke-width="3"/>' + illus.star(100, 100, 14, Y, 2.4) + f''
         elif key == "shaman":
             o += f'<circle cx="100" cy="100" r="62" fill="#E8C88A" stroke="{B}" stroke-width="4"/><circle cx="100" cy="100" r="44" fill="none" stroke="#8A5A3C" stroke-width="2"/><path d="M100 56v88M56 100h88" stroke="#8A5A3C" stroke-width="2"/><circle cx="100" cy="100" r="10" fill="{R}"/><path d="M152 46l22-18" stroke="{B}" stroke-width="6" stroke-linecap="round"/>'
         elif key == "herb":
@@ -611,7 +611,7 @@ def app_art(key, seed="a"):
         elif key == "fengshui":
             o += f'<circle cx="100" cy="100" r="70" fill="#E8C88A" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="46" fill="none" stroke="{B}" stroke-width="2"/><circle cx="100" cy="100" r="24" fill="#33305A" stroke="{B}" stroke-width="3"/><path d="M100 82l6 18-6 18-6-18Z" fill="#fff"/><path d="M100 118l6-18h-12Z" fill="{R}"/><text x="100" y="46" text-anchor="middle" font-size="16" font-weight="900" font-family="serif">離</text>'
         elif key == "kaso":
-            o += f'<path d="M40 100L100 46l60 54v70H40Z" fill="#F4EAD5" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M40 100h120M100 100v70" stroke="{B}" stroke-width="2"/><rect x="62" y="130" width="22" height="40" fill="#C8A27A" stroke="{B}" stroke-width="2"/><path d="M160 40l14-14M150 30l4 6" stroke="{R}" stroke-width="4" stroke-linecap="round"/><text x="170" y="60" font-size="14" font-weight="900" fill="{R}">鬼門</text>'
+            o += f'<path d="M40 100L100 46l60 54v70H40Z" fill="#F4EAD5" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M40 100h120M100 100v70" stroke="{B}" stroke-width="2"/><rect x="62" y="130" width="22" height="40" fill="#C8A27A" stroke="{B}" stroke-width="2"/><text x="150" y="44" text-anchor="middle" font-size="14" font-weight="900" fill="{R}">鬼門</text><path d="M150 50l-14 14" stroke="{R}" stroke-width="3" stroke-linecap="round"/>'
         elif key == "ninso":
             o += f'<path d="M100 32c40 0 60 30 60 72 0 50-28 70-60 70s-60-20-60-70c0-42 20-72 60-72Z" fill="#F7E1CF" stroke="{B}" stroke-width="3"/><path d="M76 92q12-6 22 0M102 92q12-6 22 0" stroke="{B}" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="86" cy="106" r="4" fill="{B}"/><circle cx="114" cy="106" r="4" fill="{B}"/><path d="M100 108v20q-6 4-8 0M86 146q14 10 28 0" stroke="{B}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 76h120M40 132h120" stroke="#9B6FC4" stroke-width="2" stroke-dasharray="5 5"/>'
         elif key == "chakra":
