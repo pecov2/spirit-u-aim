@@ -966,7 +966,7 @@ PICK = 6
 
 def app_cards(keys):
     return "".join(
-        f'<a class="app-card rv" href="{esc(APPS[k]["url"])}" style="--bg:{APPS[k]["bg"]}">'
+        f'<a class="app-card rv" href="{esc(APPS[k]["url"])}" style="--bg:{APPS[k]["bg"]}" data-k="{esc(" ".join(APPS[k].get("words", [])))}">'
         f'<svg class="app-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob("app" + k, 300, 400)}"/></svg>'
         f'<span class="app-art">{app_art(k, "home" + k)}</span><span class="app-en">{APPS[k]["en"]}</span>'
         f'<span class="app-name">{esc(APPS[k]["name"])}</span><span class="app-desc">{esc(APPS[k]["desc"])}</span><span class="app-go">{esc(APPS[k]["cta"])} →</span></a>'
@@ -986,10 +986,18 @@ def apps_page():
     body = f"""<section class="band apps"><div class="in">
   <p class="kicker">Apps · {esc(SITE['motto'])}</p><h1 class="sec-h">Myon の無料アプリ</h1>
   <p class="apps-lead">毎日の暮らしに、ちいさな知恵を。占い・星・神話・こころ・東西の叡智のアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
+  <div class="finder" id="finder"><label class="f-q"><span>アプリをさがす</span><input id="fq" type="search" placeholder="キーワード(例:タロット、神話、夢、風水)" autocomplete="off"></label>
+  <div class="f-tags" id="ftags" role="group" aria-label="人気のキーワード">{"".join(f'<button type="button">{t}</button>' for t in ["タロット","占い","神話","神さま","天使","星","月","夢","風水","瞑想","パワーストーン","ヨーガ","発酵","診断","クイズ"])}</div>
+  <div class="f-row"><button type="button" class="btn" id="frand">ランダムに出会う</button><span id="fcount" aria-live="polite"></span></div><div class="f-pick app-grid" id="fpick" aria-live="polite"></div></div>
   <nav class="cat-nav" aria-label="アプリのカテゴリー">{nav}</nav>
   {secs}
+<style>.finder{{margin:18px 0 26px;padding:22px;border:3px solid var(--ink);border-radius:30px 24px 34px 22px;background:#FBF1CC}}.f-q{{display:flex;flex-direction:column;gap:6px;font-weight:900}}.f-q input{{font:inherit;font-size:17px;padding:12px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff}}.f-tags{{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}}.f-tags button{{padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 13px var(--bd);cursor:pointer}}.f-tags button.on{{background:var(--ink);color:#fff}}.f-row{{display:flex;gap:12px;align-items:center;flex-wrap:wrap}}#fcount{{font-weight:900;color:var(--mute)}}.f-pick:not(:empty){{margin-top:16px}}.app-card.hide,.app-cat.hide{{display:none}}</style>
+<script>(function(){{var q=document.getElementById('fq'),cards=[].slice.call(document.querySelectorAll('.app-cat .app-card')),cats=[].slice.call(document.querySelectorAll('.app-cat')),tg=document.getElementById('ftags');
+function run(){{var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){{var hit=!v||(c.textContent+' '+(c.dataset.k||'')+' '+c.closest('.app-cat').querySelector('.cat-h').textContent).toLowerCase().indexOf(v)>=0;c.classList.toggle('hide',!hit);if(hit){{n++;c.classList.add('shown')}}}});cats.forEach(function(s){{s.classList.toggle('hide',!s.querySelector('.app-card:not(.hide)'))}});document.getElementById('fcount').textContent=v?n+'件のアプリ':'';tg.querySelectorAll('button').forEach(function(b){{b.classList.toggle('on',b.textContent===q.value)}})}}
+q.addEventListener('input',run);tg.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;q.value=q.value===b.textContent?'':b.textContent;run()}});
+document.getElementById('frand').addEventListener('click',function(){{var c=cards[Math.floor(Math.random()*cards.length)].cloneNode(true);c.classList.remove('hide');c.classList.add('shown');var d=document.getElementById('fpick');d.innerHTML='';d.appendChild(c)}});}})();</script>
 </div></section>"""
-    return page("無料アプリ一覧", body, "Myon ミュオンの無料アプリ一覧。占術・運命、宇宙・天体、神道・日本文化、仏教・東洋思想、神秘思想、ニューエイジ、こころ・身体、自然・暦の8つのカテゴリーで、タロット、西洋占星術、星座神話図鑑、日本神話図鑑、神智学図鑑、七十二候図鑑などを公開しています。", "/apps/")
+    return page("無料アプリ一覧", body, f"Myon ミュオンの無料アプリ一覧。占い・神話・宇宙・東西の叡智・こころ・食と暮らしなど{len(APP_CATS)}のカテゴリーで、タロット、西洋占星術、ギリシャ神話図鑑、風水図鑑、発酵食図鑑など{len(APPS)}のアプリを公開しています。キーワード検索やランダムでアプリを探せます。", "/apps/")
 
 
 def home(posts, n, pages):
