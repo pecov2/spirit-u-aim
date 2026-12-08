@@ -317,8 +317,32 @@ APPS = {
     "parapsych": dict(name="超心理学図鑑", en="Parapsychology", url="https://app.u-aim.com/parapsych/",
                 desc="ゼナーカードに挑戦して偶然の確率を体験。超心理学の歴史と、再現性・批判。",
                 cta="カードに挑戦", bg="#EAE8F4", words=["超心理学", "ESP", "ゼナーカード", "千里眼", "サイ"]),
+    "bashar": dict(name="バシャール思想図鑑", en="Bashar", url="https://app.u-aim.com/bashar/",
+                desc="ダリル・アンカが伝えるバシャールの思想を12のテーマで。ワクワクの公式、信念と現実、パラレルリアリティ、エササニ。",
+                cta="ワクワクのワーク", bg="#FDEBD8", words=["バシャール", "ワクワク", "パラレルワールド", "パラレルリアリティ", "ダリル・アンカ", "エササニ"]),
+    "abraham": dict(name="エイブラハムの教え図鑑", en="Abraham", url="https://app.u-aim.com/abraham/",
+                desc="エスター・ヒックスが伝える引き寄せの法則。感情の22段階で、いまより一段上の気分へ。",
+                cta="感情の22段階", bg="#E4F4F2", words=["エイブラハム", "引き寄せの法則", "エスター・ヒックス", "感情の22段階", "ヴォルテックス"]),
+    "seth": dict(name="セスの教え図鑑", en="Seth", url="https://app.u-aim.com/seth/",
+                desc="ジェーン・ロバーツを通して語られたセス。あなたが現実を創る、力の場は現在に、可能性の自己。",
+                cta="信念のワーク", bg="#EAE8F4", words=["セス", "ジェーン・ロバーツ", "セス・ブック", "現実創造"]),
+    "lawofone": dict(name="ラー文書図鑑", en="The Law of One", url="https://app.u-aim.com/lawofone/",
+                desc="一なるものの法則、7つの密度、他者への奉仕と自己への奉仕、ワンダラー。密度の階段つき。",
+                cta="密度を見る", bg="#EAE8F4", words=["ラー文書", "一なるものの法則", "密度", "ワンダラー", "L/Lリサーチ"]),
+    "kryon": dict(name="クライオン図鑑", en="Kryon", url="https://app.u-aim.com/kryon/",
+                desc="リー・キャロルが伝えるクライオン。磁気の奉仕、DNAの12層、シフト、インディゴ・チルドレン。",
+                cta="図鑑をひらく", bg="#EAF0F8", words=["クライオン", "リー・キャロル", "インディゴ・チルドレン", "DNA"]),
+    "pleiades": dict(name="プレアデス関連思想図鑑", en="Pleiades", url="https://app.u-aim.com/pleiades/",
+                desc="すばると七人の姉妹、マタリキ、プレアデスのメッセージ、そして科学から見たM45。",
+                cta="図鑑をひらく", bg="#EAF0F8", words=["プレアデス", "すばる", "昴", "プレアデス星団", "プレアデス人"]),
+    "cwg": dict(name="神との対話図鑑", en="Conversations with God", url="https://app.u-aim.com/cwg/",
+                desc="ウォルシュの『神との対話』。人生は創造のプロセス、思考・言葉・行動、愛と不安。",
+                cta="三つの道具", bg="#FDEBD8", words=["神との対話", "ウォルシュ", "小さな魂と太陽"]),
+    "urantia": dict(name="ウランティア書図鑑", en="The Urantia Book", url="https://app.u-aim.com/urantia/",
+                desc="楽園とハヴォナ、7つの超宇宙、ネバドン、地球ウランティア。1955年刊の謎の大著の宇宙観。",
+                cta="宇宙の構造を見る", bg="#EAF0F8", words=["ウランティア", "ウランティア書", "ネバドン", "思考調整者"]),
 }
-APP_CATS = [   # アプリの12のカテゴリー [英語, 名前, ひとこと, アプリ]
+APP_CATS = [   # アプリの13のカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
     ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々", ["moon", "seiza", "planets"]),
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
@@ -329,6 +353,7 @@ APP_CATS = [   # アプリの12のカテゴリー [英語, 名前, ひとこと,
     ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
     ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記・シンクロ日記・願望ノート", ["breath", "yume", "synchro", "manifest"]),
     ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香・植物", ["seasons", "kaiun", "birth", "stone", "check", "kodo", "herb"]),
+    ("Channeling", "チャネリング・宇宙意識", "バシャール・エイブラハム・セス・ラー文書・クライオン・プレアデス・神との対話・ウランティア", ["bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia"]),
     ("Unseen", "見えない力", "超能力・霊能力・体外離脱・エネルギー・守護霊・超心理学", ["psychic", "reino", "obe", "subtle", "guide", "parapsych"]),
     ("Food", "食と暮らし", "ヴィーガン・マクロビ・アーユルヴェーダ・精進料理・発酵・栄養", ["vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition"]),
 ]
@@ -505,7 +530,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -676,6 +701,22 @@ def app_art(key, seed="a"):
             o += f'<circle cx="100" cy="120" r="22" fill="#F0CDB4" stroke="{B}" stroke-width="3"/><path d="M70 176q30-40 60 0" fill="#7FA9D9" stroke="{B}" stroke-width="3"/><path d="M60 90q-10-40 40-56 50 16 40 56" fill="none" stroke="#9B6FC4" stroke-width="4" stroke-dasharray="6 6"/><path d="M134 60c18-6 30 4 30 18-14-2-26-6-30-18Z" fill="#fff" stroke="{B}" stroke-width="2.4"/><path d="M66 60c-18-6-30 4-30 18 14-2 26-6 30-18Z" fill="#fff" stroke="{B}" stroke-width="2.4"/>'
         elif key == "parapsych":
             o += f'<rect x="40" y="56" width="56" height="80" rx="8" fill="#fff" stroke="{B}" stroke-width="3" transform="rotate(-10 68 96)"/><rect x="104" y="56" width="56" height="80" rx="8" fill="#33305A" stroke="{B}" stroke-width="3" transform="rotate(8 132 96)"/><circle cx="66" cy="96" r="14" fill="none" stroke="{B}" stroke-width="4"/><path d="M122 96h20M132 86v20" stroke="#fff" stroke-width="4"/><text x="100" y="176" text-anchor="middle" font-size="22" font-weight="900" fill="{R}">ψ</text>'
+        elif key == "bashar":
+            o += f'<circle cx="100" cy="100" r="58" fill="#F2A33A" stroke="{B}" stroke-width="3"/><path d="M100 60c-14 20-24 30-24 48a24 24 0 0 0 48 0c0-18-10-28-24-48Z" fill="{Y}" stroke="{B}" stroke-width="3"/>' + illus.star(156, 50, 10, Y, 2.2) + illus.star(44, 150, 8, Y, 2.2) + f''
+        elif key == "abraham":
+            o += f'' + "".join(f'<rect x="{50 + i * 18}" y="{150 - i * 18}" width="16" height="{18 + i * 18}" rx="4" fill="#3FB5B0" fill-opacity="{0.3 + i * 0.12}" stroke="{B}" stroke-width="2"/>' for i in range(6)) + illus.star(160, 40, 10, Y, 2.2) + f''
+        elif key == "seth":
+            o += f'<circle cx="100" cy="100" r="60" fill="#EAE8F4" stroke="{B}" stroke-width="3"/><path d="M60 100q40-30 80 0q-40 30-80 0Z" fill="#fff" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="13" fill="#5B5690" stroke="{B}" stroke-width="2"/><path d="M40 160l20-12M160 160l-20-12" stroke="{B}" stroke-width="3" stroke-linecap="round"/>'
+        elif key == "lawofone":
+            o += f'' + "".join(f'<rect x="{100 - (20 + i * 9)}" y="{164 - i * 18}" width="{(20 + i * 9) * 2}" height="14" rx="7" fill="#9B6FC4" fill-opacity="{0.2 + i * 0.1}" stroke="{B}" stroke-width="2"/>' for i in range(7)) + f'<circle cx="100" cy="30" r="12" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "kryon":
+            o += f'<circle cx="100" cy="100" r="56" fill="#7FA9D9" stroke="{B}" stroke-width="3"/><path d="M60 72q40 20 80 0M52 100h96M60 128q40-20 80 0M100 44v112" fill="none" stroke="{B}" stroke-width="2"/><path d="M150 40c-10 20 10 30 0 50s10 30 0 50" fill="none" stroke="#9B6FC4" stroke-width="4"/>'
+        elif key == "pleiades":
+            o += f'<rect x="30" y="40" width="140" height="120" rx="20" fill="#14183A" stroke="{B}" stroke-width="3"/>' + "".join(illus.star(x, y, r, "#DDEBF5", 1.6) for x, y, r in [(100, 96, 10), (70, 104, 8), (132, 84, 8), (118, 70, 6), (122, 118, 6), (140, 60, 5), (72, 84, 5)]) + f''
+        elif key == "cwg":
+            o += f'<rect x="44" y="52" width="112" height="96" rx="20" fill="#fff" stroke="{B}" stroke-width="3"/><path d="M70 148l-10 24 30-24" fill="#fff" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M68 86h64M68 108h44" stroke="#E87950" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="44" r="16" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "urantia":
+            o += f'<circle cx="100" cy="100" r="66" fill="none" stroke="{B}" stroke-width="2" stroke-dasharray="4 6"/>' + "".join(f'<circle cx="{100 + 66 * __import__("math").cos(__import__("math").radians(-90 + i * 360 / 7)):.0f}" cy="{100 + 66 * __import__("math").sin(__import__("math").radians(-90 + i * 360 / 7)):.0f}" r="12" fill="#DCCFF6" stroke="{B}" stroke-width="2"/>' for i in range(7)) + f'<circle cx="100" cy="100" r="30" fill="#F4F1EA" stroke="{B}" stroke-width="2.4"/><circle cx="100" cy="100" r="14" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
@@ -987,7 +1028,7 @@ def apps_page():
   <p class="kicker">Apps · {esc(SITE['motto'])}</p><h1 class="sec-h">Myon の無料アプリ</h1>
   <p class="apps-lead">毎日の暮らしに、ちいさな知恵を。占い・星・神話・こころ・東西の叡智のアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
   <div class="finder" id="finder"><label class="f-q"><span>アプリをさがす</span><input id="fq" type="search" placeholder="キーワード(例:タロット、神話、夢、風水)" autocomplete="off"></label>
-  <div class="f-tags" id="ftags" role="group" aria-label="人気のキーワード">{"".join(f'<button type="button">{t}</button>' for t in ["タロット","占い","神話","神さま","天使","星","月","夢","風水","瞑想","パワーストーン","ヨーガ","発酵","診断","クイズ"])}</div>
+  <div class="f-tags" id="ftags" role="group" aria-label="人気のキーワード">{"".join(f'<button type="button">{t}</button>' for t in ["タロット","占い","神話","神さま","天使","星","月","夢","風水","瞑想","パワーストーン","チャネリング","引き寄せ","ヨーガ","発酵","診断","クイズ"])}</div>
   <div class="f-row"><button type="button" class="btn" id="frand">ランダムに出会う</button><span id="fcount" aria-live="polite"></span></div><div class="f-pick app-grid" id="fpick" aria-live="polite"></div></div>
   <nav class="cat-nav" aria-label="アプリのカテゴリー">{nav}</nav>
   {secs}
