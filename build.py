@@ -125,12 +125,21 @@ APPS = {
     "inyou": dict(name="陰陽五行図鑑", en="Yin Yang", url="https://app.u-aim.com/inyou/",
                   desc="陰陽、五行、十干十二支、六十干支、相生・相剋の関係を、さわって動かせる図で学べる図鑑。西暦から干支も調べられます。",
                   cta="図で学ぶ", bg="#DCCFF6", words=["陰陽", "十干", "十二支", "六十干支", "陰陽五行", "陰陽道", "太極"]),
+    "sukuyo": dict(name="宿曜占星術", en="Sukuyo", url="https://app.u-aim.com/sukuyo/",
+                   desc="生年月日を旧暦に直して、宿曜27宿の本命宿を計算。27宿の性格と、三九の秘法による相性(命・業胎・栄親・友衰・安壊・危成)がわかります。",
+                   cta="本命宿を調べる", bg="#DCCFF6", words=["宿曜", "27宿", "二十七宿", "本命宿", "空海"]),
+    "eki": dict(name="易経・易占い", en="I Ching", url="https://app.u-aim.com/eki/",
+                desc="3枚のコインを6回なげて、六十四卦で占う易占い。本卦・変爻・之卦の読み方と、64卦の意味、八卦の一覧つき。",
+                cta="易をたてる", bg="#F8E27F", words=["易経", "易占い", "八卦", "六十四卦", "当たるも八卦"]),
+    "omamori": dict(name="お守り図鑑", en="Omamori", url="https://app.u-aim.com/omamori/",
+                    desc="縁結び・厄除け・勝守・学業・金運など20種類のお守りの意味と持ち方、代表的な神社やお寺。返納の作法もわかります。",
+                    cta="お守りを調べる", bg="#F5C2D6", words=["お守り", "御守", "授与", "返納", "古札", "どんど焼き"]),
 }
 APP_CATS = [   # アプリの6つのカテゴリー [英語, 名前, ひとこと, アプリ]
-    ("Divination", "占い", "タロット・数秘・九星・易", ["tarot", "oracle", "suuhi", "kyusei", "tesou", "angel"]),
+    ("Divination", "占い", "タロット・数秘・九星・易", ["tarot", "oracle", "eki", "sukuyo", "suuhi", "kyusei", "tesou", "angel"]),
     ("Nature & Stones", "自然と石", "パワーストーン・植物・香り", ["stone", "check", "birth"]),
     ("Calendar & Sky", "暦と天体", "月・七十二候・二十四節気", ["seasons", "moon", "kaiun"]),
-    ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "butsu", "jinja", "eto", "omikuji"]),
+    ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "butsu", "jinja", "omamori", "eto", "omikuji"]),
     ("Mind", "こころ", "瞑想・夢・呼吸・日記", ["breath", "yume"]),
     ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・易経", ["zen", "roushi", "gogyo", "inyou"]),
 ]
@@ -307,7 +316,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -339,6 +348,19 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "sukuyo":
+            o += f'<path d="M118 46a46 46 0 1 0 30 84 38 38 0 1 1-30-84Z" fill="{Y}" stroke="{B}" stroke-width="3"/>'
+            for i in range(27):
+                a = 2 * math.pi * i / 27
+                o += f'<circle cx="{100 + 80 * math.cos(a):.1f}" cy="{100 + 80 * math.sin(a):.1f}" r="{4 if i % 3 else 6}" fill="{Y}" stroke="{B}" stroke-width="1.6"/>'
+        elif key == "eki":
+            for i, y in enumerate([1, 0, 1, 1, 0, 1]):
+                yy = 150 - i * 20
+                o += (f'<rect x="56" y="{yy}" width="88" height="12" rx="4" fill="{B}"/>' if y else f'<rect x="56" y="{yy}" width="38" height="12" rx="4" fill="{B}"/><rect x="106" y="{yy}" width="38" height="12" rx="4" fill="{B}"/>')
+            o += f'<circle cx="150" cy="44" r="14" fill="#EBC46A" stroke="{B}" stroke-width="3"/><rect x="145" y="39" width="10" height="10" fill="none" stroke="{B}" stroke-width="2"/>'
+        elif key == "omamori":
+            o += f'<path d="M100 28c-9 0-9 14 0 14s9-14 0-14Z" fill="none" stroke="{R}" stroke-width="4"/><path d="M62 62l38-18 38 18v96a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10Z" fill="{illus.P}" stroke="{B}" stroke-width="3.5" stroke-linejoin="round"/>'
+            o += f'<rect x="80" y="84" width="40" height="64" rx="4" fill="#FFFDF6" stroke="{B}" stroke-width="3"/><text x="100" y="128" text-anchor="middle" font-size="30" font-weight="900" fill="{R}" font-family="serif">守</text>'
         elif key == "inyou":
             o += f'<circle cx="100" cy="100" r="62" fill="#33305A"/><path d="M100 38A62 62 0 0 1 100 162A31 31 0 0 1 100 100A31 31 0 0 0 100 38Z" fill="#FFFDF6"/>'
             o += f'<circle cx="100" cy="131" r="9" fill="#33305A"/><circle cx="100" cy="69" r="9" fill="#FFFDF6"/><circle cx="100" cy="100" r="62" fill="none" stroke="{B}" stroke-width="4"/>'
