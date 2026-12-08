@@ -341,8 +341,21 @@ APPS = {
     "urantia": dict(name="ウランティア書図鑑", en="The Urantia Book", url="https://app.u-aim.com/urantia/",
                 desc="楽園とハヴォナ、7つの超宇宙、ネバドン、地球ウランティア。1955年刊の謎の大著の宇宙観。",
                 cta="宇宙の構造を見る", bg="#EAF0F8", words=["ウランティア", "ウランティア書", "ネバドン", "思考調整者"]),
+    "jinjamap": dict(name="神社・聖地マップ", en="Shrine Map", url="https://app.u-aim.com/jinjamap/",
+                desc="伊勢神宮・出雲大社・伏見稲荷・熊野三山など46社を地図で。祭神・由緒・御神徳つき、現在地から近い順にも。",
+                cta="地図をひらく", bg="#FCE9E4", words=["神社", "神社マップ", "聖地", "参拝", "御朱印", "稲荷", "八幡"]),
+    "seichimap": dict(name="世界の聖地マップ", en="Sacred Sites", url="https://app.u-aim.com/seichimap/",
+                desc="アンコール・ワット、ブッダガヤ、エルサレム、サンティアゴ巡礼路、ストーンヘンジ、マチュピチュ。世界の聖地を地図で。",
+                cta="地図をひらく", bg="#EAF0F8", words=["聖地", "巡礼", "遺跡", "世界遺産", "ストーンヘンジ", "ピラミッド"]),
+    "mythmap": dict(name="神話・文明マップ", en="Myths & Civilizations", url="https://app.u-aim.com/mythmap/",
+                desc="ウルク、デルフォイ、ウプサラ、殷墟、高千穂、テノチティトラン。神話の発祥地と古代文明を地図で。",
+                cta="地図をひらく", bg="#F4EAD5", words=["古代文明", "神話の舞台", "メソポタミア", "ギリシャ", "マヤ"]),
+    "powermap": dict(name="自然・パワースポットマップ", en="Power Spots", url="https://app.u-aim.com/powermap/",
+                desc="霊山・巨木・滝・湧水・御嶽。富士山、恐山、縄文杉、那智の滝、斎場御嶽を地図で。",
+                cta="地図をひらく", bg="#EEF4E4", words=["パワースポット", "霊山", "巨木", "滝", "御嶽", "湧水"]),
 }
-APP_CATS = [   # アプリの13のカテゴリー [英語, 名前, ひとこと, アプリ]
+APP_CATS = [   # アプリの14のカテゴリー [英語, 名前, ひとこと, アプリ]
+    ("Maps", "地図", "神社・世界の聖地・神話・パワースポットを地図で", ["jinjamap", "seichimap", "mythmap", "powermap"]),
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
     ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々", ["moon", "seiza", "planets"]),
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
@@ -530,7 +543,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -717,6 +730,14 @@ def app_art(key, seed="a"):
             o += f'<rect x="44" y="52" width="112" height="96" rx="20" fill="#fff" stroke="{B}" stroke-width="3"/><path d="M70 148l-10 24 30-24" fill="#fff" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M68 86h64M68 108h44" stroke="#E87950" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="44" r="16" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
         elif key == "urantia":
             o += f'<circle cx="100" cy="100" r="66" fill="none" stroke="{B}" stroke-width="2" stroke-dasharray="4 6"/>' + "".join(f'<circle cx="{100 + 66 * __import__("math").cos(__import__("math").radians(-90 + i * 360 / 7)):.0f}" cy="{100 + 66 * __import__("math").sin(__import__("math").radians(-90 + i * 360 / 7)):.0f}" r="12" fill="#DCCFF6" stroke="{B}" stroke-width="2"/>' for i in range(7)) + f'<circle cx="100" cy="100" r="30" fill="#F4F1EA" stroke="{B}" stroke-width="2.4"/><circle cx="100" cy="100" r="14" fill="{Y}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "jinjamap":
+            o += f'<rect x="30" y="36" width="140" height="128" rx="16" fill="#EEF4E4" stroke="{B}" stroke-width="3"/><path d="M40 120q40-30 70-10t50-20" fill="none" stroke="#7FA9D9" stroke-width="6"/><path d="M100 40c-26 0-44 20-44 44 0 34 44 76 44 76s44-42 44-76c0-24-18-44-44-44Z" fill="#E5502E" stroke="{B}" stroke-width="3"/><path d="M84 74h32M88 82h24M92 82v26M108 82v26" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+        elif key == "seichimap":
+            o += f'<circle cx="100" cy="100" r="64" fill="#7FA9D9" stroke="{B}" stroke-width="3"/><path d="M60 80q20-14 34 0t22 20-10 30M120 60q20 10 22 30" fill="#7FA05B" stroke="{B}" stroke-width="2.4"/>' + illus.star(120, 110, 12, Y, 2.4) + illus.star(70, 70, 8, Y, 2) + f''
+        elif key == "mythmap":
+            o += f'<path d="M40 56l40-12 40 12 40-12v100l-40 12-40-12-40 12Z" fill="#F4EAD5" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M80 44v100M120 56v100" stroke="{B}" stroke-width="2"/><path d="M56 110l20-30 20 20 26-36 22 30" fill="none" stroke="#E5502E" stroke-width="3" stroke-dasharray="5 5"/><circle cx="144" cy="94" r="7" fill="{Y}" stroke="{B}" stroke-width="2"/>'
+        elif key == "powermap":
+            o += f'<path d="M30 160l50-90 30 50 20-30 40 70Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M80 70l12 20h-24Z" fill="#fff"/><path d="M150 60v60" stroke="#7FA9D9" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="130" r="10" fill="#DDEBF5" stroke="{B}" stroke-width="2"/>'
         elif key == "chakra":
             cols = ["#E5502E", "#E87950", "#F5D66D", "#78966B", "#3C64C8", "#5B5690", "#9B6FC4"]
             o += f'<path d="M100 24v152" stroke="{B}" stroke-width="2" stroke-dasharray="3 6"/>'
@@ -1028,14 +1049,18 @@ def apps_page():
   <p class="kicker">Apps · {esc(SITE['motto'])}</p><h1 class="sec-h">Myon の無料アプリ</h1>
   <p class="apps-lead">毎日の暮らしに、ちいさな知恵を。占い・星・神話・こころ・東西の叡智のアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
   <div class="finder" id="finder"><label class="f-q"><span>アプリをさがす</span><input id="fq" type="search" placeholder="キーワード(例:タロット、神話、夢、風水)" autocomplete="off"></label>
-  <div class="f-tags" id="ftags" role="group" aria-label="人気のキーワード">{"".join(f'<button type="button">{t}</button>' for t in ["タロット","占い","神話","神さま","天使","星","月","夢","風水","瞑想","パワーストーン","チャネリング","引き寄せ","ヨーガ","発酵","診断","クイズ"])}</div>
-  <div class="f-row"><button type="button" class="btn" id="frand">ランダムに出会う</button><span id="fcount" aria-live="polite"></span></div><div class="f-pick app-grid" id="fpick" aria-live="polite"></div></div>
+  <div class="f-tags" id="ftags" role="group" aria-label="人気のキーワード">{"".join(f'<button type="button">{t}</button>' for t in ["タロット","占い","神話","神さま","天使","星","月","夢","風水","瞑想","パワーストーン","チャネリング","引き寄せ","地図","ヨーガ","発酵","診断","クイズ"])}</div>
+  <div class="f-row"><button type="button" class="btn" id="frand">ランダムに出会う</button><span id="fcount" aria-live="polite"></span></div><div class="f-pick app-grid" id="fpick" aria-live="polite"></div><div class="f-fav" id="ffav" hidden><h2 class="cat-h"><span class="en">Favorites</span>★ お気に入り<small>カードの☆でお気に入りに追加できます</small></h2><div class="app-grid" id="ffavg"></div></div></div>
   <nav class="cat-nav" aria-label="アプリのカテゴリー">{nav}</nav>
   {secs}
-<style>.finder{{margin:18px 0 26px;padding:22px;border:3px solid var(--ink);border-radius:30px 24px 34px 22px;background:#FBF1CC}}.f-q{{display:flex;flex-direction:column;gap:6px;font-weight:900}}.f-q input{{font:inherit;font-size:17px;padding:12px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff}}.f-tags{{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}}.f-tags button{{padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 13px var(--bd);cursor:pointer}}.f-tags button.on{{background:var(--ink);color:#fff}}.f-row{{display:flex;gap:12px;align-items:center;flex-wrap:wrap}}#fcount{{font-weight:900;color:var(--mute)}}.f-pick:not(:empty){{margin-top:16px}}.app-card.hide,.app-cat.hide{{display:none}}</style>
+<style>.finder{{margin:18px 0 26px;padding:22px;border:3px solid var(--ink);border-radius:30px 24px 34px 22px;background:#FBF1CC}}.f-q{{display:flex;flex-direction:column;gap:6px;font-weight:900}}.f-q input{{font:inherit;font-size:17px;padding:12px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff}}.f-tags{{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}}.f-tags button{{padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 13px var(--bd);cursor:pointer}}.f-tags button.on{{background:var(--ink);color:#fff}}.f-row{{display:flex;gap:12px;align-items:center;flex-wrap:wrap}}#fcount{{font-weight:900;color:var(--mute)}}.f-pick:not(:empty){{margin-top:16px}}.app-card.hide,.app-cat.hide{{display:none}}.app-cell{{position:relative}}.app-cell:has(.app-card.hide){{display:none}}.fav-star{{position:absolute;top:10px;right:14px;z-index:2;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:20px;line-height:1;color:#F2A33A;cursor:pointer}}.fav-star.on{{background:#FBF1CC}}.f-fav{{margin-top:20px}}</style>
 <script>(function(){{var q=document.getElementById('fq'),cards=[].slice.call(document.querySelectorAll('.app-cat .app-card')),cats=[].slice.call(document.querySelectorAll('.app-cat')),tg=document.getElementById('ftags');
 function run(){{var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){{var hit=!v||(c.textContent+' '+(c.dataset.k||'')+' '+c.closest('.app-cat').querySelector('.cat-h').textContent).toLowerCase().indexOf(v)>=0;c.classList.toggle('hide',!hit);if(hit){{n++;c.classList.add('shown')}}}});cats.forEach(function(s){{s.classList.toggle('hide',!s.querySelector('.app-card:not(.hide)'))}});document.getElementById('fcount').textContent=v?n+'件のアプリ':'';tg.querySelectorAll('button').forEach(function(b){{b.classList.toggle('on',b.textContent===q.value)}})}}
 q.addEventListener('input',run);tg.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;q.value=q.value===b.textContent?'':b.textContent;run()}});
+var FK='myon-apps-fav-v1';function fget(){{try{{return JSON.parse(localStorage.getItem(FK)||'[]')}}catch(e){{return []}}}}function fput(a){{try{{localStorage.setItem(FK,JSON.stringify(a))}}catch(e){{}}}}
+cards.forEach(function(c){{var w=document.createElement('div');w.className='app-cell';c.parentNode.insertBefore(w,c);w.appendChild(c);var b=document.createElement('button');b.type='button';b.className='fav-star';b.dataset.u=c.getAttribute('href');w.appendChild(b)}});
+function fpaint(){{var F=fget();document.querySelectorAll('.fav-star').forEach(function(b){{var on=F.indexOf(b.dataset.u)>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.setAttribute('aria-label',on?'お気に入りから外す':'お気に入りに追加')}});var fr=document.getElementById('ffav'),g=document.getElementById('ffavg');g.innerHTML='';F.forEach(function(u){{var c=cards.filter(function(x){{return x.getAttribute('href')===u}})[0];if(c){{var k=c.cloneNode(true);k.classList.remove('hide');k.classList.add('shown');g.appendChild(k)}}}});fr.hidden=!g.children.length}}
+document.addEventListener('click',function(e){{var b=e.target.closest('.fav-star');if(!b)return;var F=fget(),i=F.indexOf(b.dataset.u);if(i>=0)F.splice(i,1);else F.unshift(b.dataset.u);fput(F);fpaint()}});fpaint();
 document.getElementById('frand').addEventListener('click',function(){{var c=cards[Math.floor(Math.random()*cards.length)].cloneNode(true);c.classList.remove('hide');c.classList.add('shown');var d=document.getElementById('fpick');d.innerHTML='';d.appendChild(c)}});}})();</script>
 </div></section>"""
     return page("無料アプリ一覧", body, f"Myon ミュオンの無料アプリ一覧。占い・神話・宇宙・東西の叡智・こころ・食と暮らしなど{len(APP_CATS)}のカテゴリーで、タロット、西洋占星術、ギリシャ神話図鑑、風水図鑑、発酵食図鑑など{len(APPS)}のアプリを公開しています。キーワード検索やランダムでアプリを探せます。", "/apps/")
