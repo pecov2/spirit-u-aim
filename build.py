@@ -427,6 +427,10 @@ def follow_cta(where="post"):
 </aside>"""
 
 
+import hashlib as _hl
+CSS_V = _hl.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "style.css"), "rb").read()).hexdigest()[:8]   # CSS を変えたらブラウザに新しいものを読ませる
+
+
 def header():
     return f"""<header class="site"><div class="in">
   <a class="logo" href="/" aria-label="{esc(SITE['name'])} トップへ"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
@@ -490,7 +494,7 @@ def page(title, body, desc="", path="/", og_type="website", extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 {extra_head}</head>
 <body>
 {header()}
