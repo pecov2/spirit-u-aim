@@ -463,7 +463,6 @@ CSS_V = _hl.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "a
 def header():
     return f"""<header class="site"><div class="in">
   <a class="logo" href="/" aria-label="{esc(SITE['name'])} トップへ"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
-  <span class="motto">{esc(SITE['motto'])}</span>
   <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
 </div></header>"""
 
