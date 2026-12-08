@@ -134,14 +134,23 @@ APPS = {
     "omamori": dict(name="お守り図鑑", en="Omamori", url="https://app.u-aim.com/omamori/",
                     desc="縁結び・厄除け・勝守・学業・金運など20種類のお守りの意味と持ち方、代表的な神社やお寺。返納の作法もわかります。",
                     cta="お守りを調べる", bg="#F5C2D6", words=["お守り", "御守", "授与", "返納", "古札", "どんど焼き"]),
+    "shodo": dict(name="書道・文字の美学", en="Calligraphy", url="https://app.u-aim.com/shodo/",
+                  desc="漢字の成り立ち、5つの書体、永字八法、書の名人、古典の名句まで。好きなことばを筆文字で表示できます。",
+                  cta="文字の美を学ぶ", bg="#F4EBD5", words=["書道", "書体", "楷書", "行書", "草書", "王羲之", "三筆", "書き初め"]),
+    "kodo": dict(name="香道・お香図鑑", en="Incense", url="https://app.u-aim.com/kodo/",
+                 desc="沈香・伽羅・白檀などの香木、お香の種類、六国五味、聞香の作法と源氏香、お香の歴史まで。",
+                 cta="香りの世界へ", bg="#DCCFF6", words=["お香", "香道", "沈香", "伽羅", "白檀", "聞香", "線香"]),
+    "sado": dict(name="茶道・侘び寂び", en="Wabi Sabi", url="https://app.u-aim.com/sado/",
+                 desc="お茶のいただき方、茶道具、月ごとの季節の設え、侘び寂びの思想と利休七則まで。はじめての茶の湯に。",
+                 cta="茶の湯を学ぶ", bg="#C9DCB4", words=["茶道", "茶の湯", "侘び寂び", "わび・さび", "千利休", "抹茶", "茶会"]),
 }
 APP_CATS = [   # アプリの6つのカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占い", "タロット・数秘・九星・易", ["tarot", "oracle", "eki", "sukuyo", "suuhi", "kyusei", "tesou", "angel"]),
-    ("Nature & Stones", "自然と石", "パワーストーン・植物・香り", ["stone", "check", "birth"]),
+    ("Nature & Stones", "自然と石", "パワーストーン・植物・香り", ["stone", "check", "birth", "kodo"]),
     ("Calendar & Sky", "暦と天体", "月・七十二候・二十四節気", ["seasons", "moon", "kaiun"]),
     ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "butsu", "jinja", "omamori", "eto", "omikuji"]),
     ("Mind", "こころ", "瞑想・夢・呼吸・日記", ["breath", "yume"]),
-    ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・易経", ["zen", "roushi", "gogyo", "inyou"]),
+    ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・茶と書", ["zen", "roushi", "gogyo", "inyou", "sado", "shodo"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
@@ -316,7 +325,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -348,6 +357,15 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "shodo":
+            o += f'<rect x="54" y="30" width="92" height="140" rx="4" fill="#FFFDF6" stroke="{B}" stroke-width="3"/><text x="100" y="94" text-anchor="middle" font-size="46" font-weight="900" fill="{B}" font-family="serif">書</text><text x="100" y="146" text-anchor="middle" font-size="46" font-weight="900" fill="{B}" font-family="serif">道</text><rect x="126" y="150" width="14" height="14" fill="{R}"/>'
+            o += f'<path d="M150 40l16-22" stroke="#C08A5A" stroke-width="7" stroke-linecap="round"/><path d="M146 46l6-8 6 4-4 10Z" fill="{B}"/>'
+        elif key == "kodo":
+            o += f'<path d="M52 118h96c0 34-22 50-48 50s-48-16-48-50Z" fill="#5B5690" stroke="{B}" stroke-width="3.5"/><ellipse cx="100" cy="118" rx="48" ry="9" fill="#E6E0D8" stroke="{B}" stroke-width="3"/>'
+            o += f'<path d="M102 108c-14-14 14-20 0-36s14-20 0-36" fill="none" stroke="#9AA0B8" stroke-width="5" stroke-linecap="round"/>' + illus.star(54, 52, 8, Y, 2.2)
+        elif key == "sado":
+            o += f'<path d="M48 96h104c0 44-22 70-52 70s-52-26-52-70Z" fill="#33305A" stroke="{B}" stroke-width="3.5"/><ellipse cx="100" cy="96" rx="52" ry="13" fill="#78966B" stroke="{B}" stroke-width="3.5"/><ellipse cx="100" cy="96" rx="38" ry="8" fill="#9BC27A"/>'
+            o += f'<path d="M98 80c-10-12 10-18 0-30" fill="none" stroke="#C9C2BA" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="44" r="10" fill="{R}" stroke="{B}" stroke-width="3"/>'
         elif key == "sukuyo":
             o += f'<path d="M118 46a46 46 0 1 0 30 84 38 38 0 1 1-30-84Z" fill="{Y}" stroke="{B}" stroke-width="3"/>'
             for i in range(27):
