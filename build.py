@@ -561,7 +561,7 @@ def footer():
   </div>
   <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats">{cats}</ul></div>
   {sns}
-  <div class="f-col"><h2>APPS</h2><ul class="f-links">{"".join(f'<li><a href="{esc(APPS[k]["url"])}">{esc(APPS[k]["name"])}</a></li>' for k in HOME_APPS)}<li><a href="/apps/">すべてのアプリ({len(APPS)}) →</a></li></ul></div>
+  <div class="f-col"><h2>APPS</h2><ul class="f-cats">{"".join(f'<li><a href="/apps/#{cat_id(en)}"><span class="en">{esc(en)}</span>{esc(ja)}({len(keys)})</a></li>' for en, ja, sub, keys in APP_CATS)}<li><a href="/apps/">すべてのアプリ({len(APPS)}) →</a></li></ul></div>
   <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="https://app.u-aim.com/">U-AIM APP</a></li></ul></div>
 </div>
 <p class="copy">&copy; {datetime.now(JST).year} {esc(SITE['name'])} — stay curious.</p>
@@ -656,12 +656,16 @@ def app_cards(keys):
         for k in keys)
 
 
+def cat_id(en):
+    return en.lower().split()[0].replace("&", "")
+
+
 def apps_page():
     secs = "".join(
-        f'<section class="app-cat" id="{en.lower().split()[0].replace("&", "")}"><h2 class="cat-h"><span class="en">{esc(en)}</span>{esc(ja)}<small>{esc(sub)}</small></h2>'
+        f'<section class="app-cat" id="{cat_id(en)}"><h2 class="cat-h"><span class="en">{esc(en)}</span>{esc(ja)}<small>{esc(sub)}</small></h2>'
         f'<div class="app-grid">{app_cards(keys)}</div></section>'
         for en, ja, sub, keys in APP_CATS)
-    nav = "".join(f'<a href="#{en.lower().split()[0].replace("&", "")}">{esc(ja)}<span>{len(keys)}</span></a>' for en, ja, sub, keys in APP_CATS)
+    nav = "".join(f'<a href="#{cat_id(en)}">{esc(ja)}<span>{len(keys)}</span></a>' for en, ja, sub, keys in APP_CATS)
     body = f"""<section class="band apps"><div class="in">
   <p class="kicker">Apps · {esc(SITE['motto'])}</p><h1 class="sec-h">Myon の無料アプリ</h1>
   <p class="apps-lead">毎日の暮らしに、ちいさな知恵を。占い・暦・神話・こころ・東洋の知恵のアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
