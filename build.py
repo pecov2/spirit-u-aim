@@ -122,6 +122,9 @@ APPS = {
     "gogyo": dict(name="五行診断", en="Five Elements", url="https://app.u-aim.com/gogyo/",
                   desc="生年月日から、木・火・土・金・水の五行バランスを計算。あなたの本質の五行と、足りない五行をおぎなう暮らしのヒント。",
                   cta="五行を調べる", bg="#C9DCB4", words=["五行", "陰陽", "四柱推命", "木火土金水", "相生", "相剋"]),
+    "inyou": dict(name="陰陽五行図鑑", en="Yin Yang", url="https://app.u-aim.com/inyou/",
+                  desc="陰陽、五行、十干十二支、六十干支、相生・相剋の関係を、さわって動かせる図で学べる図鑑。西暦から干支も調べられます。",
+                  cta="図で学ぶ", bg="#DCCFF6", words=["陰陽", "十干", "十二支", "六十干支", "陰陽五行", "陰陽道", "太極"]),
 }
 APP_CATS = [   # アプリの6つのカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Divination", "占い", "タロット・数秘・九星・易", ["tarot", "oracle", "suuhi", "kyusei", "tesou", "angel"]),
@@ -129,7 +132,7 @@ APP_CATS = [   # アプリの6つのカテゴリー [英語, 名前, ひとこ�
     ("Calendar & Sky", "暦と天体", "月・七十二候・二十四節気", ["seasons", "moon", "kaiun"]),
     ("Shinto & Buddhism", "神道と仏教", "神社・神話・仏尊・お守り", ["kami", "butsu", "jinja", "eto", "omikuji"]),
     ("Mind", "こころ", "瞑想・夢・呼吸・日記", ["breath", "yume"]),
-    ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・易経", ["zen", "roushi", "gogyo"]),
+    ("Eastern Wisdom", "東洋思想", "禅・老子・陰陽五行・易経", ["zen", "roushi", "gogyo", "inyou"]),
 ]
 HOME_APPS = ["seasons", "roushi", "tarot", "kami", "stone", "moon"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
@@ -304,7 +307,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo"):
+    if key in ("moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -336,6 +339,10 @@ def app_art(key, seed="a"):
             for r, op in [(70, .25), (52, .45)]:
                 o += f'<circle cx="100" cy="100" r="{r}" fill="{illus.LAV}" opacity="{op}"/>'
             o += f'<circle cx="100" cy="100" r="36" fill="{illus.LAV}" stroke="{B}" stroke-width="3"/><path d="M86 98q4 4 8 0M106 98q4 4 8 0M92 110q8 5 16 0" fill="none" stroke="{B}" stroke-width="2.6" stroke-linecap="round"/>'
+        elif key == "inyou":
+            o += f'<circle cx="100" cy="100" r="62" fill="#33305A"/><path d="M100 38A62 62 0 0 1 100 162A31 31 0 0 1 100 100A31 31 0 0 0 100 38Z" fill="#FFFDF6"/>'
+            o += f'<circle cx="100" cy="131" r="9" fill="#33305A"/><circle cx="100" cy="69" r="9" fill="#FFFDF6"/><circle cx="100" cy="100" r="62" fill="none" stroke="{B}" stroke-width="4"/>'
+            o += illus.star(40, 40, 8, Y, 2.2) + illus.star(164, 160, 7, Y, 2.2)
         elif key == "butsu":
             o += f'<circle cx="100" cy="88" r="56" fill="{Y}" stroke="{B}" stroke-width="3"/><path d="M58 178c0-40 18-62 42-62s42 22 42 62Z" fill="#E9A46A" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
             o += f'<circle cx="100" cy="64" r="11" fill="#5B4636" stroke="{B}" stroke-width="3"/><circle cx="100" cy="88" r="25" fill="#F4E3C8" stroke="{B}" stroke-width="3"/><path d="M76 82c0-20 48-20 48 0" fill="#5B4636" stroke="{B}" stroke-width="2.5"/>'
