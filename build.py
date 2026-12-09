@@ -1063,7 +1063,7 @@ def footer():
   <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats">{cats}</ul></div>
   {sns}
   <div class="f-col"><h2>APPS</h2><ul class="f-cats">{"".join(f'<li><a href="/apps/#{cat_id(en)}"><span class="en">{esc(en)}</span>{esc(ja)}</a></li>' for en, ja, sub, keys in APP_CATS)}<li><a href="/apps/">すべてのアプリ({len(APPS)}) →</a></li></ul></div>
-  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li><li><a href="https://app.u-aim.com/">U-AIM APP</a></li></ul></div>
+  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
 </div>
 <p class="copy">&copy; {datetime.now(JST).year} {esc(SITE['name'])} — stay curious.</p>
 </footer>"""
