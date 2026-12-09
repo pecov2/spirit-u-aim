@@ -398,8 +398,50 @@ APPS = {
     "kojigen": dict(name="異次元・高次元存在図鑑", en="Higher Dimensions", url="https://app.u-aim.com/kojigen/",
                 desc="アセンデッドマスター、宇宙意識、高次元・多次元存在、精霊。物理学とスピリチュアルの「次元」のちがい。",
                 cta="次元の意味を見る", bg="#EDE6F6", words=["高次元", "異次元", "アセンデッドマスター", "宇宙意識", "多次元", "5次元"]),
+    "shukyo": dict(name="世界の宗教図鑑", en="World Religions", url="https://app.u-aim.com/shukyo/",
+                desc="ユダヤ教からバハイ教、先住民の信仰まで。つながりの図と信者数のグラフで世界の宗教をくらべる。",
+                cta="宗教のつながりを見る", bg="#E3E7F3", words=["宗教", "世界の宗教", "一神教", "多神教"]),
+    "yudaya": dict(name="ユダヤ教図鑑", en="Judaism", url="https://app.u-aim.com/yudaya/",
+                desc="唯一の神と契約、トーラー、安息日、過越祭、シナゴーグ、カバラ。",
+                cta="ユダヤ教の基本", bg="#DCE6F6", words=["ユダヤ教", "トーラー", "安息日", "シナゴーグ"]),
+    "kirisuto": dict(name="キリスト教図鑑", en="Christianity", url="https://app.u-aim.com/kirisuto/",
+                desc="イエス・キリスト、聖書、三位一体、十字架と復活、クリスマスとイースター、3つの流れ。",
+                cta="キリスト教の基本", bg="#F8E1DA", words=["キリスト教", "イエス", "聖書", "教会", "クリスマス", "イースター"]),
+    "isuramu": dict(name="イスラム教図鑑", en="Islam", url="https://app.u-aim.com/isuramu/",
+                desc="アッラー、ムハンマド、クルアーン、六信五行、ラマダーン、メッカ巡礼、スンナ派とシーア派。",
+                cta="イスラム教の基本", bg="#E2F0EC", words=["イスラム教", "クルアーン", "ラマダーン", "モスク", "ハラール"]),
+    "hindukyo": dict(name="ヒンドゥー教図鑑", en="Hinduism", url="https://app.u-aim.com/hindukyo/",
+                desc="ダルマ・カルマ・輪廻と解脱、ヴィシュヌ派とシヴァ派、プージャー、ディーワーリー、ガンジス川。",
+                cta="ヒンドゥー教の基本", bg="#FBEAD0", words=["ヒンドゥー教", "輪廻", "カルマ", "ガンジス"]),
+    "bukkyo": dict(name="仏教の教え図鑑", en="Buddhist Teachings", url="https://app.u-aim.com/bukkyo/",
+                desc="ブッダの生涯、四諦と八正道、縁起、無常と無我、中道、上座部・大乗・日本の宗派。",
+                cta="仏教の教え", bg="#E9F2DD", words=["仏教", "四諦", "八正道", "縁起", "無常", "ブッダ"]),
+    "jaina": dict(name="ジャイナ教図鑑", en="Jainism", url="https://app.u-aim.com/jaina/",
+                desc="徹底した非暴力アヒンサー、24人のティールタンカラ、マハーヴィーラ、五つの誓い。",
+                cta="ジャイナ教の基本", bg="#E9F2DD", words=["ジャイナ教", "アヒンサー", "非暴力"]),
+    "sikh": dict(name="シク教図鑑", en="Sikhism", url="https://app.u-aim.com/sikh/",
+                desc="グル・ナーナク、聖典グル・グラント・サーヒブ、黄金寺院、ランガル、5つのK。",
+                cta="シク教の基本", bg="#FBEAD0", words=["シク教", "黄金寺院", "ターバン"]),
+    "dokyo": dict(name="道教図鑑", en="Daoism", url="https://app.u-aim.com/dokyo/",
+                desc="道(タオ)と無為自然、老子と三清、神仙思想、天師道と全真教、道観と道士。",
+                cta="道教の基本", bg="#E2F0EC", words=["道教", "タオ", "無為自然", "道士"]),
+    "jukyo": dict(name="儒教図鑑", en="Confucianism", url="https://app.u-aim.com/jukyo/",
+                desc="孔子と論語、仁と礼、五常、孝、孟子と荀子、朱子学と陽明学。",
+                cta="儒教の基本", bg="#F4EAD5", words=["儒教", "孔子", "論語", "朱子学", "陽明学"]),
+    "shintoshiso": dict(name="神道の教え図鑑", en="Shinto Thought", url="https://app.u-aim.com/shintoshiso/",
+                desc="八百万の神、清き明き心、中今、むすび、祓いと祭り、神道と自然。",
+                cta="神道の考え方", bg="#F8E1DA", words=["神道", "清明心", "中今", "八百万の神", "むすび"]),
+    "zoroaster": dict(name="ゾロアスター教図鑑", en="Zoroastrianism", url="https://app.u-aim.com/zoroaster/",
+                desc="ザラスシュトラ、アフラ・マズダー、善と悪、火の神殿、パールシー、ノウルーズ。",
+                cta="ゾロアスター教の基本", bg="#F8E1DA", words=["ゾロアスター教", "拝火教", "アフラ・マズダー"]),
+    "bahai": dict(name="バハイ教図鑑", en="Baháʼí Faith", url="https://app.u-aim.com/bahai/",
+                desc="バーブとバハオラ、神・宗教・人類の一体性、礼拝堂、ハイファの聖地。",
+                cta="バハイ教の基本", bg="#DCE6F6", words=["バハイ教", "バハオラ"]),
+    "senju": dict(name="先住民の信仰図鑑", en="Indigenous Beliefs", url="https://app.u-aim.com/senju/",
+                desc="ドリーミング、アイヌのカムイ、ネイティブアメリカン、マオリ、サーミ、ヨルバ、パチャママ。",
+                cta="先住民の信仰", bg="#E9F2DD", words=["先住民", "アイヌ", "アボリジニ", "ネイティブアメリカン", "カムイ"]),
 }
-APP_CATS = [   # アプリの18のカテゴリー [英語, 名前, ひとこと, アプリ]
+APP_CATS = [   # アプリの19のカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Quiz", "クイズ", "アプリの図鑑から出題される4択クイズ", ["quiz"]),
     ("Maps", "地図", "神社・世界の聖地・神話・パワースポットを地図で", ["jinjamap", "seichimap", "mythmap", "powermap"]),
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
@@ -409,6 +451,7 @@ APP_CATS = [   # アプリの18のカテゴリー [英語, 名前, ひとこと,
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書・神使・まじない", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo", "shinshi", "jujutsu"]),
     ("Japanese Mystic", "日本の神秘思想・宗教文化", "教派神道・神示と古史古伝・国学と霊学の思想家", ["kyoha", "koshiden", "shisoka"]),
     ("Martial Arts & Body", "神秘武術・身体修養", "古神道と武術・仙道と内功・日本の身体修養・武道の心", ["kobudo", "naiko", "shugyo", "budoshin"]),
+    ("Religions", "世界の宗教", "一神教・インドの宗教・東アジアの宗教・先住民の信仰", ["shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行・仙道", ["butsu", "zen", "roushi", "gogyo", "inyou", "sennin"]),
     ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使・魔術・シャーマニズム", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic", "magic", "tantra", "shaman"]),
     ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
@@ -592,7 +635,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap"):
+    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -787,6 +830,9 @@ def app_art(key, seed="a"):
             o += f'<path d="M40 56l40-12 40 12 40-12v100l-40 12-40-12-40 12Z" fill="#F4EAD5" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M80 44v100M120 56v100" stroke="{B}" stroke-width="2"/><path d="M56 110l20-30 20 20 26-36 22 30" fill="none" stroke="#E5502E" stroke-width="3" stroke-dasharray="5 5"/><circle cx="144" cy="94" r="7" fill="{Y}" stroke="{B}" stroke-width="2"/>'
         elif key == "powermap":
             o += f'<path d="M30 160l50-90 30 50 20-30 40 70Z" fill="#7FA05B" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M80 70l12 20h-24Z" fill="#fff"/><path d="M150 60v60" stroke="#7FA9D9" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="130" r="10" fill="#DDEBF5" stroke="{B}" stroke-width="2"/>'
+        elif key in ('shukyo', 'yudaya', 'kirisuto', 'isuramu', 'hindukyo', 'bukkyo', 'jaina', 'sikh', 'dokyo', 'jukyo', 'shintoshiso', 'zoroaster', 'bahai', 'senju'):
+            gl = {'shukyo': '世', 'yudaya': 'ユ', 'kirisuto': 'キ', 'isuramu': 'イ', 'hindukyo': 'ヒ', 'bukkyo': '仏', 'jaina': 'ジ', 'sikh': 'シ', 'dokyo': '道', 'jukyo': '儒', 'shintoshiso': '清', 'zoroaster': '火', 'bahai': '九', 'senju': '祖'}[key]
+            o += f'<circle cx="100" cy="100" r="64" fill="{APPS[key]["bg"]}" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="#fff" stroke="{B}" stroke-width="3"/><text x="100" y="116" text-anchor="middle" font-size="44" font-weight="900" font-family="serif" fill="{B}">{gl}</text>' + illus.star(150, 52, 8, Y, 2)
         elif key == "yoga":
             o += f'<circle cx="100" cy="100" r="64" fill="#FBEBD3" stroke="{B}" stroke-width="3"/>' + "".join(f'<rect x="{46+i*14}" y="{140-i*10}" width="10" height="{20+i*10}" rx="3" fill="#E39B3B" stroke="{B}" stroke-width="1.8"/>' for i in range(8))
         elif key in ("asana", "yogaday"):
