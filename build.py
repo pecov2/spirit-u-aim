@@ -518,8 +518,10 @@ def cat_label(key, link=True):
     return f'<a class="lbl-a" href="/category/{key}/">{inner}</a>' if link else inner
 
 
-def eyecatch(p, cls="eye"):
-    return f'<img class="{cls}" src="/img/posts/{esc(p["slug"])}.svg" alt="" width="400" height="300" loading="lazy" decoding="async">'
+def eyecatch(p, cls="eye", eager=False):
+    """eager=True は最初の画面に入る絵(すぐ読み込む)。それ以外は見えるところまで来てから読み込む。"""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return f'<img class="{cls}" src="/img/posts/{esc(p["slug"])}.svg" alt="" width="400" height="300" {load} decoding="async">'
 
 
 def product_box(prod, p, n):
@@ -1071,7 +1073,7 @@ def footer():
 
 SCRIPT = """<script>
 {document.documentElement.classList.add('js');
-const els=document.querySelectorAll('.rv');
+const els=document.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('shown','now')});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
 const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}
@@ -1102,7 +1104,8 @@ def page(title, body, desc="", path="/", og_type="website", extra_head=""):
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE['name'])}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 {extra_head}</head>
 <body>
@@ -1218,7 +1221,7 @@ def home(posts, n, pages):
     <p>{esc(feat['description'])}</p>
     <a class="btn" href="/posts/{esc(feat['slug'])}/">特集を読む <span aria-hidden="true">→</span></a>
   </div>
-  <a class="feat-art rv" href="/posts/{esc(feat['slug'])}/" tabindex="-1" aria-hidden="true">{eyecatch(feat, 'eye')}</a>
+  <a class="feat-art rv" href="/posts/{esc(feat['slug'])}/" tabindex="-1" aria-hidden="true">{eyecatch(feat, 'eye', eager=True)}</a>
 </div></section>"""
     apps = app_cards(HOME_APPS)
     latest = ""
@@ -1293,7 +1296,7 @@ def post_page(p, prev, nxt, related):
     <h1>{esc(p['title'])}</h1>
     <p class="lede">{esc(p['description'])}</p>
   </div>
-  <div class="post-art">{eyecatch(p, 'eye')}</div>
+  <div class="post-art">{eyecatch(p, 'eye', eager=True)}</div>
 </div></header>
 <div class="post-wrap">
   {embed}

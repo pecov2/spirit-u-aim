@@ -18,8 +18,9 @@
 <link rel="alternate" type="application/rss+xml" title="Myon ミュオン" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=b4bcbade">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/style.css?v=b8714fc0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2026年12月9日は射手座の新月。今年最後の新月に、来年へ向けた願いごとを書く", "datePublished": "2026-12-08", "description": "2026年12月9日9時52分は、今年最後の新月です。新月とはどんな月か、願いごとを書く習慣の考え方、射手座の新月によく結びつけられるテーマ、冬至や満月までの過ごし方をやさしくまとめました。", "articleSection": "精神・意識", "author": {"@type": "Organization", "name": "Myon編集部"}, "mainEntityOfPage": "https://spirit.u-aim.com/posts/shingetsu-2026-12/"}</script>
 </head>
 <body>
@@ -35,7 +36,7 @@
     <h1>2026年12月9日は射手座の新月。今年最後の新月に、来年へ向けた願いごとを書く</h1>
     <p class="lede">2026年12月9日9時52分は、今年最後の新月です。新月とはどんな月か、願いごとを書く習慣の考え方、射手座の新月によく結びつけられるテーマ、冬至や満月までの過ごし方をやさしくまとめました。</p>
   </div>
-  <div class="post-art"><img class="eye" src="/img/posts/shingetsu-2026-12.svg" alt="" width="400" height="300" loading="lazy" decoding="async"></div>
+  <div class="post-art"><img class="eye" src="/img/posts/shingetsu-2026-12.svg" alt="" width="400" height="300" fetchpriority="high" decoding="async"></div>
 </div></header>
 <div class="post-wrap">
   
@@ -188,7 +189,7 @@
 </footer>
 <script>
 {document.documentElement.classList.add('js');
-const els=document.querySelectorAll('.rv');
+const els=document.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('shown','now')});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
 const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}

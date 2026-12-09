@@ -18,8 +18,9 @@
 <link rel="alternate" type="application/rss+xml" title="Myon ミュオン" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=b4bcbade">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/style.css?v=b8714fc0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "冬至のゆず湯はなぜ始まった?江戸の銭湯から続く由来と、肌にやさしい入り方", "datePublished": "2026-12-08", "description": "冬至の日にゆず湯に入るのはなぜ?江戸時代の銭湯で広まったといわれる由来、「湯治」「融通」の語呂合わせや禊の考え方、ヒリヒリしにくい入り方と使い終わったゆずの楽しみ方までまとめました。", "articleSection": "自然・生命", "author": {"@type": "Organization", "name": "Myon編集部"}, "mainEntityOfPage": "https://spirit.u-aim.com/posts/yuzuyu/"}</script>
 </head>
 <body>
@@ -35,7 +36,7 @@
     <h1>冬至のゆず湯はなぜ始まった?江戸の銭湯から続く由来と、肌にやさしい入り方</h1>
     <p class="lede">冬至の日にゆず湯に入るのはなぜ?江戸時代の銭湯で広まったといわれる由来、「湯治」「融通」の語呂合わせや禊の考え方、ヒリヒリしにくい入り方と使い終わったゆずの楽しみ方までまとめました。</p>
   </div>
-  <div class="post-art"><img class="eye" src="/img/posts/yuzuyu.svg" alt="" width="400" height="300" loading="lazy" decoding="async"></div>
+  <div class="post-art"><img class="eye" src="/img/posts/yuzuyu.svg" alt="" width="400" height="300" fetchpriority="high" decoding="async"></div>
 </div></header>
 <div class="post-wrap">
   
@@ -148,7 +149,7 @@
 </footer>
 <script>
 {document.documentElement.classList.add('js');
-const els=document.querySelectorAll('.rv');
+const els=document.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('shown','now')});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
 const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}

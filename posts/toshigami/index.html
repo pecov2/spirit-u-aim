@@ -18,8 +18,9 @@
 <link rel="alternate" type="application/rss+xml" title="Myon ミュオン" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=b4bcbade">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/style.css?v=b8714fc0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "年神様ってどんな神様?門松・しめ飾り・鏡餅に込められた意味と、お迎えの心得", "datePublished": "2026-12-08", "description": "お正月に家へやってくるといわれる「年神様」は、ご先祖さまや田の神とも重ねられてきた神さまです。門松・しめ飾り・鏡餅の意味、お年玉の由来、飾る日と片づける日の目安までまとめました。", "articleSection": "神話・神道", "author": {"@type": "Organization", "name": "Myon編集部"}, "mainEntityOfPage": "https://spirit.u-aim.com/posts/toshigami/"}</script>
 </head>
 <body>
@@ -35,7 +36,7 @@
     <h1>年神様ってどんな神様?門松・しめ飾り・鏡餅に込められた意味と、お迎えの心得</h1>
     <p class="lede">お正月に家へやってくるといわれる「年神様」は、ご先祖さまや田の神とも重ねられてきた神さまです。門松・しめ飾り・鏡餅の意味、お年玉の由来、飾る日と片づける日の目安までまとめました。</p>
   </div>
-  <div class="post-art"><img class="eye" src="/img/posts/toshigami.svg" alt="" width="400" height="300" loading="lazy" decoding="async"></div>
+  <div class="post-art"><img class="eye" src="/img/posts/toshigami.svg" alt="" width="400" height="300" fetchpriority="high" decoding="async"></div>
 </div></header>
 <div class="post-wrap">
   
@@ -171,7 +172,7 @@
 </footer>
 <script>
 {document.documentElement.classList.add('js');
-const els=document.querySelectorAll('.rv');
+const els=document.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('shown','now')});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
 const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}

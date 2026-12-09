@@ -18,8 +18,9 @@
 <link rel="alternate" type="application/rss+xml" title="Myon ミュオン" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=b4bcbade">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/style.css?v=b8714fc0">
 </head>
 <body>
 <header class="site"><div class="in">
@@ -56,7 +57,7 @@
     <p>2026年の冬至は12月22日(火)、冬至の瞬間は午前5時50分。いちばん夜が長いこの日が「運気の折り返し点」と呼ばれる理由と、ゆず湯・かぼちゃ・一陽来復御守など、無理なく取り入れられる冬至の過ごし方をまとめました。</p>
     <a class="btn" href="/posts/toji-2026/">特集を読む <span aria-hidden="true">→</span></a>
   </div>
-  <a class="feat-art rv" href="/posts/toji-2026/" tabindex="-1" aria-hidden="true"><img class="eye" src="/img/posts/toji-2026.svg" alt="" width="400" height="300" loading="lazy" decoding="async"></a>
+  <a class="feat-art rv" href="/posts/toji-2026/" tabindex="-1" aria-hidden="true"><img class="eye" src="/img/posts/toji-2026.svg" alt="" width="400" height="300" fetchpriority="high" decoding="async"></a>
 </div></section>
 
 <section class="band apps" id="apps"><div class="in">
@@ -105,7 +106,7 @@
 </footer>
 <script>
 {document.documentElement.classList.add('js');
-const els=document.querySelectorAll('.rv');
+const els=document.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('shown','now')});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
 const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}
