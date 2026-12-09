@@ -15,7 +15,7 @@ img{max-width:100%;height:auto;display:block}
 .in{max-width:1200px;margin:0 auto;padding:0 max(4.5vw,20px)}
 .nw{white-space:nowrap}
 .small{font-size:13px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 
 /* ---- 共通 ---- */
@@ -390,7 +390,7 @@ header.site nav a.nav-follow:hover{background:var(--red)}
 .js .grid .rv.shown:nth-child(3n+2),.js .cats .rv.shown:nth-child(3n+2){transition-delay:.08s}
 .js .grid .rv.shown:nth-child(3n),.js .cats .rv.shown:nth-child(3n){transition-delay:.16s}
 
-@media (prefers-reduced-motion:reduce){.hero .rb{stroke-dashoffset:0}.hero .rb-dot{opacity:1}.ticker-in{animation:none}}
+
 .apps-more{margin:28px 0 0;text-align:center}
 /* キャッチコピー */
 .hero-motto{margin:0 0 14px;font:clamp(18px,2.2vw,24px)/1.3 var(--en);color:var(--red,#E5502E)}
