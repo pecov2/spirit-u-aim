@@ -408,4 +408,4 @@ header.site .motto{margin-right:auto;margin-left:14px;font:15px/1 var(--en);colo
 .cat-h small{font-size:14px;font-weight:700;color:var(--mute)}
 
 /* 動きを減らす設定の人には、アニメーションを止める */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
