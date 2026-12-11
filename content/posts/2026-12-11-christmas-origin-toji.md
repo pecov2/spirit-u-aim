@@ -3,7 +3,8 @@ title: クリスマスはなぜ12月25日?冬至と「光の祭り」の関係�
 date: 2026-12-11
 description: クリスマスが12月25日になった理由には、冬至の太陽の祭りと重ねた説と、暦の計算から導いた説があります。最古の記録、常緑樹のツリーや飾りに込められた意味、今年のクリスマスの静かな過ごし方をまとめました。
 category: mythology
-motif: sun
+motif: candle
+cover: 光の祭り
 apps: [kirisuto, seasons]
 tags: [クリスマス, 冬至, 季節の行事]
 products:

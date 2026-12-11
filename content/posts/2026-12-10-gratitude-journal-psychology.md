@@ -3,7 +3,8 @@ title: 感謝を書くと心はどう変わる?心理学の「感謝日記」研
 date: 2026-12-10
 description: 「ありがとう」を書き出す感謝日記は、心理学でも研究されてきた習慣です。ロバート・エモンズらの研究でわかったこと、効果を言いすぎないための注意点、今日から試せる書き方と続けるコツをまとめました。
 category: science
-motif: head
+motif: book
+cover: 感謝日記
 related_to: nenmatsu-furikaeri-note
 apps: [manifest, breath]
 tags: [振り返り, 心理学, 感謝]

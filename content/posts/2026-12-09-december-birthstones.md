@@ -3,7 +3,8 @@ title: 12月の誕生石は4つ。トルコ石・ラピスラズリ・タンザ�
 date: 2026-12-09
 description: 12月の誕生石は、トルコ石・ラピスラズリに、2021年の改定で加わったタンザナイトとジルコンの4つ。それぞれの歴史や色の特徴、一般的にいわれる意味、自分らしい選び方を、冬の青い石の物語とともに紹介します。
 category: nature
-motif: eye
+motif: gem
+cover: 12月の誕生石
 apps: [birth, stone]
 stones: [turquoise, lapis]
 tags: [誕生石, パワーストーン, 季節の行事]

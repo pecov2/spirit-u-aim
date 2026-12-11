@@ -4,7 +4,8 @@ date: 2026-12-09
 description: 12月の誕生石ラピスラズリは、6500年以上前から人に愛されてきた青い石。アフガニスタンの古い鉱山、海を越えた青「ウルトラマリン」、仏教の七宝「瑠璃」まで、ひとつの石がたどった長い旅を紹介します。
 category: nature
 related_to: december-birthstones
-motif: galaxy
+motif: gem
+cover: 瑠璃
 apps: [stone, birth]
 stones: [lapis]
 tags: [誕生石, パワーストーン]

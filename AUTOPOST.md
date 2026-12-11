@@ -53,7 +53,8 @@ Myon の記事の底には、ひとつの願いが静かに流れている。読
 - description: 80〜120字の要約。
 - tags: 2〜4個。既存のタグ(`tags/` フォルダ名)をなるべく再利用する。
 - category: 次の6つから1つ。cosmos(宇宙・天体・月・暦の天文現象) / spiritual(精神・意識・開運・占い・数字) / mythology(神話・神道・神社・仏教・古いならわし) / philosophy(哲学・思想・生き方) / nature(自然・生命・植物・動物・パワーストーン) / science(科学・人体・脳・心理学)
-- motif: アイキャッチのイラスト。sun / moon / planet / eye / flower / tree / torii / pyramid / head / atom / galaxy から記事に合うものを1つ(省略するとカテゴリーの代表モチーフ)。同じカテゴリーが続くときは、前の記事と違うモチーフを選ぶ。
+- motif: アイキャッチのイラスト。sun / moon / planet / eye / flower / tree / torii / pyramid / head / atom / galaxy / bell / lotus / gem / meteor / candle / citrus / book / sheep / sprig / broom / mochi / hourglass から、記事の話題にいちばん近いものを1つ(省略するとタイトルの言葉から自動で選び、なければカテゴリーの代表モチーフ)。同じモチーフが続かないようにする。
+- cover: 表紙の絵に貼る短いことば(2〜8文字。例: 除夜の鐘、冬至、ゆず湯)。記事の話題そのものを書く。省略するとタイトルの頭から自動で作る。
 - products: 記事の内容に自然に関係する商品を1〜3個(なければ0個でよい)。各商品に name(一般名。特定ブランド名は避ける)、keyword(ショップで検索する言葉)、note(この記事の流れでなぜ役立つかを1文)、motif(省略可)。
   - 本文の、その商品が話題に出る段落のすぐ後に `{{product 0}}` のように番号で置く(番号は products の順で0から)。置かなかった商品は、まとめの前に自動で入る。
   - 選び方: 記事で紹介した過ごし方や行事にそのまま使える日用品・本・季節の品(例: 入浴剤、手帳、星座早見盤、神話の本、お香立て、観葉植物)。押し売りにならないよう、本文の流れを止めない場所に置く。
@@ -81,6 +82,7 @@ date: YYYY-MM-DD
 description: 要約
 category: spiritual
 motif: eye
+cover: 第三の目
 tags: [タグ1, タグ2]
 products:
   - name: 商品の一般名

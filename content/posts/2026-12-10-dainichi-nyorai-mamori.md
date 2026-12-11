@@ -3,7 +3,8 @@ title: 未年・申年の守り本尊、大日如来とは?八方位から生ま
 date: 2026-12-10
 description: 未年・申年生まれの守り本尊は大日如来。十二支を八つの方位に当てはめて生まれた「一代守本尊」のしくみと8尊の一覧、宇宙そのものとされる大日如来の姿や印の見分け方、日々の暮らしでの向き合い方をまとめました。
 category: mythology
-motif: flower
+motif: lotus
+cover: 大日如来
 related_to: eto-2027-hinotohitsuji
 apps: [butsu, eto]
 tags: [干支, 守り本尊, 仏像]

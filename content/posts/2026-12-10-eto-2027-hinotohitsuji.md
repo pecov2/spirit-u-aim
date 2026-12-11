@@ -3,7 +3,8 @@ title: 2027年の干支は丁未(ひのとひつじ)。「灯火」と「実り�
 date: 2026-12-10
 description: 2027年の干支は「丁未(ひのとひつじ)」。六十干支の44番目にあたる組み合わせの意味を、十干の「丁」と十二支の「未」、陰陽五行の「火生土」からひもとき、新しい年をおだやかに迎えるための過ごし方をまとめました。
 category: spiritual
-motif: sun
+motif: sheep
+cover: 丁未
 apps: [eto, inyou]
 tags: [干支, 開運, 季節の行事]
 products:

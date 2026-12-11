@@ -3,7 +3,8 @@ title: ヤドリギの伝説。北欧神話のバルドルとドルイドの儀�
 date: 2026-12-11
 description: クリスマスに飾られるヤドリギは、北欧神話ではバルドルの物語に、ケルトではドルイドの儀式に登場する特別な植物です。伝説の中身と「下でキス」の言い伝えの始まり、鳥と木に支えられる半寄生植物としてのふしぎを紹介します。
 category: nature
-motif: tree
+motif: sprig
+cover: ヤドリギ
 related_to: christmas-origin-toji
 apps: [norse, celtic]
 tags: [クリスマス, 北欧神話, 植物]

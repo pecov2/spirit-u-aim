@@ -462,7 +462,24 @@ APP_CATS = [   # アプリの19のカテゴリー [英語, 名前, ひとこと,
     ("Unknown", "地球外生命・未知の存在", "宇宙人・UFO・地底世界・高次元の存在", ["uchujin", "ufo", "chitei", "kojigen"]),
     ("Food", "食と暮らし", "ヴィーガン・マクロビ・アーユルヴェーダ・精進料理・発酵・栄養", ["vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition"]),
 ]
-HOME_APPS = ["quiz", "seasons", "roushi", "tarot", "kami", "stone"]   # トップページに出すアプリ(全部は /apps/ に)
+HOME_APPS = ["quiz", "seasons", "roushi", "tarot", "kami", "stone"]
+# 表紙の背景色: カテゴリーごとに3色から、記事ごとに選ぶ(同じカテゴリーが続いても同じ絵にならないように)
+COVER_BG = {"cosmos": [illus.NIGHT, illus.LAV, illus.NIGHT], "spiritual": [illus.P, illus.LAV, illus.Y],
+            "mythology": [illus.O, illus.Y, illus.C], "philosophy": [illus.Y, illus.C, illus.P],
+            "nature": [illus.G, illus.C, illus.Y], "science": [illus.C, illus.LAV, illus.G]}
+# motif を書かなかった記事は、タイトルの言葉から絵を選ぶ(先に当たったもの)
+MOTIF_WORDS = [("bell", ["鐘"]), ("meteor", ["流星", "流れ星"]), ("gem", ["誕生石", "宝石", "パワーストーン", "天然石", "瑠璃", "水晶"]),
+               ("mochi", ["鏡餅", "お正月", "正月", "年神"]), ("broom", ["大掃除", "すす払い", "掃除"]), ("citrus", ["ゆず", "柚子", "みかん"]),
+               ("candle", ["ろうそく", "キャンドル", "灯"]), ("lotus", ["仏", "如来", "菩薩", "蓮", "お寺", "煩悩"]),
+               ("sheep", ["未年", "羊"]), ("hourglass", ["振り返り", "ふりかえり", "時間"]), ("book", ["ノート", "日記", "手帳", "本"]),
+               ("sprig", ["ヤドリギ", "ひいらぎ", "柊", "ハーブ"]), ("galaxy", ["銀河", "天の川"]), ("planet", ["惑星", "小惑星", "土星", "水星"]),
+               ("moon", ["新月", "満月", "月"]), ("sun", ["太陽", "冬至", "夏至", "日の出"]), ("torii", ["神社", "鳥居", "参拝"]),
+               ("eye", ["第三の目", "直感", "エンジェルナンバー"]), ("head", ["心理", "こころ", "脳"]), ("tree", ["木", "森"]), ("flower", ["花"])]
+# カテゴリーのページに出す、テーマの近いアプリ
+CAT_APPS = {"cosmos": ["moon", "seiza", "astro", "planets"], "spiritual": ["tarot", "angel", "oracle", "kaiun"],
+            "mythology": ["kami", "jinja", "greek", "omamori"], "philosophy": ["roushi", "zen", "philosophers", "budoshin"],
+            "nature": ["seasons", "stone", "birth", "herb"], "science": ["breath", "yume", "obe", "parapsych"]}
+FOOT_APPS = ["quiz", "moon", "tarot", "kami", "seasons", "stone"]   # トップページに出すアプリ(全部は /apps/ に)
 STONE_IDS = ["crystal", "amethyst", "rose", "citrine", "tiger", "onyx", "btourm", "carnelian", "garnet", "lapis", "turquoise", "aqua",
              "moon", "labra", "aven", "jade", "malachite", "peridot", "rutile", "pyrite", "hematite", "smoky", "fluorite", "sodalite",
              "amazonite", "larimar", "rhodo", "kunzite", "opal", "bloodst", "tenganseki", "bluelace", "prehnite", "chryso", "unakite",
@@ -495,11 +512,15 @@ def load_posts():
         if cat not in CATS:
             raise SystemExit(f"{fn}: category は {', '.join(CATS)} のどれかにしてください")
         meta["category"] = cat
-        mo = meta.get("motif") or CATS[cat][4]
+        mo = meta.get("motif") or next((k for k, ws in MOTIF_WORDS if any(w in meta["title"] for w in ws)), CATS[cat][4])
         if mo not in illus.MOTIFS:
             raise SystemExit(f"{fn}: motif は {', '.join(illus.MOTIFS)} のどれかにしてください")
         meta["motif"] = mo
         meta["html"] = markdown.markdown(m.group(2), extensions=["extra", "toc", "sane_lists"])
+        text = re.sub(r"<[^>]+>", "", meta["html"])
+        meta["_min"] = max(1, round(len(re.sub(r"\s", "", text)) / 500))   # 1分 500字で読む目安
+        meta["_toc"] = [(i, re.sub(r"<[^>]+>", "", t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', meta["html"])]
+        meta["html"] = number_h2(meta["html"])
         meta["_apps"] = apps_for(meta, m.group(2))
         posts.append(meta)
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
@@ -518,10 +539,42 @@ def cat_label(key, link=True):
     return f'<a class="lbl-a" href="/category/{key}/">{inner}</a>' if link else inner
 
 
-def eyecatch(p, cls="eye", eager=False):
-    """eager=True は最初の画面に入る絵(すぐ読み込む)。それ以外は見えるところまで来てから読み込む。"""
+def number_h2(h):
+    """本文の大見出しに 01, 02… の章番号をつける。"""
+    n = [0]
+
+    def sub(m):
+        n[0] += 1
+        return f'{m.group(1)}<span class="h2n" aria-hidden="true">{n[0]:02d}</span>'
+    return re.sub(r'(<h2 id="[^"]+">)', sub, h)
+
+
+def cover_phrase(p):
+    """表紙に入れる短いことば。front matter の cover があればそれ。なければタイトルの頭から作る。"""
+    if p.get("cover"):
+        return str(p["cover"])
+    tag = next((str(t) for t in p.get("tags") or [] if str(t) in p["title"] and 1 < len(str(t)) <= 8), None)
+    if tag:
+        return tag
+    t = re.sub(r"^(\d{4}年)?(の)?(\d{1,2}月\d{1,2}日|\d{1,2}月)?(は|の)?", "", p["title"])
+    t = re.split(r"[はがってとを、。?？!！「」『』(（・:：〜]", t)[0].strip()
+    if 1 < len(t) <= 9:
+        return t
+    return str(p["tags"][0]) if p.get("tags") else CATS[p["category"]][1]
+
+
+def cover_bg(p):
+    import zlib
+    return COVER_BG[p["category"]][zlib.crc32(p["slug"].encode()) % 3]
+
+
+def eyecatch(p, cls="eye", eager=False, label=True):
+    """記事ごとの表紙: その記事の絵 + 短いことばのシール。eager=True は最初の画面に入る絵(すぐ読み込む)。"""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return f'<img class="{cls}" src="/img/posts/{esc(p["slug"])}.svg" alt="" width="400" height="300" {load} decoding="async">'
+    img = f'<img class="{cls}" src="/img/posts/{esc(p["slug"])}.svg" alt="" width="400" height="300" {load} decoding="async">'
+    if not label:
+        return img
+    return f'<span class="cv">{img}<span class="cv-k">{esc(cover_phrase(p))}</span></span>'
 
 
 def product_box(prod, p, n):
@@ -982,7 +1035,7 @@ def pair_card(q, kind):
     label = {"deep": ("Deep dive", "この話を、もっと詳しく"), "back": ("Main story", "この記事は、こちらの話の続きです"),
              "set": ("Read together", "あわせて読むと、もっとおもしろい")}[kind]
     return (f'<aside class="pair pair-{kind}"><a href="/posts/{esc(q["slug"])}/">'
-            f'<span class="pair-img">{eyecatch(q)}</span><span class="pair-txt"><span class="pair-k"><span class="en">{label[0]}</span>{label[1]}</span>'
+            f'<span class="pair-img">{eyecatch(q, label=False)}</span><span class="pair-txt"><span class="pair-k"><span class="en">{label[0]}</span>{label[1]}</span>'
             f'<span class="pair-t">{esc(q["title"])}</span><span class="pair-d">{esc(q["description"])}</span>'
             f'<span class="pair-go">読む →</span></span></a></aside>')
 
@@ -1003,13 +1056,13 @@ def card(p, i=0, big=False):
     key = p["category"]
     return (f'<article class="bc rv{" big" if big else ""}" style="--bg:{bg};--q:{q}">'
             f'<svg class="bc-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob(p["slug"] + str(i))}"/></svg>'
-            f'<div class="bc-in"><span class="q" aria-hidden="true">&ldquo;</span>'
+            f'<div class="bc-in"><span class="bc-n" aria-hidden="true">{CATS[key][0]}</span>'
             f'<h3><a href="/posts/{esc(p["slug"])}/">{esc(p["title"])}</a></h3>'
             f'<p class="bc-desc">{esc(p["description"])}</p>'
             f'<a class="bc-img" href="/posts/{esc(p["slug"])}/" tabindex="-1" aria-hidden="true">{eyecatch(p)}</a>'
             f'<div class="bc-meta"><span class="dot" style="background:{CAT_DOT[key]}"></span>'
             f'<time datetime="{p["date"]}">{fmt_date(p["date"])}</time>'
-            f'<a href="/category/{key}/">{CATS[key][0]}</a></div></div></article>')
+            f'<span class="bc-min">{p["_min"]}分で読める</span></div></div></article>')
 
 
 def follow_cta(where="post"):
@@ -1040,47 +1093,93 @@ import hashlib as _hl
 CSS_V = _hl.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "style.css"), "rb").read()).hexdigest()[:8]   # CSS を変えたらブラウザに新しいものを読ませる
 
 
-def header():
+def header(reading=False):
+    cats = "".join(f'<a href="/category/{k}/"><span class="dot" style="background:{CAT_DOT[k]}"></span>{v[1]}</a>' for k, v in CATS.items())
     return f"""<header class="site"><div class="in">
   <a class="logo" href="/" aria-label="{esc(SITE['name'])} トップへ"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
-  <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
-</div></header>"""
+  <nav class="gnav" aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/about/">Myonについて</a></nav>
+  <a class="nav-follow" href="/follow/">通知を受け取る</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="menu-t">Menu</span></button>
+</div>{'<div class="rp" aria-hidden="true"><span></span></div>' if reading else ''}</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+  <svg class="menu-bg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob('menu', 400, 800)}" fill="#F8E27F"/></svg>
+  <div class="menu-in">
+    <nav aria-label="メニュー" class="menu-main"><a href="/"><span class="en">Home</span>トップ</a><a href="/#latest"><span class="en">Stories</span>新着記事</a><a href="/#feature"><span class="en">Feature</span>特集</a><a href="/apps/"><span class="en">Apps</span>{len(APPS)}の無料アプリ</a><a href="/about/"><span class="en">About</span>Myonについて</a></nav>
+    <p class="menu-k">Categories</p>
+    <nav aria-label="カテゴリー" class="menu-cats">{cats}</nav>
+    <a class="btn menu-follow" href="/follow/">新着を受け取る <span aria-hidden="true">→</span></a>
+  </div>
+</div>"""
 
 
 def footer():
-    cats = "".join(f'<li><a href="/category/{k}/"><span class="en">{v[0]}</span>{v[1]}</a></li>' for k, v in CATS.items())
+    cats = "".join(f'<li><a href="/category/{k}/"><span class="dot" style="background:{CAT_DOT[k]}"></span>{v[1]}</a></li>' for k, v in CATS.items())
+    apps = "".join(f'<li><a href="{esc(APPS[k]["url"])}">{esc(APPS[k]["name"])}</a></li>' for k in FOOT_APPS)
+    genres = "".join(f'<a href="/apps/#{cat_id(en)}">{esc(ja)}</a>' for en, ja, sub, keys in APP_CATS)
     sns = ""
     if SITE["sns"]:
-        sns = '<div class="f-col"><h2>FOLLOW</h2><ul class="f-sns">' + "".join(
+        sns = '<div class="f-col"><h2>Follow</h2><ul>' + "".join(
             f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in SITE["sns"]) + "</ul></div>"
+    word = "".join(f'<span style="--i:{i}">{ch}</span>' for i, ch in enumerate(SITE["logo"]))
     return f"""<footer class="site">
 <svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">{illus.ribbon("M-20 60C200 10 380 90 600 45S1000 0 1220 50", 26, illus.P, "#F3C9DA")}{illus.ribbon("M-20 80C240 40 420 100 640 70S1020 30 1220 75", 18, illus.Y, illus.C)}</svg>
-<div class="in f-grid">
-  <div class="f-col f-about">
-    <a class="logo" href="/"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
-    <p class="f-motto">{esc(SITE['motto'])}</p>
-    <p>{esc(SITE['tagline'])}<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
-    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+<div class="f-body"><div class="in">
+  <div class="f-grid">
+    <div class="f-col f-about">
+      <p class="f-motto">{esc(SITE['motto'])}</p>
+      <p>{esc(SITE['tagline'])}<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
+      <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+    </div>
+    <div class="f-col"><h2>Categories</h2><ul>{cats}</ul></div>
+    <div class="f-col"><h2>Apps <b>{len(APPS)}</b></h2><ul>{apps}<li><a class="f-more" href="/apps/">すべてのアプリ →</a></li></ul></div>
+    {sns}
+    <div class="f-col"><h2>Info</h2><ul><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
   </div>
-  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats">{cats}</ul></div>
-  {sns}
-  <div class="f-col"><h2>APPS</h2><ul class="f-cats">{"".join(f'<li><a href="/apps/#{cat_id(en)}"><span class="en">{esc(en)}</span>{esc(ja)}</a></li>' for en, ja, sub, keys in APP_CATS)}<li><a href="/apps/">すべてのアプリ({len(APPS)}) →</a></li></ul></div>
-  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
-</div>
-<p class="copy">&copy; {datetime.now(JST).year} {esc(SITE['name'])} — stay curious.</p>
+  <nav class="f-genres" aria-label="アプリのジャンル"><span>アプリのジャンル</span>{genres}</nav>
+  <a class="f-word" href="/" aria-label="{esc(SITE['name'])} トップへ">{word}</a>
+  <p class="copy">&copy; {datetime.now(JST).year} {esc(SITE['name'])} — stay curious.</p>
+</div></div>
 </footer>"""
 
 
 SCRIPT = """<script>
-{document.documentElement.classList.add('js');
-const els=document.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('shown','now')});
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
-const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
-const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}
+{const D=document,de=D.documentElement;de.classList.add('js');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 出現: 画面に入る少し手前で動きはじめる。最初から見えているものは動かさない */
+const els=D.querySelectorAll('.rv,.sec-h');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.98)e.classList.add('shown','now')});
+if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px 12% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
+const pk=D.getElementById('pick');if(pk)D.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
+/* ヘッダーと読んだ位置 */
+const h=D.querySelector('header.site'),rp=D.querySelector('.rp'),art=D.querySelector('.post .body');
+const rail=D.querySelector('.toc-rail'),tocIn=D.querySelector('.toc'),hs=[...D.querySelectorAll('.body h2[id]')],rl=rail?[...rail.querySelectorAll('a')]:[];
+function onScroll(){const y=scrollY;h.classList.toggle('scrolled',y>8);
+ if(rp&&art){const r=art.getBoundingClientRect(),t=r.top+y-innerHeight*.3,p=Math.min(1,Math.max(0,(y-t+innerHeight*.3)/(r.height)));rp.style.setProperty('--p',p.toFixed(4))}
+ if(rail&&tocIn){const tb=tocIn.getBoundingClientRect().bottom,ab=art.getBoundingClientRect().bottom;rail.classList.toggle('on',tb<0&&ab>innerHeight*.5);
+  let k=-1;hs.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.35)k=i});rl.forEach((a,i)=>a.classList.toggle('cur',i===k))}}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* スマホのメニュー */
+const mb=D.querySelector('.menu-btn'),mn=D.getElementById('menu');
+function menu(open,kb){mb.setAttribute('aria-expanded',open);mn.hidden=!open;de.classList.toggle('menu-open',open);if(open&&kb)mn.querySelector('a').focus();else if(!open&&kb)mb.focus()}
+if(mb){mb.onclick=e=>menu(mb.getAttribute('aria-expanded')!=='true',e.detail===0);mn.addEventListener('click',e=>{if(e.target.closest('a')||e.target===mn)menu(false)});
+ D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden)menu(false,true)});addEventListener('resize',()=>{if(innerWidth>860&&!mn.hidden)menu(false)})}
+/* 流れる帯: スクロールの速さと向きで、流れが速くなる */
+const tk=D.querySelector('.ticker-in');if(tk&&tk.getAnimations&&!rm){const an=tk.getAnimations()[0];let ly=scrollY,v=1;
+ addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;v=Math.max(-5,Math.min(5,d/6))||v},{passive:true});
+ (function loop(){if(an){const tgt=Math.abs(v)<1?Math.sign(v||1):v;an.playbackRate+=(tgt-an.playbackRate)*.08;v*=.93;if(Math.abs(v)<1)v=Math.sign(v||1)}requestAnimationFrame(loop)})()}
+/* トップ: 目が指先を追い、リボンがゆれる */
+const ha=D.querySelector('.hero-art svg');if(ha&&!rm){const pu=ha.querySelector('.hero-eye .pupil'),fl=ha.querySelector('.flow');
+ addEventListener('pointermove',e=>{const r=ha.getBoundingClientRect(),ex=r.left+r.width*.458,ey=r.top+r.height*.5,dx=e.clientX-ex,dy=e.clientY-ey,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/300);
+  if(pu)pu.style.transform=`translate(${dx/d*11*m}px,${dy/d*7*m}px)`;if(fl)fl.style.translate=`${(e.clientX/innerWidth-.5)*-14}px ${(e.clientY/innerHeight-.5)*-10}px`},{passive:true})}
+/* 今日の月(月齢は、平均の朔望月で計算したおおよその値) */
+const mo=D.querySelector('[data-moon]');if(mo){const S=29.530588853,age=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5)%S+S)%S,p=age/S,r=20,k=Math.cos(2*Math.PI*p),rx=Math.min(Math.abs(k),.62)*r;
+ const wax=p<.5,d=wax?`M24 4A${r} ${r} 0 0 1 24 44A${rx} ${r} 0 0 ${p<.25?0:1} 24 4Z`:`M24 4A${r} ${r} 0 0 0 24 44A${rx} ${r} 0 0 ${p>.75?1:0} 24 4Z`;
+ const N=[[1.8,'新月'],[5.5,'三日月'],[9.2,'上弦の月'],[12.9,'十三夜'],[16.6,'満月'],[20.3,'寝待月'],[24,'下弦の月'],[27.7,'有明の月'],[31,'新月']].find(x=>age<x[0])[1];
+ mo.querySelector('.lit').setAttribute('d',d);mo.querySelector('.mo-age').textContent='月齢 '+age.toFixed(1);mo.querySelector('.mo-name').textContent=N+'のころ'}
+}
 </script>"""
 
 
-def page(title, body, desc="", path="/", og_type="website", extra_head=""):
+def page(title, body, desc="", path="/", og_type="website", extra_head="", reading=False):
     full = f"{title}｜{SITE['name']}" if title != SITE["name"] else f"{SITE['name']}｜{SITE['catch']}"
     url = SITE["url"] + path
     d = desc or SITE["tagline"]
@@ -1109,8 +1208,9 @@ def page(title, body, desc="", path="/", og_type="website", extra_head=""):
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 {extra_head}</head>
 <body>
-{header()}
-<main>
+<a class="skip" href="#main">本文へ移動</a>
+{header(reading)}
+<main id="main">
 {body}
 </main>
 {footer()}
@@ -1161,34 +1261,52 @@ def app_cards(keys):
         for k in keys)
 
 
+def app_tiles(keys):
+    """アプリ一覧の小さなタイル: 絵・名前・説明2行。"""
+    return "".join(
+        f'<a class="at" href="{esc(APPS[k]["url"])}" style="--bg:{APPS[k]["bg"]}" data-k="{esc(" ".join(APPS[k].get("words", [])))}">'
+        f'<span class="at-art">{app_art(k, "tile" + k)}</span>'
+        f'<span class="at-t"><span class="at-en">{esc(APPS[k]["en"])}</span><span class="at-name">{esc(APPS[k]["name"])}</span>'
+        f'<span class="at-desc">{esc(APPS[k]["desc"])}</span></span></a>'
+        for k in keys)
+
+
 def cat_id(en):
     return en.lower().split()[0].replace("&", "")
 
 
+APP_CHIPS = ["タロット", "神話", "月", "夢", "天使", "風水", "瞑想", "パワーストーン", "引き寄せ", "地図"]
+
+
 def apps_page():
     secs = "".join(
-        f'<section class="app-cat" id="{cat_id(en)}"><h2 class="cat-h"><span class="en">{esc(en)}</span>{esc(ja)}<small>{esc(sub)}</small></h2>'
-        f'<div class="app-grid">{app_cards(keys)}</div></section>'
+        f'<section class="app-cat" id="{cat_id(en)}"><h2 class="cat-h"><span class="en">{esc(en)}</span>{esc(ja)}<b>{len(keys)}</b><small>{esc(sub)}</small></h2>'
+        f'<div class="at-grid">{app_tiles(keys)}</div></section>'
         for en, ja, sub, keys in APP_CATS)
     nav = "".join(f'<a href="#{cat_id(en)}">{esc(ja)}<span>{len(keys)}</span></a>' for en, ja, sub, keys in APP_CATS)
-    body = f"""<section class="band apps"><div class="in">
-  <p class="kicker">Apps · {esc(SITE['motto'])}</p><h1 class="sec-h">Myon の無料アプリ</h1>
-  <p class="apps-lead">毎日の暮らしに、ちいさな知恵を。占い・星・神話・こころ・東西の叡智のアプリを{len(APPS)}こ。どれも無料で、登録なしでスマホからすぐ使えます。</p>
-  <div class="finder" id="finder"><label class="f-q"><span>アプリをさがす</span><input id="fq" type="search" placeholder="キーワード(例:タロット、神話、夢、風水)" autocomplete="off"></label>
-  <div class="f-tags" id="ftags" role="group" aria-label="人気のキーワード">{"".join(f'<button type="button">{t}</button>' for t in ["タロット","占い","神話","神さま","天使","星","月","夢","風水","瞑想","パワーストーン","チャネリング","引き寄せ","地図","ヨーガ","発酵","診断","クイズ"])}</div>
-  <div class="f-row"><button type="button" class="btn" id="frand">ランダムに出会う</button><span id="fcount" aria-live="polite"></span></div><div class="f-pick app-grid" id="fpick" aria-live="polite"></div><div class="f-fav" id="ffav" hidden><h2 class="cat-h"><span class="en">Favorites</span>★ お気に入り<small>カードの☆でお気に入りに追加できます</small></h2><div class="app-grid" id="ffavg"></div></div></div>
-  <nav class="cat-nav" aria-label="アプリのカテゴリー">{nav}</nav>
+    chips = "".join(f'<button type="button">{t}</button>' for t in APP_CHIPS)
+    body = f"""<section class="band apps-head"><div class="in apps-head-grid">
+  <div><p class="kicker">Apps</p><h1 class="sec-h">Myon の無料アプリ <span class="num">{len(APPS)}</span></h1>
+  <p class="apps-lead">占い・星・神話・こころ・東西の叡智。どれも無料で、登録なしでスマホからすぐ使えます。</p></div>
+  <div class="finder" id="finder"><label class="f-q"><span class="vh">アプリをさがす</span><input id="fq" type="search" placeholder="アプリをさがす(例:タロット、夢、風水)" autocomplete="off"></label>
+  <div class="f-tags" id="ftags" role="group" aria-label="よく探されるキーワード">{chips}</div>
+  <div class="f-row"><button type="button" class="btn sm" id="frand">ランダムに出会う</button><span id="fcount" aria-live="polite"></span></div></div>
+</div></section>
+<nav class="cat-nav" aria-label="アプリのジャンル"><div class="cat-nav-in">{nav}</div></nav>
+<section class="band apps-body"><div class="in">
+  <div class="f-pick at-grid" id="fpick" aria-live="polite"></div>
+  <div class="f-fav" id="ffav" hidden><h2 class="cat-h"><span class="en">Favorites</span>お気に入り<small>タイルの☆で追加できます</small></h2><div class="at-grid" id="ffavg"></div></div>
   {secs}
-<style>.finder{{margin:18px 0 26px;padding:22px;border:3px solid var(--ink);border-radius:30px 24px 34px 22px;background:#FBF1CC}}.f-q{{display:flex;flex-direction:column;gap:6px;font-weight:900}}.f-q input{{font:inherit;font-size:17px;padding:12px 18px;border:2px solid var(--ink);border-radius:999px;background:#fff}}.f-tags{{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}}.f-tags button{{padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 13px var(--bd);cursor:pointer}}.f-tags button.on{{background:var(--ink);color:#fff}}.f-row{{display:flex;gap:12px;align-items:center;flex-wrap:wrap}}#fcount{{font-weight:900;color:var(--mute)}}.f-pick:not(:empty){{margin-top:16px}}.app-card.hide,.app-cat.hide{{display:none}}.app-cell{{position:relative}}.app-cell:has(.app-card.hide){{display:none}}.fav-star{{position:absolute;top:10px;right:14px;z-index:2;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:#fff;font-size:20px;line-height:1;color:#F2A33A;cursor:pointer}}.fav-star.on{{background:#FBF1CC}}.f-fav{{margin-top:20px}}</style>
-<script>(function(){{var q=document.getElementById('fq'),cards=[].slice.call(document.querySelectorAll('.app-cat .app-card')),cats=[].slice.call(document.querySelectorAll('.app-cat')),tg=document.getElementById('ftags');
-function run(){{var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){{var hit=!v||(c.textContent+' '+(c.dataset.k||'')+' '+c.closest('.app-cat').querySelector('.cat-h').textContent).toLowerCase().indexOf(v)>=0;c.classList.toggle('hide',!hit);if(hit){{n++;c.classList.add('shown')}}}});cats.forEach(function(s){{s.classList.toggle('hide',!s.querySelector('.app-card:not(.hide)'))}});document.getElementById('fcount').textContent=v?n+'件のアプリ':'';tg.querySelectorAll('button').forEach(function(b){{b.classList.toggle('on',b.textContent===q.value)}})}}
+</div></section>
+<script>(function(){{var q=document.getElementById('fq'),cards=[].slice.call(document.querySelectorAll('.app-cat .at')),cats=[].slice.call(document.querySelectorAll('.app-cat')),tg=document.getElementById('ftags');
+function run(){{var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){{var hit=!v||(c.textContent+' '+(c.dataset.k||'')+' '+c.closest('.app-cat').querySelector('.cat-h').textContent).toLowerCase().indexOf(v)>=0;c.classList.toggle('hide',!hit);if(hit)n++}});cats.forEach(function(s){{s.classList.toggle('hide',!s.querySelector('.at:not(.hide)'))}});document.getElementById('fcount').textContent=v?n+'件のアプリ':'';tg.querySelectorAll('button').forEach(function(b){{b.classList.toggle('on',b.textContent===q.value)}})}}
 q.addEventListener('input',run);tg.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;q.value=q.value===b.textContent?'':b.textContent;run()}});
 var FK='myon-apps-fav-v1';function fget(){{try{{return JSON.parse(localStorage.getItem(FK)||'[]')}}catch(e){{return []}}}}function fput(a){{try{{localStorage.setItem(FK,JSON.stringify(a))}}catch(e){{}}}}
 cards.forEach(function(c){{var w=document.createElement('div');w.className='app-cell';c.parentNode.insertBefore(w,c);w.appendChild(c);var b=document.createElement('button');b.type='button';b.className='fav-star';b.dataset.u=c.getAttribute('href');w.appendChild(b)}});
-function fpaint(){{var F=fget();document.querySelectorAll('.fav-star').forEach(function(b){{var on=F.indexOf(b.dataset.u)>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.setAttribute('aria-label',on?'お気に入りから外す':'お気に入りに追加')}});var fr=document.getElementById('ffav'),g=document.getElementById('ffavg');g.innerHTML='';F.forEach(function(u){{var c=cards.filter(function(x){{return x.getAttribute('href')===u}})[0];if(c){{var k=c.cloneNode(true);k.classList.remove('hide');k.classList.add('shown');g.appendChild(k)}}}});fr.hidden=!g.children.length}}
+function fpaint(){{var F=fget();document.querySelectorAll('.fav-star').forEach(function(b){{var on=F.indexOf(b.dataset.u)>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.setAttribute('aria-label',on?'お気に入りから外す':'お気に入りに追加')}});var fr=document.getElementById('ffav'),g=document.getElementById('ffavg');g.innerHTML='';F.forEach(function(u){{var c=cards.filter(function(x){{return x.getAttribute('href')===u}})[0];if(c){{var k=c.cloneNode(true);k.classList.remove('hide');g.appendChild(k)}}}});fr.hidden=!g.children.length}}
 document.addEventListener('click',function(e){{var b=e.target.closest('.fav-star');if(!b)return;var F=fget(),i=F.indexOf(b.dataset.u);if(i>=0)F.splice(i,1);else F.unshift(b.dataset.u);fput(F);fpaint()}});fpaint();
-document.getElementById('frand').addEventListener('click',function(){{var c=cards[Math.floor(Math.random()*cards.length)].cloneNode(true);c.classList.remove('hide');c.classList.add('shown');var d=document.getElementById('fpick');d.innerHTML='';d.appendChild(c)}});}})();</script>
-</div></section>"""
+document.getElementById('frand').addEventListener('click',function(){{var c=cards[Math.floor(Math.random()*cards.length)].cloneNode(true);c.classList.remove('hide');var d=document.getElementById('fpick');d.innerHTML='';d.appendChild(c)}});
+var nv=document.querySelector('.cat-nav-in'),ls=[].slice.call(nv.querySelectorAll('a'));addEventListener('scroll',function(){{var k=-1;cats.forEach(function(s,i){{if(s.getBoundingClientRect().top<140)k=i}});if(k<0&&nv.scrollLeft>0&&scrollY<400)nv.scrollTo({{left:0}});ls.forEach(function(a,i){{var on=i===k;if(on&&!a.classList.contains('cur'))nv.scrollTo({{left:a.offsetLeft-20,behavior:'smooth'}});a.classList.toggle('cur',on)}})}},{{passive:true}});}})();</script>"""
     return page("無料アプリ一覧", body, f"Myon ミュオンの無料アプリ一覧。占い・神話・宇宙・東西の叡智・こころ・食と暮らしなど{len(APP_CATS)}のカテゴリーで、タロット、西洋占星術、ギリシャ神話図鑑、風水図鑑、発酵食図鑑など{len(APPS)}のアプリを公開しています。キーワード検索やランダムでアプリを探せます。", "/apps/")
 
 
@@ -1206,11 +1324,14 @@ def home(posts, n, pages):
         return page(f"記事一覧 {n}ページ目", body, path=f"/page/{n}/")
 
     feat = next((p for p in posts if p.get("feature")), posts[0] if posts else None)
-    cats = "".join(
-        f'<a class="cat rv" href="/category/{k}/" style="--bg:{BLOBS[i % len(BLOBS)]}">'
-        f'<svg class="cat-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob("cat" + k, 300, 400)}"/></svg>'
-        f'<span class="cat-art"><img src="/img/cat/{k}.svg" alt="" width="400" height="300" loading="lazy"></span>'
-        f'<span class="cat-en">{v[0]}</span><span class="cat-ja">{v[1]}</span></a>' for i, (k, v) in enumerate(CATS.items()))
+    def _cat_card(i, k, v):
+        ps = [q for q in posts if q["category"] == k]
+        last = f'<span class="cat-last">{esc(ps[0]["title"])}</span>' if ps else ""
+        return (f'<a class="cat rv" href="/category/{k}/" style="--bg:{BLOBS[i % len(BLOBS)]}">'
+                f'<svg class="cat-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob("cat" + k, 300, 400)}"/></svg>'
+                f'<span class="cat-art"><img src="/img/cat/{k}.svg" alt="" width="400" height="300" loading="lazy"></span>'
+                f'<span class="cat-en">{v[0]}</span><span class="cat-ja">{v[1]}<b>{len(ps)}本</b></span>{last}</a>')
+    cats = "".join(_cat_card(i, k, v) for i, (k, v) in enumerate(CATS.items()))
     feature = ""
     if feat:
         feature = f"""<section class="feature" id="feature"><div class="in feat-grid">
@@ -1236,11 +1357,15 @@ def home(posts, n, pages):
     <p class="hero-motto">{esc(SITE['motto'])}</p>
     <h1>{'<br>'.join('<span class="nw">' + esc(x) + '</span>' for x in SITE['catch'].replace('、', '、|').split('|'))}</h1>
     <p class="hero-sub">{esc(SITE['tagline'])}</p>
+    <div class="hero-row">
+      <a class="moon-now" href="https://app.u-aim.com/moon/" data-moon><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#56538A"/><path class="lit" d="M24 4A20 20 0 0 1 24 44A20 20 0 0 1 24 4Z" fill="#F5D66D"/><circle cx="24" cy="24" r="20" fill="none" stroke="#2A2321" stroke-width="3"/></svg><span><span class="mo-k">Today's moon</span><span class="mo-name">今日の月</span><span class="mo-age">月のカレンダーへ</span></span></a>
+      <dl class="stats"><div><dt>記事</dt><dd>{len(posts)}</dd></div><div><dt>無料アプリ</dt><dd>{len(APPS)}</dd></div><div><dt>テーマ</dt><dd>{len(CATS)}</dd></div></dl>
+    </div>
   </div>
   <div class="hero-art">{illus.hero()}</div>
 </div></section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-in"><span>COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ </span><span>COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ </span></div></div>
+<div class="tk-wrap" aria-hidden="true"><div class="ticker"><div class="ticker-in"><span>COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ </span><span>COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ COSMOS ✦ 宇宙 ✦ SPIRITUAL ✦ こころ ✦ MYTHOLOGY ✦ 神話 ✦ PHILOSOPHY ✦ 哲学 ✦ NATURE ✦ 自然 ✦ SCIENCE ✦ ふしぎ ✦ </span></div></div></div>
 
 <section class="band pickup" id="pickup">
   <div class="in"><p class="kicker">Pick up</p><h2 class="sec-h">いま読みたい、ふしぎの話</h2></div>
@@ -1267,6 +1392,16 @@ def home(posts, n, pages):
     return page(SITE["name"], body, path="/")
 
 
+def has_video(p):
+    if p.get("youtube"):
+        return True
+    return any(re.search(r"youtube\.com|youtu\.be", str(s.get("url", ""))) for s in p["sources"])
+
+
+def toc_list(p, cls):
+    return f'<ol class="{cls}">' + "".join(f'<li><a href="#{esc(i)}"><span>{n:02d}</span>{esc(t)}</a></li>' for n, (i, t) in enumerate(p["_toc"], 1)) + "</ol>"
+
+
 def post_page(p, prev, nxt, related):
     src = ""
     if p["sources"]:
@@ -1274,7 +1409,8 @@ def post_page(p, prev, nxt, related):
             f'<li><a href="{esc(s["url"])}" rel="nofollow noopener" target="_blank">{esc(s.get("title", s["url"]))}</a>'
             + (f'<span>{esc(s["channel"])}</span>' if s.get("channel") else "") + "</li>"
             for s in p["sources"])
-        src = f'<section class="src"><h2><span class="en">SOURCES</span>話題のきっかけ・参考</h2><ul>{items}</ul><p class="note">動画の内容は各チャンネルのものです。この記事は、話題になっているテーマについて編集部が独自にまとめたものです。</p></section>'
+        note = ("動画の内容は各チャンネルのものです。" if has_video(p) else "") + "この記事は、話題になっているテーマについて編集部が独自にまとめたものです。"
+        src = f'<section class="src"><h2><span class="en">SOURCES</span>話題のきっかけ・参考</h2><ul>{items}</ul><p class="note">{note}</p></section>'
     embed = yt_embed(p["youtube"]) if p.get("youtube") else ""
     nav = ""
     if prev or nxt:
@@ -1288,20 +1424,28 @@ def post_page(p, prev, nxt, related):
                      "mainEntityOfPage": SITE["url"] + f"/posts/{p['slug']}/"}, ensure_ascii=False)
     rel = ""
     if related:
-        rel = f'<section class="band rel"><div class="in"><p class="kicker">READ NEXT</p><h2 class="sec-h">あわせて読みたい</h2>{grid(related)}</div></section>'
+        rel = f'<section class="band rel"><div class="in"><p class="kicker">Read next</p><h2 class="sec-h">あわせて読みたい</h2>{grid(related)}</div></section>'
+    toc = rail = ""
+    if len(p["_toc"]) >= 2:
+        toc = f'<nav class="toc" aria-label="この記事の目次"><p class="toc-k"><span class="en">Contents</span>この記事の目次</p>{toc_list(p, "toc-l")}</nav>'
+        rail = f'<nav class="toc-rail" aria-label="目次"><p class="toc-k">Contents</p>{toc_list(p, "toc-r")}</nav>'
+    chap = f'<span class="pm-x">全{len(p["_toc"])}章</span>' if p["_toc"] else ""
     body = f"""<article class="post">
 <header class="post-head"><div class="in post-head-grid">
   <div class="post-head-text">
-    <div class="post-meta"><span class="dot" style="background:{CAT_DOT[p['category']]}"></span><a href="/category/{p['category']}/">{CATS[p['category']][0]}</a><time datetime="{p['date']}">{fmt_date(p['date'])}</time></div>
+    <div class="post-meta"><span class="dot" style="background:{CAT_DOT[p['category']]}"></span><a href="/category/{p['category']}/">{CATS[p['category']][0]}<span>{CATS[p['category']][1]}</span></a><time datetime="{p['date']}">{fmt_date(p['date'])}</time></div>
     <h1>{esc(p['title'])}</h1>
     <p class="lede">{esc(p['description'])}</p>
+    <p class="pm-read"><span class="pm-x">約{p['_min']}分で読めます</span>{chap}</p>
   </div>
   <div class="post-art">{eyecatch(p, 'eye', eager=True)}</div>
 </div></header>
+{rail}
 <div class="post-wrap">
   {embed}
   {'<p class="pr-note"><span>PR</span>この記事には広告(アフィリエイトリンク)が含まれます。紹介した商品を購入されると、Myon に紹介料が入ることがあります。</p>' if p.get('products') else ''}
   {pair_card(p['_parent'], 'back') if p.get('_parent') else ''}
+  {toc}
   <div class="body">{place_pairs(place_apps(place_products(p), p), p)}</div>
   <div class="tags">{tags}</div>
   {''.join(pair_card(q, 'set') for q in ([p['_parent']] if p.get('_parent') else []) + (p.get('_children') or []))}
@@ -1312,16 +1456,45 @@ def post_page(p, prev, nxt, related):
 {nav}
 {rel}"""
     return page(p["title"], body, p["description"], f"/posts/{p['slug']}/", "article",
-                f'<script type="application/ld+json">{ld}</script>\n')
+                f'<script type="application/ld+json">{ld}</script>\n', reading=True)
 
 
 def list_page(title, kicker, lead, posts, path, art_key=None, desc=""):
-    art = f'<div class="list-art"><img src="/img/cat/{art_key}.svg" alt="" width="400" height="300"></div>' if art_key else ""
-    body = f"""<section class="band list-head"><div class="in list-grid">
-  <div><p class="kicker">{esc(kicker)}</p><h1 class="sec-h">{esc(title)}</h1><p class="lead">{esc(lead)}</p></div>{art}
+    if art_key:
+        return cat_page(art_key, posts, path, desc or lead)
+    body = f"""<section class="band list-head"><div class="in">
+  <p class="kicker">{esc(kicker)}</p><h1 class="sec-h">{esc(title)} <span class="num">{len(posts)}</span></h1><p class="lead">{esc(lead)}</p>
 </div></section>
-<section class="band"><div class="in">{grid(posts) if posts else '<p class="empty">このカテゴリーの記事は準備中です。もうしばらくお待ちください。</p>'}</div></section>"""
+<section class="band"><div class="in">{grid(posts) if posts else '<p class="empty">記事は準備中です。</p>'}</div></section>"""
     return page(title, body, desc or lead, path)
+
+
+def cat_page(k, posts, path, desc):
+    v = CATS[k]
+    others = "".join(f'<a href="/category/{o}/"><span class="dot" style="background:{CAT_DOT[o]}"></span>{w[1]}</a>' for o, w in CATS.items() if o != k)
+    lead = ""
+    if posts:
+        q = posts[0]
+        lead = f"""<article class="lead-post rv"><a class="lead-img" href="/posts/{esc(q['slug'])}/" tabindex="-1" aria-hidden="true">{eyecatch(q, eager=True)}</a>
+  <div class="lead-t"><p class="kicker">Latest in {v[0].title()}</p><h2><a href="/posts/{esc(q['slug'])}/">{esc(q['title'])}</a></h2><p>{esc(q['description'])}</p>
+  <p class="bc-meta"><time datetime="{q['date']}">{fmt_date(q['date'])}</time><span class="bc-min">{q['_min']}分で読める</span></p></div></article>"""
+    rest = grid(posts[1:], 1) if len(posts) > 1 else ""
+    body = f"""<section class="cat-head cat-{k}"><div class="in cat-head-grid">
+  <div class="cat-head-t"><p class="cat-head-en" aria-hidden="true">{v[0]}</p><h1>{esc(v[1])}</h1><p class="lead">{esc(v[2])}</p>
+  <p class="cat-head-n"><b>{len(posts)}</b>本の記事</p></div>
+  <div class="cat-head-art"><img src="/img/cat/{k}.svg" alt="" width="400" height="300" fetchpriority="high"></div>
+</div></section>
+<section class="band cat-list"><div class="in">
+  {lead or '<p class="empty">このカテゴリーの記事は準備中です。もうしばらくお待ちください。</p>'}
+  {rest}
+</div></section>
+<section class="band cat-apps"><div class="in">
+  <p class="kicker">Apps</p><h2 class="sec-h">このテーマのアプリ</h2>
+  <div class="at-grid">{app_tiles(CAT_APPS[k])}</div>
+  <p class="apps-more"><a class="btn" href="/apps/">すべてのアプリ({len(APPS)}) <span aria-hidden="true">→</span></a></p>
+  <nav class="cat-others" aria-label="ほかのカテゴリー"><span>ほかのテーマ</span>{others}</nav>
+</div></section>"""
+    return page(v[1], body, desc, path)
 
 
 def static_page(title, kicker, inner, desc, path):
@@ -1338,7 +1511,7 @@ def build():
     for k, v in CATS.items():
         write_file(f"img/cat/{k}.svg", illus.art(v[4], v[3], "cat-" + k, uid="c" + k, pattern="rays"))
     for p in posts:
-        write_file(f"img/posts/{p['slug']}.svg", illus.art(p["motif"], CATS[p["category"]][3], p["slug"], uid="p"))
+        write_file(f"img/posts/{p['slug']}.svg", illus.art(p["motif"], cover_bg(p), p["slug"], uid="p"))
     write_file("img/favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#F5D66D" stroke="#2A2321" stroke-width="5"/><path d="M20 30q4 4 8 0M36 30q4 4 8 0M24 40q8 7 16 0" fill="none" stroke="#2A2321" stroke-width="4" stroke-linecap="round"/></svg>')
 
     # 親記事と関連記事(related_to)をつなぐ

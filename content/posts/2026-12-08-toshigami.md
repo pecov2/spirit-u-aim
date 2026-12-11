@@ -3,7 +3,8 @@ title: 年神様ってどんな神様?門松・しめ飾り・鏡餅に込めら
 date: 2026-12-08
 description: お正月に家へやってくるといわれる「年神様」は、ご先祖さまや田の神とも重ねられてきた神さまです。門松・しめ飾り・鏡餅の意味、お年玉の由来、飾る日と片づける日の目安までまとめました。
 category: mythology
-motif: torii
+motif: mochi
+cover: 年神様
 related_to: shogatsu-kotohajime
 apps: [jinja, omikuji]
 tags: [年神様, 季節の行事, 正月事始め]

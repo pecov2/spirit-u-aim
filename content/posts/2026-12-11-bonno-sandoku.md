@@ -4,6 +4,7 @@ date: 2026-12-11
 description: 除夜の鐘で知られる「煩悩」とは、心や体を乱す心の動きのこと。仏教ではその根に貪(むさぼり)・瞋(いかり)・痴(おろかさ)の三毒があると考えます。三つの意味と、日々の中で気づいてゆるめるための小さな練習を紹介します。
 category: philosophy
 motif: head
+cover: 三毒
 related_to: joya-no-kane-2026
 apps: [bukkyo, breath]
 tags: [煩悩, 手放す, 心理学]

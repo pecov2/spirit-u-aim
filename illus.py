@@ -22,7 +22,8 @@ SCHEME = {
     NIGHT: dict(alt="#3E3A6A", off="#221F3E", fills=[Y, P, O, C]),
     LAV: dict(alt="#BBA5EC", off=BLUE, fills=[Y, O, P, C]),
 }
-MOTIFS = ["sun", "moon", "planet", "eye", "flower", "tree", "torii", "pyramid", "head", "atom", "galaxy"]
+MOTIFS = ["sun", "moon", "planet", "eye", "flower", "tree", "torii", "pyramid", "head", "atom", "galaxy",
+          "bell", "lotus", "gem", "meteor", "candle", "citrus", "book", "sheep", "sprig", "broom", "mochi", "hourglass"]
 
 
 def f(x):
@@ -147,8 +148,8 @@ def motif(name, cx, cy, s, bg, rnd):
             o += f'<path d="M{f(cx+s*1.35*math.cos(a))} {f(cy+s*.95*math.sin(a))}L{f(cx+s*1.75*math.cos(a))} {f(cy+s*1.3*math.sin(a))}" stroke="{B}" stroke-width="{SW}" stroke-linecap="round"/>'
         d = f"M{f(cx-s*1.3)} {f(cy)}Q{f(cx)} {f(cy-s*1.25)} {f(cx+s*1.3)} {f(cy)}Q{f(cx)} {f(cy+s*1.25)} {f(cx-s*1.3)} {f(cy)}Z"
         o += shape(d, C, off)
-        o += f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(s*.55)}" fill="{F[2] if F[2]!=C else G}" stroke="{B}" stroke-width="{SW}"/>'
-        o += f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(s*.26)}" fill="{B}"/><circle cx="{f(cx+s*.16)}" cy="{f(cy-s*.16)}" r="{f(s*.1)}" fill="{C}"/>'
+        o += f'<g class="pupil"><circle cx="{f(cx)}" cy="{f(cy)}" r="{f(s*.55)}" fill="{F[2] if F[2]!=C else G}" stroke="{B}" stroke-width="{SW}"/>'
+        o += f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(s*.26)}" fill="{B}"/><circle cx="{f(cx+s*.16)}" cy="{f(cy-s*.16)}" r="{f(s*.1)}" fill="{C}"/></g>'
     elif name == "flower":
         pc = F[0] if F[0] != bg else F[1]
         for i in range(8):
@@ -204,7 +205,171 @@ def motif(name, cx, cy, s, bg, rnd):
                 d += ("M" if k == 0 else "L") + f"{f(cx+r*math.cos(a))} {f(cy+r*math.sin(a)*.75)}"
             o += f'<path d="{d}" fill="none" stroke="{B}" stroke-width="{SW+7}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{F[arm]}" stroke-width="{SW+1}" stroke-linecap="round"/>'
         o += f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(s*.2)}" fill="{Y}" stroke="{B}" stroke-width="{SW}"/>'
+    else:
+        o += motif2(name, cx, cy, s, bg, rnd, F, off)
     return f'<g class="mo">{o}</g>'
+
+
+
+def _pick(c, bg, alt):
+    return c if c != bg else alt
+
+
+def petal(cx, cy, w, h, ang):
+    """根もとが (cx, cy) で、先が上を向いた花びら。ang 度だけ回す。"""
+    d = f"M0 0C{f(-w)} {f(-h*.3)} {f(-w*.6)} {f(-h*.85)} 0 {f(-h)}C{f(w*.6)} {f(-h*.85)} {f(w)} {f(-h*.3)} 0 0Z"
+    return d, f'transform="translate({f(cx)} {f(cy)}) rotate({ang:.0f})"'
+
+
+def scallop(cx, cy, rx, ry, n, rnd):
+    """もこもこの雲形(羊の毛など)。"""
+    pts = [(cx + rx * math.cos(2 * math.pi * i / n) * (1 + rnd.uniform(-.04, .04)), cy + ry * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    d = f"M{f(pts[0][0])} {f(pts[0][1])}"
+    for i in range(n):
+        x2, y2 = pts[(i + 1) % n]
+        r = math.hypot(x2 - pts[i][0], y2 - pts[i][1]) * .62
+        d += f"A{f(r)} {f(r)} 0 0 1 {f(x2)} {f(y2)}"
+    return d + "Z"
+
+
+def motif2(name, cx, cy, s, bg, rnd, F, off):
+    """追加のモチーフ(行事や話題に合わせた絵)。"""
+    o = ""
+    ln = f'stroke="{B}" stroke-width="{SW}" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    if name == "bell":   # 梵鐘と撞木、ひびく音
+        body = (f"M{f(cx-s*.62)} {f(cy-s*.85)}Q{f(cx-s*.66)} {f(cy-s*1.22)} {f(cx)} {f(cy-s*1.24)}Q{f(cx+s*.66)} {f(cy-s*1.22)} {f(cx+s*.62)} {f(cy-s*.85)}"
+                f"L{f(cx+s*.8)} {f(cy+s*.86)}Q{f(cx+s*.9)} {f(cy+s*1.04)} {f(cx+s*.78)} {f(cy+s*1.08)}H{f(cx-s*.78)}Q{f(cx-s*.9)} {f(cy+s*1.04)} {f(cx-s*.8)} {f(cy+s*.86)}Z")
+        o += shape(f"M{f(cx-s*.2)} {f(cy-s*1.2)}V{f(cy-s*1.48)}Q{f(cx)} {f(cy-s*1.66)} {f(cx+s*.2)} {f(cy-s*1.48)}V{f(cy-s*1.2)}", _pick(Y, bg, O), off, 4, 4)
+        o += shape(body, _pick(G, bg, Y), off)
+        for yy, hw in ((-.42, .69), (.5, .77)):
+            o += f'<path d="M{f(cx-s*hw)} {f(cy+s*yy)}H{f(cx+s*hw)}" {ln}/>'
+        o += f'<path d="M{f(cx)} {f(cy-s*.42)}V{f(cy+s*.5)}" {ln}/>'
+        for i in range(3):
+            for j in range(2):
+                o += f'<circle cx="{f(cx-s*.46+i*s*.12)}" cy="{f(cy-s*.95+j*s*.2)}" r="{f(s*.045)}" fill="{B}"/><circle cx="{f(cx+s*.22+i*s*.12)}" cy="{f(cy-s*.95+j*s*.2)}" r="{f(s*.045)}" fill="{B}"/>'
+        o += f'<circle cx="{f(cx)}" cy="{f(cy+s*.2)}" r="{f(s*.14)}" fill="{_pick(Y, bg, C)}" stroke="{B}" stroke-width="3"/>'
+        o += f'<path d="M{f(cx+s*1.35)} {f(cy-s*1.5)}V{f(cy+s*.05)}M{f(cx+s*1.95)} {f(cy-s*1.5)}V{f(cy+s*.05)}" stroke="{B}" stroke-width="2.5"/>'
+        o += shape(f"M{f(cx+s*1.0)} {f(cy+s*.02)}H{f(cx+s*2.15)}Q{f(cx+s*2.25)} {f(cy+s*.17)} {f(cx+s*2.15)} {f(cy+s*.32)}H{f(cx+s*1.0)}Q{f(cx+s*.92)} {f(cy+s*.17)} {f(cx+s*1.0)} {f(cy+s*.02)}Z", _pick(O, bg, Y), off, 4, 4)
+        for k in range(3):
+            r = s * (1.15 + k * .3)
+            o += f'<path class="ring-w" style="animation-delay:-{k*.5:.1f}s" d="M{f(cx-r*.72)} {f(cy-r*.5)}Q{f(cx-r)} {f(cy+s*.1)} {f(cx-r*.72)} {f(cy+r*.62)}" {ln}/>'
+    elif name == "lotus":   # 蓮の花と水
+        pc, pc2 = _pick(P, bg, C), _pick(C, bg, Y)
+        for ang, w, h, c in ((-62, .42, 1.0, pc2), (62, .42, 1.0, pc2), (-32, .45, 1.3, pc), (32, .45, 1.3, pc), (0, .5, 1.55, pc)):
+            d, tr = petal(cx, cy + s * .55, s * w, s * h, ang)
+            o += shape(d, c, off, 4, 4, extra=tr)
+        o += f'<path d="M{f(cx-s*.25)} {f(cy-s*.2)}Q{f(cx)} {f(cy-s*.55)} {f(cx+s*.25)} {f(cy-s*.2)}" {ln}/>'
+        d = f"M{f(cx-s*1.75)} {f(cy+s*.62)}"
+        for k in range(7):
+            d += f"q{f(s*.25)} {f(-s*.18)} {f(s*.5)} 0"
+        o += f'<path d="{d}" {ln}/>'
+        o += shape(f"M{f(cx-s*1.5)} {f(cy+s*.95)}Q{f(cx-s*.8)} {f(cy+s*.72)} {f(cx-s*.2)} {f(cy+s*.98)}Q{f(cx-s*.8)} {f(cy+s*1.25)} {f(cx-s*1.5)} {f(cy+s*.95)}Z", _pick(G, bg, Y), off, 4, 4)
+        o += shape(f"M{f(cx+s*.4)} {f(cy+s*1.0)}Q{f(cx+s*1.1)} {f(cy+s*.75)} {f(cx+s*1.7)} {f(cy+s*1.02)}Q{f(cx+s*1.1)} {f(cy+s*1.28)} {f(cx+s*.4)} {f(cy+s*1.0)}Z", _pick(G, bg, Y), off, 4, 4)
+    elif name == "gem":   # カットした宝石ときらめき
+        gc = "#5B7FD6" if bg != NIGHT else "#7FA0EE"
+        t, g, b = cy - s * .82, cy - s * .12, cy + s * 1.22
+        o += shape(f"M{f(cx-s*.62)} {f(t)}H{f(cx+s*.62)}L{f(cx+s*1.25)} {f(g)}L{f(cx)} {f(b)}L{f(cx-s*1.25)} {f(g)}Z", gc, off)
+        o += f'<path d="M{f(cx-s*.62)} {f(t)}L{f(cx-s*.32)} {f(g)}L{f(cx)} {f(t)}L{f(cx+s*.32)} {f(g)}L{f(cx+s*.62)} {f(t)}" fill="{LAV}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+        o += f'<path d="M{f(cx-s*1.25)} {f(g)}H{f(cx+s*1.25)}M{f(cx-s*.32)} {f(g)}L{f(cx)} {f(b)}L{f(cx+s*.32)} {f(g)}" {ln}/>'
+        o += f'<path d="M{f(cx-s*.5)} {f(t+s*.12)}L{f(cx-s*.32)} {f(g-s*.06)}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>'
+        o += star(cx + s * 1.35, cy - s * .95, s * .26, Y, 2.5) + star(cx - s * 1.45, cy + s * .55, s * .2, C, 2.5) + star(cx + s * .95, cy + s * .95, s * .14, Y, 2)
+    elif name == "meteor":   # 流れ星
+        for k, (dx, dy, L, c) in enumerate(((-.2, -.35, 2.3, Y), (.75, .55, 1.6, _pick(P, bg, C)), (-1.0, .75, 1.2, _pick(C, bg, O)))):
+            hx, hy = cx + dx * s + s * .4, cy + dy * s + s * .2
+            a = math.radians(-140)
+            tx, ty = hx + L * s * math.cos(a), hy + L * s * math.sin(a)
+            nx, ny = -math.sin(a), math.cos(a)
+            wd = s * .2
+            d = f"M{f(hx+nx*wd)} {f(hy+ny*wd)}L{f(tx)} {f(ty)}L{f(hx-nx*wd)} {f(hy-ny*wd)}Z"
+            o += f'<g class="shoot" style="animation-delay:-{k*.9:.1f}s">' + shape(d, c, off, 4, 4) + star(hx, hy, s * (.42 - k * .07), c, 3) + '</g>'
+        o += f'<circle cx="{f(cx-s*1.3)}" cy="{f(cy-s*1.1)}" r="{f(s*.09)}" fill="{C}" stroke="{B}" stroke-width="2.5"/><circle cx="{f(cx+s*1.4)}" cy="{f(cy-s*.9)}" r="{f(s*.07)}" fill="{Y}" stroke="{B}" stroke-width="2.5"/>'
+    elif name == "candle":   # ろうそくと灯(光の祭り)
+        o += f'<circle class="glow" cx="{f(cx)}" cy="{f(cy-s*.95)}" r="{f(s*.95)}" fill="{Y}" opacity=".35"/>'
+        for x0, top, wd, c in ((cx - s * .95, cy - s * .05, .42, _pick(P, bg, C)), (cx, cy - s * .55, .55, _pick(C, bg, Y)), (cx + s * .95, cy + s * .2, .4, _pick(O, bg, Y))):
+            w = s * wd
+            o += shape(f"M{f(x0-w)} {f(top)}Q{f(x0)} {f(top-s*.1)} {f(x0+w)} {f(top)}V{f(cy+s*1.25)}H{f(x0-w)}Z", c, off, 4, 4)
+            o += f'<path d="M{f(x0-w*.5)} {f(top-s*.02)}q{f(w*.1)} {f(s*.35)} {f(w*.3)} {f(s*.3)}" {ln}/>'
+            fl = f"M{f(x0)} {f(top-s*.62)}Q{f(x0+w*.75)} {f(top-s*.25)} {f(x0)} {f(top-s*.1)}Q{f(x0-w*.75)} {f(top-s*.25)} {f(x0)} {f(top-s*.62)}Z"
+            o += f'<g class="flick" style="transform-origin:{f(x0)}px {f(top-s*.1)}px">' + shape(fl, Y, O, 3, 3) + f'<path d="M{f(x0)} {f(top-s*.38)}q{f(w*.22)} {f(s*.12)} 0 {f(s*.2)}q{f(-w*.22)} {f(-s*.08)} 0 {f(-s*.2)}Z" fill="{O}"/></g>'
+        o += f'<path d="M{f(cx-s*1.7)} {f(cy+s*1.25)}H{f(cx+s*1.7)}" stroke="{B}" stroke-width="{SW+1}" stroke-linecap="round"/>'
+    elif name == "citrus":   # ゆず(湯気と葉)
+        yc = _pick(Y, bg, O)
+        for x0, y0, r in ((cx - s * .45, cy + s * .25, s * .82), (cx + s * .85, cy + s * .55, s * .52)):
+            o += shape(blob(x0, y0, r, rnd, .05, 12), yc, off)
+            for _ in range(7):
+                a, rr = rnd.uniform(0, 6.28), rnd.uniform(.2, .75) * r
+                o += f'<circle cx="{f(x0+rr*math.cos(a))}" cy="{f(y0+rr*math.sin(a))}" r="2.2" fill="{B}" opacity=".45"/>'
+            o += f'<path d="M{f(x0-s*.04)} {f(y0-r)}q{f(s*.02)} {f(-s*.12)} {f(s*.1)} {f(-s*.16)}" {ln}/>'
+        o += shape(f"M{f(cx-s*.36)} {f(cy-s*.64)}Q{f(cx+s*.2)} {f(cy-s*1.25)} {f(cx+s*.85)} {f(cy-s*.95)}Q{f(cx+s*.3)} {f(cy-s*.45)} {f(cx-s*.36)} {f(cy-s*.64)}Z", _pick(G, bg, C), off, 4, 4)
+        o += f'<path d="M{f(cx-s*.3)} {f(cy-s*.66)}Q{f(cx+s*.25)} {f(cy-s*.9)} {f(cx+s*.72)} {f(cy-s*.93)}" stroke="{B}" stroke-width="2" fill="none"/>'
+        for k, x0 in enumerate((cx - s * 1.25, cx + s * 1.25, cx + s * 1.62)):
+            o += f'<path class="steam" style="animation-delay:-{k*.8:.1f}s" d="M{f(x0)} {f(cy-s*.25)}q{f(-s*.18)} {f(-s*.22)} 0 {f(-s*.44)}t0 {f(-s*.44)}" {ln}/>'
+    elif name == "book":   # ひらいたノートとペン
+        cv = _pick(F[0], bg, F[1])
+        o += shape(f"M{f(cx-s*1.55)} {f(cy-s*.72)}V{f(cy+s*1.02)}Q{f(cx-s*.7)} {f(cy+s*.88)} {f(cx)} {f(cy+s*1.12)}Q{f(cx+s*.7)} {f(cy+s*.88)} {f(cx+s*1.55)} {f(cy+s*1.02)}V{f(cy-s*.72)}Z", cv, off)
+        for sg in (-1, 1):
+            o += shape(f"M{f(cx)} {f(cy+s*.98)}Q{f(cx+sg*s*.62)} {f(cy+s*.74)} {f(cx+sg*s*1.4)} {f(cy+s*.88)}V{f(cy-s*.86)}Q{f(cx+sg*s*.62)} {f(cy-s*1.02)} {f(cx)} {f(cy-s*.76)}Z", C if bg != C else "#fff", off, 3, 3)
+            for k in range(4):
+                yy = cy - s * .45 + k * s * .32
+                o += f'<path d="M{f(cx+sg*s*.25)} {f(yy)}Q{f(cx+sg*s*.7)} {f(yy-s*.08)} {f(cx+sg*s*1.18)} {f(yy+s*.02)}" stroke="{B}" stroke-width="2" fill="none" opacity=".55"/>'
+        o += f'<g transform="rotate(35 {f(cx+s*1.2)} {f(cy-s*.5)})">' + shape(f"M{f(cx+s*1.08)} {f(cy-s*1.6)}H{f(cx+s*1.32)}V{f(cy+s*.2)}L{f(cx+s*1.2)} {f(cy+s*.45)}L{f(cx+s*1.08)} {f(cy+s*.2)}Z", _pick(O, bg, Y), off, 3, 3) + '</g>'
+        o += star(cx - s * .9, cy - s * 1.25, s * .22, Y, 2.5)
+    elif name == "sheep":   # ひつじ(干支)
+        o += shape(scallop(cx - s * .15, cy + s * .1, s * 1.05, s * .72, 13, rnd), C if bg != C else "#fff", off)
+        for x0 in (-.75, -.35, .25, .6):
+            o += f'<path d="M{f(cx+x0*s)} {f(cy+s*.72)}V{f(cy+s*1.15)}" stroke="{B}" stroke-width="{SW+4}" stroke-linecap="round"/>'
+        hx, hy = cx + s * 1.0, cy - s * .2
+        o += shape(blob(hx, hy, s * .42, rnd, .03, 10), B, off, 3, 3)
+        o += shape(f"M{f(hx-s*.3)} {f(hy-s*.25)}Q{f(hx-s*.75)} {f(hy-s*.45)} {f(hx-s*.55)} {f(hy-s*.05)}Z", B, off, 2, 2)
+        o += f'<path d="M{f(hx+s*.15)} {f(hy-s*.35)}q{f(s*.45)} {f(-s*.25)} {f(s*.45)} {f(s*.12)}q{f(-s*.05)} {f(s*.25)} {f(-s*.28)} {f(s*.1)}" fill="none" stroke="{_pick(Y, bg, O)}" stroke-width="{SW+3}" stroke-linecap="round"/>'
+        o += f'<circle cx="{f(hx-s*.12)}" cy="{f(hy-s*.02)}" r="{f(s*.07)}" fill="#fff"/><circle cx="{f(hx+s*.14)}" cy="{f(hy-s*.02)}" r="{f(s*.07)}" fill="#fff"/>'
+        o += f'<circle cx="{f(hx)}" cy="{f(hy+s*.22)}" r="{f(s*.07)}" fill="{P}"/>'
+    elif name == "sprig":   # ヤドリギ・ひいらぎの枝と実
+        o += f'<path d="M{f(cx)} {f(cy+s*1.35)}Q{f(cx-s*.1)} {f(cy+s*.4)} {f(cx-s*.85)} {f(cy-s*.55)}M{f(cx-s*.05)} {f(cy+s*.55)}Q{f(cx+s*.3)} {f(cy-s*.2)} {f(cx+s*1.0)} {f(cy-s*.75)}M{f(cx-s*.4)} {f(cy+s*.05)}Q{f(cx-s*.2)} {f(cy-s*.6)} {f(cx-s*.05)} {f(cy-s*1.2)}" stroke="{B}" stroke-width="{SW+1}" fill="none" stroke-linecap="round"/>'
+        lc = _pick(G, bg, F[1])
+        for (x0, y0, ang) in ((-.85, -.55, -60), (-.85, -.55, 10), (1.0, -.75, 70), (1.0, -.75, -5), (-.05, -1.2, -25), (-.05, -1.2, 40), (.5, -.35, 95), (-.55, -.15, -100)):
+            d, tr = petal(cx + x0 * s, cy + y0 * s, s * .22, s * .72, ang)
+            o += shape(d, lc, off, 3, 3, extra=tr)
+        for (x0, y0) in ((-.45, .05), (-.3, -.1), (-.32, .15), (.3, -.1), (.42, .02), (.25, .1), (.05, -.6), (-.1, -.5)):
+            o += f'<circle cx="{f(cx+x0*s)}" cy="{f(cy+y0*s)}" r="{f(s*.13)}" fill="{C if bg != C else "#fff"}" stroke="{B}" stroke-width="3"/>'
+    elif name == "broom":   # 竹ぼうき(すす払い)とほこり
+        g = f'<g transform="rotate(-24 {f(cx)} {f(cy)})">'
+        g += shape(f"M{f(cx-s*.09)} {f(cy-s*1.6)}H{f(cx+s*.09)}V{f(cy+s*.1)}H{f(cx-s*.09)}Z", _pick(Y, bg, O), off, 3, 3)
+        g += shape(f"M{f(cx-s*.22)} {f(cy+s*.05)}L{f(cx+s*.22)} {f(cy+s*.05)}L{f(cx+s*.8)} {f(cy+s*1.35)}Q{f(cx)} {f(cy+s*1.5)} {f(cx-s*.8)} {f(cy+s*1.35)}Z", _pick(O, bg, Y), off)
+        for k in range(-3, 4):
+            g += f'<path d="M{f(cx+k*s*.05)} {f(cy+s*.15)}L{f(cx+k*s*.22)} {f(cy+s*1.38)}" stroke="{B}" stroke-width="2" opacity=".6"/>'
+        g += f'<path d="M{f(cx-s*.3)} {f(cy+s*.22)}H{f(cx+s*.3)}" stroke="{B}" stroke-width="{SW+2}" stroke-linecap="round"/></g>'
+        o += g
+        for k in range(6):
+            x0, y0 = cx + rnd.uniform(-1.6, -.4) * s, cy + rnd.uniform(.5, 1.25) * s
+            o += f'<circle class="dust" style="animation-delay:-{k*.6:.1f}s" cx="{f(x0)}" cy="{f(y0)}" r="{f(s*rnd.uniform(.07,.14))}" fill="{C}" stroke="{B}" stroke-width="2"/>'
+        o += star(cx + s * 1.2, cy - s * .9, s * .24, Y, 2.5) + star(cx + s * 1.6, cy - s * .35, s * .15, C, 2)
+    elif name == "mochi":   # 鏡餅と三方
+        wood = _pick(O, bg, Y)
+        o += shape(f"M{f(cx-s*1.35)} {f(cy+s*.75)}H{f(cx+s*1.35)}L{f(cx+s*1.05)} {f(cy+s*1.35)}H{f(cx-s*1.05)}Z", wood, off, 4, 4)
+        o += shape(f"M{f(cx-s*1.2)} {f(cy+s*.78)}L{f(cx)} {f(cy+s*.3)}L{f(cx+s*1.2)} {f(cy+s*.78)}Z", "#fff", off, 3, 3)
+        o += f'<path d="M{f(cx-s*1.2)} {f(cy+s*.78)}L{f(cx)} {f(cy+s*.3)}L{f(cx+s*1.2)} {f(cy+s*.78)}" fill="none" stroke="{RED}" stroke-width="4"/>'
+        mc = C if bg != C else "#FFFDF6"
+        o += shape(f"M{f(cx-s*1.05)} {f(cy+s*.72)}Q{f(cx-s*1.1)} {f(cy+s*.05)} {f(cx)} {f(cy)}Q{f(cx+s*1.1)} {f(cy+s*.05)} {f(cx+s*1.05)} {f(cy+s*.72)}Z", mc, off)
+        o += shape(f"M{f(cx-s*.78)} {f(cy+s*.08)}Q{f(cx-s*.82)} {f(cy-s*.58)} {f(cx)} {f(cy-s*.6)}Q{f(cx+s*.82)} {f(cy-s*.58)} {f(cx+s*.78)} {f(cy+s*.08)}Z", mc, off)
+        o += face(cx, cy - s * .2, s * .45)
+        o += shape(blob(cx, cy - s * .88, s * .3, rnd, .04, 10), _pick(O, bg, Y), off, 3, 3)
+        o += shape(f"M{f(cx+s*.05)} {f(cy-s*1.15)}Q{f(cx+s*.5)} {f(cy-s*1.45)} {f(cx+s*.75)} {f(cy-s*1.2)}Q{f(cx+s*.4)} {f(cy-s*1.0)} {f(cx+s*.05)} {f(cy-s*1.15)}Z", _pick(G, bg, Y), off, 2, 2)
+    elif name == "hourglass":   # 砂時計(ふり返り)
+        wood = _pick(O, bg, Y)
+        glass = (f"M{f(cx-s*.85)} {f(cy-s*1.15)}H{f(cx+s*.85)}Q{f(cx+s*.85)} {f(cy-s*.35)} {f(cx+s*.12)} {f(cy)}Q{f(cx+s*.85)} {f(cy+s*.35)} {f(cx+s*.85)} {f(cy+s*1.15)}"
+                 f"H{f(cx-s*.85)}Q{f(cx-s*.85)} {f(cy+s*.35)} {f(cx-s*.12)} {f(cy)}Q{f(cx-s*.85)} {f(cy-s*.35)} {f(cx-s*.85)} {f(cy-s*1.15)}Z")
+        o += shape(glass, "#fff" if bg != C else LAV, off)
+        o += f'<path d="M{f(cx-s*.55)} {f(cy-s*.6)}Q{f(cx)} {f(cy-s*.68)} {f(cx+s*.55)} {f(cy-s*.6)}Q{f(cx+s*.4)} {f(cy-s*.2)} {f(cx)} {f(cy-s*.02)}Q{f(cx-s*.4)} {f(cy-s*.2)} {f(cx-s*.55)} {f(cy-s*.6)}Z" fill="{Y}" stroke="{B}" stroke-width="2.5"/>'
+        o += f'<path d="M{f(cx-s*.75)} {f(cy+s*1.1)}Q{f(cx)} {f(cy+s*.4)} {f(cx+s*.75)} {f(cy+s*1.1)}Z" fill="{Y}" stroke="{B}" stroke-width="2.5"/>'
+        o += f'<path class="sand" d="M{f(cx)} {f(cy)}V{f(cy+s*.75)}" stroke="{O}" stroke-width="3" stroke-dasharray="3 5"/>'
+        o += glass.join(['<path d="', f'" fill="none" stroke="{B}" stroke-width="{SW}"/>'])
+        for yy in (-1.3, 1.15):
+            o += shape(f"M{f(cx-s*1.15)} {f(cy+yy*s)}H{f(cx+s*1.15)}V{f(cy+yy*s+s*.2)}H{f(cx-s*1.15)}Z", wood, off, 3, 3)
+        for xx in (-1.0, 1.0):
+            o += f'<path d="M{f(cx+xx*s)} {f(cy-s*1.1)}V{f(cy+s*1.15)}" stroke="{B}" stroke-width="{SW+3}" stroke-linecap="round"/>'
+        o += star(cx + s * 1.55, cy - s * .6, s * .22, Y, 2.5) + star(cx - s * 1.5, cy + s * .4, s * .16, C, 2)
+    return o
 
 
 def stars(w, h, rnd, n, avoid, bg):
@@ -227,7 +392,17 @@ def art(name, bg, seed, w=400, h=300, uid="a", pattern=None):
         cy -= h * .06
     body = background(kind, w, h, bg, rnd, uid, cx, cy) + stars(w, h, rnd, 5, [(cx, cy, s * 2.1)], bg) + motif(name, cx, cy, s, bg, rnd)
     return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
-            f'{body}<rect width="{w}" height="{h}" fill="none" stroke="none"/></svg>')
+            f'{ART_CSS}{body}<rect width="{w}" height="{h}" fill="none" stroke="none"/></svg>')
+
+
+# 絵の中の小さな動き(<img> で読み込んでも動く)。動きを減らす設定の人には止める
+ART_CSS = ('<style>.spin{animation:mspin 80s linear infinite}@keyframes mspin{to{transform:rotate(360deg)}}'
+           '.tw{animation:mtw 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.tw:nth-of-type(2n){animation-delay:-1.4s}'
+           '@keyframes mtw{50%{transform:scale(.6);opacity:.6}}.flick{animation:mfl 1.4s ease-in-out infinite}@keyframes mfl{50%{transform:scale(.9,1.1) rotate(3deg)}}'
+           '.ring-w,.glow{animation:mrw 2.4s ease-in-out infinite}@keyframes mrw{50%{opacity:.15}}'
+           '.steam,.dust,.sand{animation:mst 3s ease-in-out infinite}@keyframes mst{50%{transform:translateY(-5px);opacity:.4}}'
+           '.shoot{animation:msh 3.4s ease-in-out infinite}@keyframes msh{50%{transform:translate(6px,-4px)}}'
+           '@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>')
 
 
 def ribbon(d, w, col, inner, ink=None):
@@ -264,7 +439,7 @@ def hero(uid="h"):
         o += f'<circle class="dot" style="animation-delay:-{rnd.uniform(0,4):.1f}s" cx="{f(x)}" cy="{f(y)}" r="{f(rnd.uniform(2,4.5))}" fill="{rnd.choice([RED, BLUE, Y, P])}"/>'
     o += f'<g class="hero-sun" style="transform-origin:560px 150px">{motif("sun", 560, 150, 62, C, rnd)}</g>'
     o += f'<g class="bob">{motif("flower", 150, 470, 44, C, rnd)}</g>'
-    o += f'<g class="bob d2">{motif("eye", 330, 300, 40, C, rnd)}</g>'
+    o += f'<g class="bob d2 hero-eye">{motif("eye", 330, 300, 40, C, rnd)}</g>'
     o += f'<g class="bob d3">{motif("planet", 150, 150, 34, C, rnd)}</g>'
     o += f'<g class="bob">{motif("moon", 640, 470, 30, C, rnd)}</g>'
     for (x, y, r) in [(300, 90, 12), (420, 420, 10), (60, 300, 9), (690, 300, 11), (250, 560, 8), (470, 40, 8)]:

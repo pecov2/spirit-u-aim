@@ -4,7 +4,8 @@ date: 2026-12-09
 description: ふたご座流星群のちりを生んだのは、すい星ではなく小惑星フェートン。その名の由来となったギリシャ神話のパエトンの物語と、太陽に近づく小惑星の不思議な性質を、神話と天文学の両方からたどります。
 category: mythology
 related_to: geminids-2026
-motif: sun
+motif: planet
+cover: フェートン
 apps: [greek, seiza]
 tags: [ふたご座流星群, ギリシャ神話, 流星群]
 products:

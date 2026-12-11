@@ -20,41 +20,84 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/style.css?v=b80d3b01">
+<link rel="stylesheet" href="/assets/style.css?v=b6928b3b">
 </head>
 <body>
+<a class="skip" href="#main">本文へ移動</a>
 <header class="site"><div class="in">
   <a class="logo" href="/" aria-label="Myon ミュオン トップへ"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
-  <nav aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/about/">Myonについて</a><a class="nav-follow" href="/follow/">通知を受け取る</a></nav>
+  <nav class="gnav" aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/about/">Myonについて</a></nav>
+  <a class="nav-follow" href="/follow/">通知を受け取る</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="menu-t">Menu</span></button>
 </div></header>
-<main>
-<section class="band list-head"><div class="in list-grid">
-  <div><p class="kicker">TAG</p><h1 class="sec-h">#除夜の鐘</h1><p class="lead">「除夜の鐘」に関する記事</p></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
+  <svg class="menu-bg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><path d="M396.7 400.7C396.7 485.4 382.5 588.4 377.6 642.7C372.7 696.9 375.8 702.2 367.2 726.4C358.6 750.6 353.8 776.9 325.9 787.8C297.9 798.6 242.3 794.9 199.5 791.6C156.6 788.4 95.4 777.3 68.8 768.3C42.1 759.3 48.5 758.1 39.7 737.7C30.9 717.3 21.6 702.2 16.0 645.8C10.4 589.4 4.7 482.8 6.1 399.3C7.5 315.8 20.1 201.7 24.5 144.9C28.8 88.1 23.1 77.2 32.1 58.6C41.1 40.1 51.3 41.4 78.4 33.5C105.5 25.7 152.4 12.4 194.6 11.5C236.8 10.6 305.0 17.8 331.7 28.0C358.4 38.1 347.2 54.5 354.9 72.3C362.6 90.0 370.8 79.8 377.7 134.6C384.7 189.3 396.7 316.0 396.7 400.7Z" fill="#F8E27F"/></svg>
+  <div class="menu-in">
+    <nav aria-label="メニュー" class="menu-main"><a href="/"><span class="en">Home</span>トップ</a><a href="/#latest"><span class="en">Stories</span>新着記事</a><a href="/#feature"><span class="en">Feature</span>特集</a><a href="/apps/"><span class="en">Apps</span>128の無料アプリ</a><a href="/about/"><span class="en">About</span>Myonについて</a></nav>
+    <p class="menu-k">Categories</p>
+    <nav aria-label="カテゴリー" class="menu-cats"><a href="/category/cosmos/"><span class="dot" style="background:#33305A"></span>宇宙・天体</a><a href="/category/spiritual/"><span class="dot" style="background:#D985A5"></span>精神・意識</a><a href="/category/mythology/"><span class="dot" style="background:#E87950"></span>神話・神道</a><a href="/category/philosophy/"><span class="dot" style="background:#F5D66D"></span>哲学・思想</a><a href="/category/nature/"><span class="dot" style="background:#78966B"></span>自然・生命</a><a href="/category/science/"><span class="dot" style="background:#3C64C8"></span>科学・人体</a></nav>
+    <a class="btn menu-follow" href="/follow/">新着を受け取る <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+<main id="main">
+<section class="band list-head"><div class="in">
+  <p class="kicker">TAG</p><h1 class="sec-h">#除夜の鐘 <span class="num">1</span></h1><p class="lead">「除夜の鐘」に関する記事</p>
 </div></section>
-<section class="band"><div class="in"><div class="grid"><article class="bc rv" style="--bg:#DCCFF6;--q:#2A2321"><svg class="bc-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M297.8 210.3C297.0 251.3 293.0 303.5 288.6 327.2C284.2 350.9 279.2 344.9 271.2 352.4C263.1 359.9 261.6 366.0 240.2 372.5C218.9 378.9 174.3 389.7 143.1 391.2C111.9 392.7 71.5 386.2 52.9 381.4C34.4 376.6 38.4 373.5 31.9 362.5C25.3 351.4 18.5 340.9 13.5 315.1C8.5 289.3 2.5 248.1 2.0 207.4C1.5 166.7 6.8 98.7 10.7 71.0C14.6 43.3 17.8 48.5 25.2 41.3C32.7 34.2 35.7 32.7 55.2 28.0C74.8 23.3 111.1 16.0 142.6 13.0C174.1 10.1 223.8 6.7 244.1 10.3C264.3 13.9 256.1 22.7 264.3 34.5C272.4 46.3 287.6 51.9 293.1 81.2C298.7 110.5 298.5 169.3 297.8 210.3Z"/></svg><div class="bc-in"><span class="q" aria-hidden="true">&ldquo;</span><h3><a href="/posts/joya-no-kane-2026/">除夜の鐘はなぜ108回?2026年の大晦日に知りたい意味と由来、鐘の音で一年を手放す過ごし方</a></h3><p class="bc-desc">大晦日の夜に響く除夜の鐘。108という数には煩悩の数のほか、暦から数える説などいくつかの説があります。「除夜」という言葉の意味、107回と1回に分ける習わし、2026年の知恩院の予定、家で鐘の音を聞く過ごし方をまとめました。</p><a class="bc-img" href="/posts/joya-no-kane-2026/" tabindex="-1" aria-hidden="true"><img class="eye" src="/img/posts/joya-no-kane-2026.svg" alt="" width="400" height="300" loading="lazy" decoding="async"></a><div class="bc-meta"><span class="dot" style="background:#E87950"></span><time datetime="2026-12-11">2026.12.11</time><a href="/category/mythology/">MYTHOLOGY</a></div></div></article></div></div></section>
+<section class="band"><div class="in"><div class="grid"><article class="bc rv" style="--bg:#DCCFF6;--q:#2A2321"><svg class="bc-blob" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M297.8 210.3C297.0 251.3 293.0 303.5 288.6 327.2C284.2 350.9 279.2 344.9 271.2 352.4C263.1 359.9 261.6 366.0 240.2 372.5C218.9 378.9 174.3 389.7 143.1 391.2C111.9 392.7 71.5 386.2 52.9 381.4C34.4 376.6 38.4 373.5 31.9 362.5C25.3 351.4 18.5 340.9 13.5 315.1C8.5 289.3 2.5 248.1 2.0 207.4C1.5 166.7 6.8 98.7 10.7 71.0C14.6 43.3 17.8 48.5 25.2 41.3C32.7 34.2 35.7 32.7 55.2 28.0C74.8 23.3 111.1 16.0 142.6 13.0C174.1 10.1 223.8 6.7 244.1 10.3C264.3 13.9 256.1 22.7 264.3 34.5C272.4 46.3 287.6 51.9 293.1 81.2C298.7 110.5 298.5 169.3 297.8 210.3Z"/></svg><div class="bc-in"><span class="bc-n" aria-hidden="true">MYTHOLOGY</span><h3><a href="/posts/joya-no-kane-2026/">除夜の鐘はなぜ108回?2026年の大晦日に知りたい意味と由来、鐘の音で一年を手放す過ごし方</a></h3><p class="bc-desc">大晦日の夜に響く除夜の鐘。108という数には煩悩の数のほか、暦から数える説などいくつかの説があります。「除夜」という言葉の意味、107回と1回に分ける習わし、2026年の知恩院の予定、家で鐘の音を聞く過ごし方をまとめました。</p><a class="bc-img" href="/posts/joya-no-kane-2026/" tabindex="-1" aria-hidden="true"><span class="cv"><img class="eye" src="/img/posts/joya-no-kane-2026.svg" alt="" width="400" height="300" loading="lazy" decoding="async"><span class="cv-k">除夜の鐘</span></span></a><div class="bc-meta"><span class="dot" style="background:#E87950"></span><time datetime="2026-12-11">2026.12.11</time><span class="bc-min">5分で読める</span></div></div></article></div></div></section>
 </main>
 <footer class="site">
 <svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
-<div class="in f-grid">
-  <div class="f-col f-about">
-    <a class="logo" href="/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
-    <p class="f-motto">A little wisdom for everyday life.</p>
-    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
-    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+<div class="f-body"><div class="in">
+  <div class="f-grid">
+    <div class="f-col f-about">
+      <p class="f-motto">A little wisdom for everyday life.</p>
+      <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
+      <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+    </div>
+    <div class="f-col"><h2>Categories</h2><ul><li><a href="/category/cosmos/"><span class="dot" style="background:#33305A"></span>宇宙・天体</a></li><li><a href="/category/spiritual/"><span class="dot" style="background:#D985A5"></span>精神・意識</a></li><li><a href="/category/mythology/"><span class="dot" style="background:#E87950"></span>神話・神道</a></li><li><a href="/category/philosophy/"><span class="dot" style="background:#F5D66D"></span>哲学・思想</a></li><li><a href="/category/nature/"><span class="dot" style="background:#78966B"></span>自然・生命</a></li><li><a href="/category/science/"><span class="dot" style="background:#3C64C8"></span>科学・人体</a></li></ul></div>
+    <div class="f-col"><h2>Apps <b>128</b></h2><ul><li><a href="https://app.u-aim.com/quiz/">Myonクイズ</a></li><li><a href="https://app.u-aim.com/moon/">月のカレンダー</a></li><li><a href="https://app.u-aim.com/tarot/">タロット占い</a></li><li><a href="https://app.u-aim.com/kami/">日本神話図鑑</a></li><li><a href="https://app.u-aim.com/seasons/">七十二候図鑑</a></li><li><a href="https://app.u-aim.com/stone/">パワーストーン図鑑</a></li><li><a class="f-more" href="/apps/">すべてのアプリ →</a></li></ul></div>
+    
+    <div class="f-col"><h2>Info</h2><ul><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
   </div>
-  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
-  
-  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="/apps/">すべてのアプリ(128) →</a></li></ul></div>
-  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
-</div>
-<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
+  <nav class="f-genres" aria-label="アプリのジャンル"><span>アプリのジャンル</span><a href="/apps/#quiz">クイズ</a><a href="/apps/#maps">地図</a><a href="/apps/#divination">占術・運命</a><a href="/apps/#universe">宇宙・天体</a><a href="/apps/#mythology">神話</a><a href="/apps/#wisdom">哲学・叡智</a><a href="/apps/#japan">神道・日本文化</a><a href="/apps/#japanese">日本の神秘思想・宗教文化</a><a href="/apps/#martial">神秘武術・身体修養</a><a href="/apps/#religions">世界の宗教</a><a href="/apps/#eastern">仏教・東洋思想</a><a href="/apps/#esoteric">神秘思想</a><a href="/apps/#new">ニューエイジ</a><a href="/apps/#mind">こころ・身体</a><a href="/apps/#nature">自然・暦</a><a href="/apps/#channeling">チャネリング・宇宙意識</a><a href="/apps/#unseen">見えない力</a><a href="/apps/#unknown">地球外生命・未知の存在</a><a href="/apps/#food">食と暮らし</a></nav>
+  <a class="f-word" href="/" aria-label="Myon ミュオン トップへ"><span style="--i:0">M</span><span style="--i:1">y</span><span style="--i:2">o</span><span style="--i:3">n</span></a>
+  <p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
+</div></div>
 </footer>
 <script>
-{document.documentElement.classList.add('js');
-const els=document.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('shown','now')});
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
-const pk=document.getElementById('pick');if(pk)document.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
-const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true});}
+{const D=document,de=D.documentElement;de.classList.add('js');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 出現: 画面に入る少し手前で動きはじめる。最初から見えているものは動かさない */
+const els=D.querySelectorAll('.rv,.sec-h');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.98)e.classList.add('shown','now')});
+if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px 12% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
+const pk=D.getElementById('pick');if(pk)D.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
+/* ヘッダーと読んだ位置 */
+const h=D.querySelector('header.site'),rp=D.querySelector('.rp'),art=D.querySelector('.post .body');
+const rail=D.querySelector('.toc-rail'),tocIn=D.querySelector('.toc'),hs=[...D.querySelectorAll('.body h2[id]')],rl=rail?[...rail.querySelectorAll('a')]:[];
+function onScroll(){const y=scrollY;h.classList.toggle('scrolled',y>8);
+ if(rp&&art){const r=art.getBoundingClientRect(),t=r.top+y-innerHeight*.3,p=Math.min(1,Math.max(0,(y-t+innerHeight*.3)/(r.height)));rp.style.setProperty('--p',p.toFixed(4))}
+ if(rail&&tocIn){const tb=tocIn.getBoundingClientRect().bottom,ab=art.getBoundingClientRect().bottom;rail.classList.toggle('on',tb<0&&ab>innerHeight*.5);
+  let k=-1;hs.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.35)k=i});rl.forEach((a,i)=>a.classList.toggle('cur',i===k))}}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* スマホのメニュー */
+const mb=D.querySelector('.menu-btn'),mn=D.getElementById('menu');
+function menu(open,kb){mb.setAttribute('aria-expanded',open);mn.hidden=!open;de.classList.toggle('menu-open',open);if(open&&kb)mn.querySelector('a').focus();else if(!open&&kb)mb.focus()}
+if(mb){mb.onclick=e=>menu(mb.getAttribute('aria-expanded')!=='true',e.detail===0);mn.addEventListener('click',e=>{if(e.target.closest('a')||e.target===mn)menu(false)});
+ D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden)menu(false,true)});addEventListener('resize',()=>{if(innerWidth>860&&!mn.hidden)menu(false)})}
+/* 流れる帯: スクロールの速さと向きで、流れが速くなる */
+const tk=D.querySelector('.ticker-in');if(tk&&tk.getAnimations&&!rm){const an=tk.getAnimations()[0];let ly=scrollY,v=1;
+ addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;v=Math.max(-5,Math.min(5,d/6))||v},{passive:true});
+ (function loop(){if(an){const tgt=Math.abs(v)<1?Math.sign(v||1):v;an.playbackRate+=(tgt-an.playbackRate)*.08;v*=.93;if(Math.abs(v)<1)v=Math.sign(v||1)}requestAnimationFrame(loop)})()}
+/* トップ: 目が指先を追い、リボンがゆれる */
+const ha=D.querySelector('.hero-art svg');if(ha&&!rm){const pu=ha.querySelector('.hero-eye .pupil'),fl=ha.querySelector('.flow');
+ addEventListener('pointermove',e=>{const r=ha.getBoundingClientRect(),ex=r.left+r.width*.458,ey=r.top+r.height*.5,dx=e.clientX-ex,dy=e.clientY-ey,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/300);
+  if(pu)pu.style.transform=`translate(${dx/d*11*m}px,${dy/d*7*m}px)`;if(fl)fl.style.translate=`${(e.clientX/innerWidth-.5)*-14}px ${(e.clientY/innerHeight-.5)*-10}px`},{passive:true})}
+/* 今日の月(月齢は、平均の朔望月で計算したおおよその値) */
+const mo=D.querySelector('[data-moon]');if(mo){const S=29.530588853,age=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5)%S+S)%S,p=age/S,r=20,k=Math.cos(2*Math.PI*p),rx=Math.min(Math.abs(k),.62)*r;
+ const wax=p<.5,d=wax?`M24 4A${r} ${r} 0 0 1 24 44A${rx} ${r} 0 0 ${p<.25?0:1} 24 4Z`:`M24 4A${r} ${r} 0 0 0 24 44A${rx} ${r} 0 0 ${p>.75?1:0} 24 4Z`;
+ const N=[[1.8,'新月'],[5.5,'三日月'],[9.2,'上弦の月'],[12.9,'十三夜'],[16.6,'満月'],[20.3,'寝待月'],[24,'下弦の月'],[27.7,'有明の月'],[31,'新月']].find(x=>age<x[0])[1];
+ mo.querySelector('.lit').setAttribute('d',d);mo.querySelector('.mo-age').textContent='月齢 '+age.toFixed(1);mo.querySelector('.mo-name').textContent=N+'のころ'}
+}
 </script>
 </body>
 </html>

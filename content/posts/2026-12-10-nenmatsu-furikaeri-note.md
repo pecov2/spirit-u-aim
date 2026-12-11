@@ -3,7 +3,8 @@ title: 年末の振り返りノートの書き方。2026年をやさしく手放
 date: 2026-12-10
 description: 12月は「今年のうちに手放したいもの」が話題になる季節。一年をノートで振り返る意味と、心を軽くする5つの問い、書くタイミングや続け方のコツを、哲学のことばも交えてまとめました。
 category: philosophy
-motif: tree
+motif: hourglass
+cover: 振り返りノート
 apps: [manifest, zen]
 tags: [季節の行事, 手放す, 振り返り]
 products:

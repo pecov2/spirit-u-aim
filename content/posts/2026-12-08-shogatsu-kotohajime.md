@@ -3,7 +3,8 @@ title: 12月13日は「正月事始め」。すす払いと大掃除で、年神
 date: 2026-12-08
 description: 12月13日は、お正月の準備を始める「正月事始め」。鬼宿日にちなむといわれる由来や、すす払い・松迎えの意味、28日までに整えたい段取り、無理なく進める大掃除のコツをまとめました。
 category: mythology
-motif: tree
+motif: broom
+cover: 正月事始め
 apps: [eto, omikuji]
 tags: [正月事始め, 大掃除, 季節の行事]
 products:

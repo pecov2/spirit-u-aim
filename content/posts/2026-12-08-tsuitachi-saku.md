@@ -3,7 +3,8 @@ title: 「ついたち」は「月立ち」だった。旧暦と新月から読�
 date: 2026-12-08
 description: 毎月1日を「ついたち」と読むのは、新月から月が立ちあがる「月立ち」が由来といわれます。新月を1日とした旧暦のしくみと、三日月・十五夜・十六夜・晦日・大晦日など、暮らしに残る月の名前をたどります。
 category: cosmos
-motif: sun
+motif: moon
+cover: 月立ち
 related_to: shingetsu-2026-12
 apps: [moon, seasons]
 tags: [新月, 月の満ち欠け, 季節の行事]
