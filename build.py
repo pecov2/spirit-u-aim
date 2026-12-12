@@ -1205,7 +1205,9 @@ def page(title, body, desc="", path="/", og_type="website", extra_head="", readi
 <meta property="og:site_name" content="{esc(SITE['name'])}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE['name'])}" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
