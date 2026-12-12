@@ -274,7 +274,7 @@ CSS = """<style>
 .mc-pr li{border:2.5px solid var(--ink);border-radius:22px;padding:16px 18px;background:#fff}
 .mc-pr h4{margin:0 0 4px;font:900 17px var(--hd)}
 .mc-pr p{margin:0 0 10px;font-size:15px;line-height:1.8}
-.mc-pr .src{font:700 12px var(--hd);color:var(--mute);margin:0 0 10px}
+.mc-pr .mc-src{font:700 12px var(--hd);color:var(--mute);margin:0 0 12px;padding:0;background:none;border:0}
 .mc-pick{border:2.5px solid var(--ink);background:#fff;border-radius:999px;min-height:40px;padding:0 16px;font:700 14px var(--hd);cursor:pointer;color:var(--ink)}
 .mc-pick.on{background:var(--ink);color:#fff}
 .mc-week{margin-top:22px;border-radius:24px;background:var(--soft);padding:18px 20px;border:2.5px dashed var(--ink)}
@@ -336,7 +336,7 @@ function render(s,prev,o){const hi=s.indexOf(Math.max(...s));let lo=s.indexOf(Ma
   const dd=new Date(prev.d);diff='前回('+(dd.getMonth()+1)+'月'+dd.getDate()+'日)より: '+(ch.length?ch.map(x=>L[x[0]].name+(x[1]>0?' ↑':' ↓')).join('、'):'大きな変化はありません');}
  const bars=L.map((l,i)=>`<li style="--c:${l.col}"><span>${l.name}</span><span class="t"><i style="width:${Math.max(4,s[i])}%"></i></span><span class="v">${s[i]}</span></li>`).join('');
  const pk=o.pick&&o.pick.l===lo?o.pick:null;
- const pr=W.p.map((p,i)=>`<li><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p><p class="src">${esc(p[2])}</p><button type="button" class="mc-pick${pk&&pk.i===i?' on':''}" data-i="${i}">${pk&&pk.i===i?'今週の行にしました':'今週の行にする'}</button></li>`).join('');
+ const pr=W.p.map((p,i)=>`<li><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p><p class="mc-src">${esc(p[2])}</p><button type="button" class="mc-pick${pk&&pk.i===i?' on':''}" data-i="${i}">${pk&&pk.i===i?'今週の行にしました':'今週の行にする'}</button></li>`).join('');
  rs.innerHTML=`<div class="mc-r-top"><div>${flower(s)}</div><div><p class="mc-r-k">いま、いちばん輝いている光</p><h2 class="mc-r-h" style="--hb:${H.bg}"><b>${H.name}</b> ${H.tag}</h2><p>${esc(flat?'5つの光が、ほぼ同じ明るさでそろっています。どれかを伸ばすより、いまの調和を保つことが今週のテーマ。下の「行」は、気になるものを一つだけ選んでください。':H.strong)}</p>${diff?`<p class="mc-diff">${esc(diff)}</p>`:''}</div></div>
  <ul class="mc-bars" aria-label="5つの光の明るさ(100が最大)">${bars}</ul>
  <div class="mc-box" style="--b:${W.bg}"><h3>磨きどきの光: ${W.name}(${W.tag})</h3><p>${esc(W.grow)}</p></div>
