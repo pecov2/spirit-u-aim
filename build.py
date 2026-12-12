@@ -243,6 +243,9 @@ APPS = {
     "planets": dict(name="惑星と神々の対応図鑑", en="Planets & Gods", url="/apps/planets/",
                 desc="七つの惑星と神々・金属・曜日の対応、曜日の順の秘密、今日の惑星。",
                 cta="今日の惑星を見る", bg="#EAF0F8", words=["惑星", "七曜", "曜日の由来", "惑星時間", "カルデア", "九曜"]),
+    "meteorite": dict(name="隕石図鑑", en="Meteorites", url="/apps/meteorite/",
+                  desc="コンドライト、鉄隕石、パラサイト、月や火星から来た石まで。直方隕石や習志野隕石など世界と日本の有名な隕石42項目と、「隕石かも?チェック」。",
+                  cta="隕石を調べる", bg="#E8DCC8", words=["隕石", "隕鉄", "火球", "コンドライト", "モルダバイト", "テクタイト"]),
     "runes": dict(name="ルーン文字図鑑", en="Runes", url="/apps/runes/",
                 desc="古フサルク24文字の形と意味、ルーンを引く、名前をルーン文字で書く。",
                 cta="ルーンを引く", bg="#EAF0F4", words=["ルーン", "ルーン文字", "フサルク", "ルーン占い", "ルーンストーン"]),
@@ -449,7 +452,7 @@ APP_CATS = [   # アプリの19のカテゴリー [英語, 名前, ひとこと,
     ("Quiz", "クイズ", "アプリの図鑑から出題される4択クイズ", ["quiz"]),
     ("Maps", "地図", "神社・世界の聖地・神話・パワースポットを地図で", ["jinjamap", "seichimap", "mythmap", "powermap"]),
     ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
-    ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々", ["moon", "seiza", "planets"]),
+    ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々・隕石", ["moon", "seiza", "planets", "meteorite"]),
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
     ("Wisdom", "哲学・叡智", "哲学者・ヴェーダ・錬金術・古代文字", ["philosophers", "vedic", "alchemy", "scripts"]),
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書・神使・まじない", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo", "shinshi", "jujutsu"]),
@@ -696,7 +699,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap"):
+    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -815,6 +818,8 @@ def app_art(key, seed="a"):
             o += f'<path d="M84 40h32M90 40v40l-34 70a10 10 0 0 0 9 14h70a10 10 0 0 0 9-14l-34-70V40" fill="#DCCFF6" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M66 140h68" stroke="{B}" stroke-width="2"/><circle cx="96" cy="152" r="5" fill="{Y}"/><circle cx="112" cy="146" r="4" fill="{R}"/>'
         elif key == "planets":
             o += f'<circle cx="100" cy="100" r="40" fill="#E8C88A" stroke="{B}" stroke-width="3"/><ellipse cx="100" cy="100" rx="76" ry="18" fill="none" stroke="{B}" stroke-width="3" transform="rotate(-18 100 100)"/><circle cx="40" cy="50" r="10" fill="#F5C2D6" stroke="{B}" stroke-width="2.4"/><circle cx="164" cy="156" r="8" fill="{R}" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "meteorite":
+            o += f'<path d="M40 168L104 96" stroke="{Y}" stroke-width="16" stroke-linecap="round"/><path d="M52 160L104 100" stroke="#F2A33A" stroke-width="7" stroke-linecap="round"/><path d="M92 92c-4-22 12-44 34-46 16-12 40-6 46 10 10 12 6 34-8 42-6 18-28 26-46 18-14 0-24-10-26-24Z" fill="#3A3532" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M108 84c8-14 30-18 44-6 6 14-2 28-18 30-14 2-26-8-26-24Z" fill="#E8DCC8" stroke="{B}" stroke-width="2.4"/><circle cx="124" cy="82" r="6" fill="#C9B79C" stroke="{B}" stroke-width="2"/><circle cx="140" cy="94" r="5" fill="#C9B79C" stroke="{B}" stroke-width="2"/><circle cx="132" cy="70" r="2.4" fill="#8A9097"/>' + illus.star(56, 52, 9, Y, 2.2) + illus.star(168, 160, 7, Y, 2)
         elif key == "runes":
             o += f'<path d="M70 40q30-10 60 0v120q-30 10-60 0Z" fill="#B9AE98" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M90 66v70M90 78l22-12M90 96l22-12" stroke="{B}" stroke-width="6" stroke-linecap="round"/>'
         elif key == "scripts":
