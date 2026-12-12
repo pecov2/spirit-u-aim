@@ -1649,7 +1649,25 @@ def build():
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{esc(u)}</loc></url>" for u in urls) + "</urlset>\n")
-    print(f"OK: {len(posts)} 記事, {len(tags)} タグ, {len(CATS)} カテゴリー")
+    fixed = sync_app_footers()
+    print(f"OK: {len(posts)} 記事, {len(tags)} タグ, {len(CATS)} カテゴリー, アプリ{len(APPS)}本(フッター更新 {fixed} ページ)")
+
+
+def sync_app_footers():
+    """各アプリ(/apps/<name>/index.html)の固定フッターにある本数を、APPS の数にそろえる。"""
+    import glob, re
+    n = len(APPS)
+    changed = 0
+    for f in sorted(glob.glob(os.path.join(ROOT, "apps", "*", "index.html"))):
+        s = open(f, encoding="utf-8").read()
+        def fix(m):
+            body = re.sub(r"ぜんぶで\d+種類", f"ぜんぶで{n}種類", m.group(0))
+            return re.sub(r"すべてのアプリ\(\d+\)", f"すべてのアプリ({n})", body)
+        t = re.sub(r"<!--myon-footer-->.*?<!--/myon-footer-->", fix, s, flags=re.S)
+        if t != s:
+            open(f, "w", encoding="utf-8").write(t)
+            changed += 1
+    return changed
 
 
 if __name__ == "__main__":
