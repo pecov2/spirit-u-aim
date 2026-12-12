@@ -1395,7 +1395,8 @@ def home(posts, n, pages):
 {latest}
 
 <section class="band"><div class="in">{follow_cta("home")}</div></section>"""
-    return page(SITE["name"], body, path="/")
+    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE["name"], "alternateName": ["Myon", "ミュオン"], "url": SITE["url"] + "/"}
+    return page(SITE["name"], body, path="/", extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
 
 
 def has_video(p):
