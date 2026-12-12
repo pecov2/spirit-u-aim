@@ -99,12 +99,12 @@ TEACH = [
      "分離から統合(ワンネス)へ、恐れから愛へ。高い視点から自分を導くハイヤーセルフの声を聞き、いまここを生きることを、意識の次元が上がる(アセンション)と表します。"),
 ]
 
-RELATED = [("ascension", "アセンション図鑑", "https://app.u-aim.com/ascension/"),
-           ("koshiden", "神示・古史古伝図鑑", "https://app.u-aim.com/koshiden/"),
-           ("roushi", "老子のことば", "https://app.u-aim.com/roushi/"),
-           ("butsu", "仏尊・仏像図鑑", "https://app.u-aim.com/butsu/"),
-           ("breath", "呼吸と瞑想のタイマー", "https://app.u-aim.com/breath/"),
-           ("zen", "禅語辞典", "https://app.u-aim.com/zen/")]
+RELATED = [("ascension", "アセンション図鑑", "/apps/ascension/"),
+           ("koshiden", "神示・古史古伝図鑑", "/apps/koshiden/"),
+           ("roushi", "老子のことば", "/apps/roushi/"),
+           ("butsu", "仏尊・仏像図鑑", "/apps/butsu/"),
+           ("breath", "呼吸と瞑想のタイマー", "/apps/breath/"),
+           ("zen", "禅語辞典", "/apps/zen/")]
 
 
 def esc(s):

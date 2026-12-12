@@ -1,5 +1,5 @@
-# 開運日カレンダー(app.u-aim.com/kaiun/)のデータを作るスクリプト。
-# 使い方: pip install ephem holidays → OUT0/OUT1 の年を変えて python3 kaiun_gen.py → できた data.js を u-aim-app/kaiun/js/ に置く
+# 開運日カレンダー(spirit.u-aim.com/apps/kaiun/)のデータを作るスクリプト。
+# 使い方: pip install ephem holidays → OUT0/OUT1 の年を変えて python3 kaiun_gen.py → できた data.js を spirit-u-aim の apps/kaiun/js/ に置く
 """開運日カレンダーのデータを作る(2025〜2030年、日本時間)。
 太陽黄経(二十四節気)と朔望は PyEphem で計算。旧暦は天保暦のきまり(朔の日が1日、中気で月名)に沿う。
 """
