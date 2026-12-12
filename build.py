@@ -17,6 +17,7 @@ except ImportError:
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import illus  # noqa: E402
+import michi  # noqa: E402
 
 SITE = {
     "name": "Myon ミュオン",
@@ -179,6 +180,9 @@ APPS = {
     "lightworker": dict(name="ライトワーカー図鑑", en="Lightworker", url="https://app.u-aim.com/lightworker/",
                         desc="ライトワーカー、ヒーラー、ウェイシャワー、エンパス、インディゴ・チルドレンなどの意味と、あなたの光の役割診断。",
                         cta="光の役割を知る", bg="#FBF1CC", words=["ライトワーカー", "ヒーラー", "エンパス", "インディゴ・チルドレン", "アースエンジェル", "ウェイシャワー"]),
+    "michi": dict(name="アセンションの羅針盤", en="Ascension Compass", url="/michishirube/",
+                  desc="20の問いで、一霊四魂をもとにした5つの光のバランスを見つめ、今週ためせる「行」を選ぶセルフチェック。日月神示、出口王仁三郎、ブッダ、老子の教えから。",
+                  cta="羅針盤をひらく", bg="#F5C2D6", words=["身魂磨き", "一霊四魂", "5次元の意識", "ハイヤーセルフ"]),
     "ascension": dict(name="アセンション図鑑", en="Ascension", url="https://app.u-aim.com/ascension/",
                       desc="アセンション(次元上昇)、3次元・5次元の意識、波動の意味をやさしく解説。いまの意識をふりかえる「意識のものさし」つき。",
                       cta="アセンションを知る", bg="#DCCFF6", words=["アセンション", "次元上昇", "5次元", "波動", "風の時代", "水瓶座の時代"]),
@@ -454,7 +458,7 @@ APP_CATS = [   # アプリの19のカテゴリー [英語, 名前, ひとこと,
     ("Religions", "世界の宗教", "一神教・インドの宗教・東アジアの宗教・先住民の信仰", ["shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行・仙道", ["butsu", "zen", "roushi", "gogyo", "inyou", "sennin"]),
     ("Esoteric", "神秘思想", "神智学・人智学・カバラ・チャクラ・天使・魔術・シャーマニズム", ["theo", "steiner", "kabbala", "chakra", "tenshi", "mystic", "magic", "tantra", "shaman"]),
-    ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
+    ("New Age", "ニューエイジ", "ツインレイ・スターシード・オーラ・アセンション・神聖幾何学・アカシックレコード", ["michi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine"]),
     ("Mind & Body", "こころ・身体", "瞑想・呼吸・夢日記・シンクロ日記・願望ノート", ["breath", "yume", "synchro", "manifest", "yoga", "asana", "yogaday"]),
     ("Nature", "自然・暦", "七十二候・開運日・誕生石・パワーストーン・香・植物", ["seasons", "kaiun", "birth", "stone", "check", "kodo", "herb"]),
     ("Channeling", "チャネリング・宇宙意識", "バシャール・エイブラハム・セス・ラー文書・クライオン・プレアデス・神との対話・ウランティア", ["bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia"]),
@@ -627,6 +631,8 @@ def place_products(p):
 def app_art(key, seed="a"):
     """アプリの絵: 石はビーズのブレスレット、手相は手のひら。"""
     import random as _r
+    if key == "michi":
+        return michi.flower_svg("", label=False)
     if key == "stone":
         cols = ["#9B6FC4", "#F2C3CF", "#EEF3F7", "#F2C14E", "#3FB5B0", "#D9622B", "#25409A", "#4F9E6A"]
         rnd = _r.Random(seed)
@@ -1544,6 +1550,9 @@ def build():
             write(f"/page/{n}/", html_)
 
     write("/apps/", apps_page())
+    write("/michishirube/", page("アセンションの羅針盤|5次元意識へのセルフチェック", michi.body(),
+                                 "5次元の意識へ、アセンションの手助けに。20の問いで一霊四魂をもとにした5つの光のバランスを見つめ、今週ためせる「行」を選べる無料のセルフチェック。日月神示・出口王仁三郎・ブッダ・老子・ニューエイジの教えから。",
+                                 "/michishirube/"))
     for k, v in CATS.items():
         ps = [p for p in posts if p["category"] == k]
         write(f"/category/{k}/", list_page(v[1], v[0], v[2], ps, f"/category/{k}/", k, f"{v[1]}({v[0]})の記事一覧。{v[2]}"))
@@ -1627,7 +1636,7 @@ def build():
         f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{esc(SITE["name"])}</title><atom:link href="{SITE["feed"]}" rel="self" type="application/rss+xml"/>'
         f'<link>{SITE["url"]}/</link><description>{esc(SITE["tagline"])}</description><language>ja</language>'
         f'<lastBuildDate>{now}</lastBuildDate>{items}</channel></rss>\n')
-    urls = [f"{SITE['url']}/", f"{SITE['url']}/about/", f"{SITE['url']}/follow/", f"{SITE['url']}/apps/"] + [f"{SITE['url']}/category/{k}/" for k in CATS] + \
+    urls = [f"{SITE['url']}/", f"{SITE['url']}/about/", f"{SITE['url']}/follow/", f"{SITE['url']}/apps/", f"{SITE['url']}/michishirube/"] + [f"{SITE['url']}/category/{k}/" for k in CATS] + \
            [f"{SITE['url']}/posts/{p['slug']}/" for p in posts]
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
