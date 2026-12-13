@@ -17,7 +17,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-small{font-size:.82rem;color:var(--ink2);line-height:1.8}
 .nt-br{display:none}
 /* 日本語の改行: 見出しは文節で折り、段落は最後の行が1〜2文字にならないように */
-.nt h1,.nt h2,.nt h3,.nt-card-t,.nt-th-ja,.nt-app-n,.nt-toc a,.nt-hero-sub,.nt-post-lead,.nt-page-lead{word-break:auto-phrase;text-wrap:balance}
+.nt h1,.nt h2,.nt h3,.nt-card-t,.nt-foot-about>p:first-of-type,.nt-th-ja,.nt-app-n,.nt-toc a,.nt-hero-sub,.nt-post-lead,.nt-page-lead{word-break:auto-phrase;text-wrap:balance}
 .nt p,.nt li,.nt td{text-wrap:pretty}
 
 /* ヘッダー */
@@ -268,6 +268,22 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
  .nt-sec-h{grid-template-columns:1fr;margin-bottom:32px}
  .nt-sec-h p:not(.nt-k){justify-self:start;text-align:left}
  .nt-grid,.nt-th-grid{grid-template-columns:1fr;gap:44px}
+ /* スマホでは小さいカードを横並びにして、1画面に2〜3本見えるように */
+ .nt-grid{gap:0}
+ .nt-grid .nt-card{padding:22px 0;border-top:1px solid var(--line)}
+ .nt-grid .nt-card:first-child{border-top:0;padding-top:0}
+ .nt-grid .nt-card a{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto auto 1fr;column-gap:18px;align-items:start}
+ .nt-grid .nt-card-art{grid-row:1/4;aspect-ratio:3/4;border-radius:200px 200px 4px 4px}
+ .nt-grid .nt-card-meta{margin-top:2px;font-size:.74rem}
+ .nt-grid .nt-card-meta time{font-size:.86rem}
+ .nt-grid .nt-card-t{font-size:1.02rem;line-height:1.6;margin-top:8px}
+ .nt-grid .nt-card-more{padding-top:10px;font-size:.95rem}
+ .nt-th-grid{gap:16px}
+ .nt-th{display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto auto 1fr;column-gap:16px;padding:12px;align-items:start}
+ .nt-th-art{grid-row:1/4;aspect-ratio:1/1}
+ .nt-th-en{margin-top:4px;font-size:.92rem}
+ .nt-th-ja{font-size:1.4rem}
+ .nt-th-d{font-size:.84rem;line-height:1.75}
  .nt-lead-story{margin-bottom:48px}
  .nt-promise{grid-template-columns:1fr}
  .nt-promise li{border-right:0;margin:0;border-bottom:1px solid var(--line);padding:24px 0}

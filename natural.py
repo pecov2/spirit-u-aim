@@ -416,7 +416,7 @@ class Site:
         v = THEMES[k]
         ps = [p for p in posts if p["theme"] == k]
         if ps:
-            grid = (f'<div class="nt-sec-h"><p class="nt-k">Stories</p><h2>{v[1]}の読みもの</h2><p>{len(ps)}本の記事。新しい順に並んでいます。</p></div>'
+            grid = (f'<div class="nt-sec-h"><p class="nt-k">Stories</p><h2>{v[1]}の読みもの</h2><p>{len(ps)}本の記事。{"新しい順に並んでいます。" if len(ps) > 1 else "これから少しずつ増えていきます。"}</p></div>'
                     f'<div class="nt-lead-story">{self.card(ps[0], big=True)}</div>'
                     + (f'<div class="nt-grid">{"".join(self.card(p, i=i) for i, p in enumerate(ps[1:]))}</div>' if ps[1:] else ""))
         else:
