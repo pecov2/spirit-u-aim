@@ -471,13 +471,12 @@ class Site:
         area_cards = ""
         for i, (k, v) in enumerate(AREAS.items()):
             ps = [p for p in posts if p["area"] == k]
-            names = "・".join(dict.fromkeys(p["place"] for p in ps)) or "これから"
+            names = "、".join(dict.fromkeys(p["place"] for p in ps)) or "これから"
             inner = (f'<span class="tv-ar-en">{v[0]}</span><span class="tv-ar-ja">{v[1]}</span>'
                      f'<span class="tv-ar-n">{len(ps)}<small>本</small></span><span class="tv-ar-pl">{esc(names)}</span>')
             area_cards += (f'<a class="tv-ar rv" style="--d:{i * 0.06:.2f}s;--c:{v[2]}" href="{BASE}area/{k}/">{inner}</a>' if ps else
                            f'<span class="tv-ar off rv" style="--d:{i * 0.06:.2f}s;--c:{v[2]}">{inner}</span>')
         body = f"""<section class="tv-hero">
-  <div class="tv-hero-bg" aria-hidden="true" data-par=".18">{scene("seatorii", "myon-travel-hero", H=700, sky="dawn")}</div>
   <div class="tv-w tv-hero-in">
     <div class="tv-hero-text">
       <p class="tv-k tv-hero-k"><span>No.01</span> Pilgrimage &amp; Sacred places</p>
@@ -485,13 +484,17 @@ class Site:
       <p class="tv-hero-p">神社やお寺、巡礼の道。祈りが続いてきた場所を、作法と事実をたよりに歩く旅の手帖です。参拝の順路やマナー、季節の行事を、公式の情報で確かめてお届けします。</p>
       <p class="tv-hero-cta"><a class="tv-btn" href="#line">路線図をひらく <span aria-hidden="true">↓</span></a><a class="tv-link" href="#manner">旅の心得</a></p>
     </div>
-    <div class="tv-ticket tv-hero-ticket" aria-hidden="true">
+    <div class="tv-hero-vis" aria-hidden="true">
+    <figure class="tv-poster"><div class="tv-poster-art" data-par=".06">{scene("seatorii", "myon-travel-hero", H=520, sky="dawn")}</div>
+      <figcaption><span>SACRED JAPAN</span><span>祈りの地へ</span></figcaption></figure>
+    <div class="tv-ticket tv-hero-ticket">
       <p class="tv-tk-k">MYON TRAVEL — 乗車券</p>
       <p class="tv-tk-route"><span>日常</span><i>→</i><span>聖地</span></p>
       <p class="tv-tk-row"><span>経由</span>鳥居・参道・石段</p>
       <p class="tv-tk-row"><span>有効</span>心が静まるまで</p>
       <p class="tv-tk-no">No. {len(posts):04d} ・ {datetime.now(JST).strftime('%Y.%m')}</p>
       {seal("旅", 70, rot=8)}
+    </div>
     </div>
   </div>
   <p class="tv-vert" aria-hidden="true">祈りの地をめぐる旅の手帖</p>
