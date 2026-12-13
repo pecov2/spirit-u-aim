@@ -2,9 +2,9 @@
 
 このファイルは、毎日の自動実行(定期実行タスク)が読む手順書です。人が手で記事を足すときも同じ手順でできます。
 
-## 1回の実行で書くもの(1日2回 × 3本 = 1日6本)
+## 1回の実行で書くもの(1日2回 × 4本 = 1日8本)
 
-自動実行は1日2回(朝・夕方)。1回ごとに、Myon 本体の2本(メイン記事と関連記事)と、Myon Natural の1本(下の「6. Myon Natural の記事」)の計3本を書いて、まとめて公開する。
+自動実行は1日2回(朝・夕方)。1回ごとに、Myon 本体の2本(メイン記事と関連記事)と、Myon Natural の1本(下の「6. Myon Natural の記事」)と、Myon Travel の1本(下の「7. Myon Travel の記事」)の計4本を書いて、まとめて公開する。
 
 Myon 本体の2本は次のとおり。
 
@@ -108,7 +108,7 @@ sources:
 
 1. `python3 build.py` を実行(エラーが出たら直す。markdown / pyyaml が無ければ `pip install markdown pyyaml --break-system-packages`)。
 2. 生成された `posts/<slug>/index.html` と `img/posts/<slug>.svg` があり、タイトル・本文・出典が表示されているか確認する。
-3. `topics.log` の末尾に、書いた2本それぞれについて `YYYY-MM-DD<TAB>slug<TAB>テーマ` を1行ずつ追加する(関連記事はテーマの前に「関連:」をつける)。Natural の1本は `YYYY-MM-DD<TAB>natural/<slug><TAB>Natural: テーマ` で1行。
+3. `topics.log` の末尾に、書いた2本それぞれについて `YYYY-MM-DD<TAB>slug<TAB>テーマ` を1行ずつ追加する(関連記事はテーマの前に「関連:」をつける)。Natural の1本は `YYYY-MM-DD<TAB>natural/<slug><TAB>Natural: テーマ` で1行。Travel の1本は `YYYY-MM-DD<TAB>travel/<slug><TAB>Travel: 場所の名前` で1行。
 4. メイン記事の `posts/<slug>/index.html` に「Deep dive」のカードが、関連記事に「Main story」のカードが出ているか確認する(`grep -c pair-deep` / `grep -c pair-back`)。
 
 ## 5. 公開
@@ -116,7 +116,7 @@ sources:
 ```
 git add -A
 git checkout __pycache__   # 追跡されている .pyc の変化を戻す
-git commit -m "記事: <メイン記事のタイトル> ほか2本(Natural 1本)"
+git commit -m "記事: <メイン記事のタイトル> ほか3本(Natural 1本・Travel 1本)"
 git push origin main
 ```
 
@@ -148,3 +148,23 @@ https://spirit.u-aim.com/natural/ は、Myon の中のナチュラル・オー�
 **確認**
 - `python3 build.py` の最後の行の「Natural ○ 記事」が1つ増えていること、`natural/<slug>/index.html` ができていること、`grep -c '{{' natural/<slug>/index.html` が 0 であることを確かめる。
 - 書き終えたら、本文を読み返して、上の「書かないこと」の言い回しが入っていないかを確かめ、あれば書き直す。
+
+## 7. Myon Travel の記事(毎回1本)
+
+https://spirit.u-aim.com/travel/ は、Myon の中の、聖地やスピリチュアルな旅先を紹介する一角です(見た目は別、生成は travel.py)。持ち主は2026年12月13日に、ここも自動投稿に入れると決めました。毎回の実行で、Myon 本体の2本と Natural の1本とは別に1本書く。ファイルの書き方と約束は `TRAVEL.md` にあるので、必ず最初から最後まで読んでから書く。
+
+**いちばん大事な約束**
+- ご利益や効果を言い切らない(「願いが叶う」「運気が上がる」「浄化される」「パワーがもらえる」「病気が治る」「必ず〜」は書かない)。信仰や言い伝えとして書く。
+- 時間・料金・アクセス・行事の日付・距離・数字は、公式サイトや公的な資料を WebSearch / WebFetch で開いて確かめたものだけを書く。開けなかった資料や検索結果の要約だけでは書かない。確かめられない項目は「旅のきっぷ」欄からも本文からも外す。
+- 撮影の決まり・立ち入りできない場所・服装など、寺社のルールと地元への配慮を必ず添える(確かめたもの)。
+
+**場所の決め方**
+1. `content/travel/` の既存記事と `topics.log` の `travel/` の行を見て、同じ場所を書かない。
+2. 地方(area)が偏らないよう、記事の少ない地方を優先する。種類(kind: shrine / temple / trail / nature)も散らす。
+3. 季節に合う場所や、近づいている行事(初詣・節分・例大祭・山開きなど、日付は公式で確かめる)がある場所を優先してよい。
+4. 同じ回の Myon 本体・Natural の記事とは、テーマを分ける。Myon 本体の記事と同じ神社などを扱うときは、本文で互いに1つまでリンクしてよい。
+5. 絵(scene / sky)は、直近の Travel 記事と続かないように選ぶ。
+
+**確認**
+- `python3 build.py` の最後の行の「Travel ○ 記事」が1つ増えていること、`travel/<slug>/index.html` ができていることを確かめる。
+- 書き終えたら本文を読み返し、上の「書かないこと」の言い回しと、出典で確かめていない数字が入っていないかを確かめ、あれば直す。
