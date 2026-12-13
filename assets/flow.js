@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var W = window, D = document, de = D.documentElement;
-  if (W.__myonFlow) return; W.__myonFlow = 1;
+  if (W.__myonFlow || /[?&]noflow\b/.test(location.search)) return; W.__myonFlow = 1;   // ?noflow で切って比べられる
   var mq = function (q) { return W.matchMedia ? W.matchMedia(q) : { matches: false }; };
   var RM = mq('(prefers-reduced-motion: reduce)'), FINE = mq('(hover: hover) and (pointer: fine)');
   var rm = RM.matches;
