@@ -193,8 +193,10 @@ footer .small{color:#b8aca1;font-size:12px}
 .copy{background:var(--ink);text-align:center;font:15px var(--en);color:#b8aca1;margin:0;padding:20px 0 30px;border-top:1px solid #3d3431}
 
 /* ---- 出現演出 ---- */
-.js .rv{opacity:0;transform:translateY(16px)}
-.js .rv.shown{opacity:1;transform:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.9,.3,1)}
+/* なぎなたのメニューと同じ液体の曲線で、少しぼけた状態から浮かびあがる */
+.js .rv{opacity:0;transform:translateY(26px)}
+.js .rv.shown{opacity:1;transform:none;transition:opacity .7s ease,transform 1.15s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1)}
+@media(min-width:761px){.js .rv:not(.shown){filter:blur(5px)}}
 .js .rv.now{transition:none}
 .js .bc.rv.shown:hover{transform:translateY(-6px);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .js .cat.rv.shown:hover{transform:translateY(-6px) rotate(-1deg);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
@@ -437,15 +439,13 @@ html.menu-open header.site{background:transparent;backdrop-filter:none;box-shado
 .menu-bg{position:absolute;inset:-4% -10% auto auto;width:90%;height:70%;z-index:-1;opacity:.7}
 .menu-in{max-width:560px;margin:0 auto;padding:0 max(5vw,20px)}
 .menu-main{display:flex;flex-direction:column}
-.menu-main a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 2px 8px;border-bottom:2.5px solid var(--ink);text-decoration:none;font:900 14px var(--hd);color:var(--mute);animation:menuin .5s cubic-bezier(.2,.9,.3,1.2) both}
+.menu-main a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 2px 8px;border-bottom:2.5px solid var(--ink);text-decoration:none;font:900 14px var(--hd);color:var(--mute)}
 .menu-main .en{font:clamp(34px,10vw,52px)/1.05 var(--en);color:var(--ink)}
-.menu-main a:nth-child(2){animation-delay:.04s}.menu-main a:nth-child(3){animation-delay:.08s}.menu-main a:nth-child(4){animation-delay:.12s}.menu-main a:nth-child(5){animation-delay:.16s}
 .menu-main a:hover .en,.menu-main a:focus-visible .en{color:var(--red)}
 .menu-k{margin:28px 0 10px;font:20px var(--en);color:var(--red)}
 .menu-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.menu-cats a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 14px var(--hd);text-decoration:none;animation:menuin .5s .18s cubic-bezier(.2,.9,.3,1.2) both}
+.menu-cats a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 14px var(--hd);text-decoration:none}
 .menu-follow{margin-top:26px;width:100%;justify-content:center}
-@keyframes menuin{from{opacity:0;transform:translateY(14px)}}
 @media(max-width:860px){
   .gnav{display:none}
   .menu-btn{display:inline-flex}
@@ -624,9 +624,17 @@ html.menu-open header.site{background:transparent;backdrop-filter:none;box-shado
 @media(max-width:600px){.f-body .f-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.f-body{padding-top:40px}}
 
 /* ---- 動きを減らす設定 ---- */
+/* 回り続ける・揺れ続ける・流れ続ける動きと、大きな動きだけを止める。
+   出現・ホバー・メニューの開閉は、短く小さくして残す(まったく動かないと壊れて見えるため) */
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .spin,.spin-slow,.bob,.flow,.tw,.hero .dot,.hero .bob,.ticker-in,.bc-blob,.cat-blob,.app-blob,.feature::before,.feat-k,.hero-sun .spin,.hero-sun .mo>g.spin{animation:none!important}
+  .hero-sun{animation:sunpop .5s .3s cubic-bezier(.2,.9,.3,1) both!important}
+  .hero .rb-dot{animation:fadein .4s 1s forwards!important}
+  .cat-art img{animation:none!important;transform:scale(1.35)}
+  .hero h1 .nw{animation-duration:.45s!important}
+  .js .rv{transform:translateY(8px);filter:none!important}
+  .js .rv.shown{transform:none;transition:opacity .4s ease,transform .45s ease}
   @view-transition{navigation:none}
 }
 .skip{position:fixed;left:12px;top:-60px;z-index:60;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font:700 14px var(--hd);text-decoration:none;transition:top .2s}

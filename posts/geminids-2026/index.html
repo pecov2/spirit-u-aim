@@ -22,7 +22,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/style.css?v=d4b27eb7">
+<link rel="stylesheet" href="/assets/style.css?v=a5d381b6">
+<link rel="stylesheet" href="/assets/flow.css?v=af2882b8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ふたご座流星群2026は12月14日夜が見ごろ。月明かりの少ない今年の楽しみ方", "datePublished": "2026-12-09", "description": "2026年のふたご座流星群は12月14日23時ごろが極大の予想。宵の細い月は21時ごろに沈み、観察には好条件です。見える時間や方角、寒さ対策、流れ星に願いをかけるならわしまで、やさしくまとめました。", "articleSection": "宇宙・天体", "author": {"@type": "Organization", "name": "Myon編集部"}, "mainEntityOfPage": "https://spirit.u-aim.com/posts/geminids-2026/"}</script>
 </head>
 <body>
@@ -177,12 +178,13 @@
   <p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
 </div></div>
 </footer>
+<script src="/assets/flow.js?v=af2882b8"></script>
 <script>
 {const D=document,de=D.documentElement;de.classList.add('js');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 出現: 画面に入る少し手前で動きはじめる。最初から見えているものは動かさない */
 const els=D.querySelectorAll('.rv,.sec-h');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.98)e.classList.add('shown','now')});
-if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px 12% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px 12% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
 const pk=D.getElementById('pick');if(pk)D.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 /* ヘッダーと読んだ位置 */
 const h=D.querySelector('header.site'),rp=D.querySelector('.rp'),art=D.querySelector('.post .body');
@@ -192,11 +194,15 @@ function onScroll(){const y=scrollY;h.classList.toggle('scrolled',y>8);
  if(rail&&tocIn){const tb=tocIn.getBoundingClientRect().bottom,ab=art.getBoundingClientRect().bottom;rail.classList.toggle('on',tb<0&&ab>innerHeight*.5);
   let k=-1;hs.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.35)k=i});rl.forEach((a,i)=>a.classList.toggle('cur',i===k))}}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-/* スマホのメニュー */
+/* スマホのメニュー: ボタンの丸から液体のようにひらく(assets/flow.js) */
 const mb=D.querySelector('.menu-btn'),mn=D.getElementById('menu');
-function menu(open,kb){mb.setAttribute('aria-expanded',open);mn.hidden=!open;de.classList.toggle('menu-open',open);if(open&&kb)mn.querySelector('a').focus();else if(!open&&kb)mb.focus()}
+const fm=mb&&window.FlowMenu?FlowMenu(mb,mn,{items:'.menu-main a,.menu-k,.menu-cats a,.menu-follow',
+ show(){mn.classList.remove('closing');mn.hidden=false;de.classList.add('menu-open')},
+ closing(){mn.classList.add('closing');de.classList.remove('menu-open')},
+ hide(){mn.hidden=true;mn.classList.remove('closing')}}):null;
+function menu(open,kb){if(fm)fm.set(open);else{mb.setAttribute('aria-expanded',open);mn.hidden=!open;de.classList.toggle('menu-open',open)}if(open&&kb)mn.querySelector('a').focus();else if(!open&&kb)mb.focus()}
 if(mb){mb.onclick=e=>menu(mb.getAttribute('aria-expanded')!=='true',e.detail===0);mn.addEventListener('click',e=>{if(e.target.closest('a')||e.target===mn)menu(false)});
- D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden)menu(false,true)});addEventListener('resize',()=>{if(innerWidth>860&&!mn.hidden)menu(false)})}
+ D.addEventListener('keydown',e=>{if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true')menu(false,true)});addEventListener('resize',()=>{if(innerWidth>860&&!mn.hidden)menu(false)})}
 /* 流れる帯: スクロールの速さと向きで、流れが速くなる */
 const tk=D.querySelector('.ticker-in');if(tk&&tk.getAnimations&&!rm){const an=tk.getAnimations()[0];let ly=scrollY,v=1;
  addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;v=Math.max(-5,Math.min(5,d/6))||v},{passive:true});

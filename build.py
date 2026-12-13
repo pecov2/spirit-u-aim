@@ -1104,6 +1104,9 @@ def follow_cta(where="post"):
 
 import hashlib as _hl
 CSS_V = _hl.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "style.css"), "rb").read()).hexdigest()[:8]   # CSS を変えたらブラウザに新しいものを読ませる
+FLOW_V = _hl.md5(b"".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f), "rb").read() for f in ("flow.js", "flow.css"))).hexdigest()[:8]
+FLOW_CSS = f'<link rel="stylesheet" href="/assets/flow.css?v={FLOW_V}">'   # 本体・Natural・Travel 共通の流れる動き
+FLOW_JS = f'<script src="/assets/flow.js?v={FLOW_V}"></script>'
 
 
 def header(reading=False):
@@ -1160,7 +1163,7 @@ SCRIPT = """<script>
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 出現: 画面に入る少し手前で動きはじめる。最初から見えているものは動かさない */
 const els=D.querySelectorAll('.rv,.sec-h');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.98)e.classList.add('shown','now')});
-if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px 12% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px 12% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('shown'));
 const pk=D.getElementById('pick');if(pk)D.querySelectorAll('.pick-nav button').forEach(b=>b.onclick=()=>pk.scrollBy({left:+b.dataset.d*(pk.clientWidth*.8),behavior:'smooth'}));
 /* ヘッダーと読んだ位置 */
 const h=D.querySelector('header.site'),rp=D.querySelector('.rp'),art=D.querySelector('.post .body');
@@ -1170,11 +1173,15 @@ function onScroll(){const y=scrollY;h.classList.toggle('scrolled',y>8);
  if(rail&&tocIn){const tb=tocIn.getBoundingClientRect().bottom,ab=art.getBoundingClientRect().bottom;rail.classList.toggle('on',tb<0&&ab>innerHeight*.5);
   let k=-1;hs.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.35)k=i});rl.forEach((a,i)=>a.classList.toggle('cur',i===k))}}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-/* スマホのメニュー */
+/* スマホのメニュー: ボタンの丸から液体のようにひらく(assets/flow.js) */
 const mb=D.querySelector('.menu-btn'),mn=D.getElementById('menu');
-function menu(open,kb){mb.setAttribute('aria-expanded',open);mn.hidden=!open;de.classList.toggle('menu-open',open);if(open&&kb)mn.querySelector('a').focus();else if(!open&&kb)mb.focus()}
+const fm=mb&&window.FlowMenu?FlowMenu(mb,mn,{items:'.menu-main a,.menu-k,.menu-cats a,.menu-follow',
+ show(){mn.classList.remove('closing');mn.hidden=false;de.classList.add('menu-open')},
+ closing(){mn.classList.add('closing');de.classList.remove('menu-open')},
+ hide(){mn.hidden=true;mn.classList.remove('closing')}}):null;
+function menu(open,kb){if(fm)fm.set(open);else{mb.setAttribute('aria-expanded',open);mn.hidden=!open;de.classList.toggle('menu-open',open)}if(open&&kb)mn.querySelector('a').focus();else if(!open&&kb)mb.focus()}
 if(mb){mb.onclick=e=>menu(mb.getAttribute('aria-expanded')!=='true',e.detail===0);mn.addEventListener('click',e=>{if(e.target.closest('a')||e.target===mn)menu(false)});
- D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden)menu(false,true)});addEventListener('resize',()=>{if(innerWidth>860&&!mn.hidden)menu(false)})}
+ D.addEventListener('keydown',e=>{if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true')menu(false,true)});addEventListener('resize',()=>{if(innerWidth>860&&!mn.hidden)menu(false)})}
 /* 流れる帯: スクロールの速さと向きで、流れが速くなる */
 const tk=D.querySelector('.ticker-in');if(tk&&tk.getAnimations&&!rm){const an=tk.getAnimations()[0];let ly=scrollY,v=1;
  addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;v=Math.max(-5,Math.min(5,d/6))||v},{passive:true});
@@ -1221,6 +1228,7 @@ def page(title, body, desc="", path="/", og_type="website", extra_head="", readi
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
+{FLOW_CSS}
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -1229,10 +1237,29 @@ def page(title, body, desc="", path="/", og_type="website", extra_head="", readi
 {body}
 </main>
 {footer()}
+{FLOW_JS}
 {SCRIPT}
 </body>
 </html>
 """
+
+
+def add_flow(dirs):
+    """Natural・Travel のページにも共通の流れる動き(flow.css / flow.js)を入れる。
+    それぞれの見た目(natural.py / travel.py)は別に作り直されることがあるので、書き出したあとで足す。"""
+    for d in dirs:
+        for dp, _, fs in os.walk(os.path.join(ROOT, d)):
+            for f in fs:
+                if not f.endswith(".html"):
+                    continue
+                fp = os.path.join(dp, f)
+                t = open(fp, encoding="utf-8").read()
+                if "/assets/flow.js" in t or "</head>" not in t or "</body>" not in t:
+                    continue
+                t = t.replace("</head>", FLOW_CSS + "\n</head>", 1)
+                k = t.rfind("</body>")
+                t = t[:k] + FLOW_JS + "\n" + t[k:]
+                open(fp, "w", encoding="utf-8").write(t)
 
 
 def write(path, text):
@@ -1652,6 +1679,7 @@ def build():
 
     nat_urls, nat_posts = natural.build(ROOT, SITE, APPS)
     tv_urls, tv_posts = travel.build(ROOT, SITE, APPS)
+    add_flow(("natural", "travel"))
     now = datetime.now(JST).strftime("%a, %d %b %Y %H:%M:%S +0900")
     items = "".join(
         f"<item><title>{esc(p['title'])}</title><link>{SITE['url']}/posts/{esc(p['slug'])}/</link>"

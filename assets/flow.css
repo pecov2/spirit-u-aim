@@ -1,0 +1,35 @@
+/* Myon flow — 本体・Natural・Travel 共通の「流体のような」動き(assets/flow.js と組)
+   曲線は なぎなたサイトのメニューと同じ cubic-bezier(.16,1,.3,1) */
+:root{--liquid:cubic-bezier(.16,1,.3,1)}
+@keyframes flowDrop{
+  0%{opacity:0;translate:26px -20px;scale:.96;filter:blur(5px)}
+  62%{opacity:1;translate:-2px 2px;scale:1.01;filter:blur(0)}
+  100%{opacity:1;translate:0 0;scale:1;filter:none}}
+@keyframes flowBlob{from{opacity:0;scale:.3;rotate:-10deg}to{opacity:.7;scale:1;rotate:0deg}}
+
+/* ---- Myon 本体のメニュー ---- */
+.flow .menu{will-change:clip-path}
+.flow .menu-main a,.flow .menu-cats a,.flow .menu-k,.flow .menu-follow{animation:flowDrop .95s var(--liquid) both;animation-delay:calc(.16s + var(--fi,0) * .055s)}
+.flow .menu-bg{transform-origin:100% 0;animation:flowBlob 1.4s var(--liquid) both}
+.flow .menu-in{transition:opacity .22s ease,translate .5s var(--liquid)}
+.flow .menu.closing .menu-in{opacity:0;translate:0 -8px}
+.flow .menu-btn{transition:scale .5s var(--liquid),background .3s}
+.flow .menu-btn:active{scale:.93}
+
+/* ---- Natural・Travel のメニュー(スマホ幅) ---- */
+@media (max-width:960px){
+  .flow.nt-open .nt-nav,.flow.tv-open .tv-nav,
+  .flow.flow-closing .nt-nav,.flow.flow-closing .tv-nav{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important}
+  .flow.nt-open .nt-nav>*,.flow.tv-open .tv-nav>*{animation:flowDrop .9s var(--liquid) both!important;animation-delay:calc(.14s + var(--fi,0) * .05s)!important}
+  .flow.flow-closing .nt-nav>*,.flow.flow-closing .tv-nav>*{opacity:0;transition:opacity .2s ease!important}
+  .flow .nt-menu-btn,.flow .tv-menu-btn{transition:scale .5s var(--liquid)}
+  .flow .nt-menu-btn:active,.flow .tv-menu-btn:active{scale:.93}
+}
+
+/* 「動きを減らす」: 回り続ける・揺れ続ける動きは止め、開閉や出現は短く小さく残す */
+@media (prefers-reduced-motion:reduce){
+  .flow .menu-main a,.flow .menu-cats a,.flow .menu-k,.flow .menu-follow,
+  .flow.nt-open .nt-nav>*,.flow.tv-open .tv-nav>*{animation:flowFade .35s ease both!important;animation-delay:calc(var(--fi,0) * .03s)!important}
+  .flow .menu-bg{animation:none}
+}
+@keyframes flowFade{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
