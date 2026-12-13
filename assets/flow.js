@@ -13,7 +13,7 @@
   var rm = RM.matches;
   if (RM.addEventListener) RM.addEventListener('change', function (e) { rm = e.matches; });
   var EASE = 'cubic-bezier(.16,1,.3,1)';
-  de.classList.add('flow');
+  de.classList.add('mflow');   // .flow はサイトの絵のリボンの名前なので使わない
   de.style.scrollBehavior = 'auto';          // 移動の曲線は JS が受けもつ
   // メニューでスクロールを止めたとき、スクロールバーが消えた分だけ画面が横に跳ねないよう、その幅を覚えておく
   function gutter() { if (!de.classList.contains('menu-open')) de.style.setProperty('--sbw', Math.max(0, innerWidth - de.clientWidth) + 'px'); }
