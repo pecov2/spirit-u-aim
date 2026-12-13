@@ -1,0 +1,29 @@
+# Myon Travel の写真(記事以外)。書き方は TRAVEL.md の「写真」を参照。
+# file は Wikimedia Commons のファイル名。w/h は元の画像の幅と高さ。license は CC0 / Public domain / CC BY x.x / CC BY-SA x.x のどれか。
+hero:
+  file: Kumano Kodo pilgrimage route Daimon-zaka World heritage 熊野古道 大門坂40.JPG
+  w: 3456
+  h: 4608
+  author: Nekosuki
+  license: CC BY-SA 4.0
+  alt: 熊野古道の大門坂。杉木立のあいだを、苔むした石段がまっすぐのぼっていく
+  place: 熊野古道 大門坂
+  pos: 50% 70%
+areas:
+  kinki:
+    file: Kumano Kodo forest.jpg
+    w: 4000
+    h: 3000
+    author: VKaeru
+    license: CC BY-SA 3.0
+    alt: 熊野古道(小辺路)の杉林。木もれ日のなかを細い山道がつづく
+    place: 熊野古道 小辺路
+  chugoku-shikoku:
+    file: Kaguraden Shimenawa, Izumo Shrine - May 8, 2013.jpg
+    w: 4928
+    h: 3264
+    author: the.Firebottle
+    license: CC BY-SA 2.0
+    alt: 出雲大社 神楽殿の大しめ縄
+    place: 出雲大社 神楽殿
+    pos: 50% 35%
