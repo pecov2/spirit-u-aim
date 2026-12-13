@@ -423,7 +423,7 @@ class Site:
     def card(self, p, big=False, i=0):
         head, sub = split_title(p["title"])
         return (f'<article class="tv-card{" big" if big else ""} rv" style="--d:{(i % 3) * 0.08:.2f}s"><a href="{BASE}{esc(p["slug"])}/">'
-                f'<span class="tv-card-art">{scene(p["scene"], p["slug"], H=420 if big else 300, sky=p["sky"])}{seal(p["cover"], 64 if big else 50, rot=-4 - (i % 3) * 3)}</span>'
+                f'<span class="tv-card-art">{scene(p["scene"], p["slug"], H=420 if big else 300, sky=p["sky"], fit="xMidYMax slice")}{seal(p["cover"], 64 if big else 50, rot=-4 - (i % 3) * 3)}</span>'
                 f'<span class="tv-stub"><span class="tv-stub-top">{self.chip(p)}<time datetime="{p["date"]}">{fmt_date(p["date"])}</time></span>'
                 f'<span class="tv-card-place">{esc(p["place"])}</span>'
                 f'<span class="tv-card-t">{esc(head)}' + (f'<small>{esc(sub)}</small>' if sub else "") + '</span>'
@@ -535,7 +535,8 @@ class Site:
         others = "".join(f'<a href="{BASE}area/{kk}/"><i style="background:{AREAS[kk][2]}"></i>{AREAS[kk][1]}</a>' for kk in self.used_areas if kk != k)
         prefs = "・".join(dict.fromkeys(p["pref"] for p in sorted(ps, key=lambda p: p["_pref"])))
         sc = next((s for s in ["pagoda", "fuji", "bridge", "lanterns", "torii", "meoto"] if s not in {p["scene"] for p in ps}), "torii")
-        body = f"""<section class="tv-page-h" style="--c:{v[2]}"><div class="tv-page-bg" aria-hidden="true">{scene(sc, "area-" + k, H=360)}</div><div class="tv-w tv-page-h-in">
+        body = f"""<section class="tv-page-h" style="--c:{v[2]}"><div class="tv-w tv-page-h-in">
+  <figure class="tv-poster tv-area-poster" aria-hidden="true"><div class="tv-poster-art">{scene(sc, "area-" + k, H=300, fit="xMidYMax slice")}</div><figcaption><span>{v[0].upper()}</span><span>{v[1]}</span></figcaption></figure>
   <p class="tv-crumb"><a href="{BASE}">{NAME}</a> / 地方</p><p class="tv-k">{v[0]}</p><h1>{v[1]}</h1><p class="tv-page-lead">{esc(prefs)}の聖地をめぐる旅。</p>
   {f'<p class="tv-other">ほかの地方 {others}</p>' if others else ''}
 </div></section>
