@@ -537,8 +537,8 @@ class Site:
         sc = next((s for s in ["pagoda", "fuji", "bridge", "lanterns", "torii", "meoto"] if s not in {p["scene"] for p in ps}), "torii")
         body = f"""<section class="tv-page-h" style="--c:{v[2]}"><div class="tv-w tv-page-h-in">
   <figure class="tv-poster tv-area-poster" aria-hidden="true"><div class="tv-poster-art">{scene(sc, "area-" + k, H=300, fit="xMidYMax slice")}</div><figcaption><span>{v[0].upper()}</span><span>{v[1]}</span></figcaption></figure>
-  <p class="tv-crumb"><a href="{BASE}">{NAME}</a> / 地方</p><p class="tv-k">{v[0]}</p><h1>{v[1]}</h1><p class="tv-page-lead">{esc(prefs)}の聖地をめぐる旅。</p>
-  {f'<p class="tv-other">ほかの地方 {others}</p>' if others else ''}
+  <div class="tv-page-h-t"><p class="tv-crumb"><a href="{BASE}">{NAME}</a> / 地方</p><p class="tv-k">{v[0]}</p><h1>{v[1]}</h1><p class="tv-page-lead">{esc(prefs)}の聖地をめぐる旅。</p>
+  {f'<p class="tv-other">ほかの地方 {others}</p>' if others else ''}</div>
 </div></section>
 <section class="tv-sec"><div class="tv-w">{grid}</div></section>"""
         ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

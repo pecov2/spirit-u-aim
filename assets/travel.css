@@ -206,8 +206,10 @@ a.tv-ar:hover{background:#fff8ea}
 /* 地方ページの見出し */
 .tv-page-h{position:relative;overflow:hidden;isolation:isolate;color:var(--paper);padding:84px 0 72px;background:var(--indigo)}
 .tv-page-h::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:radial-gradient(circle at 82% 50%,color-mix(in srgb,var(--c) 34%,transparent),transparent 44%),repeating-radial-gradient(circle at 100% 0,transparent 0 22px,rgba(241,234,219,.045) 22px 23px)}
-.tv-page-h-in{position:relative}
-.tv-area-poster{position:absolute;right:0;top:50%;width:300px;transform:translateY(-50%) rotate(2deg)}
+.tv-page-h-in{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:64px;align-items:center}
+.tv-page-h-t{grid-column:1;grid-row:1}
+.tv-page-h-in>.tv-area-poster{grid-column:2;grid-row:1}
+.tv-area-poster,.js .tv-area-poster{transform:rotate(2deg);animation:none}
 .tv-area-poster .tv-poster-art{aspect-ratio:4/3}
 .tv-page-h .tv-k{color:var(--gold)}
 .tv-page-h h1{font-family:var(--mincho);font-weight:900;font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.1;margin:0 0 .25em}
@@ -294,7 +296,7 @@ a.tv-ar:hover{background:#fff8ea}
 /* 画面幅 */
 @media (max-width:1060px){.tv-vert{display:none}.tv-nav{gap:16px}}
 @media (max-width:960px){
- .tv-area-poster{width:220px}
+ .tv-page-h-in{grid-template-columns:minmax(0,1fr) 220px;column-gap:36px}
  .tv-menu-btn{display:inline-flex}
  .tv-nav{position:fixed;inset:66px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1.5px solid var(--ink);padding:8px 24px 24px;font-size:1.05rem;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s var(--ease),visibility .3s}
  .tv-open .tv-nav{opacity:1;visibility:visible;transform:none}
@@ -363,7 +365,9 @@ a.tv-ar:hover{background:#fff8ea}
  .tv-app-list{grid-template-columns:1fr}
  .tv-app-list li:nth-child(odd) a{margin-right:0}
  .tv-page-h{padding:56px 0 48px}
- .tv-area-poster{position:static;transform:rotate(1.5deg);width:min(260px,70%);margin:0 0 28px}
+ .tv-page-h-in{grid-template-columns:1fr}
+ .tv-page-h-in>.tv-area-poster{grid-column:1;grid-row:1;width:min(260px,70%);margin:0 0 28px}
+ .tv-page-h-t{grid-row:2}
  .tv-post-h{padding:40px 0 44px}
  .tv-post-h-grid{grid-template-columns:1fr;gap:34px}
  .tv-post-poster{width:min(300px,78%);justify-self:center;order:2}
