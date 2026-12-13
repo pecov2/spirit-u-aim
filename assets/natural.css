@@ -434,7 +434,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
  .nt-logo-n{font-size:1.55rem}
  .nt-br{display:inline}
  .nt-hero{padding-top:30px}
- .nt-hero h1{font-size:clamp(2.1rem,10vw,3rem)}
+ .nt-hero h1{font-size:clamp(1.9rem,8.4vw,2.9rem)}
  .nt-l+.nt-l{padding-left:.6em}
  .nt-facts dd{font-size:1.9rem}
  .nt-hero-art::before,.nt-hero-art::after{width:66px;height:20px}

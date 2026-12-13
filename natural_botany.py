@@ -768,7 +768,7 @@ def pick(theme, seed, recent):
     return free[h % len(free)]
 
 
-HERO_PARTS = [("wheat", -118), ("lavender", -104), ("chamomile", -88), ("olive", -72), ("lemon", -56)]
+HERO_PARTS = [("wheat", -115), ("lavender", -104), ("chamomile", -88), ("olive", -72), ("lemon", -56)]
 
 
 def hero_plate(uid="hero"):
@@ -778,7 +778,7 @@ def hero_plate(uid="hero"):
     legend = []
     for i, (k, a) in enumerate(HERO_PARTS):
         rad = math.radians(a)
-        L = [250, 270, 236, 222, 200][i]
+        L = [226, 270, 236, 222, 200][i]
         end = (tie[0] + math.cos(rad) * L, tie[1] + math.sin(rad) * L)
         mid = (tie[0] + math.cos(rad) * L * .5 + (8 if i % 2 else -8), tie[1] + math.sin(rad) * L * .5)
         P.stem([tie, mid, end], 1.5, BEIGE if k == "wheat" else G3)
