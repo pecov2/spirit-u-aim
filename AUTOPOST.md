@@ -140,13 +140,15 @@ https://spirit.u-aim.com/natural/ は、Myon の中のナチュラル・オー�
 
 **書き方**
 - 制度・表示・数字・日付は、省庁・自治体・認証団体・メーカーの公式資料を WebSearch / WebFetch で確かめてから書き、`sources` に載せる(最低1つ、なるべく公的なもの)。確かめられないことは書かない。
-- 構成・長さ・front matter は NATURAL.md のとおり(導入 → しくみ・決まり → 選び方・使い方(表や箇条書き) → 「気にしすぎなくても大丈夫」 → まとめ3点、本文 2,500〜4,000字、です・ます調)。`lead` も書く。
+- 構成・長さ・front matter は NATURAL.md のとおり(導入 → しくみ・決まり → 選び方・使い方(図解・比較表や箇条書き) → 「気にしすぎなくても大丈夫」 → まとめ3点、本文 2,500〜4,000字、です・ます調)。`lead` も書く。
+- **図解か比較表を毎回1つ以上入れる。** `figures:` に compare / label / scale / steps / order のどれかで書き、本文に `{{figure N}}` で置く(書き方は NATURAL.md の「図解と比較表」)。図の数字と決まりも sources で確かめたものだけ。架空の例には `note:` で「説明のための例です」と書く。入れないとビルドが止まる。
+- `plant:` で記事の植物画を選ぶ(NATURAL.md の一覧から)。記事の話に合う植物を選び、直前の3本の Natural 記事と同じ植物にはしない。
 - 商品(アフィリエイト)は、化粧品・肌の記事以外は毎回1〜3個入れる。一般名で、`products:` に書いて本文の流れに合う段落のあとに `{{product N}}` で置く(NATURAL.md のとおり)。化粧品・肌の記事には商品を載せない。医薬品・サプリ・高額な商品は載せない。`note` でも効き目を約束しない。
 - 関係の深い既存の Natural 記事があれば、本文で1つまで `/natural/<slug>/` でリンクする。
 - ファイル名は `content/natural/YYYY-MM-DD-slug.md`(日本時間の今日、slug は英小文字とハイフン)。
 
 **確認**
-- `python3 build.py` の最後の行の「Natural ○ 記事」が1つ増えていること、`natural/<slug>/index.html` ができていること、`grep -c '{{' natural/<slug>/index.html` が 0 であることを確かめる。
+- `python3 build.py` の最後の行の「Natural ○ 記事」が1つ増えていること、`natural/<slug>/index.html` ができていること、`grep -c '{{' natural/<slug>/index.html` が 0 であること、`grep -c 'class="nf ' natural/<slug>/index.html` が 1 以上であることを確かめる。
 - 書き終えたら、本文を読み返して、上の「書かないこと」の言い回しが入っていないかを確かめ、あれば書き直す。
 
 ## 7. Myon Travel の記事(毎回1本)
