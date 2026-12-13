@@ -144,7 +144,8 @@
   });
 
   /* ---------- 2・4. ばね(画面サイズ変更で流れる / スクロールで揺らぐ) ---------- */
-  var SEL = 'main .rv,main .sec-h,main [class*="grid"]>*,main .grid>*,header.site .in>*,.nt-head-in>*,.tv-head-in>*,' +
+  // ヘッダーは画面に貼りついていて、幅で中身が入れかわるので流さない(重なって見えるため)
+  var SEL = 'main .rv,main .sec-h,main [class*="grid"]>*,main .grid>*,' +
     'footer.site .f-col,footer.site .f-word,.nt-foot-grid>*,.tv-foot-grid>*';
   var SKIP = '.menu,#pick,ins,.adsbygoogle,iframe,[data-noflow],.toc-rail,.cat-nav,.ticker,.nt-marq,.tv-marq,.rp,.nt-bar,.tv-bar';
   var LAG = '.bc,.cat,.app-card,.at,.nt-card,.nt-th,.tv-card,.tv-ar';
@@ -158,7 +159,7 @@
       var st = byEl.get(el) || { el: el, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, f: 0, b: null };
       var p = el.parentElement; st.parent = null;
       for (; p && p !== D.body; p = p.parentElement) if (set.has(p)) { st.parent = p; break; }
-      st.lag = st.parent ? false : el.matches(LAG);
+      st.lag = el.matches(LAG) && !(st.parent && st.parent.closest(LAG));   // カードの中のカードは揺らさない
       st.fixed = !!el.closest('header,.menu');
       next.push(st); map.set(el, st);
     });
@@ -259,14 +260,22 @@
     o = o || {};
     var open = false, anim = null;
     if (o.items) [].forEach.call(panel.querySelectorAll(o.items), function (el, i) { el.style.setProperty('--fi', i); });
+    // ボタンと同じ位置・同じ角の丸みのかたち
     function pill() {
       var b = btn.getBoundingClientRect(), p = panel.getBoundingClientRect();
       var l = clamp(b.left - p.left, 0, p.width), r = clamp(p.right - b.right, 0, p.width);
       var t = clamp(b.top - p.top, 0, p.height), h = Math.min(b.height, p.height);
       var bt = clamp(p.height - t - h, 0, p.height);
-      return 'inset(' + t + 'px ' + r + 'px ' + bt + 'px ' + l + 'px round ' + (h / 2) + 'px)';
+      var rad = Math.min(h / 2, parseFloat(getComputedStyle(btn).borderTopLeftRadius) || 0);
+      return 'inset(' + t + 'px ' + r + 'px ' + bt + 'px ' + l + 'px round ' + rad + 'px)';
     }
-    var full = 'inset(0px 0px 0px 0px round ' + (o.radius || 0) + 'px)';
+    // 開いたかたち。画面いっぱいのパネルは、角を画面の外へ逃がして、広がるあいだも丸みが残るようにする
+    function full() {
+      var p = panel.getBoundingClientRect();
+      if (p.width >= innerWidth - 2 && p.height >= innerHeight - 2) return 'inset(-64px -64px -64px -64px round 64px)';
+      var rad = parseFloat(getComputedStyle(panel).borderTopLeftRadius) || o.radius || 0;
+      return 'inset(0px 0px 0px 0px round ' + rad + 'px)';
+    }
     function set(v) {
       if (v === open) return; open = v;
       btn.setAttribute('aria-expanded', v ? 'true' : 'false');
@@ -274,7 +283,7 @@
       if (anim) { anim.cancel(); anim = null; }
       if (v) { gutter(); if (o.show) o.show(); } else if (o.closing) o.closing();
       if (!panel.animate || D.hidden) { if (!v && o.hide) o.hide(); return; }
-      var from = cur && cur !== 'none' ? cur : (v ? pill() : full), to = v ? full : pill();
+      var from = cur && cur !== 'none' ? cur : (v ? pill() : full()), to = v ? full() : pill();
       var a = panel.animate([{ clipPath: from }, { clipPath: to }], {
         duration: rm ? (v ? 420 : 300) : (v ? (o.openMs || 1150) : (o.closeMs || 820)),
         easing: v ? EASE : 'cubic-bezier(.5,0,.15,1)', fill: 'both'
