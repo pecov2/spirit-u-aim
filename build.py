@@ -19,6 +19,7 @@ sys.path.insert(0, ROOT)
 import illus  # noqa: E402
 import michi  # noqa: E402
 import natural  # noqa: E402  (/natural/ Myon Natural)
+import travel  # noqa: E402  (/travel/ Myon Travel)
 
 SITE = {
     "name": "Myon ミュオン",
@@ -1109,14 +1110,14 @@ def header(reading=False):
     cats = "".join(f'<a href="/category/{k}/"><span class="dot" style="background:{CAT_DOT[k]}"></span>{v[1]}</a>' for k, v in CATS.items())
     return f"""<header class="site"><div class="in">
   <a class="logo" href="/" aria-label="{esc(SITE['name'])} トップへ"><span class="logo-en">{SITE['logo']}</span><span class="logo-ja">ミュオン</span></a>
-  <nav class="gnav" aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/natural/">Natural</a><a href="/about/">Myonについて</a></nav>
+  <nav class="gnav" aria-label="メイン"><a href="/#categories">カテゴリー</a><a href="/#feature">特集</a><a href="/#latest">新着</a><a href="/apps/">アプリ</a><a href="/natural/">Natural</a><a href="/travel/">Travel</a><a href="/about/">Myonについて</a></nav>
   <a class="nav-follow" href="/follow/">通知を受け取る</a>
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="menu-t">Menu</span></button>
 </div>{'<div class="rp" aria-hidden="true"><span></span></div>' if reading else ''}</header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
   <svg class="menu-bg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><path d="{illus.card_blob('menu', 400, 800)}" fill="#F8E27F"/></svg>
   <div class="menu-in">
-    <nav aria-label="メニュー" class="menu-main"><a href="/"><span class="en">Home</span>トップ</a><a href="/#latest"><span class="en">Stories</span>新着記事</a><a href="/#feature"><span class="en">Feature</span>特集</a><a href="/apps/"><span class="en">Apps</span>{len(APPS)}の無料アプリ</a><a href="/natural/"><span class="en">Natural</span>ナチュラル・オーガニック</a><a href="/about/"><span class="en">About</span>Myonについて</a></nav>
+    <nav aria-label="メニュー" class="menu-main"><a href="/"><span class="en">Home</span>トップ</a><a href="/#latest"><span class="en">Stories</span>新着記事</a><a href="/#feature"><span class="en">Feature</span>特集</a><a href="/apps/"><span class="en">Apps</span>{len(APPS)}の無料アプリ</a><a href="/natural/"><span class="en">Natural</span>ナチュラル・オーガニック</a><a href="/travel/"><span class="en">Travel</span>聖地をめぐる旅</a><a href="/about/"><span class="en">About</span>Myonについて</a></nav>
     <p class="menu-k">Categories</p>
     <nav aria-label="カテゴリー" class="menu-cats">{cats}</nav>
     <a class="btn menu-follow" href="/follow/">新着を受け取る <span aria-hidden="true">→</span></a>
@@ -1145,7 +1146,7 @@ def footer():
     <div class="f-col"><h2>Categories</h2><ul>{cats}</ul></div>
     <div class="f-col"><h2>Apps <b>{len(APPS)}</b></h2><ul>{apps}<li><a class="f-more" href="/apps/">すべてのアプリ →</a></li></ul></div>
     {sns}
-    <div class="f-col"><h2>Info</h2><ul><li><a href="/natural/">Myon Natural(ナチュラル・オーガニック)</a></li><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
+    <div class="f-col"><h2>Info</h2><ul><li><a href="/natural/">Myon Natural(ナチュラル・オーガニック)</a></li><li><a href="/travel/">Myon Travel(聖地をめぐる旅)</a></li><li><a href="/follow/">新着記事を受け取る</a></li><li><a href="/about/">Myonについて</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/feed.xml">RSS</a></li></ul></div>
   </div>
   <nav class="f-genres" aria-label="アプリのジャンル"><span>アプリのジャンル</span>{genres}</nav>
   <a class="f-word" href="/" aria-label="{esc(SITE['name'])} トップへ">{word}</a>
@@ -1407,6 +1408,13 @@ def home(posts, n, pages):
   </a>
 </div></section>
 
+<section class="band tv-band" id="travel"><div class="in">
+  <a class="tv-promo rv" href="/travel/">
+    <span class="tv-promo-art">{travel.scene("bridge", "myon-promo", H=300, sky="dawn")}</span>
+    <span class="tv-promo-t"><span class="tv-promo-k">New corner — Myon Travel</span><span class="tv-promo-h">祈りの地へ、<br>ゆっくり歩く。</span><span class="tv-promo-p">伊勢神宮、熊野古道、出雲大社、高野山。神社やお寺、古い参詣の道を、行き方と作法、確かめた事実といっしょに案内する旅の一角です。</span><span class="tv-promo-go">Myon Travel をひらく <span aria-hidden="true">→</span></span></span>
+  </a>
+</div></section>
+
 {latest}
 
 <section class="band"><div class="in">{follow_cta("home")}</div></section>"""
@@ -1643,6 +1651,7 @@ def build():
 <p>当サイトの内容は、話題のテーマを紹介する読みものです。内容の正確性や有用性を保証するものではなく、当サイトの情報によって生じたいかなる損害についても責任を負いかねます。</p>""", "プライバシーポリシーと免責事項", "/privacy/"))
 
     nat_urls, nat_posts = natural.build(ROOT, SITE, APPS)
+    tv_urls, tv_posts = travel.build(ROOT, SITE, APPS)
     now = datetime.now(JST).strftime("%a, %d %b %Y %H:%M:%S +0900")
     items = "".join(
         f"<item><title>{esc(p['title'])}</title><link>{SITE['url']}/posts/{esc(p['slug'])}/</link>"
@@ -1654,12 +1663,12 @@ def build():
         f'<link>{SITE["url"]}/</link><description>{esc(SITE["tagline"])}</description><language>ja</language>'
         f'<lastBuildDate>{now}</lastBuildDate>{items}</channel></rss>\n')
     urls = [f"{SITE['url']}/", f"{SITE['url']}/about/", f"{SITE['url']}/follow/", f"{SITE['url']}/apps/", f"{SITE['url']}/michishirube/"] + [f"{SITE['url']}{a['url']}" for a in APPS.values() if a["url"].startswith("/apps/")] + [f"{SITE['url']}/category/{k}/" for k in CATS] + \
-           [f"{SITE['url']}/posts/{p['slug']}/" for p in posts] + nat_urls
+           [f"{SITE['url']}/posts/{p['slug']}/" for p in posts] + nat_urls + tv_urls
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{esc(u)}</loc></url>" for u in urls) + "</urlset>\n")
     fixed = sync_app_footers()
-    print(f"OK: {len(posts)} 記事, Natural {len(nat_posts)} 記事, {len(tags)} タグ, {len(CATS)} カテゴリー, アプリ{len(APPS)}本(フッター更新 {fixed} ページ)")
+    print(f"OK: {len(posts)} 記事, Natural {len(nat_posts)} 記事, Travel {len(tv_posts)} 記事, {len(tags)} タグ, {len(CATS)} カテゴリー, アプリ{len(APPS)}本(フッター更新 {fixed} ページ)")
 
 
 def sync_app_footers():
