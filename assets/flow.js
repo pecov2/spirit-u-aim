@@ -30,14 +30,27 @@
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
   /* ---------- 1 本のループ(動くものがある間だけ回す) ---------- */
-  var raf = 0, last = 0;
-  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  // 画面が描かれていない(裏のタブなど)ときに、動きが途中で止まったまま残らないよう、見張りを置く
+  var raf = 0, last = 0, wd = 0;
+  function watch() { clearTimeout(wd); wd = setTimeout(stall, 450); }
+  function stall() { if (raf) { cancelAnimationFrame(raf); raf = 0; settle(); } }
+  function kick() {
+    if (D.hidden) { settle(); return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); watch(); }
+  }
   function frame(now) {
     raf = 0;
     var dt = Math.min(50, Math.max(1, now - last)); last = now;
     var a = stepScroll(now, dt), b = stepSprings(dt);
-    if (a || b) raf = requestAnimationFrame(frame);
+    if (a || b) { raf = requestAnimationFrame(frame); watch(); } else clearTimeout(wd);
   }
+  // 途中の動きを、行き先にそろえて終わらせる
+  function settle() {
+    if (S.on) { var cb = tw && tw.cb, y = tw ? (tw.el ? targetY(tw.el) : tw.b) : S.t; stop(); put(y); if (cb) cb(); }
+    active.forEach(function (s) { s.x = s.y = s.vx = s.vy = 0; s.el.style.translate = ''; });
+    active.clear(); vel = 0;
+  }
+  D.addEventListener('visibilitychange', function () { if (D.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } settle(); } });
 
   /* ---------- 1. スクロール ---------- */
   var S = { on: false, y: 0, t: 0, set: 0 }, tw = null;
@@ -165,10 +178,10 @@
   var lastW = innerWidth, baseRaf = 0;
   function softBaseline() { if (!baseRaf) baseRaf = requestAnimationFrame(function () { baseRaf = 0; baseline(); }); }
   W.addEventListener('resize', function () {
-    if (innerWidth === lastW) { softBaseline(); return; }   // スマホのアドレスバーの出入りは流さない
+    if (innerWidth === lastW || D.hidden) { lastW = innerWidth; softBaseline(); return; }   // スマホのアドレスバーの出入りは流さない
     lastW = innerWidth;
     if (!items.length) return;
-    var m = measure(), vh = innerHeight, cap = rm ? 40 : vh * .8;
+    var m = measure(), vh = innerHeight, cap = rm ? 40 : Math.min(vh * .5, 360);
     // ブラウザがスクロール位置を自動で補正した分は、見た目には動いていないので打ち消す
     var refDy = W.scrollY - lastY; lastY = W.scrollY;
     var delta = new Map();
@@ -256,13 +269,14 @@
       var cur = anim ? getComputedStyle(panel).clipPath : null;
       if (anim) { anim.cancel(); anim = null; }
       if (v) { if (o.show) o.show(); } else if (o.closing) o.closing();
-      if (!panel.animate) { if (!v && o.hide) o.hide(); return; }
+      if (!panel.animate || D.hidden) { if (!v && o.hide) o.hide(); return; }
       var from = cur && cur !== 'none' ? cur : (v ? pill() : full), to = v ? full : pill();
       var a = panel.animate([{ clipPath: from }, { clipPath: to }], {
         duration: rm ? (v ? 420 : 300) : (v ? (o.openMs || 1150) : (o.closeMs || 820)),
         easing: v ? EASE : 'cubic-bezier(.5,0,.15,1)', fill: 'both'
       });
       anim = a;
+      setTimeout(function () { if (anim === a) a.finish(); }, a.effect.getTiming().duration + 200);   // 描かれていない画面でも必ず終わらせる
       a.onfinish = function () {
         if (anim !== a) return;
         if (!v && o.hide) o.hide();
