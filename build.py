@@ -35,6 +35,9 @@ SITE = {
     # 新着のメール通知(follow.it)。サイトの RSS を読んで、新しい記事をメールで届ける
     "mail_action": "https://api.follow.it/subscribe",
     "feed": "https://spirit.u-aim.com/feed.xml",
+    # Google AdSense(自動広告。ことばラボ・AIM UNIVERSITY・u-aim.com と同じアカウント)。空にすると記事ページに広告を出さない
+    # アプリ(/apps/<name>/)は各アプリの js/ads.js で読み込む
+    "adsense": "ca-pub-8050823753741478",
     # アフィリエイト(商品紹介ボックス)。ID を入れると、各ボタンが紹介リンクになる。空ならふつうの検索リンク
     "aff": {
         "amazon_tag": "aim01-22",                               # Amazon アソシエイトのトラッキングID
@@ -1211,7 +1214,7 @@ def page(title, body, desc="", path="/", og_type="website", extra_head="", readi
 <title>{esc(full)}</title>
 <meta name="description" content="{esc(d)}">
 <meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
-<link rel="canonical" href="{esc(url)}">
+{ads_tag()}<link rel="canonical" href="{esc(url)}">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(d)}">
 <meta property="og:type" content="{og_type}">
@@ -1242,6 +1245,32 @@ def page(title, body, desc="", path="/", og_type="website", extra_head="", readi
 </body>
 </html>
 """
+
+
+def ads_tag():
+    """AdSense の自動広告タグ(1ページに1回だけ)。手置きの広告枠は使わない。"""
+    if not SITE.get("adsense"):
+        return ""
+    return (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={SITE["adsense"]}" '
+            'crossorigin="anonymous"></script>\n')
+
+
+def add_ads(dirs):
+    """Natural・Travel のページにも自動広告タグを入れる(見た目は natural.py / travel.py が別に作るので、書き出したあとで足す)。"""
+    tag = ads_tag()
+    if not tag:
+        return
+    for d in dirs:
+        for dp, _, fs in os.walk(os.path.join(ROOT, d)):
+            for f in fs:
+                if not f.endswith(".html"):
+                    continue
+                fp = os.path.join(dp, f)
+                t = open(fp, encoding="utf-8").read()
+                if "adsbygoogle.js" in t or "</head>" not in t:
+                    continue
+                t = t.replace("</head>", tag + "</head>", 1)
+                open(fp, "w", encoding="utf-8").write(t)
 
 
 def add_flow(dirs):
@@ -1671,7 +1700,7 @@ def build():
 <h2>新着メールの登録について</h2>
 <p>新着記事のメール通知には、外部サービスの follow.it を利用しています。ご登録いただいたメールアドレスは、follow.it のプライバシーポリシーに沿って、新着記事のお知らせのためにのみ使われます。配信はいつでも解除できます。</p>
 <h2>アクセス解析・広告について</h2>
-<p>当サイトのアプリ(/apps/ 以下のページ)では、第三者配信の広告サービス「Google アドセンス」を利用しています。また、今後 Google アナリティクスなどのアクセス解析を利用する場合があります。これらのサービスは、ユーザーの興味に応じた広告を表示するために Cookie を使用することがあります。Cookie を無効にする方法や Google の広告に関する詳細は、<a href="https://policies.google.com/technologies/ads?hl=ja" rel="noopener">Google の広告に関するポリシー</a>をご覧ください。</p>
+<p>当サイト(記事・アプリ、Myon Natural・Myon Travel を含む)では、第三者配信の広告サービス「Google アドセンス」を利用しています。また、今後 Google アナリティクスなどのアクセス解析を利用する場合があります。これらのサービスは、ユーザーの興味に応じた広告を表示するために Cookie を使用することがあります。パーソナライズ広告は、Google の<a href="https://adssettings.google.com/" rel="noopener">広告設定</a>で無効にできます。Cookie を無効にする方法や Google の広告に関する詳細は、<a href="https://policies.google.com/technologies/ads?hl=ja" rel="noopener">Google の広告に関するポリシー</a>をご覧ください。</p>
 <h2>埋め込み動画について</h2>
 <p>記事内の YouTube 動画は、プライバシー強化モード(youtube-nocookie.com)で埋め込んでいます。再生した場合、YouTube(Google)のポリシーが適用されます。</p>
 <h2>免責事項</h2>
@@ -1680,6 +1709,7 @@ def build():
     nat_urls, nat_posts = natural.build(ROOT, SITE, APPS)
     tv_urls, tv_posts = travel.build(ROOT, SITE, APPS)
     add_flow(("natural", "travel"))
+    add_ads(("natural", "travel"))
     now = datetime.now(JST).strftime("%a, %d %b %Y %H:%M:%S +0900")
     items = "".join(
         f"<item><title>{esc(p['title'])}</title><link>{SITE['url']}/posts/{esc(p['slug'])}/</link>"
