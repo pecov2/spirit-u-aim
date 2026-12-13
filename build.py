@@ -1253,8 +1253,8 @@ def ads_tag():
         return ""
     return (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={SITE["adsense"]}" '
             'crossorigin="anonymous"></script>\n'
-            # 自動広告が段組み(grid / flex)の中に入っても、列が広がって隣の写真や表がはみ出さないようにする
-            '<style>ins.adsbygoogle{max-width:100%!important}:has(ins.adsbygoogle){min-width:0}</style>\n')
+            # 自動広告が段組み(grid / flex)の中に入っても、列が広がって隣の写真や表がはみ出さないようにする(広告の幅を列の幅の計算に入れない)
+            '<style>ins.adsbygoogle{contain:inline-size;max-width:100%!important}</style>\n')
 
 
 def add_ads(dirs):
