@@ -105,7 +105,7 @@ def _water(H, top, sky, r):
     return s
 
 
-def scene(kind, seed, H=300, sky=None, word=""):
+def scene(kind, seed, H=300, sky=None, word="", fit="xMidYMid slice"):
     """1枚の版画。kind は SCENES のどれか。H は高さ(幅は 400)。"""
     r = _rng(seed + kind)
     sky = sky or SKIES[int(r[0] * 4) % 4]
@@ -240,7 +240,7 @@ def scene(kind, seed, H=300, sky=None, word=""):
                    + "".join(f'<rect x="{x}" y="{y - 70}" width="6" height="70" fill="{VERM}"/>' for x in (118, 160, 234, 276)))
         out.append(_cedar(50, H, 170, _mix(near, INK, .35)) + _cedar(352, H, 180, _mix(near, INK, .35)))
     out.append(f'<rect width="400" height="{H}" filter="url(#{gid}n)"/>')
-    return (f'<svg viewBox="0 0 400 {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">' + "".join(out) + "</svg>")
+    return (f'<svg viewBox="0 0 400 {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="{fit}">' + "".join(out) + "</svg>")
 
 
 def seal(word, size=74, rot=-6):
@@ -295,7 +295,9 @@ def load(root):
         meta["sources"] = meta.get("sources") or []
         meta["info"] = meta.get("info") or []
         meta["cover"] = str(meta.get("cover") or meta["place"][:2])
-        body = markdown.markdown(m.group(2), extensions=["extra", "toc", "sane_lists"])
+        src = re.sub(r"(?m)^\*\*([^*\n]+)\*\*[ \t]*$", r"### \1", m.group(2))
+        src = re.sub(r"(?m)^(?!\s*(?:[-*+] |\d+\. |\|))(.+)\n(?=[-*] )", r"\1\n\n", src)
+        body = markdown.markdown(src, extensions=["extra", "toc", "sane_lists"])
         text = re.sub(r"<[^>]+>", "", body)
         meta["_min"] = max(1, round(len(re.sub(r"\s", "", text)) / 500))
         meta["_toc"] = [(i, re.sub(r"<[^>]+>", "", t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)]
@@ -485,7 +487,7 @@ class Site:
       <p class="tv-hero-cta"><a class="tv-btn" href="#line">路線図をひらく <span aria-hidden="true">↓</span></a><a class="tv-link" href="#manner">旅の心得</a></p>
     </div>
     <div class="tv-hero-vis" aria-hidden="true">
-    <figure class="tv-poster"><div class="tv-poster-art" data-par=".06">{scene("seatorii", "myon-travel-hero", H=520, sky="dawn")}</div>
+    <figure class="tv-poster"><div class="tv-poster-art" data-par=".06">{scene("seatorii", "myon-travel-hero", H=520, sky="dawn", fit="xMidYMax slice")}</div>
       <figcaption><span>SACRED JAPAN</span><span>祈りの地へ</span></figcaption></figure>
     <div class="tv-ticket tv-hero-ticket">
       <p class="tv-tk-k">MYON TRAVEL — 乗車券</p>
@@ -557,13 +559,17 @@ class Site:
         ticket = (f'<aside class="tv-ticket tv-post-ticket" aria-label="旅のきっぷ(基本の情報)"><p class="tv-tk-k">旅のきっぷ — {esc(p["place"])}</p>'
                   f'<dl>{info}</dl><p class="tv-tk-note">記事の公開時に公式の情報で確かめた内容です。変わることがあるので、お出かけ前に公式サイトでご確認ください。</p></aside>') if info else ""
         body = f"""<article class="tv-post">
-<header class="tv-post-h" style="--c:{a[2]}"><div class="tv-post-bg" aria-hidden="true" data-par=".12">{scene(p['scene'], p['slug'], H=560, sky=p['sky'])}</div>
- <div class="tv-w tv-post-h-in">
+<header class="tv-post-h" style="--c:{a[2]}">
+ <div class="tv-w tv-post-h-grid">
+ <figure class="tv-poster tv-post-poster" aria-hidden="true"><div class="tv-poster-art">{scene(p['scene'], p['slug'], H=520, sky=p['sky'], fit="xMidYMax slice")}</div>
+  <figcaption><span>{esc(a[0]).upper()}</span><span>{esc(p['place'] if len(p['place']) <= 8 else p['cover'])}</span></figcaption></figure>
+ <div class="tv-post-h-in">
   <p class="tv-crumb"><a href="{BASE}">{NAME}</a> / <a href="{BASE}area/{p['area']}/">{a[1]}</a> / {esc(p['pref'])}</p>
   <div class="tv-post-place"><p class="tv-k">{esc(a[0])} — {esc(p['pref'])}</p>{seal(p['cover'], 84, rot=-7)}</div>
   <h1><span class="tv-h1-main">{esc(head)}</span>{f'<span class="tv-h1-sub">{esc(sub)}</span>' if sub else ''}</h1>
   {f'<p class="tv-post-lead">{esc(p["lead"])}</p>' if p.get("lead") else ''}
   <p class="tv-post-meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time><span>{KINDS[p['kind']]}</span><span>約{p['_min']}分で読めます</span><span>{esc(self.site['author'])}</span></p>
+ </div>
  </div>
 </header>
 <div class="tv-w tv-post-grid">
