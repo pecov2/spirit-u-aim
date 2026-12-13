@@ -18,7 +18,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-br{display:none}
 
 /* ヘッダー */
-.nt-head{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.86);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nt-head{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.95);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nt-head.on{border-bottom-color:var(--line)}
 .nt-head-in{display:flex;align-items:center;gap:24px;height:68px}
 .nt-logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;flex:none}
@@ -49,8 +49,8 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-hero{position:relative;padding:56px 0 40px;overflow:hidden}
 .nt-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .nt-hero-k span{display:inline-block;border:1px solid var(--clay);border-radius:99px;padding:0 10px;margin-right:8px;font-style:normal;font-size:.8rem;letter-spacing:.12em}
-.nt-hero h1{font-family:var(--mincho);font-weight:800;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1.18;letter-spacing:.01em;margin:.25em 0 .35em}
-.nt-l{display:block;overflow:hidden}
+.nt-hero h1{font-family:var(--mincho);font-weight:800;font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1.18;letter-spacing:.01em;margin:.25em 0 .35em}
+.nt-l{display:block;overflow:hidden;white-space:nowrap}
 .js .nt-l{animation:ntUp 1.1s var(--ease) both;animation-delay:var(--d)}
 @keyframes ntUp{from{opacity:0;transform:translateY(40%);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
 .nt-hero-sub{font-family:var(--mincho);font-weight:700;font-size:clamp(1.1rem,1.9vw,1.4rem);line-height:1.7;margin:0 0 1em;color:var(--moss)}
@@ -68,6 +68,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 @keyframes ntSun{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 .nt-ring{position:absolute;left:-34px;bottom:56px;width:118px;height:118px;margin:0;display:grid;place-items:center;background:var(--paper);border-radius:50%;border:1px solid var(--ink)}
 .nt-ring svg{position:absolute;inset:0;width:100%;height:100%;animation:ntSpin 26s linear infinite}
+.nt-ring svg.nt-mark{position:static;inset:auto;width:30px;height:30px;animation:none}
 .nt-ring text{font-family:var(--sans);font-size:9.2px;font-weight:700;letter-spacing:.21em;fill:var(--ink)}
 @keyframes ntSpin{to{transform:rotate(360deg)}}
 .nt-vert{position:absolute;right:max(12px,calc((100vw - 1200px)/2 - 40px));top:72px;writing-mode:vertical-rl;font-family:var(--mincho);font-weight:500;font-size:.86rem;letter-spacing:.5em;color:var(--ink2);margin:0}
@@ -254,7 +255,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
  .nt-w{width:min(1200px,100% - 36px)}
  .nt-br{display:inline}
  .nt-hero{padding:28px 0 32px}
- .nt-hero h1{font-size:clamp(2.3rem,11vw,3.2rem)}
+ .nt-hero h1{font-size:clamp(1.9rem,9.2vw,3rem)}
  .nt-hero-art{max-width:300px;margin-top:8px}
  .nt-ring{width:92px;height:92px;left:-14px;bottom:36px}
  .nt-ring text{font-size:9.6px}

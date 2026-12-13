@@ -123,7 +123,7 @@ def art(motif, seed, w=400, h=300, word="", frame=True, uid="a"):
     label = ""
     if word:
         lw = 20 + 17 * len(word)
-        label = (f'<g transform="translate({392 - lw} 18) rotate(0)"><rect width="{lw}" height="34" rx="17" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>'
+        label = (f'<g transform="translate({200 - lw / 2:.0f} 250)"><rect width="{lw}" height="34" rx="17" fill="{PAPER}" stroke="{INK}" stroke-width="1.6"/>'
                  f'<text x="{lw / 2}" y="23" text-anchor="middle" font-family="\'Shippori Mincho B1\',serif" font-size="16" font-weight="700" fill="{INK}">{esc(word)}</text></g>')
     return (f'<svg viewBox="0 0 400 300" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'
             f'<defs>{grain}</defs>{bg}{drawing(motif)}<rect width="400" height="300" filter="url(#{gid}n)" opacity=".9"/>{label}</svg>')
