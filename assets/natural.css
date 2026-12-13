@@ -16,6 +16,9 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-k{font-family:var(--serif);font-style:italic;font-size:1.05rem;letter-spacing:.04em;color:var(--clay);margin:0 0 .3em}
 .nt-small{font-size:.82rem;color:var(--ink2);line-height:1.8}
 .nt-br{display:none}
+/* 日本語の改行: 見出しは文節で折り、段落は最後の行が1〜2文字にならないように */
+.nt h1,.nt h2,.nt h3,.nt-card-t,.nt-th-ja,.nt-app-n,.nt-toc a,.nt-hero-sub,.nt-post-lead,.nt-page-lead{word-break:auto-phrase;text-wrap:balance}
+.nt p,.nt li,.nt td{text-wrap:pretty}
 
 /* ヘッダー */
 .nt-head{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.95);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -107,6 +110,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-card a:hover .nt-card-more span{transform:translateX(6px)}
 .nt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 36px}
 .nt-lead-story{margin-bottom:72px}
+.nt-lead-story:last-child{margin-bottom:0}
 .nt-card.big a{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 56px;align-items:center}
 .nt-card.big .nt-card-art{grid-row:1/6;border-radius:300px 300px 6px 6px}
 .nt-card.big .nt-card-meta{margin-top:0}
@@ -127,7 +131,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-th-d{font-size:.9rem;color:var(--ink2);margin-top:6px}
 
 /* 約束 */
-.nt-promise{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.nt-promise{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:0}
 .nt-promise li{padding:28px 28px 8px 0;border-right:1px solid var(--line);margin-right:28px}
 .nt-promise li:last-child{border-right:0;margin-right:0}
 .nt-pr-no{font-family:var(--serif);font-style:italic;font-size:3.2rem;line-height:1;color:var(--clay)}
@@ -172,7 +176,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-post-meta time{font-family:var(--serif);font-size:1rem}
 .nt-post-art{aspect-ratio:4/3;border-radius:300px 300px 6px 6px;overflow:hidden;border:1px solid var(--ink)}
 .nt-post-art svg{width:100%;height:100%}
-.nt-post-grid{display:grid;grid-template-columns:240px minmax(0,700px);justify-content:space-between;gap:56px;padding:64px 0 24px}
+.nt-post-grid{display:grid;grid-template-columns:250px minmax(0,700px);justify-content:center;gap:100px;padding:64px 0 24px}
 .nt-side{position:relative}
 .nt-toc{position:sticky;top:96px}
 .nt-toc ol{list-style:none;padding:0;margin:8px 0 0;border-left:1px solid var(--line)}
@@ -180,7 +184,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-toc a span{font-family:var(--serif);font-style:italic;color:var(--clay)}
 .nt-toc a:hover,.nt-toc a.cur{color:var(--ink);border-left-color:var(--clay)}
 .nt-body{font-size:1.04rem;line-height:2.05;letter-spacing:.02em;min-width:0}
-.nt-body>p:first-child::first-letter{font-family:var(--mincho);font-weight:800;font-size:3.4em;float:left;line-height:1;margin:.06em .12em 0 0;color:var(--moss)}
+.nt-body>p:first-child{font-family:var(--mincho);font-weight:500;font-size:1.1em;line-height:2;color:var(--ink)}
 .nt-body p{margin:0 0 1.5em}
 .nt-body h2{font-family:var(--mincho);font-weight:800;font-size:clamp(1.45rem,2.4vw,1.8rem);line-height:1.5;margin:2.6em 0 .9em;padding-top:1.1em;border-top:1px solid var(--ink);display:flex;gap:16px;align-items:baseline}
 .nt-body .h-no{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.25em;color:var(--clay);flex:none}
@@ -228,7 +232,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-foot-h{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--sun);margin:0 0 10px}
 .nt-foot ul{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:2.3}
 .nt-foot li em{font-family:var(--serif);color:rgba(244,239,228,.5);margin-left:6px}
-.nt-foot-word{font-family:var(--serif);font-style:italic;font-size:clamp(5rem,19vw,16rem);line-height:.8;margin:64px 0 0;letter-spacing:-.03em;color:rgba(244,239,228,.1);white-space:nowrap;user-select:none}
+.nt-foot-word{font-family:var(--serif);font-style:italic;font-size:min(34vw,28.5rem);line-height:.8;margin:64px 0 0 -.04em;letter-spacing:-.03em;color:rgba(244,239,228,.1);white-space:nowrap;user-select:none}
 .nt-copy{font-size:.76rem;color:rgba(244,239,228,.55);margin:18px 0 0;font-family:var(--serif);letter-spacing:.06em}
 
 /* 画面幅 */

@@ -28,6 +28,8 @@ THEMES = {
 }
 MOTIFS = ["sprout", "jar", "bottle", "lemon", "leaf", "wheat"]
 THEME_MOTIF = {"table": "wheat", "home": "lemon", "skin": "bottle"}
+# テーマページの見出しの絵。最新記事と同じ絵が並ばないように、順に候補を見る
+THEME_ALT = {"table": ["wheat", "sprout", "jar"], "home": ["lemon", "leaf", "jar"], "skin": ["bottle", "leaf", "sprout"]}
 # 記事の最後に出す Myon のアプリ(本体の APPS のキー)
 NEAR_APPS = ["hakko", "herb", "vegan", "shojin"]
 
@@ -413,11 +415,17 @@ class Site:
     def theme(self, k, posts):
         v = THEMES[k]
         ps = [p for p in posts if p["theme"] == k]
-        grid = f'<div class="nt-grid">{"".join(self.card(p, i=i) for i, p in enumerate(ps))}</div>' if ps else '<p class="nt-empty">このテーマの記事を準備中です。</p>'
+        if ps:
+            grid = (f'<div class="nt-sec-h"><p class="nt-k">Stories</p><h2>{v[1]}の読みもの</h2><p>{len(ps)}本の記事。新しい順に並んでいます。</p></div>'
+                    f'<div class="nt-lead-story">{self.card(ps[0], big=True)}</div>'
+                    + (f'<div class="nt-grid">{"".join(self.card(p, i=i) for i, p in enumerate(ps[1:]))}</div>' if ps[1:] else ""))
+        else:
+            grid = '<p class="nt-empty">このテーマの記事を準備中です。</p>'
+        head_m = next((m for m in THEME_ALT[k] if not ps or m != ps[0]["motif"]), THEME_MOTIF[k])
         others = "".join(f'<a href="{BASE}theme/{kk}/"><i style="background:{vv[3]}"></i>{vv[1]}</a>' for kk, vv in THEMES.items() if kk != k)
         body = f"""<section class="nt-page-h" style="--c:{v[3]}"><div class="nt-w nt-page-h-in">
   <div><p class="nt-crumb"><a href="{BASE}">{NAME}</a> / テーマ</p><p class="nt-k">{v[0]}</p><h1>{v[1]}</h1><p class="nt-page-lead">{esc(v[2])}</p><p class="nt-other">ほかのテーマ {others}</p></div>
-  <div class="nt-page-art">{art(THEME_MOTIF[k], "theme-" + k, uid="h" + k)}</div>
+  <div class="nt-page-art">{art(head_m, "theme-" + k, uid="h" + k)}</div>
 </div></section>
 <section class="nt-sec"><div class="nt-w">{grid}</div></section>"""
         ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
