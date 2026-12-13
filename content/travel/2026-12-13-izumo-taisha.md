@@ -9,6 +9,14 @@ kind: shrine
 cover: 出雲
 scene: shimenawa
 sky: dusk
+photo:
+  file: Izumo Taisha Kagura-den Hall 001.jpg
+  w: 3208
+  h: 2406
+  author: Naokijp
+  license: CC BY-SA 4.0
+  alt: 出雲大社の神楽殿。正面に大きなしめ縄がかかっている
+  pos: 50% 60%
 lead: 鳥居をくぐると、道はゆっくりと下りはじめます。松並木の先に大国主大神をまつる御本殿がそびえ、旧暦10月には全国の神々が集うと伝わる出雲大社を、作法とともに歩きます。
 info:
   - k: 参拝時間

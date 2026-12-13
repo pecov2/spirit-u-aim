@@ -9,6 +9,14 @@ kind: trail
 cover: 熊野
 scene: falls
 sky: day
+photo:
+  file: Three-storied Pagoda of Seiganto-ji and Nachi Falls 201808.jpg
+  w: 3264
+  h: 2448
+  author: Naokijp
+  license: CC BY-SA 4.0
+  alt: 青岸渡寺の三重塔と、その奥の断崖を落ちる那智の滝
+  pos: 50% 55%
 lead: 上皇から庶民まで、行列が途切れず「蟻の熊野詣」とたとえられたほど多くの人が目指した熊野。苔むした石畳を自分の足で歩き、三つの大社へ向かう旅の始め方をご紹介します。
 info:
   - k: 熊野本宮大社

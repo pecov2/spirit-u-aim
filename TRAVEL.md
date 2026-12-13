@@ -16,6 +16,14 @@ kind: shrine        # shrine(神社) / temple(寺) / trail(巡礼の道) / natur
 cover: 伊勢         # 絵に押す印の文字。2〜4文字
 scene: bridge       # 絵の種類(省略可): torii / seatorii / pagoda / falls / steps / cedar / meoto / fuji / lanterns / bridge / shimenawa / sanmon
 sky: dawn           # 空の色(省略可): dawn / day / dusk / night
+photo:              # 写真(省略可。なければ scene の版画の絵になる)。書き方は下の「写真」のとおり
+  file: Ise-Shrine Naiku-Ujibashi-Torii.jpg   # Wikimedia Commons のファイル名(File: のあと)
+  w: 5472           # 元の画像の幅と高さ(ファイルページに出ている数字)
+  h: 3648
+  author: MaedaAkihiko      # 撮影者(ファイルページの「作者」のとおり)
+  license: CC0              # CC0 / Public domain / CC BY 4.0 / CC BY-SA 4.0 などの形で
+  alt: 宇治橋の大鳥居と、その先に続く五十鈴川の橋(伊勢神宮 内宮)   # 何が写っているかを日本語で
+  pos: 40% 50%      # 切り抜くときの中心(省略可。左右 上下)
 lead: 記事の冒頭に大きく出す1〜2文
 info:               # 「旅のきっぷ」欄。すべて sources の資料で確かめた事実だけ。確かめられない項目は入れない。4〜6項目
   - k: 参拝時間
@@ -50,6 +58,16 @@ products:           # 旅の持ちもの(商品の紹介)。毎回1〜3個。本
 - 宿やツアーの予約リンクは入れない(使える宿・ツアーのアフィリエイト ID がないため。ID を作ったり推測したりしない)。
 - リンク先は build.py の SITE["aff"] の ID で自動的にアフィリエイトリンク(rel="sponsored nofollow")になり、記事の上に「この記事には、商品の紹介(PR・アフィリエイト広告)が含まれます。」が出る。
 
+## 写真(Wikimedia Commons だけ)
+
+- 写真は、利用条件のはっきりした Wikimedia Commons の写真だけを使う。ライセンスは **CC0 / Public domain / CC BY / CC BY-SA** のどれか(バージョンつきで `CC BY-SA 4.0` のように書く)。NC(非営利)・ND(改変禁止)・ライセンス不明・「fair use」のものは使わない。
+- ファイルページ(https://commons.wikimedia.org/wiki/File:ファイル名)を実際に開いて、ライセンス・作者・元の大きさ(w・h)を確かめてから書く。検索結果の要約だけでは書かない。開けないときは写真を使わない(絵になる)。
+- 写してよい場所の写真だけ: 鳥居・参道・社殿や塔の外観・古道・森・石畳・景色など。本殿や堂の中、ご神体、秘仏、撮影禁止とされている場所の写真、墓所の写真、人の顔がはっきり写った写真は使わない。
+- 自然光の、落ち着いた写真を選ぶ(色を強く加工した写真、夜の強いライトアップは避ける)。記事の場所そのものが写っていること。
+- 写真は Wikimedia のサーバーから縮小版を読み込む(リポジトリには入れない)。クレジット(撮影者 / ライセンス / 元のページへのリンク)は写真の上と /travel/credits/ に自動で出る。読み込めないときは自動で絵に切りかわる。
+- 合う写真が見つからなければ `photo:` を書かない。それで正しい(scene の版画の絵が出る)。
+- 地方カードとトップの大きな写真は `content/travel/_photos.yaml`(hero / areas)で決める。地方の写真がなければ、その地方のいちばん新しい記事の写真を使う。
+
 ## 書かないこと(いちばん大事)
 
 - ご利益や効果を言い切らない。「願いが叶う」「運気が上がる」「浄化される」「パワーがもらえる」「病気が治る」「必ず〜」とは書かない。書くなら「縁結びの神として信仰を集めてきました」「〜を願って訪れる人も多い場所です」のように、信仰や言い伝えとして書く。
@@ -62,6 +80,6 @@ products:           # 旅の持ちもの(商品の紹介)。毎回1〜3個。本
 
 - 生成は `travel.py`(build.py から呼ばれる)。見た目は `assets/travel.css`(クラス名は `tv-` で始める。Myon の style.css は読み込まない)。
 - ファイル名は `content/travel/YYYY-MM-DD-slug.md`(slug は英小文字とハイフン)。
-- 地方(area)のページと路線図「聖地線」は、記事のある地方だけが自動で出る。
+- 地方(area)のページと路線図「聖地線」は、記事のある地方だけが自動で出る。路線図の駅の順は、都道府県の北から南の順(同じ県は場所の名前の順)で、駅番号も自動でつく。
 - 絵(scene)が近い記事と続かないよう、既存記事の scene / sky を見て散らす。
 - `python3 build.py` の最後の行の「Travel ○ 記事」が増えていること、`travel/<slug>/index.html` ができていること、`grep -c '{{' travel/<slug>/index.html` が 0、`grep -c tv-prod-name travel/<slug>/index.html` が商品の数と同じことを確かめる。

@@ -165,6 +165,10 @@ https://spirit.u-aim.com/travel/ は、Myon の中の、聖地やスピリチュ
 - 旅に実際に役立つ一般名の品だけ(御朱印帳、歩きやすい靴、雨具、防寒具、ヘッドランプ、その場所や神話・歴史についての本やガイドブック など)。本文で触れた季節・道・行事に合うものを選ぶ。
 - ご利益グッズは載せない。`note` でも効果やご利益を約束しない。宿やツアーの予約リンクは入れない(使える ID がないため)。
 
+**写真**
+- 写真を入れるなら、TRAVEL.md の「写真」のとおり、Wikimedia Commons の CC0 / Public domain / CC BY / CC BY-SA の写真だけ。ファイルページを WebFetch で開いて、ライセンス・作者・大きさを確かめてから `photo:` に書く。確かめられなければ `photo:` を書かない(版画の絵が出る)。
+- 本殿や堂の中、ご神体、秘仏、撮影禁止の場所、墓所、人の顔がはっきり写った写真は使わない。
+
 **場所の決め方**
 1. `content/travel/` の既存記事と `topics.log` の `travel/` の行を見て、同じ場所を書かない。
 2. 地方(area)が偏らないよう、記事の少ない地方を優先する。種類(kind: shrine / temple / trail / nature)も散らす。
@@ -173,5 +177,6 @@ https://spirit.u-aim.com/travel/ は、Myon の中の、聖地やスピリチュ
 5. 絵(scene / sky)は、直近の Travel 記事と続かないように選ぶ。
 
 **確認**
+- `photo:` を書いたときは、`travel/<slug>/index.html` に `写真:` のクレジットが出ていること、/travel/credits/ に載っていることも確かめる。
 - `python3 build.py` の最後の行の「Travel ○ 記事」が1つ増えていること、`travel/<slug>/index.html` ができていること、`grep -c '{{' travel/<slug>/index.html` が 0、`grep -c tv-prod-name travel/<slug>/index.html` が1〜3であることを確かめる。
 - 書き終えたら本文を読み返し、上の「書かないこと」の言い回しと、出典で確かめていない数字が入っていないかを確かめ、あれば直す。
