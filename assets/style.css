@@ -638,3 +638,15 @@ h1,h2,h3,.bc h3,.lead-t h2,.feat-text h2{word-break:auto-phrase}
 .cat-head .lead{color:inherit}
 .lead-img .cv-k{left:12%;bottom:11%}
 .body h2:not(:has(.h2n)){padding-left:24px}
+
+/* Myon Natural への入口(トップ)。/natural/ の中は assets/natural.css で別デザイン */
+.nat-promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;text-decoration:none;color:#24261F;background:#F4EFE4;border:3px solid var(--ink);border-radius:28px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.nat-promo:hover{transform:translateY(-4px)}
+.nat-promo-art svg{width:100%;height:100%;display:block;min-height:240px}
+.nat-promo-t{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:36px 40px}
+.nat-promo-k{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;color:#B9673F}
+.nat-promo-h{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:clamp(22px,2.6vw,32px);line-height:1.5}
+.nat-promo-p{font-size:15px;line-height:1.9;color:#55574C}
+.nat-promo-go{align-self:flex-start;margin-top:6px;border:1.5px solid #24261F;border-radius:999px;padding:9px 20px;font-weight:700;font-size:14px}
+.nat-promo:hover .nat-promo-go{background:#24261F;color:#F4EFE4}
+@media (max-width:760px){.nat-promo{grid-template-columns:1fr}.nat-promo-t{padding:26px 24px 30px}.nat-promo-art svg{min-height:0;aspect-ratio:4/3}}
