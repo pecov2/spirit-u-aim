@@ -15,6 +15,9 @@
   var EASE = 'cubic-bezier(.16,1,.3,1)';
   de.classList.add('flow');
   de.style.scrollBehavior = 'auto';          // 移動の曲線は JS が受けもつ
+  // メニューでスクロールを止めたとき、スクロールバーが消えた分だけ画面が横に跳ねないよう、その幅を覚えておく
+  function gutter() { if (!de.classList.contains('menu-open')) de.style.setProperty('--sbw', Math.max(0, innerWidth - de.clientWidth) + 'px'); }
+  gutter(); W.addEventListener('resize', gutter); W.addEventListener('load', gutter);
 
   // なぎなたの --liquid-ease と同じ曲線 cubic-bezier(.16,1,.3,1)
   function bezier(x1, y1, x2, y2) {
@@ -178,7 +181,8 @@
   var lastW = innerWidth, baseRaf = 0;
   function softBaseline() { if (!baseRaf) baseRaf = requestAnimationFrame(function () { baseRaf = 0; baseline(); }); }
   W.addEventListener('resize', function () {
-    if (innerWidth === lastW || D.hidden) { lastW = innerWidth; softBaseline(); return; }   // スマホのアドレスバーの出入りは流さない
+    // スマホのアドレスバーの出入りや画面の回転は流さない(パソコンでウィンドウの幅を変えたときだけ)
+    if (innerWidth === lastW || D.hidden || !FINE.matches) { lastW = innerWidth; softBaseline(); return; }
     lastW = innerWidth;
     if (!items.length) return;
     var m = measure(), vh = innerHeight, cap = rm ? 40 : Math.min(vh * .5, 360);
@@ -268,7 +272,7 @@
       btn.setAttribute('aria-expanded', v ? 'true' : 'false');
       var cur = anim ? getComputedStyle(panel).clipPath : null;
       if (anim) { anim.cancel(); anim = null; }
-      if (v) { if (o.show) o.show(); } else if (o.closing) o.closing();
+      if (v) { gutter(); if (o.show) o.show(); } else if (o.closing) o.closing();
       if (!panel.animate || D.hidden) { if (!v && o.hide) o.hide(); return; }
       var from = cur && cur !== 'none' ? cur : (v ? pill() : full), to = v ? full : pill();
       var a = panel.animate([{ clipPath: from }, { clipPath: to }], {
