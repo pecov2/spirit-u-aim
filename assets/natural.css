@@ -184,7 +184,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-toc a span{font-family:var(--serif);font-style:italic;color:var(--clay)}
 .nt-toc a:hover,.nt-toc a.cur{color:var(--ink);border-left-color:var(--clay)}
 .nt-body{font-size:1.04rem;line-height:2.05;letter-spacing:.02em;min-width:0}
-.nt-body>p:first-child{font-family:var(--mincho);font-weight:500;font-size:1.1em;line-height:2;color:var(--ink)}
+.nt-body>p:first-child,.nt-body>.nt-prnote+p{font-family:var(--mincho);font-weight:500;font-size:1.1em;line-height:2;color:var(--ink)}
 .nt-body p{margin:0 0 1.5em}
 .nt-body h2{font-family:var(--mincho);font-weight:800;font-size:clamp(1.45rem,2.4vw,1.8rem);line-height:1.5;margin:2.6em 0 .9em;padding-top:1.1em;border-top:1px solid var(--ink);display:flex;gap:16px;align-items:baseline}
 .nt-body .h-no{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.25em;color:var(--clay);flex:none}
@@ -203,6 +203,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-body tbody tr:last-child td{border-bottom:0}
 .nt-body td:first-child{font-weight:700}
 /* 商品 */
+.nt-prnote{font-size:.78rem;line-height:1.7;color:var(--ink2);margin:0 0 18px;padding-left:12px;border-left:2px solid var(--clay)}
 .nt-prod{border:1px solid var(--ink);border-radius:8px;padding:20px 22px;margin:0 0 1.8em;background:var(--paper);position:relative;box-shadow:6px 6px 0 var(--paper2)}
 .nt-prod-k{font-family:var(--serif);font-style:italic;color:var(--ink2);margin:0 0 4px;font-size:.95rem;display:flex;gap:10px;align-items:center}
 .nt-prod-k span{font-family:var(--sans);font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.1em;border:1px solid var(--ink2);border-radius:3px;padding:0 5px;line-height:1.6}

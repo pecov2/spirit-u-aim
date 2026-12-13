@@ -8,6 +8,7 @@ build.py の build() から travel.build(...) を呼ぶ。
 """
 import hashlib, html, json, math, os, re, shutil
 from datetime import datetime, timezone, timedelta
+from urllib.parse import quote
 
 import markdown, yaml
 
@@ -315,6 +316,40 @@ def load(root):
     return posts
 
 
+def product(prod, i, aff):
+    """旅の持ちもの(商品の紹介)。SITE["aff"] の ID でアフィリエイトリンクにする。PR 表示つき。"""
+    kw = quote(prod.get("keyword") or prod["name"])
+    amazon = f"https://www.amazon.co.jp/s?k={kw}" + (f"&tag={quote(aff['amazon_tag'])}" if aff.get("amazon_tag") else "")
+    rs = f"https://search.rakuten.co.jp/search/mall/{kw}/"
+    rakuten = f"https://hb.afl.rakuten.co.jp/hgc/{aff['rakuten_id']}/?pc={quote(rs, safe='')}&m={quote(rs, safe='')}" if aff.get("rakuten_id") else rs
+    ys = f"https://shopping.yahoo.co.jp/search?p={kw}"
+    yahoo = (f"https://ck.jp.ap.valuecommerce.com/servlet/referral?sid={aff['vc_sid']}&pid={aff['vc_pid']}&vc_url={quote(ys, safe='')}"
+             if aff.get("vc_sid") and aff.get("vc_pid") else ys)
+    rel = 'rel="sponsored nofollow noopener" target="_blank"'
+    return (f'<aside class="tv-prod" aria-label="旅の持ちもの(商品の紹介)"><p class="tv-prod-k"><span class="tv-prod-pr">PR</span>Travel kit {i + 1:02d}</p>'
+            f'<p class="tv-prod-name">{esc(prod["name"])}</p>' + (f'<p class="tv-prod-note">{esc(prod["note"])}</p>' if prod.get("note") else "") +
+            f'<p class="tv-prod-btns"><a href="{esc(amazon)}" {rel}>Amazon</a><a href="{esc(rakuten)}" {rel}>楽天市場</a><a href="{esc(yahoo)}" {rel}>Yahoo!ショッピング</a></p></aside>')
+
+
+def place_products(p, aff):
+    """本文の {{product N}} を商品の枠に置きかえる。目印のない商品は、最後の見出し(まとめ)の前に入れる。"""
+    prods = p.get("products") or []
+    body, used = p["_html"], set()
+
+    def sub(m):
+        n = int(m.group(1))
+        if n >= len(prods):
+            return ""
+        used.add(n)
+        return product(prods[n], n, aff)
+    body = re.sub(r"<p>\s*\{\{\s*product\s+(\d+)\s*\}\}\s*</p>", sub, body)
+    rest = "".join(product(prods[n], n, aff) for n in range(len(prods)) if n not in used)
+    if rest:
+        k = body.rfind("<h2")
+        body = body[:k] + rest + body[k:] if k > 0 else body + rest
+    return body
+
+
 def fmt_date(d):
     y, m, dd = d.split("-")
     return f"{int(y)}.{int(m):02d}.{int(dd):02d}"
@@ -557,6 +592,8 @@ class Site:
         rel = (same + [q for q in posts if q is not p and q not in same])[:3]
         rel_html = f'<div class="tv-grid">{"".join(self.card(q, i=i) for i, q in enumerate(rel))}</div>' if rel else ""
         path = f"{BASE}{p['slug']}/"
+        body_html = place_products(p, self.site.get("aff") or {})
+        pr_note = '<div class="tv-prnote">この記事には、商品の紹介(PR・アフィリエイト広告)が含まれます。</div>' if p.get("products") else ""
         ticket = (f'<aside class="tv-ticket tv-post-ticket" aria-label="旅のきっぷ(基本の情報)"><p class="tv-tk-k">旅のきっぷ — {esc(p["place"])}</p>'
                   f'<dl>{info}</dl><p class="tv-tk-note">記事の公開時に公式の情報で確かめた内容です。変わることがあるので、お出かけ前に公式サイトでご確認ください。</p></aside>') if info else ""
         body = f"""<article class="tv-post">
@@ -576,8 +613,9 @@ class Site:
 <div class="tv-w tv-post-grid">
   <aside class="tv-side"><nav class="tv-toc" aria-label="この記事の目次"><p class="tv-k">Contents</p><ol>{toc}</ol></nav></aside>
   <div class="tv-body">
+{pr_note}
 {ticket}
-{p['_html']}
+{body_html}
     <aside class="tv-note"><p class="tv-k">Note</p><p>寺社の信仰や言い伝えは、その場所で語り継がれてきたものとして紹介しています。ご利益や効果を約束するものではありません。参拝時間・料金・交通・行事の日程は変わることがあるため、お出かけの前に各公式サイトでご確認ください。</p></aside>
     {f'<section class="tv-src"><h2 class="tv-src-h">この記事で確かめた資料</h2><ul>{srcs}</ul></section>' if srcs else ''}
   </div>

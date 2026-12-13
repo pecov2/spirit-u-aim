@@ -251,7 +251,7 @@ a.tv-ar:hover{background:#fff8ea}
 .tv-tk-r dd{margin:0}
 .tv-body .tv-tk-note{font-size:.78rem;color:var(--ink2);margin:12px 0 0;line-height:1.7}
 .tv-body{font-size:1.04rem;line-height:2.05;letter-spacing:.02em;min-width:0}
-.tv-body>.tv-post-ticket+p,.tv-body>p:first-child{font-family:var(--mincho);font-weight:500;font-size:1.1em;line-height:2.05;color:var(--ink)}
+.tv-body>.tv-post-ticket+p,.tv-body>p:first-child,.tv-body>.tv-prnote+p{font-family:var(--mincho);font-weight:500;font-size:1.1em;line-height:2.05;color:var(--ink)}
 .tv-body p{margin:0 0 1.5em}
 .tv-body h2{font-family:var(--mincho);font-weight:900;font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.5;margin:2.6em 0 .9em;padding-top:1em;border-top:3px double var(--ink);display:flex;gap:16px;align-items:baseline}
 .tv-body .h-no{font-family:var(--en);font-weight:400;font-size:.9em;color:#fff;background:var(--verm);padding:.05em .42em;flex:none;line-height:1.4;position:relative;top:-.1em}
@@ -382,4 +382,16 @@ a.tv-ar:hover{background:#fff8ea}
  .tv-foot-grid{grid-template-columns:1fr 1fr}
  .tv-foot-about{grid-column:1/-1}
 }
+/* 旅の持ちもの(商品の紹介・PR) */
+.tv-prnote{font-size:.78rem;line-height:1.7;color:var(--ink2);letter-spacing:.04em;margin:0 0 18px;padding-left:12px;border-left:2px solid var(--gold)}
+.tv-prod{position:relative;background:var(--paper);border:1px solid var(--ink);padding:20px 24px 20px 40px;margin:2em 0 2.2em;box-shadow:6px 6px 0 var(--paper2)}
+.tv-prod::before{content:"";position:absolute;left:20px;top:14px;bottom:14px;border-left:2px dashed rgba(23,24,28,.3)}
+.tv-body .tv-prod-k{font-family:var(--en);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--verm);margin:0 0 6px;display:flex;align-items:center;gap:10px;line-height:1.6}
+.tv-prod-pr{font-family:var(--sans);font-size:.66rem;font-weight:700;letter-spacing:.12em;color:var(--ink2);border:1px solid var(--ink2);padding:0 6px;line-height:1.6}
+.tv-body .tv-prod-name{font-family:var(--mincho);font-weight:900;font-size:1.18rem;line-height:1.6;margin:0 0 .25em}
+.tv-body .tv-prod-note{font-size:.92rem;line-height:1.85;color:var(--ink2);margin:0 0 .95em}
+.tv-body .tv-prod-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.tv-body .tv-prod-btns a{text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--ink);border:1px solid var(--ink);padding:6px 16px;line-height:1.6;transition:background .25s,color .25s}
+.tv-body .tv-prod-btns a:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:720px){.tv-prod{padding:18px 16px 18px 32px}.tv-prod::before{left:15px}.tv-body .tv-prod-btns a{flex:1 1 auto;text-align:center;padding:8px 10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}

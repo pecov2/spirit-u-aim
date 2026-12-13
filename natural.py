@@ -457,6 +457,7 @@ class Site:
 <div class="nt-w nt-post-grid">
   <aside class="nt-side"><nav class="nt-toc" aria-label="この記事の目次"><p class="nt-k">Contents</p><ol>{toc}</ol></nav></aside>
   <div class="nt-body">
+{'<div class="nt-prnote">この記事には、商品の紹介(PR・アフィリエイト広告)が含まれます。</div>' if p.get("products") else ''}
 {body_html}
     <aside class="nt-note"><p class="nt-k">Note</p><p>この記事は、暮らしの工夫や選び方を紹介するもので、食品や化粧品の効き目を約束するものではありません。体調や肌のことで気になることがあるときは、医師や薬剤師など専門家にご相談ください。</p></aside>
     {f'<section class="nt-src"><h2 class="nt-src-h">この記事で確かめた資料</h2><ul>{srcs}</ul><p class="nt-small">制度や表示の決まりは変わることがあります。最新の内容は各機関の情報をご確認ください。</p></section>' if srcs else ''}
