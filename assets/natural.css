@@ -20,6 +20,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-hand{font-family:var(--hand);font-weight:400;letter-spacing:.02em}
 .nt-small{font-size:.82rem;color:var(--ink2);line-height:1.85}
 .nt-br{display:none}
+.nt-hero-sub .nt-br{display:inline}
 .nt h1,.nt h2,.nt h3,.nt-card-t,.nt-th-ja,.nt-app-n,.nt-toc a,.nt-hero-sub,.nt-post-lead,.nt-page-lead,.nt-sp-t,.nf-t{word-break:auto-phrase;text-wrap:balance}
 .nt p,.nt li,.nt td{text-wrap:pretty}
 
@@ -56,7 +57,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-bar i{display:block;height:100%;background:var(--moss);transform:scaleX(0);transform-origin:left}
 
 /* 動き */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 @keyframes ntUp{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
 @keyframes ntDraw{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}
@@ -74,9 +75,9 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,80px);align-items:center}
 .nt-hero-k{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--ink2);margin:0 0 22px;display:flex;align-items:center;gap:12px}
 .nt-no{font-style:normal;font-family:var(--serif);font-weight:600;font-size:.82rem;letter-spacing:.12em;border:1px solid var(--ink);border-radius:99px;padding:1px 11px;color:var(--ink)}
-.nt-hero h1{font-family:var(--mincho);font-weight:800;font-size:clamp(2.5rem,5.6vw,4.9rem);line-height:1.22;letter-spacing:.01em;margin:0 0 .45em;color:var(--moss2)}
+.nt-hero h1{font-family:var(--mincho);font-weight:800;font-size:clamp(2.4rem,4.6vw,4.1rem);line-height:1.22;letter-spacing:.01em;margin:0 0 .45em;color:var(--moss2)}
 .nt-l{display:block;animation:ntUp 1.1s var(--ease) both;animation-delay:calc(.15s + var(--d))}
-.nt-l+.nt-l{padding-left:1em}
+.nt-l+.nt-l{padding-left:.5em}
 .nt-hero-sub{position:relative;display:inline-block;font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.7;color:var(--clay);margin:0 0 1.2em}
 .nt-squig{position:absolute;left:0;right:0;bottom:-8px;width:100%;height:12px}
 .nt-squig path{fill:none;stroke:var(--clay);stroke-width:2;stroke-linecap:round;stroke-dasharray:320;animation:ntDraw 1.6s .9s var(--ease) both;opacity:.7}
@@ -106,7 +107,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 .nt-marq em{font-family:var(--serif);font-size:1.08rem;color:var(--moss)}
 
 /* 節 */
-.nt-sec{padding:clamp(64px,9vw,124px) 0;position:relative}
+.nt-sec{padding:clamp(52px,7vw,100px) 0;position:relative}
 .nt-sec-h{max-width:640px;margin:0 0 clamp(30px,4vw,52px)}
 .nt-sec-h h2{font-family:var(--mincho);font-weight:800;font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.35;margin:0 0 .4em;color:var(--moss2)}
 .nt-sec-h p:not(.nt-k){color:var(--ink2);margin:0;font-size:.95rem}
@@ -167,13 +168,13 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
 
 /* 編集の約束(手帖) */
 .nt-policy-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,80px);align-items:start}
-.nt-memo{position:relative;background:var(--sheet);padding:clamp(28px,4vw,48px) clamp(24px,4vw,52px);box-shadow:0 1px 1px rgba(50,40,20,.15),0 20px 34px -24px rgba(50,40,20,.45);
- background-image:repeating-linear-gradient(transparent 0 35px,rgba(47,74,55,.13) 35px 36px);background-position:0 14px;transform:rotate(.4deg)}
+.nt-memo{position:relative;background:var(--sheet);padding:36px clamp(24px,4vw,52px) 30px;box-shadow:0 1px 1px rgba(50,40,20,.15),0 20px 34px -24px rgba(50,40,20,.45);
+ background-image:repeating-linear-gradient(transparent 0 35px,rgba(47,74,55,.13) 35px 36px);background-position:0 36px;transform:rotate(.4deg)}
 .nt-tape{position:absolute;top:-11px;left:10%;width:86px;height:24px;background:rgba(224,182,90,.45);transform:rotate(-4deg);mix-blend-mode:multiply}
 .nt-tape.r{left:auto;right:9%;transform:rotate(5deg)}
-.nt-memo-h{font-size:1.2rem;color:var(--clay);margin:0 0 .6em;line-height:36px}
+.nt-memo-h{font-size:1.2rem;color:var(--clay);margin:0 0 36px;line-height:36px}
 .nt-promise{list-style:none;margin:0;padding:0}
-.nt-promise li{display:grid;grid-template-columns:2.2em 1fr;gap:0 6px;margin:0 0 18px}
+.nt-promise li{display:grid;grid-template-columns:2.2em 1fr;gap:0 6px;margin:0}
 .nt-pr-no{font-family:var(--hand);font-size:1.4rem;color:var(--moss);grid-row:span 2;line-height:36px}
 .nt-promise h3{font-family:var(--hand);font-weight:600;font-size:1.2rem;line-height:36px;margin:0;color:var(--moss2)}
 .nt-promise p{margin:0;font-size:.94rem;line-height:36px;color:var(--ink2)}
@@ -452,9 +453,9 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
  .nt-foot-grid{grid-template-columns:1fr;gap:28px}
  .nt-body{font-size:1.02rem;line-height:2.05}
  .nt-body>p:first-child::first-letter,.nt-body>.nt-prnote+p::first-letter{font-size:3em}
- .nt-memo{padding:26px 20px;transform:none}
+ .nt-memo{padding:36px 20px 26px;transform:none}
  .nt-promise li{grid-template-columns:1.8em 1fr}
- .nt-promise p{line-height:2.25;font-size:.9rem;padding:6px 0}
+ .nt-promise p{line-height:36px;font-size:.9rem;padding:0}
  .nf{margin-inline:-6px}
  .nf figcaption{padding:16px 18px 12px}
  .nf-in{padding:18px 18px 20px}
@@ -465,7 +466,7 @@ body.nt{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans
  .nf-mk small{font-size:.84rem}
  .nf-pairs{grid-template-columns:1fr}
  .nf-cmp{display:block;margin:0}
- .nf-c-lab{display:none}
+ .nf-c-col.nf-c-lab{display:none}
  .nf-c-col{display:block;border:1px solid var(--line2);background:var(--paper)!important;margin:0 0 14px}
  .nf-c-col:last-child{margin:0}
  .nf-c-h{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 14px;border-bottom:1px solid var(--ink)}

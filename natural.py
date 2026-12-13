@@ -319,10 +319,11 @@ class Site:
         first = posts[0] if posts else None
         rest = posts[1:CARDS]
         theme_cards = ""
+        used = {p["plant"] for p in posts[:CARDS]}
         for i, (k, v) in enumerate(THEMES.items()):
             n = sum(1 for p in posts if p["theme"] == k)
             theme_cards += (f'<a class="nt-th rv" style="--d:{i * 0.1:.1f}s;--c:{v[3]}" href="{BASE}theme/{k}/">'
-                            f'<span class="nt-th-art">{art(THEME_PLANT[k], "theme-" + k, uid="t" + k)}</span>'
+                            f'<span class="nt-th-art">{art(next((m for m in THEME_ALT[k] if m not in used), THEME_PLANT[k]), "theme-" + k, uid="t" + k)}</span>'
                             f'<span class="nt-th-ch">Chapter {v[4]}</span><span class="nt-th-ja">{v[1]}<b>{n}本</b></span><span class="nt-th-en">{v[0]}</span><span class="nt-th-d">{esc(v[2])}</span></a>')
         if first:
             latest = (f'<div class="nt-lead-story">{self.card(first, big=True)}</div>'
