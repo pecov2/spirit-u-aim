@@ -103,7 +103,8 @@ def load(root):
             n[0] += 1
             return f'<h2 id="{mm.group(1)}"><span class="h-no">{n[0]:02d}</span><span class="h-t">{mm.group(2)}</span></h2>'
         body = re.sub(r'<h2 id="([^"]+)">(.*?)</h2>', num, body)
-        body = re.sub(r"<table>", '<div class="tbl"><table>', body).replace("</table>", "</table></div>")
+        # 本文の Markdown の表だけを包む(図解の中の <table class="..."> は包まない。閉じタグだけ増えて段組みが崩れるため)
+        body = re.sub(r"<table>.*?</table>", lambda t: f'<div class="tbl">{t.group(0)}</div>', body, flags=re.S)
         meta["_html"] = body
         meta["_nfig"] = len(meta["figures"]) + body.count('<div class="tbl">')
         posts.append(meta)

@@ -42,7 +42,7 @@ def fig_label(f):
                     body = body.replace(ea, f'<i class="nf-pin" aria-hidden="true">{CIRC[i]}</i>{ea}', 1) if at != "/" else body.replace(ea, f'<i class="nf-pin nf-pin-s" aria-hidden="true">{CIRC[i]}</i>{ea}', 1)
                     used.add(i)
         rows += f"<tr><th scope=\"row\">{esc(k)}</th><td>{body}</td></tr>"
-    notes = "".join(f'<li><i aria-hidden="true">{CIRC[i]}</i>{inline(m["text"] if isinstance(m, dict) else m)}</li>' for i, m in enumerate(marks))
+    notes = "".join(f'<li><i aria-hidden="true">{CIRC[i]}</i><span>{inline(m["text"] if isinstance(m, dict) else m)}</span></li>' for i, m in enumerate(marks))
     return (f'<div class="nf-label-wrap"><div class="nf-pack"><p class="nf-pack-k">{esc(f.get("example") or "表示の例")}</p><table class="nf-ltbl">{rows}</table></div>'
             + (f'<ol class="nf-notes">{notes}</ol>' if notes else "") + "</div>")
 
