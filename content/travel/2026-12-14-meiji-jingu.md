@@ -16,7 +16,7 @@ photo:
   author: Hyppolyte de Saint-Rambert
   license: CC BY-SA 4.0
   alt: 明治神宮の南玉垣鳥居。青葉の大木のあいだに、塗りのない木の鳥居が立つ
-  pos: 70% 60%
+  pos: 70% 85%
 lead: 原宿駅を出て鳥居をくぐると、街の音がすっと遠のきます。全国から寄せられた木々が百年かけて育てた杜の中を、御社殿へと歩きます。
 info:
   - k: 開門時間
