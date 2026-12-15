@@ -270,6 +270,7 @@ def mark(size=26):
 
 # ---------- 写真(Wikimedia Commons。利用条件のはっきりしたものだけ) ----------
 THUMB = "https://thumb.wikimedia.org/wikipedia/commons/thumb/"
+PHOTO_REQUIRED_FROM = "2026-12-16"  # この日付以降の記事は photo が必須(なければビルドを止める)
 SIZES = (500, 960, 1920)  # Wikimedia の決まった縮小サイズ
 LICENSES = {  # 名前の頭 → ライセンスの説明ページ
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
@@ -390,6 +391,9 @@ def load(root):
         meta["info"] = meta.get("info") or []
         meta["cover"] = str(meta.get("cover") or meta["place"][:2])
         meta["photo"] = check_photo(meta.get("photo"), fn)
+        if not meta["photo"] and meta["date"] >= PHOTO_REQUIRED_FROM:
+            raise SystemExit(f"travel/{fn}: photo がありません。{PHOTO_REQUIRED_FROM} 以降の記事は写真が必須です"
+                             "(TRAVEL.md の「写真」のとおり Wikimedia Commons で選ぶ。使える写真がない場所なら、別の場所を書く)")
         src = re.sub(r"(?m)^\*\*([^*\n]+)\*\*[ \t]*$", r"### \1", m.group(2))
         src = re.sub(r"(?m)^(?!\s*(?:[-*+] |\d+\. |\|))(.+)\n(?=[-*] )", r"\1\n\n", src)
         body = markdown.markdown(src, extensions=["extra", "toc", "sane_lists"])

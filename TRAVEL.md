@@ -16,7 +16,7 @@ kind: shrine        # shrine(神社) / temple(寺) / trail(巡礼の道) / natur
 cover: 伊勢         # 絵に押す印の文字。2〜4文字
 scene: bridge       # 絵の種類(省略可): torii / seatorii / pagoda / falls / steps / cedar / meoto / fuji / lanterns / bridge / shimenawa / sanmon
 sky: dawn           # 空の色(省略可): dawn / day / dusk / night
-photo:              # 写真(省略可。なければ scene の版画の絵になる)。書き方は下の「写真」のとおり
+photo:              # 写真(2026-12-16 以降の記事は必須。ないとビルドが止まる)。書き方は下の「写真」のとおり
   file: Ise-Shrine Naiku-Ujibashi-Torii.jpg   # Wikimedia Commons のファイル名(File: のあと)
   w: 5472           # 元の画像の幅と高さ(ファイルページに出ている数字)
   h: 3648
@@ -65,7 +65,9 @@ products:           # 旅の持ちもの(商品の紹介)。毎回1〜3個。本
 - 写してよい場所の写真だけ: 鳥居・参道・社殿や塔の外観・古道・森・石畳・景色など。本殿や堂の中、ご神体、秘仏、撮影禁止とされている場所の写真、墓所の写真、人の顔がはっきり写った写真は使わない。
 - 自然光の、落ち着いた写真を選ぶ(色を強く加工した写真、夜の強いライトアップは避ける)。記事の場所そのものが写っていること。
 - 写真は Wikimedia のサーバーから縮小版を読み込む(リポジトリには入れない)。クレジット(撮影者 / ライセンス / 元のページへのリンク)は写真の上と /travel/credits/ に自動で出る。読み込めないときは自動で絵に切りかわる。
-- 合う写真が見つからなければ `photo:` を書かない。それで正しい(scene の版画の絵が出る)。
+- **2026-12-16 以降の記事は写真が必須**。`photo:` がないと `python3 build.py` が止まる(travel.py の PHOTO_REQUIRED_FROM)。使える写真が見つからない場所は書かず、写真のある別の場所を選ぶ。scene / sky も書いておく(写真が読み込めないときの代わりの絵になる)。
+- 写真を選ぶ手順: (1) WebSearch で `commons.wikimedia.org File <場所の英語名か日本語名>` を探す。(2) 候補のファイルページを開き、ライセンス・作者・元の大きさを確かめる。ファイルページが開けないときは、同じ情報を出す API `https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=File:<ファイル名>&prop=imageinfo|categories&iiprop=size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|ImageDescription` を開いてもよい(どちらも開けなければ、その写真は使わない)。(3) 縮小版 `https://commons.wikimedia.org/wiki/Special:FilePath/<ファイル名>?width=960` を見られるなら見て、上の「写してよい場所」と人の顔を確かめる。見られないときは、説明とカテゴリーで記事の場所が写っていることを確かめる。(4) author はファイルページの「作者」の名前だけ(リンクや「Own work」は書かない)。
+- それまでの記事で写真がないものは、版画の絵のままでよい。
 - 地方カードとトップの大きな写真は `content/travel/_photos.yaml`(hero / areas)で決める。地方の写真がなければ、その地方のいちばん新しい記事の写真を使う。
 
 ## 書かないこと(いちばん大事)

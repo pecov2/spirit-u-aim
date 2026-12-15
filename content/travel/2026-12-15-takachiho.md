@@ -9,6 +9,14 @@ kind: nature
 cover: 高千穂
 scene: falls
 sky: dusk
+photo:
+  file: Waterfall - 真名井の滝(まないのたき).jpg
+  w: 5616
+  h: 3744
+  author: TANAKA Juuyoh (田中十洋)
+  license: CC BY 2.0
+  alt: 高千穂峡の真名井の滝。苔むした柱状の岩壁のあいだを滝が落ち、川に貸しボートが浮かぶ
+  pos: 55% 45%
 lead: 冬の夜、山あいの集落に笛と太鼓が響き、夜明けまで神楽が舞われます。昼は、火山がきざんだ深い峡谷に、細い滝が静かに落ちています。
 info:
   - k: 高千穂神社の神楽

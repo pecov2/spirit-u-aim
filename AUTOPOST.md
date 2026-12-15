@@ -166,7 +166,9 @@ https://spirit.u-aim.com/travel/ は、Myon の中の、聖地やスピリチュ
 - ご利益グッズは載せない。`note` でも効果やご利益を約束しない。宿やツアーの予約リンクは入れない(使える ID がないため)。
 
 **写真**
-- 写真を入れるなら、TRAVEL.md の「写真」のとおり、Wikimedia Commons の CC0 / Public domain / CC BY / CC BY-SA の写真だけ。ファイルページを WebFetch で開いて、ライセンス・作者・大きさを確かめてから `photo:` に書く。確かめられなければ `photo:` を書かない(版画の絵が出る)。
+- **写真は毎回必須**(持ち主の希望、2026-12-15)。TRAVEL.md の「写真」の手順で、Wikimedia Commons の CC0 / Public domain / CC BY / CC BY-SA の写真を選び、ライセンス・作者・大きさを確かめてから `photo:` に書く。`photo:` がないと build.py が止まる。
+- 場所を決めるときに、先に写真があるかを確かめる。使える写真がない場所は選ばず、別の場所にする。
+- この回の実行で Wikimedia Commons がまったく開けない(ファイルページも API も開けない)ときは、写真を確かめられないので、Travel の記事はこの回は書かない(Myon 本体と Natural だけ公開する)。写真なしの記事を書いてビルドを止めないこと。
 - 本殿や堂の中、ご神体、秘仏、撮影禁止の場所、墓所、人の顔がはっきり写った写真は使わない。
 
 **場所の決め方**
@@ -177,6 +179,6 @@ https://spirit.u-aim.com/travel/ は、Myon の中の、聖地やスピリチュ
 5. 絵(scene / sky)は、直近の Travel 記事と続かないように選ぶ。
 
 **確認**
-- `photo:` を書いたときは、`travel/<slug>/index.html` に `写真:` のクレジットが出ていること、/travel/credits/ に載っていることも確かめる。
+- `travel/<slug>/index.html` に `写真:` のクレジットが出ていること、`travel/credits/index.html` にその場所が載っていることを確かめる。
 - `python3 build.py` の最後の行の「Travel ○ 記事」が1つ増えていること、`travel/<slug>/index.html` ができていること、`grep -c '{{' travel/<slug>/index.html` が 0、`grep -c tv-prod-name travel/<slug>/index.html` が1〜3であることを確かめる。
 - 書き終えたら本文を読み返し、上の「書かないこと」の言い回しと、出典で確かめていない数字が入っていないかを確かめ、あれば直す。
