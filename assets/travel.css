@@ -158,7 +158,7 @@ body.tv{margin:0;background:var(--paper) var(--grain);color:var(--ink);font-fami
 .tv-turn{position:absolute;top:50px;height:196px;width:calc(12.5% - 2px);border:10px solid var(--verm)}
 .tv-turn.r{left:87.5%;border-left:0;border-radius:0 98px 98px 0}
 .tv-turn.l{right:87.5%;border-right:0;border-radius:98px 0 0 98px}
-.tv-st{position:relative;z-index:1;min-width:0}
+.tv-st{position:relative;z-index:1;min-width:0;grid-row:1}
 .tv-st a{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:0 8px}
 .tv-st-top{display:flex;align-items:center;gap:6px;height:34px}
 .tv-st-term{font-size:.66rem;font-weight:700;letter-spacing:.1em;background:var(--ink);color:var(--paper3);padding:2px 6px}
