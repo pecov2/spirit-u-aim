@@ -209,7 +209,7 @@ main p, .zt em, .kcen span, .kfaq summary, .ksrc li { word-break:auto-phrase; te
   .kcen { grid-template-columns:minmax(0,1fr); } .kcen > button { display:grid; grid-template-columns:96px minmax(0,1fr); gap:0 16px; align-items:center; padding:16px; } .kcen i { grid-row:1/4; width:96px; margin:0; } .kcen b { align-self:end; } .kcen span { align-self:start; }
   .kg-row { grid-template-columns:minmax(0,1fr); } .kg-row h3 { margin:0 0 2px 4px; } .kg-fam > div, .kg-uta > div { grid-template-columns:repeat(5,minmax(0,1fr)); }
   .kd-top { grid-template-columns:128px minmax(0,1fr); gap:14px; } .kd-t h2 { font-size:40px; } .kd-big { border-radius:28px 22px 30px 22px; padding:8px; }
-  .kl-b { grid-template-columns:1fr auto; } .kl-b svg { grid-column:1/-1; justify-self:center; width:40px; height:40px; } .kl-b b { justify-self:end; font-size:16px; }
+  .kl-b { grid-template-columns:1fr 1fr; justify-content:stretch; } .kl-b svg { grid-column:1/-1; justify-self:center; width:40px; height:40px; } .kl-b b { justify-self:end; font-size:16px; } .kl-b small { justify-self:start; }
   .sn-r { grid-template-columns:minmax(0,1fr); gap:6px; } .sn-d { grid-template-columns:repeat(20,minmax(0,1fr)); } .khero h1 { font-size:clamp(25px,7vw,34px); } .btn { padding:0 24px; }
 }
 @media (prefers-reduced-motion:reduce) { .kdraw .kl, .kdraw .kd, .kl-one.new .kl, .kl-one.new .kd { animation-duration:.01s; animation-delay:0s; } .kh-s { transition-delay:0s; transform:none; } }
