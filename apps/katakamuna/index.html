@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カタカムナ図鑑｜カタカムナ文字48音の一覧・ウタヒ・図象｜Myon ミュオン</title>
+<meta name="description" content="カタカムナ文字48音の形を一覧と書き順のアニメーションで見られる無料の図鑑。ヤタノカガミ・フトマニ・ミクマリの図、渦巻き状のウタヒ、楢崎皐月や『相似象』まで、事実・研究者の見かた・伝承に分けて紹介。名前をカタカムナ文字にして画像で保存もできます。">
+<meta name="google-site-verification" content="je_pc231iBQYWUbg4uSlQ4kXUlQir4-WV-FEVbzVlks">
+<link rel="canonical" href="https://spirit.u-aim.com/apps/katakamuna/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Myon ミュオン">
+<meta property="og:title" content="カタカムナ図鑑｜Myon ミュオン">
+<meta property="og:description" content="円と線と、小さな丸でできた48の文字。渦を巻くウタと、その物語を、事実と伝承に分けてめぐる図鑑です。名前をカタカムナ文字にもできます。">
+<meta property="og:url" content="https://spirit.u-aim.com/apps/katakamuna/">
+<meta property="og:image" content="https://spirit.u-aim.com/apps/katakamuna/og.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/apps/myon-footer/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../myon-footer/footer.css?v=0ff2c551">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "カタカムナ文字は、ほんとうに古代の文字ですか?", "acceptedAnswer": {"@type": "Answer", "text": "研究者は、古代の文字とは認めていません。原本がなく、同じ文字が書かれた出土品も知られていないためです。楢崎皐月の写しを通して、1960年代後半から世に知られるようになりました。"}}, {"@type": "Question", "name": "48の音の「意味」や「思念表」は、のっていないのですか?", "acceptedAnswer": {"@type": "Answer", "text": "一音ごとの意味は、楢崎皐月、宇野多美恵、吉野信子など、読み解く人によってちがいます。どれかの表を写して「正解」のように見せることはせず、だれの考えなのかを紹介するところまでにしています。くわしく知りたい方は、それぞれの本を読みくらべてみてください。"}}, {"@type": "Question", "name": "ウタヒの全文は、どこで読めますか?", "acceptedAnswer": {"@type": "Answer", "text": "会誌『相似象』や、関連する本にのっています。作者も書かれた時期もはっきりせず、著作権がどうなっているかを確かめられないため、この図鑑では、48の音がならぶ第5首・第6首と、短い引用だけを紹介しています。"}}, {"@type": "Question", "name": "カタカムナ神社は、どこにありますか?", "acceptedAnswer": {"@type": "Answer", "text": "その名前の神社は見つかっていません。神戸市東灘区の保久良神社のことだとする説がありますが、確かめられてはいません。"}}, {"@type": "Question", "name": "となえたり、書いたりすると、体によい効果がありますか?", "acceptedAnswer": {"@type": "Answer", "text": "科学的に確かめられた効果はありません。文字や音の楽しみとして親しんでください。体の不調があるときは、医療機関に相談しましょう。"}}]}</script>
+</head>
+<body>
+<header class="top">
+  <a class="myon-logo" href="https://spirit.u-aim.com/" aria-label="Myon ミュオン トップへ"><span class="ml-en">Myon</span><span class="ml-ja">ミュオン</span></a>
+  <div class="ttl"><p class="kicker">Katakamuna</p><p class="name">カタカムナ図鑑</p></div>
+</header>
+
+<main>
+  <section class="khero">
+    <div class="hero-text">
+      <p class="kicker">Forty-eight Signs</p>
+      <h1><span>円と線と、小さな丸。</span><span>48の音が、</span><span>渦をまく。</span></h1>
+      <p class="lead">カタカムナは、戦後の六甲の山で書き写されたと語られる、ふしぎな文字と80首の歌です。<b>原本は見つからず、研究者は古代の文書と認めていません。</b>それでも人をひきつけてきた文字のかたちと物語を、事実と伝承に分けてめぐります。</p>
+      <div class="hero-btns"><a class="btn" href="#letters">48の文字を見る</a><a class="btn btn-ghost" href="#make">名前でつくる</a></div>
+    </div>
+    <div class="kh-art" id="kHero"></div>
+  </section>
+
+  <section id="layers">
+    <h2 class="sec"><span class="en">Eight in One</span>八つを重ねると、鏡になる</h2>
+    <div class="klay">
+      <div class="kl-stage" id="kLay"></div>
+      <div>
+        <p class="kl-txt">「ヒフミヨイムナヤ」は、一から八までの数えかた。文字をならべてみると、小さな丸が右からはじまり、<b>時計と反対まわりに一つずつ</b>進んでいきます。では、この八つをぜんぶ重ねると?</p>
+        <div class="kl-row" id="kLayRow" role="group" aria-label="重ねる文字をえらぶ"></div>
+        <p class="kl-msg" id="kLayMsg" aria-live="polite"></p>
+        <button type="button" class="btn" id="kLayGo">順番に重ねる</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="letters">
+    <h2 class="sec"><span class="en">The Letters</span>カタカムナ文字 48音の一覧</h2>
+    <p class="note">文字を押すと、書かれていくようすと、部品の組み立て、回すと同じ形になる「きょうだい」の文字が見られます。</p>
+    <div class="chips" id="kModes" role="group" aria-label="ならべかた"><button type="button" class="chip" data-m="aiu">五十音の順</button><button type="button" class="chip" data-m="uta">歌に出てくる順</button><button type="button" class="chip" data-m="fam">かたちのなかま</button></div>
+    <div class="kboard" id="kGrid"></div>
+  </section>
+
+  <section id="uta">
+    <h2 class="sec"><span class="en">Spiral Song</span>渦をたどって読む</h2>
+    <div class="kuta">
+      <div id="kUta"></div>
+      <div class="ku-side">
+        <div class="chips" id="kuTabs" role="group" aria-label="歌をえらぶ"><button type="button" class="chip" data-s="5">第5首</button><button type="button" class="chip" data-s="6">第6首</button></div>
+        <p class="ku-text" id="kuText"></p>
+        <p class="ku-info" id="kuInfo" aria-live="polite"></p>
+        <button type="button" class="btn" id="kuPlay">渦をたどる</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="center">
+    <h2 class="sec"><span class="en">Three Centers</span>渦のまんなかにある、三つの図</h2>
+    <p class="note">80首の中心には、三つの図のどれかが描かれているとされます。押すと、くわしい解説が開きます。</p>
+    <div class="kcen">
+      <button type="button" data-z="yata" style="--c:#F9DFD2"><i data-kg="yata"></i><b>ヤタノカガミ</b><em>71首の中心</em><span>円に十字、まわりに8つの小円。ほとんどの歌が、この図を抱いています。</span></button>
+      <button type="button" data-z="futomani" style="--c:#EBDDF0"><i data-kg="futo"></i><b>フトマニ</b><em>7首の中心</em><span>円の中に、ひし形と十字。古事記では、鹿の骨の占いも同じ名でよばれます。</span></button>
+      <button type="button" data-z="mikumari" style="--c:#D9E6F4"><i data-kg="miku"></i><b>ミクマリ</b><em>第1首と第15首の中心</em><span>ただ一つの円。文字の「ワ」と、まったく同じ形です。</span></button>
+    </div>
+  </section>
+
+  <section id="songs">
+    <h2 class="sec"><span class="en">Eighty Songs</span>80首のなかの、聞いたことのある名前</h2>
+    <div class="k80">
+      <div id="k80"></div>
+      <div class="k80-side">
+        <div class="k80-card" id="k80Info" aria-live="polite"></div>
+        <p>歌には、古事記の神さまの名がいくつも出てきます。「古事記のもとになった歌だ」とみる人もいれば、「古事記を知っている人がつくった歌だ」とみることもできます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="make">
+    <h2 class="sec"><span class="en">Make Yours</span>名前を、カタカムナ文字に</h2>
+    <div class="kmake">
+      <div>
+        <label for="kmIn">ひらがな・カタカナで入れてください</label>
+        <input class="field" id="kmIn" type="text" maxlength="60" value="みゅおん" autocomplete="off">
+        <p class="km-read" id="kmRead" aria-live="polite"></p>
+        <div id="kmForm">
+          <div class="km-g"><p>かたち</p><div class="chips" role="group" aria-label="かたち"><button type="button" class="chip on" data-k="form" data-v="uzu" aria-pressed="true">渦にする</button><button type="button" class="chip" data-k="form" data-v="line" aria-pressed="false">ならべる</button><button type="button" class="chip" data-k="form" data-v="kasane" aria-pressed="false">重ねる</button></div></div>
+          <div class="km-g"><p>いろ</p><div class="chips" role="group" aria-label="いろ"><button type="button" class="chip on" data-k="th" data-v="ai" aria-pressed="true">藍</button><button type="button" class="chip" data-k="th" data-v="washi" aria-pressed="false">和紙</button><button type="button" class="chip" data-k="th" data-v="shu" aria-pressed="false">朱</button></div></div>
+        </div>
+        <p class="km-msg" id="kmMsg" aria-live="polite"></p>
+        <button type="button" class="btn" id="kmSave">画像で保存する</button>
+      </div>
+      <div class="km-art" id="kmArt"></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2 class="sec"><span class="en">Real or Not?</span>なぜ「古代の文字」と認められていないの?</h2>
+    <div class="kwhy">
+      <div><h3><i>1</i>原本が見つかっていない</h3><p>あるのは、楢崎皐月の写しをもとにした記録だけです。巻物を見せたという平十字も、カタカムナ神社も、確かめられていません。書き写した年さえ、1949年、1950年、1955〜56年と、資料によって分かれています。</p></div>
+      <div><h3><i>2</i>ほかに、同じ文字がない</h3><p>土器や木簡、石碑など、この文字が書かれたものは一つも知られていません。広く使われた文字なら、どこかに跡がのこるはずだと考えられています。</p></div>
+      <div class="wide"><h3><i>3</i>音の数が、奈良時代よりあとの日本語に近い</h3><p>奈良時代の日本語では、いまは同じ「き」や「こ」が2種類に区別され、にごらない音だけで約60ありました。カタカムナ文字にはその区別がなく、奈良時代より前の日本語にはなかったとされる「ん」の文字があります。</p><div class="ksnd" id="kSnd"></div></div>
+    </div>
+    <div class="kvoice"><p>こうしたことから、カタカムナは、竹内文書などと同じ「古史古伝」の一つとして、偽書とみるのが主流です。偽史の研究で知られる原田実は、楢崎が大昔の文明に見立てて創作した可能性が高い、と述べています。</p><p>それでも、円と線だけで48の音を描きわけるしくみの美しさや、「見えないものを、かたちにしたい」という願いは、だれがいつつくったものであっても、ながめる楽しみをのこしてくれます。</p></div>
+  </section>
+
+  <section id="gods">
+    <h2 class="sec"><span class="en">Encyclopedia</span>人と書物と場所の図鑑</h2>
+    <p class="note">カードの絵は、その名前をあらわすカタカムナ文字です。説明は「確かめられること」「研究者の見かた」「伝承・読み解き」に分けています。</p>
+    <div class="ztools"><input class="field" id="zq" type="search" placeholder="名前でさがす(例: 楢崎、神社)" aria-label="さがす"><span id="zcount"></span></div>
+    <div class="chips" id="zfilt" role="group" aria-label="しぼりこみ"></div>
+    <div class="zgrid" id="zgrid"></div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="en">History</span>カタカムナが知られるまで</h2>
+    <ol class="ztl" id="ztl"></ol>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec"><span class="en">Questions</span>よくある質問</h2>
+    <div class="kfaq"><details><summary>カタカムナ文字は、ほんとうに古代の文字ですか?</summary><p>研究者は、古代の文字とは認めていません。原本がなく、同じ文字が書かれた出土品も知られていないためです。楢崎皐月の写しを通して、1960年代後半から世に知られるようになりました。</p></details><details><summary>48の音の「意味」や「思念表」は、のっていないのですか?</summary><p>一音ごとの意味は、楢崎皐月、宇野多美恵、吉野信子など、読み解く人によってちがいます。どれかの表を写して「正解」のように見せることはせず、だれの考えなのかを紹介するところまでにしています。くわしく知りたい方は、それぞれの本を読みくらべてみてください。</p></details><details><summary>ウタヒの全文は、どこで読めますか?</summary><p>会誌『相似象』や、関連する本にのっています。作者も書かれた時期もはっきりせず、著作権がどうなっているかを確かめられないため、この図鑑では、48の音がならぶ第5首・第6首と、短い引用だけを紹介しています。</p></details><details><summary>カタカムナ神社は、どこにありますか?</summary><p>その名前の神社は見つかっていません。神戸市東灘区の保久良神社のことだとする説がありますが、確かめられてはいません。</p></details><details><summary>となえたり、書いたりすると、体によい効果がありますか?</summary><p>科学的に確かめられた効果はありません。文字や音の楽しみとして親しんでください。体の不調があるときは、医療機関に相談しましょう。</p></details></div>
+  </section>
+
+  <dialog id="dlg" aria-label="くわしい解説"><div class="dlgin"><button class="x" id="dlgX" aria-label="閉じる">×</button><div id="dlgBody"></div></div></dialog>
+
+  <section id="myonShop"></section>
+
+  <aside class="ad" id="adSlot" hidden aria-label="広告"></aside>
+
+  <section class="about">
+    <h2>カタカムナ図鑑について</h2>
+    <p>文字の図は、円と線と小円の組み立てをもとに、Myon がすべて描きおこしました。形は、公開されている3つの一覧を見くらべて確かめています。「レ」だけは資料によって形が2とおりあるので、両方をのせました。渦のならべかたの間かくや、はじまりの位置は、見やすいようにととのえています。</p>
+    <p>カタカムナを大切にしている方の思いを否定するものではありません。事実と読み解きを分けておくことで、どちらも安心して楽しめるようにと考えてつくりました。</p>
+    <p><b>おもに参考にした資料</b></p>
+    <ul class="ksrc">
+      <li>寺石悦章「楢崎皐月の生涯について」「楢崎皐月に関する資料について」(四日市大学総合政策学部論集 第9巻、2010年)の書誌と、これをもとにした解説</li>
+      <li>CiNii 雑誌『相似象 : 相似象学会誌』の書誌、国立国会図書館サーチの書誌</li>
+      <li>ウィキペディア日本語版「楢崎皐月」「古史古伝」「神代文字」「保久良神社」「ん」、Weblio「カタカムナ文献」</li>
+      <li>兵庫県神社庁「保久良神社」</li>
+    </ul>
+    <div class="links"><a class="pill" href="../koshiden/">神示・古史古伝図鑑 →</a><a class="pill" href="../scripts/">古代文字図鑑 →</a><a class="pill dark" href="https://spirit.u-aim.com/category/mythology/"><span class="en">Myon</span>神話・伝承の記事を読む →</a></div>
+  </section>
+</main>
+<!--myon-footer-->
+<section class="mrel" aria-label="次に見たいアプリ"><div class="mrel-in"><p class="mrel-en">Next</p><h2>次に見たいアプリ</h2><div class="mrel-g"><a class="mrel-c" href="../koshiden/"><span class="mrel-i">示</span><span><b>神示・古史古伝図鑑</b><small>竹内文書・ホツマツタヱ・日月神示。3つのものさしで読み分ける。</small></span></a><a class="mrel-c" href="../scripts/"><span class="mrel-i">字</span><span><b>古代文字図鑑</b><small>ヒエログリフ・楔形文字・甲骨文字。名前をオガム文字で書く。</small></span></a><a class="mrel-c" href="../geometry/"><span class="mrel-i">形</span><span><b>神聖幾何学図鑑</b><small>フラワー・オブ・ライフや五つの立体。円から生まれるかたち。</small></span></a><a class="mrel-c" href="../kami/"><span class="mrel-i">神</span><span><b>日本神話図鑑</b><small>39柱の神さまのプロフィールと神話。家系図でたどれる。</small></span></a></div><a class="mrel-q" href="../quiz/?g=7"><b>?</b><span>「日本の神秘思想・宗教文化」のクイズに挑戦<small>4択10問・結果をシェアできる</small></span></a></div></section>
+<section class="mfcta" aria-label="Myonの無料アプリ">
+  <div class="mfcta-in">
+    <p class="mfcta-en">Free Apps</p>
+    <h2>Myonの無料アプリは、ぜんぶで130種類。</h2>
+    <p>占い・神話・宇宙・こころ・自然の暦。登録なしで、すぐに使えます。</p>
+    <div class="mfcta-btns"><a class="mfcta-go" href="https://spirit.u-aim.com/apps/">無料アプリ一覧を見る →</a><a class="mfcta-sub" href="https://spirit.u-aim.com/">Myonの記事を読む</a></div>
+  </div>
+</section>
+<footer class="site myonft">
+<svg class="f-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g class="rib"><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="32" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#D985A5" stroke-width="26" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#F3C9DA" stroke-width="8.8" stroke-linecap="round"/><path class="rb-dot" d="M-20 60C200 10 380 90 600 45S1000 0 1220 50" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g><g class="rib"><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="24" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F5D66D" stroke-width="18" stroke-linecap="round"/><path class="rb" pathLength="1" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#F4EBD5" stroke-width="6.1" stroke-linecap="round"/><path class="rb-dot" d="M-20 80C240 40 420 100 640 70S1020 30 1220 75" fill="none" stroke="#2A2321" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 9"/></g></svg>
+<div class="in f-grid">
+  <div class="f-col f-about">
+    <a class="logo" href="https://spirit.u-aim.com/"><span class="logo-en">Myon</span><span class="logo-ja">ミュオン</span></a>
+    <p class="f-motto">A little wisdom for everyday life.</p>
+    <p>宇宙・自然・哲学・神秘。日常をちょっと面白くする知識マガジン。<br>宇宙や神話、こころのふしぎを、毎日ひとつずつお届けする読みものです。</p>
+    <p class="small">占いやスピリチュアルの話題は、楽しみ方のひとつとしてお読みください。体や心の不調、お金の判断は専門家にご相談ください。</p>
+  </div>
+  <div class="f-col"><h2>CATEGORY</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/category/cosmos/"><span class="en">COSMOS</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/category/spiritual/"><span class="en">SPIRITUAL</span>精神・意識</a></li><li><a href="https://spirit.u-aim.com/category/mythology/"><span class="en">MYTHOLOGY</span>神話・神道</a></li><li><a href="https://spirit.u-aim.com/category/philosophy/"><span class="en">PHILOSOPHY</span>哲学・思想</a></li><li><a href="https://spirit.u-aim.com/category/nature/"><span class="en">NATURE</span>自然・生命</a></li><li><a href="https://spirit.u-aim.com/category/science/"><span class="en">SCIENCE</span>科学・人体</a></li></ul></div>
+  
+  <div class="f-col"><h2>APPS</h2><ul class="f-cats"><li><a href="https://spirit.u-aim.com/apps/#quiz"><span class="en">Quiz</span>クイズ</a></li><li><a href="https://spirit.u-aim.com/apps/#maps"><span class="en">Maps</span>地図</a></li><li><a href="https://spirit.u-aim.com/apps/#divination"><span class="en">Divination</span>占術・運命</a></li><li><a href="https://spirit.u-aim.com/apps/#universe"><span class="en">Universe</span>宇宙・天体</a></li><li><a href="https://spirit.u-aim.com/apps/#mythology"><span class="en">Mythology</span>神話</a></li><li><a href="https://spirit.u-aim.com/apps/#wisdom"><span class="en">Wisdom</span>哲学・叡智</a></li><li><a href="https://spirit.u-aim.com/apps/#japan"><span class="en">Japan</span>神道・日本文化</a></li><li><a href="https://spirit.u-aim.com/apps/#japanese"><span class="en">Japanese Mystic</span>日本の神秘思想・宗教文化</a></li><li><a href="https://spirit.u-aim.com/apps/#martial"><span class="en">Martial Arts &amp; Body</span>神秘武術・身体修養</a></li><li><a href="https://spirit.u-aim.com/apps/#religions"><span class="en">Religions</span>世界の宗教</a></li><li><a href="https://spirit.u-aim.com/apps/#eastern"><span class="en">Eastern Wisdom</span>仏教・東洋思想</a></li><li><a href="https://spirit.u-aim.com/apps/#esoteric"><span class="en">Esoteric</span>神秘思想</a></li><li><a href="https://spirit.u-aim.com/apps/#new"><span class="en">New Age</span>ニューエイジ</a></li><li><a href="https://spirit.u-aim.com/apps/#mind"><span class="en">Mind &amp; Body</span>こころ・身体</a></li><li><a href="https://spirit.u-aim.com/apps/#nature"><span class="en">Nature</span>自然・暦</a></li><li><a href="https://spirit.u-aim.com/apps/#channeling"><span class="en">Channeling</span>チャネリング・宇宙意識</a></li><li><a href="https://spirit.u-aim.com/apps/#unseen"><span class="en">Unseen</span>見えない力</a></li><li><a href="https://spirit.u-aim.com/apps/#unknown"><span class="en">Unknown</span>地球外生命・未知の存在</a></li><li><a href="https://spirit.u-aim.com/apps/#food"><span class="en">Food</span>食と暮らし</a></li><li><a href="https://spirit.u-aim.com/apps/">すべてのアプリ(130) →</a></li></ul></div>
+  <div class="f-col"><h2>INFO</h2><ul class="f-links"><li><a href="https://spirit.u-aim.com/follow/">新着記事を受け取る</a></li><li><a href="https://spirit.u-aim.com/about/">Myonについて</a></li><li><a href="https://spirit.u-aim.com/privacy/">プライバシーポリシー</a></li><li><a href="https://spirit.u-aim.com/feed.xml">RSS</a></li></ul></div>
+</div>
+<p class="copy">&copy; 2026 Myon ミュオン — stay curious.</p>
+</footer>
+<script src="../myon-footer/fav.js?v=0ff2c551" defer></script>
+<!--/myon-footer-->
+
+<script src="../myon-shop/shop.js?v=3"></script>
+<script src="js/ads.js"></script>
+<script src="js/glyph.js?v=1"></script><script src="../myon-zukan/zukan.js?v=112ff2a6"></script><script src="js/data.js?v=1"></script><script src="js/katakamuna.js?v=1"></script>
+</body>
+</html>
