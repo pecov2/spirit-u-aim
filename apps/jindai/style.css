@@ -189,7 +189,7 @@ dialog { border-radius:8px; box-shadow:10px 10px 0 rgba(28,26,29,.35); width:min
   .hero, .tpan, .qz, .mk, .wy, .wy-c { grid-template-columns:minmax(0,1fr); } .hero-text { order:0; } .hero h1 span { white-space:normal; } .wo { grid-row:auto; margin-bottom:14px; } .mk-art { order:-1; max-width:360px; margin:0 auto; width:100%; } .qz-art { max-width:280px; width:100%; margin:0 auto; }
 }
 @media (max-width:700px) {
-  .kk { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 16px; } .kk-s { aspect-ratio:10/20; } .kk-in { width:100%; } .kk-in .field { flex:1; }
+  .kk { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px 16px; } .kk-s { aspect-ratio:10/16.5; } .kk-in { width:100%; } .kk-in .field { flex:1; }
   .ry { grid-template-columns:repeat(5,minmax(0,1fr)); } .ry button span { font-size:15px; } 
   .og li { grid-template-columns:minmax(0,1fr); padding-left:34px; } .og li::before { left:8px; } .og li::after { left:1px; } .og i { text-align:left; } .og .o-key > div, .og .o-myth > div { margin-top:4px; }
   .tg { grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px 8px; } .tabs button { font-size:12px; }

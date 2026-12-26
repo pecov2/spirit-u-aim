@@ -27,7 +27,7 @@
     var N = 700, C = [], L = [0], i;
     for (i = 0; i <= N; i++) {
       var t = i / N, u = -.2 * Math.PI + t * 4.5 * Math.PI, a = 198 - 22 * t;
-      C.push([304 + a * Math.cos(u), 136 + 110 * (u / Math.PI + 1.45 * Math.sin(2 * u) / (2 * Math.PI)) * (1 - .06 * t)]);
+      C.push([304 + a * Math.cos(u), 146 + 105 * (u / Math.PI + 1.45 * Math.sin(2 * u) / (2 * Math.PI)) * (1 - .06 * t)]);
       if (i) L.push(L[i - 1] + Math.hypot(C[i][0] - C[i - 1][0], C[i][1] - C[i - 1][1]));
     }
     function at(d) { var k = 1; while (k < N && L[k] < d) k++; var q = (d - L[k - 1]) / (L[k] - L[k - 1] || 1), p = C[k - 1], r = C[k]; return { x: p[0] + (r[0] - p[0]) * q, y: p[1] + (r[1] - p[1]) * q, dx: r[0] - p[0], dy: r[1] - p[1] }; }
@@ -47,7 +47,7 @@
       g.lineCap = g.lineJoin = 'round';
       g.save(); g.lineWidth = 2.6; g.stroke(edge(1)); g.stroke(edge(-1)); g.restore();
       letters.forEach(function (l) { g.save(); g.translate(l.x, l.y); g.rotate(l.r); var k = l.s / 100 * 1.13; g.scale(k, k); g.lineWidth = 3.4 / k * Math.max(.72, l.s / 62); J.paths('ryu', l.k).forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore(); });
-      var h = at(.5); g.save(); g.translate(h.x, h.y - 2); g.rotate(.1); g.scale(.98, .98); g.lineWidth = 3.4; HEAD.forEach(function (p) { g.stroke(new Path2D(p)); }); g.beginPath(); g.arc(-52, -40, 3.2, 0, 7); g.fillStyle = g.strokeStyle; g.fill(); g.restore();
+      var h = at(.5); g.save(); g.translate(h.x, h.y - 2); g.rotate(.1); g.scale(.92, .92); g.lineWidth = 3.4; HEAD.forEach(function (p) { g.stroke(new Path2D(p)); }); g.beginPath(); g.arc(-52, -40, 3.2, 0, 7); g.fillStyle = g.strokeStyle; g.fill(); g.restore();
       var e = at(len - .5); g.save(); g.translate(e.x, e.y); g.rotate(Math.atan2(e.dy, e.dx) - 2.7); g.lineWidth = 3; TAIL.forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore();
     }
     function slab(g, grow) { // 石碑のりんかく
@@ -61,8 +61,8 @@
       var r2 = 1; for (var q = 0; q < 420; q++) { r2 = rnd(); g.strokeStyle = 'rgba(150,120,70,' + (.05 + r2 * .1).toFixed(2) + ')'; g.lineWidth = .7; var x = rnd() * W, y = rnd() * H; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + rnd() * 14 - 7, y + rnd() * 14 - 7, x + rnd() * 26 - 13, y + rnd() * 26 - 13); g.stroke(); }
       // うきでた下の石
       g.save(); g.shadowColor = 'rgba(90,64,30,.26)'; g.shadowBlur = 7 * S; g.shadowOffsetY = 2 * S; slab(g); g.fillStyle = '#F6F1E4'; g.fill(); g.restore();
-      g.save(); g.translate(1.2, 1.6); g.strokeStyle = 'rgba(255,255,255,.9)'; strokes(g); g.restore();
-      g.strokeStyle = 'rgba(116,88,48,.2)'; strokes(g);
+      g.save(); slab(g); g.clip(); g.save(); g.translate(1.2, 1.6); g.strokeStyle = 'rgba(255,255,255,.9)'; strokes(g); g.restore();
+      g.strokeStyle = 'rgba(116,88,48,.2)'; strokes(g); g.restore();
     }
     function build() {
       var a = mk(); ink = a[0]; var g = a[1];
@@ -120,7 +120,7 @@
   /* ===== 一つのことばが、八つの文字に着がえる ===== */
   var words = ['やま', 'みず', 'かみ', 'そら', 'ひふみ', 'こころ', 'りゅう'], cur = '';
   function strip(sc, list, i) {
-    var n = list.length, H = 270 * (window.innerWidth <= 700 ? 20 / 27 : 1), step = Math.min(112, (H - 6) / n), k = step / 100, y0 = (H - step * n) / 2;
+    var n = list.length, H = window.innerWidth <= 700 ? 165 : 270, step = Math.min(window.innerWidth <= 700 ? 78 : 112, (H - 6) / n), k = step / 100, y0 = (H - step * n) / 2;
     return '<span class="kk-s"><svg viewBox="-50 0 100 ' + H + '" preserveAspectRatio="xMidYMid meet" class="draw" style="--d:' + (i * .06).toFixed(2) + 's" aria-hidden="true">' + list.map(function (c, m) {
       var y = y0 + step * (m + .5);
       if (sc === 'now') return '<text x="0" y="' + (y + 29 * k).toFixed(1) + '" text-anchor="middle" style="font-size:' + (82 * k).toFixed(1) + 'px">' + hira(c) + '</text>';
