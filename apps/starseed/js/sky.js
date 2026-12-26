@@ -68,7 +68,7 @@
   }
   /* o = {picks, w, h, t(秒), role, fit(0..12), labels, main, sub, grow(0..1: 最後の星の飛びぐあい), lit(0..1), quiet} */
   function chart(c, o) {
-    var W = o.w, H = o.h, S = Math.min(W, H), t = o.t || 0, X = function (v) { return v * W; }, Y = function (v) { return v * H; };
+    var W = o.w, H = o.h, mn = Math.min(W, H), S = Math.max(mn, Math.min(Math.max(W, H) * .66, mn * 1.35)), t = o.t || 0, X = function (v) { return v * W; }, Y = function (v) { return v * H; };
     var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#17152F'); g.addColorStop(.6, '#2B2850'); g.addColorStop(.86, '#6B4F86'); g.addColorStop(1, '#6B4F86'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     BG.forEach(function (b) { c.globalAlpha = .22 + .4 * b[2] * (.7 + .3 * Math.sin(t * 1.4 + b[3])); c.fillStyle = '#fff'; c.beginPath(); c.arc(X(b[0]), Y(b[1]), S * (.0012 + .0018 * b[2]), 0, TAU); c.fill(); }); c.globalAlpha = 1;
     // 地面
