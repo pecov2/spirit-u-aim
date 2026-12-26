@@ -26,8 +26,8 @@
     // 龍の体になる曲線
     var N = 700, C = [], L = [0], i;
     for (i = 0; i <= N; i++) {
-      var t = i / N, u = -.12 * Math.PI + t * 4.62 * Math.PI, a = 196 - 26 * t;
-      C.push([306 + a * Math.cos(u), 122 + 452 * Math.pow(t, .94)]);
+      var t = i / N, u = -.2 * Math.PI + t * 4.5 * Math.PI, a = 198 - 22 * t;
+      C.push([304 + a * Math.cos(u), 136 + 110 * (u / Math.PI + 1.45 * Math.sin(2 * u) / (2 * Math.PI)) * (1 - .06 * t)]);
       if (i) L.push(L[i - 1] + Math.hypot(C[i][0] - C[i - 1][0], C[i][1] - C[i - 1][1]));
     }
     function at(d) { var k = 1; while (k < N && L[k] < d) k++; var q = (d - L[k - 1]) / (L[k] - L[k - 1] || 1), p = C[k - 1], r = C[k]; return { x: p[0] + (r[0] - p[0]) * q, y: p[1] + (r[1] - p[1]) * q, dx: r[0] - p[0], dy: r[1] - p[1] }; }
@@ -39,14 +39,14 @@
       letters.push({ k: k, x: p.x, y: p.y, s: s, r: Math.atan(p.dy / (p.dx || 1e-6)) * w * w }); d += s;
     });
     function edge(side) { // 体の輪郭
-      var o = 'M'; for (var q = 0; q <= 160; q++) { var dd = len * q / 160, p = at(Math.max(.5, dd)), h = Math.hypot(p.dx, p.dy) || 1, n = q / 160 * 47, w = unit * sz(n) * .56 * (q > 150 ? (160 - q) / 10 : 1); o += (q ? 'L' : '') + (p.x - p.dy / h * w * side).toFixed(1) + ' ' + (p.y + p.dx / h * w * side).toFixed(1); } return new Path2D(o);
+      var o = 'M'; for (var q = 0; q <= 160; q++) { var dd = len * q / 160, p = at(Math.max(.5, dd)), h = Math.hypot(p.dx, p.dy) || 1, n = q / 160 * 47, w = unit * sz(n) * .53 * (q > 150 ? (160 - q) / 10 : 1); o += (q ? 'L' : '') + (p.x - p.dy / h * w * side).toFixed(1) + ' ' + (p.y + p.dx / h * w * side).toFixed(1); } return new Path2D(o);
     }
     var HEAD = ['M27 6C33-26 14-56-22-60-44-62-54-58-66-52-84-44-98-46-108-40-116-34-114-24-104-21-88-18-66-20-48-8', 'M-100-20C-92-8-70 0-48 4-36 8-30 12-27 20', 'M-86-20l4 9 5-8M-70-18l4 9 5-6', 'M-64-40C-58-48-46-47-41-38-49-33-58-34-64-40Z', 'M-68-54C-56-64-42-62-34-54', 'M-20-60C-14-82 6-96 34-96M-2-80C2-92-2-100-8-108', 'M-104-34C-128-52-146-40-150-22-153-8-172-6-182-16', 'M-92-6C-112 6-106 26-124 32-138 36-146 28-146 18', 'M6-54C22-60 34-58 46-66M18-40C34-44 44-38 58-44M26-22C40-24 50-16 64-20'];
     var TAIL = ['M0 0C-14 8-30 4-42-8', 'M2 4C-10 20-28 24-46 16', 'M6 4C4 20-8 34-26 38'];
     function strokes(g, fn) { // 石にきざまれた線をぜんぶ描く
       g.lineCap = g.lineJoin = 'round';
       g.save(); g.lineWidth = 2.6; g.stroke(edge(1)); g.stroke(edge(-1)); g.restore();
-      letters.forEach(function (l) { g.save(); g.translate(l.x, l.y); g.rotate(l.r); var k = l.s / 100 * 1.02; g.scale(k, k); g.lineWidth = 3.4 / k * Math.max(.72, l.s / 62); J.paths('ryu', l.k).forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore(); });
+      letters.forEach(function (l) { g.save(); g.translate(l.x, l.y); g.rotate(l.r); var k = l.s / 100 * 1.13; g.scale(k, k); g.lineWidth = 3.4 / k * Math.max(.72, l.s / 62); J.paths('ryu', l.k).forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore(); });
       var h = at(.5); g.save(); g.translate(h.x, h.y - 2); g.rotate(.1); g.scale(.98, .98); g.lineWidth = 3.4; HEAD.forEach(function (p) { g.stroke(new Path2D(p)); }); g.beginPath(); g.arc(-52, -40, 3.2, 0, 7); g.fillStyle = g.strokeStyle; g.fill(); g.restore();
       var e = at(len - .5); g.save(); g.translate(e.x, e.y); g.rotate(Math.atan2(e.dy, e.dx) - 2.7); g.lineWidth = 3; TAIL.forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore();
     }
@@ -78,8 +78,8 @@
     function mark(x, y, r) { for (var gx = 0; gx < GX; gx++) for (var gy = 0; gy < GY; gy++) { var X = 34 + gx * 28, Y = 34 + gy * 28.6; if (!seen[gx + '_' + gy] && Math.hypot(X - x, Y - y) < r * .8) { seen[gx + '_' + gy] = 1; total++; } } if (!done && total > GX * GY * .97) finish(); }
     function dab(x, y, r, al) { // たんぽで、ぽんと墨をのせる
       var n = Math.ceil(r * 2 * S), g = tx; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, tmp.width, tmp.height);
-      var c = n / 2, gr = g.createRadialGradient(c, c, 0, c, c, c); gr.addColorStop(0, 'rgba(0,0,0,' + al + ')'); gr.addColorStop(.62, 'rgba(0,0,0,' + al * .8 + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, n, n);
-      g.globalCompositeOperation = 'destination-out'; for (var q = 0; q < 26; q++) { g.globalAlpha = .5; g.beginPath(); g.arc(Math.random() * n, Math.random() * n, Math.random() * 1.8 * S, 0, 7); g.fill(); } g.globalAlpha = 1;
+      var c = n / 2, gr = g.createRadialGradient(c, c, 0, c, c, c); gr.addColorStop(0, 'rgba(0,0,0,' + al + ')'); gr.addColorStop(.8, 'rgba(0,0,0,' + al * .86 + ')'); gr.addColorStop(.93, 'rgba(0,0,0,' + al * .3 + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, n, n);
+      g.globalCompositeOperation = 'destination-out'; for (var q = 0; q < 70; q++) { var an = Math.random() * 6.3, ra = c * (.45 + .55 * Math.sqrt(Math.random())); g.globalAlpha = .7; g.beginPath(); g.arc(c + Math.cos(an) * ra, c + Math.sin(an) * ra, Math.random() * 2.1 * S, 0, 7); g.fill(); } g.globalAlpha = 1;
       g.globalCompositeOperation = 'source-in'; g.drawImage(ink, Math.round((x - r) * S), Math.round((y - r) * S), n, n, 0, 0, n, n);
       cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(tmp, 0, 0, n, n, Math.round((x - r) * S), Math.round((y - r) * S), n, n); cx.setTransform(S, 0, 0, S, 0, 0);
       mark(x, y, r);
@@ -120,7 +120,7 @@
   /* ===== 一つのことばが、八つの文字に着がえる ===== */
   var words = ['やま', 'みず', 'かみ', 'そら', 'ひふみ', 'こころ', 'りゅう'], cur = '';
   function strip(sc, list, i) {
-    var n = list.length, H = 270 * (window.innerWidth <= 700 ? 20 / 27 : 1), step = Math.min(100, (H - 6) / n), k = step / 100, y0 = (H - step * n) / 2;
+    var n = list.length, H = 270 * (window.innerWidth <= 700 ? 20 / 27 : 1), step = Math.min(112, (H - 6) / n), k = step / 100, y0 = (H - step * n) / 2;
     return '<span class="kk-s"><svg viewBox="-50 0 100 ' + H + '" preserveAspectRatio="xMidYMid meet" class="draw" style="--d:' + (i * .06).toFixed(2) + 's" aria-hidden="true">' + list.map(function (c, m) {
       var y = y0 + step * (m + .5);
       if (sc === 'now') return '<text x="0" y="' + (y + 29 * k).toFixed(1) + '" text-anchor="middle" style="font-size:' + (82 * k).toFixed(1) + 'px">' + hira(c) + '</text>';
@@ -227,12 +227,12 @@
 
   /* ===== 世に出た年 ===== */
   (function () {
-    var X = function (y) { return 60 + (y - 1762) / (2030 - 1762) * 1000; }, o = '<svg viewBox="0 0 1080 372" role="img" aria-label="神代文字が世に出た年をならべた図。1778年から1975年まで">', by = 262, T = 50;
+    var X = function (y) { return 60 + (y - 1762) / (2030 - 1762) * 1000; }, o = '<svg viewBox="0 0 1080 420" role="img" aria-label="神代文字が世に出た年をならべた図。1778年から1975年まで">', by = 318, T = 50;
     o += '<path d="M8 ' + by + 'H1068" stroke="#1C1A1D" stroke-width="3"/>'; [1800, 1850, 1900, 1950, 2000].forEach(function (y) { o += '<path d="M' + X(y) + ' ' + (by - 5) + 'v10" stroke="#1C1A1D" stroke-width="2"/><text class="wn-e" x="' + X(y) + '" y="' + (by + 24) + '" text-anchor="middle">' + y + '</text>'; });
-    var g = [['kusa', 1778, 0, 2], ['awa', 1779, 0, 1], ['ana', 1804, 0, 0], ['ahiru', 1819, 92, 2], ['izumo', 1819, 92, 1], ['tsushima', 1819, 92, 0], ['toyo', 1837, 205, 0], ['ryu', 1975, 0, 0]];
+    var g = [['kusa', 1778, -42, 2], ['awa', 1779, -42, 1], ['ana', 1804, 0, 3], ['ahiru', 1819, 62, 2], ['izumo', 1819, 62, 1], ['tsushima', 1819, 62, 0], ['toyo', 1837, 170, 0], ['ryu', 1975, 0, 0]];
     g.forEach(function (q) {
       var m = M[q[0]], x0 = X(q[1]), x = x0 + q[2], t = by - 24 - T - q[3] * 72;
-      o += '<g class="wn-g" tabindex="0" role="button" data-z="' + q[0] + '_c" aria-label="' + m.n + '、' + m.yl + '"><path d="M' + x0 + ' ' + by + 'V' + (t + T / 2) + 'H' + x + '" fill="none" stroke="#1C1A1D" stroke-width="1.5"/><circle cx="' + x0 + '" cy="' + by + '" r="6" fill="#C6361F"/><rect x="' + (x - T / 2) + '" y="' + t + '" width="' + T + '" height="' + T + '" rx="3"/><g transform="translate(' + x + ' ' + (t + T / 2) + ') scale(.41)">' + J.group(J.paths(q[0], 'ヒ')) + '</g><text class="wn-t" x="' + (x + 33) + '" y="' + (t + 20) + '">' + m.n.replace('(古体)', '') + '</text><text class="wn-y" x="' + (x + 33) + '" y="' + (t + 41) + '">' + q[1] + '</text></g>';
+      o += '<g class="wn-g" tabindex="0" role="button" data-z="' + q[0] + '_c" aria-label="' + m.n + '、' + m.yl + '"><path d="M' + x0 + ' ' + by + (q[0] === 'toyo' ? 'V' + (by - 12) + 'H' + x + 'V' + (t + T) : 'V' + (t + T / 2) + 'H' + x) + '" fill="none" stroke="#1C1A1D" stroke-width="1.5"/><circle cx="' + x0 + '" cy="' + by + '" r="6" fill="#C6361F"/><rect x="' + (x - T / 2) + '" y="' + t + '" width="' + T + '" height="' + T + '" rx="3"/><g transform="translate(' + x + ' ' + (t + T / 2) + ') scale(.41)">' + J.group(J.paths(q[0], 'ヒ')) + '</g><text class="wn-t" x="' + (x + 33) + '" y="' + (t + 20) + '">' + m.n.replace('(古体)', '') + '</text><text class="wn-y" x="' + (x + 33) + '" y="' + (t + 41) + '">' + q[1] + '</text></g>';
     });
     [['カ', 'カタカムナ文字', '1960年代', 1967, 1, 'katakamuna', -30], ['ヲ', 'ヲシテ', '1770年代', 1772, 0, 'woshite', -2]].forEach(function (q) { var x = X(q[3]) + q[6], t = by - 24 - T - q[4] * 72; o += '<g class="wn-g h" tabindex="0" role="button" data-z="' + q[5] + '" aria-label="' + q[1] + '、' + q[2] + '"><path d="M' + X(q[3]) + ' ' + by + 'V' + (t + T) + '" stroke="#8d7a5a" stroke-width="1.4" stroke-dasharray="4 4"/><rect x="' + (x - T / 2) + '" y="' + t + '" width="' + T + '" height="' + T + '" rx="3"/><text class="big" x="' + x + '" y="' + (t + 33) + '" text-anchor="middle">' + q[0] + '</text><text class="wn-t" x="' + (x + 33) + '" y="' + (t + 20) + '">' + q[1] + '</text><text class="wn-e" x="' + (x + 33) + '" y="' + (t + 40) + '">' + q[2] + '</text></g>'; });
     [[1776, '宣長が「お・を」を正す', 'start', 0], [1850, '伴信友が退ける', 'middle', 0], [1936, '狩野亨吉の批判', 'middle', 0], [1953, '山田孝雄の論文', 'middle', 1], [2018, '龍体文字のブーム', 'end', 0]].forEach(function (q) { var x = X(q[0]), y = by + 58 + q[3] * 34; o += '<path d="M' + x + ' ' + (by + 4) + 'V' + (y - 16) + '" stroke="#a89a80" stroke-width="1.4"/><text class="wn-e" x="' + (q[2] === 'end' ? x + 40 : x - (q[2] === 'start' ? 2 : 0)) + '" y="' + y + '" text-anchor="' + q[2] + '">' + q[0] + '年 ' + q[1] + '</text>'; });
