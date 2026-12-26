@@ -371,6 +371,9 @@ APPS = {
     "koshiden": dict(name="神示・古史古伝図鑑", en="Revelations & Ancient Texts", url="/apps/koshiden/",
                 desc="日月神示・大本神諭・竹内文書・ホツマツタヱ・カタカムナ。歴史的事実・史料の評価・宗教的伝承に分けて読む。",
                 cta="3つのものさしで読む", bg="#E9E7F3", words=["日月神示", "ひふみ神示", "大本神諭", "竹内文書", "ホツマツタヱ", "カタカムナ", "古史古伝", "神代文字"]),
+    "katakamuna": dict(name="カタカムナ図鑑", en="Katakamuna", url="/apps/katakamuna/",
+                desc="円と線と小さな丸でできた48の文字と、渦を巻く80首のウタ。楢崎皐月から『相似象』まで、事実と伝承に分けて。名前をカタカムナ文字にもできる。",
+                cta="48の文字を見る", bg="#DCE4F2", words=["カタカムナ", "楢崎皐月", "イヤシロチ", "ウタヒ", "ヤタノカガミ", "相似象"]),
     "shisoka": dict(name="日本の神秘思想家図鑑", en="Japanese Mystics", url="/apps/shisoka/",
                 desc="本居宣長・平田篤胤の国学、本田親徳の霊学、出口なお・出口王仁三郎・岡本天明。9人の関係図と年表。",
                 cta="関係図を見る", bg="#F4EAD5", words=["出口王仁三郎", "出口なお", "岡本天明", "平田篤胤", "本居宣長", "賀茂真淵", "国学", "鎮魂帰神", "川面凡児"]),
@@ -461,7 +464,7 @@ APP_CATS = [   # アプリの19のカテゴリー [英語, 名前, ひとこと,
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
     ("Wisdom", "哲学・叡智", "哲学者・ヴェーダ・錬金術・古代文字", ["philosophers", "vedic", "alchemy", "scripts"]),
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書・神使・まじない", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo", "shinshi", "jujutsu"]),
-    ("Japanese Mystic", "日本の神秘思想・宗教文化", "教派神道・神示と古史古伝・国学と霊学の思想家", ["kyoha", "koshiden", "shisoka"]),
+    ("Japanese Mystic", "日本の神秘思想・宗教文化", "教派神道・神示と古史古伝・カタカムナ・国学と霊学の思想家", ["kyoha", "koshiden", "katakamuna", "shisoka"]),
     ("Martial Arts & Body", "神秘武術・身体修養", "古神道と武術・仙道と内功・日本の身体修養・武道の心", ["kobudo", "naiko", "shugyo", "budoshin"]),
     ("Religions", "世界の宗教", "一神教・インドの宗教・東アジアの宗教・先住民の信仰", ["shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行・仙道", ["butsu", "zen", "roushi", "gogyo", "inyou", "sennin"]),
@@ -704,7 +707,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite"):
+    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite", "katakamuna"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -930,6 +933,12 @@ def app_art(key, seed="a"):
             o += f'<circle cx="100" cy="100" r="64" fill="#FBE6DF" stroke="{B}" stroke-width="3"/><circle cx="100" cy="74" r="18" fill="{Y}" stroke="{B}" stroke-width="2.4"/><path d="M52 104h96M60 116h80M70 116v48M130 116v48" stroke="#E5502E" stroke-width="9" stroke-linecap="round"/><path d="M52 104h96" stroke="{B}" stroke-width="2"/>'
         elif key == "koshiden":
             o += f'<rect x="46" y="40" width="108" height="120" rx="12" fill="#F4EAD5" stroke="{B}" stroke-width="3"/><path d="M66 70h68M66 88h52" stroke="{B}" stroke-width="3" stroke-linecap="round"/><path d="M64 126H136" stroke="{B}" stroke-width="2" stroke-dasharray="4 5"/><circle cx="64" cy="126" r="8" fill="#fff" stroke="{B}" stroke-width="2.4"/><circle cx="136" cy="126" r="8" fill="#E5502E" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "katakamuna":
+            # 中心の図(ヤタノカガミ)と、まわりをめぐる文字
+            o += f'<circle cx="100" cy="100" r="70" fill="#1E2747" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="none" stroke="#F6EEDD" stroke-width="3.4"/><path d="M60 100h80M100 60v80" stroke="#F6EEDD" stroke-width="3.4"/>'
+            for i in range(8):
+                a = i * math.pi / 4
+                o += f'<circle cx="{100 + 40 * math.cos(a):.1f}" cy="{100 + 40 * math.sin(a):.1f}" r="8.5" fill="#1E2747" stroke="{Y if i % 2 else "#FF7A5C"}" stroke-width="3.4"/>'
         elif key == "shisoka":
             o += f'<path d="M60 64L140 64L100 140Z" fill="none" stroke="{B}" stroke-width="2.4"/><circle cx="60" cy="64" r="22" fill="#D3E6D0" stroke="{B}" stroke-width="3"/><circle cx="140" cy="64" r="22" fill="#E3D8F3" stroke="{B}" stroke-width="3"/><circle cx="100" cy="140" r="22" fill="{Y}" stroke="{B}" stroke-width="3"/>'
         elif key == "chakra":

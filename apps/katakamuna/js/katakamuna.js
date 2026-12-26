@@ -21,7 +21,7 @@
   function hero() {
     var box = $('#kHero'); if (!box) return;
     var P = G.spiral(48, { r0: 64, turn: 40, gap: 33 }), sc = .4;
-    box.innerHTML = '<svg viewBox="-196 -196 392 392" role="img" aria-label="ヤタノカガミの図を中心に、カタカムナ文字48字が渦巻き状にならぶ図"><g class="kh-c kg">' + G.inner(G.CENTER.yata, { anim: 1 }) + '</g>' +
+    box.innerHTML = '<svg viewBox="-155 -175 330 330" role="img" aria-label="ヤタノカガミの図を中心に、カタカムナ文字48字が渦巻き状にならぶ図"><g class="kh-c kg">' + G.inner(G.CENTER.yata, { anim: 1 }) + '</g>' +
       P.map(function (p, i) { return '<g class="kh-g kg" data-g="' + ORDER[i] + '" style="--n:' + i + '" transform="translate(' + p[0] + ' ' + p[1] + ')"><circle class="kh-hit" r="16"/><g class="kh-s"><g transform="scale(' + sc + ')">' + G.inner(G.DEF[ORDER[i]]) + '</g></g></g>'; }).join('') + '</svg><p class="kh-read" aria-hidden="true"><b id="khK">ヒ</b><span id="khN">第5首 1文字め</span></p>';
     box.classList.add('go');
     var gs = $$('.kh-g', box), i = -1, tm = 0, hold = false;
@@ -92,6 +92,7 @@
   function redraw(b) { var s = $('svg', b), n = s.cloneNode(true); s.parentNode.replaceChild(n, s); }
 
   /* ---------- ウタの渦を読む ---------- */
+  function curve(r0, turn, end) { var d = '', t = 0, rr = r0; for (; rr < end; t += .08) { rr = Math.min(end, r0 + turn * t / (2 * Math.PI)); d += (d ? 'L' : 'M') + (rr * Math.sin(t)).toFixed(1) + ' ' + (-rr * Math.cos(t)).toFixed(1); } return d; }
   function reader() {
     var box = $('#kUta'); if (!box) return;
     var song = 5, tm = 0, at = -1, list = A5;
@@ -100,7 +101,7 @@
       list = song === 5 ? A5 : A6; at = -1;
       var P = G.spiral(list.length, { r0: 62, turn: 44, gap: 36 });
       box.innerHTML = '<svg viewBox="-160 -160 320 320" role="img" aria-label="第' + song + '首を渦巻き状にならべた図">' +
-        '<path class="ku-line" d="' + P.map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join('') + '"/><g class="kg ku-c" transform="scale(1.1)">' + G.inner(G.CENTER.yata) + '</g>' +
+        '<path class="ku-line" d="' + curve(62, 44, P[P.length - 1][2]) + '"/><g class="kg ku-c" transform="scale(1.1)">' + G.inner(G.CENTER.yata) + '</g>' +
         P.map(function (p, i) { return '<g class="ku-g kg" data-i="' + i + '" transform="translate(' + p[0] + ' ' + p[1] + ')"><circle class="ku-bg" r="19"/><g transform="scale(.44)">' + G.inner(G.DEF[list[i]]) + '</g></g>'; }).join('') + '</svg>';
       $('#kuInfo').textContent = info[song];
       $$('#kuTabs .chip').forEach(function (b) { var v = +b.dataset.s === song; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); });
@@ -124,16 +125,18 @@
   function songs() {
     var box = $('#k80'); if (!box) return;
     var N = [[1, 'アシアトウアン', '写した人の名? 第1首に出てくる、なぞの名前。', 'ashia'], [2, 'ヤタノカカミ', '中心の図の名前が、歌にも出てきます。', 'yata'], [3, 'フトタマ', '古事記の天岩戸の場面で、占いをする神と同じ名。'], [5, 'ヒフミヨイ', '48の音をめぐる歌の、はじまり。', 'kana48'], [7, 'アマノミナカヌシ', '古事記で最初に現れる三柱の神の名がならびます。'], [13, 'イサナギ', '国生みの神、イザナギとイザナミの名も。'], [15, 'オホヤマツミ', '山の神。中心の図は、ただの円「ミクマリ」。', 'mikumari'], [32, 'イヤシロ', '「イヤシロチ」のもとになったことば。第34首まで続きます。', 'iyashi'], [39, 'カナヤマヒコ', '鉱山と金属の神。製鉄の技術者だった楢崎は、どう読んだのでしょう。'], [47, 'アマテラス', 'ツキヨミ、スサノヲと、三きょうだいの神がそろいます。']];
-    var P = G.spiral(80, { r0: 26, turn: 25, gap: 17 }), M = {}; N.forEach(function (n) { M[n[0]] = n; });
-    box.innerHTML = '<svg viewBox="-128 -128 256 256" role="group" aria-label="80首を渦にならべた図。印のある歌を選べます"><circle class="k8-c" r="10"/>' + P.map(function (p, i) { var n = M[i + 1]; return n ? '<g class="k8-m" data-n="' + n[0] + '" tabindex="0" role="button" aria-label="第' + n[0] + '首 ' + n[1] + '" transform="translate(' + p[0] + ' ' + p[1] + ')"><circle r="11" class="k8-hit"/><circle r="8.5"/><text y="3.4">' + n[0] + '</text></g>' : '<circle class="k8-d" cx="' + p[0] + '" cy="' + p[1] + '" r="3.6"/>'; }).join('') + '</svg>';
+    var P = G.spiral(80, { r0: 34, turn: 24, gap: 19 }), M = {}; N.forEach(function (n) { M[n[0]] = n; });
+    box.innerHTML = '<svg viewBox="-119 -131 250 250" role="group" aria-label="80首を渦にならべた図。印のある歌を選べます"><circle class="k8-c" r="10"/>' + P.map(function (p, i) { var n = M[i + 1]; return n ? '<g class="k8-m" data-n="' + n[0] + '" tabindex="0" role="button" aria-label="第' + n[0] + '首 ' + n[1] + '" transform="translate(' + p[0] + ' ' + p[1] + ')"><circle r="11" class="k8-hit"/><circle r="8.5"/><text y="3.4">' + n[0] + '</text></g>' : '<circle class="k8-d" cx="' + p[0] + '" cy="' + p[1] + '" r="3.6"/>'; }).join('') + '</svg>';
     function show(n) {
-      var x = M[n], i = N.indexOf(x);
+      var x = M[n];
       $$('.k8-m', box).forEach(function (g) { g.classList.toggle('on', +g.dataset.n === n); });
-      $('#k80Info').innerHTML = '<p class="kicker">No. ' + n + '</p><h3>第' + n + '首<span>' + x[1] + '</span></h3><p>' + x[2] + (x[3] ? ' <button type="button" class="linkbtn" data-z="' + x[3] + '">くわしく</button>' : '') + '</p><div class="k8-nav"><button type="button" class="lk" data-n="' + N[(i + N.length - 1) % N.length][0] + '" aria-label="前の印">←</button><button type="button" class="lk" data-n="' + N[(i + 1) % N.length][0] + '" aria-label="次の印">→</button></div>';
+      $('#k80Info').innerHTML = '<p class="kicker">No. ' + n + '</p><h3>第' + n + '首<span>' + x[1] + '</span></h3><p>' + x[2] + (x[3] ? ' <button type="button" class="linkbtn" data-z="' + x[3] + '">くわしく</button>' : '') + '</p>';
+      $$('#k80List .lk').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.n === n); });
     }
     box.addEventListener('click', function (e) { var g = e.target.closest('.k8-m'); if (g) show(+g.dataset.n); });
     box.addEventListener('keydown', function (e) { var g = e.target.closest('.k8-m'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(+g.dataset.n); } });
-    $('#k80Info').addEventListener('click', function (e) { var b = e.target.closest('[data-n]'); if (b) show(+b.dataset.n); });
+    $('#k80List').innerHTML = N.map(function (n) { return '<button type="button" class="lk" data-n="' + n[0] + '"><i>' + n[0] + '</i>' + n[1] + '</button>'; }).join('');
+    $('#k80List').addEventListener('click', function (e) { var b = e.target.closest('[data-n]'); if (b) show(+b.dataset.n); });
     show(7);
   }
 
@@ -178,7 +181,7 @@
   function sounds() {
     var b = $('#kSnd'); if (!b) return;
     var dots = function (n, cls) { var o = ''; for (var i = 0; i < n; i++) o += '<i class="' + (cls ? cls(i) : '') + '"></i>'; return o; };
-    b.innerHTML = '<div class="sn-r"><p><b>約60</b>奈良時代の清音</p><div class="sn-d" role="img" aria-label="丸が60個">' + dots(60, function (i) { return i >= 48 ? 'x' : ''; }) + '</div></div><div class="sn-r"><p><b>47+ン</b>カタカムナ文字</p><div class="sn-d" role="img" aria-label="丸が48個。最後の一つは「ん」">' + dots(48, function (i) { return i === 47 ? 'n' : ''; }) + '</div></div>';
+    b.innerHTML = '<div class="sn-r"><p><b>約60</b>奈良時代の清音</p><div class="sn-d" role="img" aria-label="丸が60個。カタカムナ文字より多い12個は赤い輪">' + dots(60, function (i) { return i >= 48 ? 'lost' : ''; }) + '</div></div><div class="sn-r"><p><b>47+ン</b>カタカムナ文字</p><div class="sn-d" role="img" aria-label="丸が48個。最後の一つは「ん」">' + dots(48, function (i) { return i === 47 ? 'n' : ''; }) + '</div></div>';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
