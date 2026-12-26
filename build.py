@@ -374,6 +374,9 @@ APPS = {
     "katakamuna": dict(name="カタカムナ図鑑", en="Katakamuna", url="/apps/katakamuna/",
                 desc="円と線と小さな丸でできた48の文字と、渦を巻く80首のウタ。楢崎皐月から『相似象』まで、事実と伝承に分けて。名前をカタカムナ文字にもできる。",
                 cta="48の文字を見る", bg="#DCE4F2", words=["カタカムナ", "楢崎皐月", "イヤシロチ", "ウタヒ", "ヤタノカガミ", "相似象"]),
+    "hotsuma": dict(name="ホツマツタヱ図鑑", en="Hotsuma Tsutae", url="/apps/hotsuma/",
+                desc="ヲシテ文字でつづられた、五七調の40の物語。全アヤのあらすじと48文字の組み立て、記紀とのちがいを、事実と読み解きに分けて。名前を布に織ることもできる。",
+                cta="40の物語を読む", bg="#DCEBDD", words=["ホツマツタヱ", "ホツマツタエ", "ヲシテ", "ホツマ文字", "ミカサフミ", "瀬織津姫", "アワの歌", "和仁估安聡"]),
     "shisoka": dict(name="日本の神秘思想家図鑑", en="Japanese Mystics", url="/apps/shisoka/",
                 desc="本居宣長・平田篤胤の国学、本田親徳の霊学、出口なお・出口王仁三郎・岡本天明。9人の関係図と年表。",
                 cta="関係図を見る", bg="#F4EAD5", words=["出口王仁三郎", "出口なお", "岡本天明", "平田篤胤", "本居宣長", "賀茂真淵", "国学", "鎮魂帰神", "川面凡児"]),
@@ -464,7 +467,7 @@ APP_CATS = [   # アプリの19のカテゴリー [英語, 名前, ひとこと,
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
     ("Wisdom", "哲学・叡智", "哲学者・ヴェーダ・錬金術・古代文字", ["philosophers", "vedic", "alchemy", "scripts"]),
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書・神使・まじない", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo", "shinshi", "jujutsu"]),
-    ("Japanese Mystic", "日本の神秘思想・宗教文化", "教派神道・神示と古史古伝・カタカムナ・国学と霊学の思想家", ["kyoha", "koshiden", "katakamuna", "shisoka"]),
+    ("Japanese Mystic", "日本の神秘思想・宗教文化", "教派神道・神示と古史古伝・ホツマツタヱ・カタカムナ・国学と霊学の思想家", ["kyoha", "koshiden", "hotsuma", "katakamuna", "shisoka"]),
     ("Martial Arts & Body", "神秘武術・身体修養", "古神道と武術・仙道と内功・日本の身体修養・武道の心", ["kobudo", "naiko", "shugyo", "budoshin"]),
     ("Religions", "世界の宗教", "一神教・インドの宗教・東アジアの宗教・先住民の信仰", ["shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行・仙道", ["butsu", "zen", "roushi", "gogyo", "inyou", "sennin"]),
@@ -707,7 +710,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite", "katakamuna"):
+    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "hotsuma", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite", "katakamuna"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -933,6 +936,13 @@ def app_art(key, seed="a"):
             o += f'<circle cx="100" cy="100" r="64" fill="#FBE6DF" stroke="{B}" stroke-width="3"/><circle cx="100" cy="74" r="18" fill="{Y}" stroke="{B}" stroke-width="2.4"/><path d="M52 104h96M60 116h80M70 116v48M130 116v48" stroke="#E5502E" stroke-width="9" stroke-linecap="round"/><path d="M52 104h96" stroke="{B}" stroke-width="2"/>'
         elif key == "koshiden":
             o += f'<rect x="46" y="40" width="108" height="120" rx="12" fill="#F4EAD5" stroke="{B}" stroke-width="3"/><path d="M66 70h68M66 88h52" stroke="{B}" stroke-width="3" stroke-linecap="round"/><path d="M64 126H136" stroke="{B}" stroke-width="2" stroke-dasharray="4 5"/><circle cx="64" cy="126" r="8" fill="#fff" stroke="{B}" stroke-width="2.4"/><circle cx="136" cy="126" r="8" fill="#E5502E" stroke="{B}" stroke-width="2.4"/>'
+        elif key == "hotsuma":
+            # 織りかけの布に、ヲシテの三つのわく
+            o += f'<path d="M46 40h108v110H46Z" fill="#F4EAD4" stroke="{B}" stroke-width="3"/>' + "".join(f'<path d="M{54 + i * 10.2:.1f} 151v24" stroke="{B}" stroke-width="2.4" stroke-linecap="round"/>' for i in range(10))
+            for y, c in ((48, "#D3402A"), (134, "#1D453A")):
+                o += "".join(f'<path d="M{50 + i * 10} {y + 9}l5-9h5l-5 9Z" fill="{c}"/>' for i in range(10))
+            o += f'<circle cx="66" cy="96" r="11.5" fill="none" stroke="#2F86B5" stroke-width="5"/><circle cx="66" cy="96" r="3" fill="{B}"/><path d="M100 83l12.5 23h-25Z" fill="none" stroke="#D3402A" stroke-width="5" stroke-linejoin="round"/><path d="M100 79v33" stroke="{B}" stroke-width="5"/><path d="M123 85h22v22h-22Z" fill="none" stroke="#B97A12" stroke-width="5"/><path d="M119 96h30M134 81v30" stroke="{B}" stroke-width="5"/>'
+            o += f'<path d="M34 162q30-16 60 0q-30 16-60 0Z" fill="{Y}" stroke="{B}" stroke-width="3"/><path d="M54 162h20" stroke="#D3402A" stroke-width="5" stroke-linecap="round"/>'
         elif key == "katakamuna":
             # 中心の図(ヤタノカガミ)と、まわりをめぐる文字
             o += f'<circle cx="100" cy="100" r="70" fill="#1E2747" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="none" stroke="#F6EEDD" stroke-width="3.4"/><path d="M60 100h80M100 60v80" stroke="#F6EEDD" stroke-width="3.4"/>'

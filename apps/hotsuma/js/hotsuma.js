@@ -137,7 +137,7 @@
     function stop() { clearInterval(tm); tm = 0; go.textContent = '歌の順にたどる'; }
     go.addEventListener('click', function () { if (tm) { stop(); return; } if (at >= 47) at = -1; go.textContent = '止める'; var f = function () { at++; if (at > 47) { at = -1; show(); msg.innerHTML = idle; stop(); return; } show(); }; f(); tm = setInterval(f, 430); });
     b.addEventListener('click', function (e) { var x = e.target.closest('[data-i]'); if (!x) return; stop(); at = +x.dataset.i; show(); });
-    var P = [['ア', 5], ['イ', 5], ['ウ', 5], ['エ', 5], ['オ', 10], ['エ', 4], ['ウ', 5], ['イ', 4], ['ア', 5]], y = [22, 48, 74, 100, 126, 100, 74, 48, 22];
+    var P = [['ア', 5], ['イ', 5], ['ウ', 5], ['エ', 5], ['オ', 10], ['エ', 4], ['ウ', 5], ['イ', 4], ['ア', 5]], y = [126, 100, 74, 48, 22, 48, 74, 100, 126];
     $('#hzAwaW').innerHTML = '<path d="' + P.map(function (p, i) { return (i ? 'L' : 'M') + (18 + i * 33) + ' ' + y[i]; }).join('') + '"/>' + P.map(function (p, i) { return '<g class="v' + G.V.indexOf(p[0]) + '"><circle cx="' + (18 + i * 33) + '" cy="' + y[i] + '" r="' + (9 + p[1] * .75) + '"/><text x="' + (18 + i * 33) + '" y="' + (y[i] + 4.4) + '">' + p[0] + '</text></g>'; }).join('');
   }
 
@@ -174,7 +174,7 @@
     var L = H.KISAKI.concat([['南', '十三人め', 'ウリフヒメ', 'ナカコ', 'セオリツヒメが中宮になって空いた席に、カナヤマヒコの娘が入りました。うるう月の「うるう」は、この姫の名からついたと語られます。']]);
     b.innerHTML = '<svg viewBox="-236 -236 472 472" role="group" aria-label="アマテルを中心に、東西南北に三人ずつ后がならぶ図">' + L.map(function (k, i) {
       if (i === 12) return '<g class="ks-s" data-i="12" tabindex="0" role="button" aria-label="ウリフヒメ"><path d="M190 158a32 32 0 1 1 -.01 0Z" fill="#fff"/><text x="190" y="194">ナカコ</text></g>';
-      var d = D[k[0]], r = R[k[1]], m = (r[0] + r[1]) / 2, x = d[2] * m, y = d[3] * m; return '<g class="ks-s" data-i="' + i + '" tabindex="0" role="button" aria-label="' + k[0] + 'の' + k[2] + '"><path d="' + seg(r[0], r[1], d[0] - Math.PI / 4, d[0] + Math.PI / 4) + '" fill="' + d[1] + '"/><text x="' + x + '" y="' + (y + 4) + '">' + k[3] + '</text></g>';
+      var d = D[k[0]], r = R[k[1]], m = (r[0] + r[1]) / 2, x = d[2] * m, y = d[3] * m; return '<g class="ks-s" data-i="' + i + '" tabindex="0" role="button" aria-label="' + k[0] + 'の' + k[2] + '"><path d="' + seg(r[0], r[1], d[0] - Math.PI / 4, d[0] + Math.PI / 4) + '" fill="' + d[1] + '"/><text x="' + x + '" y="' + (y + (d[2] || k[2] === k[3] ? 4 : -2)) + '"' + (k[3].length > 3 ? ' style="font-size:10.5px"' : '') + '>' + k[3] + '</text>' + (d[2] || k[2] === k[3] ? '' : '<text class="ks-r" x="0" y="' + (y + 13) + '">' + k[2].replace('サクナダリ ', '') + '</text>') + '</g>';
     }).join('') + '<circle r="61" fill="#1D453A" stroke="#2A2321" stroke-width="3"/><g class="wg v0" style="--v:#F2BE4B;--wl:#F4EAD4" transform="translate(0 -9) scale(.72)">' + G.inner('ア') + '</g><text class="ks-d" y="42" style="fill:#F4EAD4;font-size:14px">アマテル</text>' +
       Object.keys(D).map(function (k) { return '<text class="ks-d" x="' + D[k][2] * 225 + '" y="' + (D[k][3] * 225 + 6) + '">' + k + '</text>'; }).join('') + '</svg>';
     function show(i) { $$('.ks-s', b).forEach(function (g) { g.classList.toggle('on', +g.dataset.i === i); }); var k = L[i]; $('#hzKisT').innerHTML = '<span class="tag">' + (i === 12 ? '南・あとから入った、十三人め' : k[0] + 'の局・' + k[1]) + '</span><h3>' + k[2] + (k[3] !== k[2] ? '<small>よび名は「' + k[3] + '」</small>' : '') + '</h3><p>' + k[4] + '</p>' + (k[5] ? '<p><button type="button" class="lk" data-z="' + k[5] + '">くわしく</button></p>' : ''); }
@@ -186,7 +186,7 @@
   /* ---------- くらべる ---------- */
   function kiki() {
     var t = $('#hzKiki'); if (!t) return;
-    t.innerHTML = '<thead><tr><th scope="col">話題</th><th scope="col">古事記・日本書紀</th><th scope="col">ホツマツタヱ</th></tr></thead><tbody>' + H.KIKI.map(function (k) { return '<tr class="' + k[3] + '"><th scope="row">' + k[0] + '<span class="mk">' + (k[3] === 'dif' ? 'ちがう' : '似ている') + '</span></th><td data-h="古事記・日本書紀">' + k[1] + (k[5] ? '<small>' + k[5] + '</small>' : '') + '</td><td data-h="ホツマツタヱ">' + k[2] + '<br><button type="button" class="lk" data-z="' + k[4] + '">くわしく</button></td></tr>'; }).join('') + '</tbody>';
+    t.innerHTML = '<thead><tr><th scope="col">話題</th><th scope="col">古事記・日本書紀</th><th scope="col">ホツマツタヱ</th></tr></thead><tbody>' + H.KIKI.map(function (k) { return '<tr class="' + k[3] + '"><th scope="row">' + k[0] + '<span class="mk">' + (k[3] === 'dif' ? 'ちがう' : '似ている') + '</span></th><td data-h="古事記・日本書紀">' + k[1] + (k[5] ? '<small>' + k[5] + '</small>' : '') + '</td><td data-h="ホツマツタヱ">' + k[2] + '<button type="button" class="hz-m" data-z="' + k[4] + '">くわしく →</button></td></tr>'; }).join('') + '</tbody>';
   }
 
   /* ---------- まわり歌 ---------- */
@@ -218,7 +218,7 @@
   function futo() {
     var b = $('#hzFut'); if (!b) return;
     var R1 = 'トヒカメヱホタミ', R2 = 'イモシフヲアヘス', R3 = 'キニチリコケオレヰサナワヌウムクヨロソノヤマハラエテネセユンツル';
-    var T = Math.PI * 2, g = function (k, r, a, sc) { return '<g class="fz-g" transform="translate(' + (r * Math.sin(a)).toFixed(1) + ' ' + (-r * Math.cos(a)).toFixed(1) + ')"><g class="wg v' + G.vi(k) + '" transform="translate(0 -4) scale(' + sc + ')">' + G.inner(k) + '</g><text y="' + (46 * sc + 7).toFixed(1) + '">' + k.replace('u', '') + '</text></g>'; };
+    var T = Math.PI * 2, g = function (k, r, a, sc) { return '<g class="fz-g" transform="translate(' + (r * Math.sin(a)).toFixed(1) + ' ' + (-r * Math.cos(a)).toFixed(1) + ')"><g class="wg v' + G.vi(k) + '" transform="translate(0 -5) scale(' + sc + ')">' + G.inner(k) + '</g><text y="' + (46 * sc + 8.5).toFixed(1) + '">' + k.replace('u', '') + '</text></g>'; };
     var ring = function (n, r1, r2, cells, off) { var o = '<path class="fz-b" fill-rule="evenodd" d="M0 ' + -r2 + 'A' + r2 + ' ' + r2 + ' 0 1 1 -.01 ' + -r2 + 'ZM0 ' + -r1 + 'A' + r1 + ' ' + r1 + ' 0 1 1 -.01 ' + -r1 + 'Z"/>'; for (var i = 0; i < cells; i++) { var a = T * (i + off) / cells; o += '<path class="fz-l" d="M' + (r1 * Math.sin(a)).toFixed(1) + ' ' + (-r1 * Math.cos(a)).toFixed(1) + 'L' + (r2 * Math.sin(a)).toFixed(1) + ' ' + (-r2 * Math.cos(a)).toFixed(1) + '"/>'; } return o; };
     var o = '<g class="fz-r" data-r="3">' + ring(3, 190, 300, 16, 0) + Array.from(R3).map(function (k, i) { return g(k, i % 2 ? 274 : 219, T * (Math.floor(i / 2) + .5) / 16, .42); }).join('') + '</g>' +
       '<g class="fz-r" data-r="2">' + ring(2, 130, 190, 8, 0) + Array.from(R2).map(function (k, i) { return g(k, 160, T * (i + .5) / 8, .44); }).join('') + '</g>' +
@@ -262,7 +262,7 @@
     art();
   }
 
-  function road() { var o = $('#hzRoad'); if (o) o.innerHTML = H.ROAD.map(function (r) { return '<li class="' + r[3] + '"><time>' + r[0] + '</time><i></i><div><h3>' + r[1] + '</h3><p>' + r[2] + '</p><button type="button" class="lk" data-z="' + r[4] + '">くわしく</button></div></li>'; }).join(''); }
+  function road() { var o = $('#hzRoad'); if (o) o.innerHTML = H.ROAD.map(function (r) { return '<li class="' + r[3] + '"><time>' + r[0] + '</time><i></i><div><h3>' + r[1] + '</h3><p>' + r[2] + '<button type="button" class="hz-m" data-z="' + r[4] + '">くわしく →</button></p></div></li>'; }).join(''); }
 
   document.addEventListener('DOMContentLoaded', function () {
     $$('[data-w]').forEach(function (e) { e.innerHTML = G.svg(e.dataset.w); });
