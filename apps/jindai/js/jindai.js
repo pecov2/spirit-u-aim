@@ -1,4 +1,4 @@
-/* 神代文字・龍体文字図鑑 — 石碑の拓本、見くらべ、一覧、組み立て、絵あて、名前の石碑 */
+/* 神代文字図鑑 — 碑の森、見くらべ、一覧、組み立て、絵あて、名前の石碑 */
 (function () {
   'use strict';
   var J = window.JD, M = window.JM, O = window.JO, Z = window.ZK, $ = function (s) { return document.querySelector(s); };
@@ -16,106 +16,6 @@
     if (!m || m[1] === 't') return;
     window.MZ.icons[c[5]] = function () { return '<g transform="translate(40 40) scale(.6)" style="color:' + SUMI + '">' + J.group(J.paths(m[1], m[2])) + '</g>'; };
   });
-
-  /* ===== 紙に写しとる(ヒーロー) ===== */
-  (function () {
-    var cv = $('#stele'); if (!cv) return;
-    var W = 600, H = 640, dpr = Math.min(window.devicePixelRatio || 1, 2), S = 1, cx = cv.getContext('2d');
-    var ink, tmp, tx, letters = [], raf = 0, seen = {}, total = 0, done = false, auto = false;
-    var rnd = (function () { var s = 20261226; return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })();
-    // 龍の体になる曲線
-    var N = 700, C = [], L = [0], i;
-    for (i = 0; i <= N; i++) {
-      var t = i / N, u = -.2 * Math.PI + t * 4.5 * Math.PI, a = 198 - 22 * t;
-      C.push([304 + a * Math.cos(u), 146 + 105 * (u / Math.PI + 1.45 * Math.sin(2 * u) / (2 * Math.PI)) * (1 - .06 * t)]);
-      if (i) L.push(L[i - 1] + Math.hypot(C[i][0] - C[i - 1][0], C[i][1] - C[i - 1][1]));
-    }
-    function at(d) { var k = 1; while (k < N && L[k] < d) k++; var q = (d - L[k - 1]) / (L[k] - L[k - 1] || 1), p = C[k - 1], r = C[k]; return { x: p[0] + (r[0] - p[0]) * q, y: p[1] + (r[1] - p[1]) * q, dx: r[0] - p[0], dy: r[1] - p[1] }; }
-    var all = GO.join('').replace(/ /g, '').split('');
-    var sz = function (n) { return 1 - .52 * Math.pow(n / 47, 1.15); }, sum = 0; all.forEach(function (k, n) { sum += sz(n); });
-    var len = L[N], unit = len * .985 / sum, d = len * .008;
-    all.forEach(function (k, n) {
-      var s = unit * sz(n), p = at(d + s / 2), w = Math.abs(p.dx) / (Math.abs(p.dx) + Math.abs(p.dy) + 1e-6);
-      letters.push({ k: k, x: p.x, y: p.y, s: s, r: Math.atan(p.dy / (p.dx || 1e-6)) * w * w }); d += s;
-    });
-    function edge(side) { // 体の輪郭
-      var o = 'M'; for (var q = 0; q <= 160; q++) { var dd = len * q / 160, p = at(Math.max(.5, dd)), h = Math.hypot(p.dx, p.dy) || 1, n = q / 160 * 47, w = unit * sz(n) * .53 * (q > 150 ? (160 - q) / 10 : 1); o += (q ? 'L' : '') + (p.x - p.dy / h * w * side).toFixed(1) + ' ' + (p.y + p.dx / h * w * side).toFixed(1); } return new Path2D(o);
-    }
-    var HEAD = ['M27 6C33-26 14-56-22-60-44-62-54-58-66-52-84-44-98-46-108-40-116-34-114-24-104-21-88-18-66-20-48-8', 'M-100-20C-92-8-70 0-48 4-36 8-30 12-27 20', 'M-86-20l4 9 5-8M-70-18l4 9 5-6', 'M-64-40C-58-48-46-47-41-38-49-33-58-34-64-40Z', 'M-68-54C-56-64-42-62-34-54', 'M-20-60C-14-82 6-96 34-96M-2-80C2-92-2-100-8-108', 'M-104-34C-128-52-146-40-150-22-153-8-172-6-182-16', 'M-92-6C-112 6-106 26-124 32-138 36-146 28-146 18', 'M6-54C22-60 34-58 46-66M18-40C34-44 44-38 58-44M26-22C40-24 50-16 64-20'];
-    var TAIL = ['M0 0C-14 8-30 4-42-8', 'M2 4C-10 20-28 24-46 16', 'M6 4C4 20-8 34-26 38'];
-    function strokes(g, fn) { // 石にきざまれた線をぜんぶ描く
-      g.lineCap = g.lineJoin = 'round';
-      g.save(); g.lineWidth = 2.6; g.stroke(edge(1)); g.stroke(edge(-1)); g.restore();
-      letters.forEach(function (l) { g.save(); g.translate(l.x, l.y); g.rotate(l.r); var k = l.s / 100 * 1.13; g.scale(k, k); g.lineWidth = 3.4 / k * Math.max(.72, l.s / 62); J.paths('ryu', l.k).forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore(); });
-      var h = at(.5); g.save(); g.translate(h.x, h.y - 2); g.rotate(.1); g.scale(.92, .92); g.lineWidth = 3.4; HEAD.forEach(function (p) { g.stroke(new Path2D(p)); }); g.beginPath(); g.arc(-52, -40, 3.2, 0, 7); g.fillStyle = g.strokeStyle; g.fill(); g.restore();
-      var e = at(len - .5); g.save(); g.translate(e.x, e.y); g.rotate(Math.atan2(e.dy, e.dx) - 2.45); g.scale(.72, .72); g.lineWidth = 3.8; TAIL.forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore();
-    }
-    function slab(g, grow) { // 石碑のりんかく
-      var P = [[34, 60], [58, 26], [210, 18], [390, 24], [548, 16], [574, 44], [580, 220], [572, 420], [582, 590], [560, 622], [380, 616], [200, 626], [42, 618], [22, 588], [28, 400], [20, 210]];
-      g.beginPath(); P.forEach(function (p, n) { var q = P[(n + 1) % P.length], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2; if (!n) g.moveTo(mx, my); else g.lineTo(p[0] + (mx - p[0]) * .1, p[1] + (my - p[1]) * .1), g.quadraticCurveTo(p[0], p[1], mx, my); }); g.closePath();
-    }
-    function mk() { var c = document.createElement('canvas'); c.width = W * S; c.height = H * S; var g = c.getContext('2d'); g.scale(S, S); return [c, g]; }
-    function paper(g) {
-      g.clearRect(0, 0, W, H);
-      g.fillStyle = '#F4EEDF'; g.fillRect(4, 2, W - 8, H - 4);
-      var r2 = 1; for (var q = 0; q < 420; q++) { r2 = rnd(); g.strokeStyle = 'rgba(150,120,70,' + (.05 + r2 * .1).toFixed(2) + ')'; g.lineWidth = .7; var x = rnd() * W, y = rnd() * H; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + rnd() * 14 - 7, y + rnd() * 14 - 7, x + rnd() * 26 - 13, y + rnd() * 26 - 13); g.stroke(); }
-      // うきでた下の石
-      g.save(); g.shadowColor = 'rgba(90,64,30,.26)'; g.shadowBlur = 7 * S; g.shadowOffsetY = 2 * S; slab(g); g.fillStyle = '#F6F1E4'; g.fill(); g.restore();
-      g.save(); slab(g); g.clip(); g.save(); g.translate(1.2, 1.6); g.strokeStyle = 'rgba(255,255,255,.9)'; strokes(g); g.restore();
-      g.strokeStyle = 'rgba(116,88,48,.2)'; strokes(g); g.restore();
-    }
-    function build() {
-      var a = mk(); ink = a[0]; var g = a[1];
-      slab(g); g.fillStyle = '#201D21'; g.fill(); g.save(); slab(g); g.clip();
-      for (var q = 0; q < 26; q++) { var x = rnd() * W, y = rnd() * H, r = 50 + rnd() * 120, gr = g.createRadialGradient(x, y, 0, x, y, r), li = rnd() > .5; gr.addColorStop(0, li ? 'rgba(242,235,220,.07)' : 'rgba(0,0,0,.2)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
-      g.fillStyle = 'rgba(242,235,220,.5)'; for (q = 0; q < 5200; q++) { var b = rnd(); g.globalAlpha = b * b * .5; g.fillRect(rnd() * W, rnd() * H, .6 + rnd() * 1.5, .6 + rnd() * 1.2); } g.globalAlpha = 1;
-      g.strokeStyle = 'rgba(242,235,220,.62)'; g.lineWidth = 1.1; [[560, 300, 470, 330, 424, 402], [40, 470, 96, 492, 120, 560], [150, 22, 170, 60, 148, 96]].forEach(function (c) { g.beginPath(); g.moveTo(c[0], c[1]); for (var m = 1; m < 12; m++) { var f = m / 12; g.lineTo(c[0] * (1 - f) * (1 - f) + 2 * c[2] * f * (1 - f) + c[4] * f * f + rnd() * 6 - 3, c[1] * (1 - f) * (1 - f) + 2 * c[3] * f * (1 - f) + c[5] * f * f + rnd() * 6 - 3); } g.stroke(); });
-      g.strokeStyle = '#F1EADB'; strokes(g);
-      g.fillStyle = '#201D21'; for (q = 0; q < 2600; q++) { g.globalAlpha = rnd() * .55; g.fillRect(rnd() * W, rnd() * H, .7 + rnd() * 1.6, .7 + rnd() * 1.2); } g.globalAlpha = 1; g.restore();
-      tmp = document.createElement('canvas'); tmp.width = tmp.height = Math.ceil(160 * S); tx = tmp.getContext('2d');
-    }
-    var GX = 20, GY = 21;
-    function mark(x, y, r) { for (var gx = 0; gx < GX; gx++) for (var gy = 0; gy < GY; gy++) { var X = 34 + gx * 28, Y = 34 + gy * 28.6; if (!seen[gx + '_' + gy] && Math.hypot(X - x, Y - y) < r * .8) { seen[gx + '_' + gy] = 1; total++; } } if (!done && total > GX * GY * .97) finish(); }
-    function dab(x, y, r, al) { // たんぽで、ぽんと墨をのせる
-      var n = Math.ceil(r * 2 * S), g = tx; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, tmp.width, tmp.height);
-      var c = n / 2, gr = g.createRadialGradient(c, c, 0, c, c, c); gr.addColorStop(0, 'rgba(0,0,0,' + al + ')'); gr.addColorStop(.8, 'rgba(0,0,0,' + al * .86 + ')'); gr.addColorStop(.93, 'rgba(0,0,0,' + al * .3 + ')'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, n, n);
-      g.globalCompositeOperation = 'destination-out'; for (var q = 0; q < 70; q++) { var an = Math.random() * 6.3, ra = c * (.45 + .55 * Math.sqrt(Math.random())); g.globalAlpha = .7; g.beginPath(); g.arc(c + Math.cos(an) * ra, c + Math.sin(an) * ra, Math.random() * 2.1 * S, 0, 7); g.fill(); } g.globalAlpha = 1;
-      g.globalCompositeOperation = 'source-in'; g.drawImage(ink, Math.round((x - r) * S), Math.round((y - r) * S), n, n, 0, 0, n, n);
-      cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(tmp, 0, 0, n, n, Math.round((x - r) * S), Math.round((y - r) * S), n, n); cx.setTransform(S, 0, 0, S, 0, 0);
-      mark(x, y, r);
-    }
-    function seal() {
-      cx.save(); cx.translate(86, 566); cx.rotate(-.05); cx.fillStyle = 'rgba(198,54,31,.95)'; cx.beginPath(); if (cx.roundRect) cx.roundRect(-29, -29, 58, 58, 5); else cx.rect(-29, -29, 58, 58); cx.fill();
-      cx.strokeStyle = KAMI; cx.lineWidth = 9; cx.lineCap = cx.lineJoin = 'round'; cx.scale(.27, .27); cx.translate(0, -48); J.paths('ryu', 'リ').forEach(function (p) { cx.stroke(new Path2D(p)); }); cx.translate(0, 96); J.paths('ryu', 'ユ').forEach(function (p) { cx.stroke(new Path2D(p)); }); cx.restore();
-    }
-    function finish() { done = true; seal(); say('', 'ぜんぶ写しとれました。朱い印は「リ・ユ」です'); }
-    function say(b, s) { $('#stRead b').textContent = b; $('#stRead span').textContent = s; }
-    function fresh() { cancelAnimationFrame(raf); seen = {}; total = 0; done = false; auto = false; cx.setTransform(S, 0, 0, S, 0, 0); paper(cx); }
-    function run(full) { // 尾から頭へ、龍をなぞる
-      var pts = [], q; for (q = 0; q <= 104; q++) { var p = at(len * (1 - q / 104) + .01); pts.push([p.x + Math.random() * 16 - 8, p.y + Math.random() * 16 - 8, 34 + 22 * q / 104, .62]); pts.push([p.x + Math.random() * 26 - 13, p.y + Math.random() * 26 - 13, 30 + 20 * q / 104, .62]); }
-      var h = at(1); [[-30, -40], [-70, -36], [-104, -30], [-20, -74], [18, -92], [-60, -10], [-130, -30], [40, -40], [-140, 14], [-168, -14], [-90, -40], [-40, -30], [24, -60], [0, -100], [-110, 0]].forEach(function (c) { pts.push([h.x + c[0], h.y + c[1], 50, .6], [h.x + c[0] + 8, h.y + c[1] - 6, 46, .6]); });
-      if (full) { pts = []; for (var y = 20; y < 640; y += 34) for (var x = 14; x < 600; x += 34) pts.push([x + Math.random() * 14 - 7, y + Math.random() * 14 - 7, 52, .72]); pts = pts.concat(pts.map(function (p) { return [p[0] + 9, p[1] - 8, 46, .5]; })); pts.sort(function (a, b) { return (a[1] + a[0] * .5) - (b[1] + b[0] * .5); }); }
-      if (calm) { pts.forEach(function (p) { dab.apply(null, p); }); if (full && !done) finish(); return; }
-      var t0 = 0, n = 0, dur = full ? 1500 : 3000; auto = true;
-      (function step(t) { if (!t0) t0 = t || performance.now(); var goal = Math.min(pts.length, Math.ceil(((t || t0) - t0) / dur * pts.length)); while (n < goal) dab.apply(null, pts[n++]); if (n < pts.length) raf = requestAnimationFrame(step); else { auto = false; if (full && !done) finish(); } })(performance.now());
-    }
-    function size() { var w = cv.clientWidth || 560; S = Math.min(2, Math.max(1, w * dpr / W)); cv.width = Math.round(W * S); cv.height = Math.round(H * S); build(); }
-    function pos(e) { var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; }
-    function hit(x, y) { var o = null, m = 1e9; letters.forEach(function (l) { var q = Math.hypot(l.x - x, l.y - y); if (q < l.s * .56 && q < m) { m = q; o = l; } }); return o; }
-    var last = null, down = null, moved = 0;
-    cv.addEventListener('pointerdown', function (e) { down = last = pos(e); moved = 0; if (e.pointerType === 'mouse') try { cv.setPointerCapture(e.pointerId); } catch (x) { } });
-    cv.addEventListener('pointermove', function (e) {
-      var p = pos(e), l = hit(p[0], p[1]);
-      if (l) say(hira(l.k), '龍体文字の「' + hira(l.k) + '」。押すとくわしく見られます'); 
-      if (e.pointerType === 'mouse' || down) { var f = last || p, dd = Math.hypot(p[0] - f[0], p[1] - f[1]), n = Math.max(1, Math.ceil(dd / 13)); moved += dd; if (dd > 1.5) for (var q = 1; q <= n; q++) dab(f[0] + (p[0] - f[0]) * q / n, f[1] + (p[1] - f[1]) * q / n, 42, .3); last = p; }
-    });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (v) { cv.addEventListener(v, function (e) { if (v === 'pointerup' && down && moved < 12) { var p = pos(e), l = hit(p[0], p[1]); if (l) glyph('ryu', l.k); else dab(p[0], p[1], 60, .7); } down = null; last = null; }); });
-    $('#stAll').addEventListener('click', function () { cancelAnimationFrame(raf); run(true); });
-    $('#stNew').addEventListener('click', function () { fresh(); say('', '紙の上をこすると、石にきざまれた文字が写ります'); });
-    size(); fresh(); setTimeout(function () { run(false); }, calm ? 0 : 450);
-    var w0 = cv.clientWidth, tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { if (Math.abs(cv.clientWidth - w0) < 40) return; w0 = cv.clientWidth; size(); fresh(); var c = calm; calm = true; run(false); calm = c; }, 250); });
-    window.JD.slab = slab;
-  })();
 
   /* ===== 一つのことばが、八つの文字に着がえる ===== */
   var words = ['やま', 'みず', 'かみ', 'そら', 'ひふみ', 'こころ', 'りゅう'], cur = '';
@@ -144,10 +44,6 @@
   var nar = window.innerWidth <= 700; window.addEventListener('resize', function () { var n = window.innerWidth <= 700; if (n !== nar) { nar = n; kikae(cur); } });
   function go(s) { $(s).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
 
-  /* ===== 龍体文字48音 ===== */
-  $('#ryGrid').innerHTML = GO.map(function (r) { return r.split('').map(function (k) { return k === ' ' ? '<i aria-hidden="true"></i>' : '<button type="button" data-g="ryu:' + k + '"' + (window.JN[k] ? ' class="df"' : '') + ' aria-label="龍体文字の「' + hira(k) + '」">' + J.svg('ryu', k) + '<span>' + hira(k) + '</span></button>'; }).join(''); }).join('');
-  $('#ryGrid').insertAdjacentHTML('afterend', '<p class="fine"><span style="color:var(--shu)">●</span> は、1975年の一覧と形や場所がちがう字です(見くらべてわかったものだけ)。くわしい画面に、ちがいを書いています。</p>');
-
   /* ===== 文字のくわしい画面 ===== */
   function glyph(sc, id) {
     var k = { YI: 'イ', YE: 'エ', WU: 'ウ' }[id] || id, d = $('#dlg'), all = GO.join('').replace(/ /g, ''), i = all.indexOf(k), m = M[sc], miss = !J.has(sc, id);
@@ -158,7 +54,7 @@
     if (id === 'YI' || id === 'YE' || id === 'WU') note = 'ヤ行・ワ行の場所にある、もう一つの「' + hira(k) + '」です。';
     if ((sc === 'izumo' || sc === 'awa') && (k === 'オ' || k === 'ヲ')) note = '一覧では、「' + hira(k) + '」が' + (k === 'オ' ? 'ワ行' : 'ア行') + 'に入っています。江戸時代のなかばまで信じられていた、古いならびです。';
     if (k === 'ン' && miss) note = 'この文字に「ん」の字はありません。';
-    $('#dlgBody').innerHTML = '<div class="gd"><div class="gd-b" id="gdB">' + J.svg(sc, id, { anim: 1, cls: 'draw' }) + '</div><div><p class="en">' + m.yl.replace('年', '').replace('〜', '–') + '</p><h2>' + hira(k) + '</h2><p><b>' + m.n + '</b>の「' + hira(k) + '」。<br>' + m.from + 'をもとに、描きおこしました。</p>' + (miss ? '' : '<button type="button" class="tool" id="gdRe">もう一度書く</button>') + '</div></div>' + (note ? '<p class="gd-n">' + note + '</p>' : '') + '<p class="gd-h">同じ「' + hira(k) + '」を、八つの文字で</p><div class="gd-r">' + O.map(function (s) { return '<button type="button" data-g="' + s + ':' + k + '"' + (s === sc ? ' class="on"' : '') + '>' + J.svg(s, k) + M[s].n.replace('(古体)', '') + '</button>'; }).join('') + '</div><div class="gd-f"><button type="button" class="tool" data-g="' + sc + ':' + pr + '">← ' + hira(pr) + '</button><button type="button" class="tool" data-g="' + sc + ':' + nx + '">' + hira(nx) + ' →</button></div>';
+    $('#dlgBody').innerHTML = '<div class="gd"><div class="gd-b" id="gdB">' + J.svg(sc, id, { anim: 1, cls: 'draw' }) + '</div><div><p class="en">' + m.yl.replace('年', '').replace('〜', '–') + '</p><h2>' + hira(k) + '</h2><p><b>' + m.n + '</b>の「' + hira(k) + '」。<br>' + m.from + 'をもとに、描きおこしました。</p>' + (miss ? '' : '<button type="button" class="tool" id="gdRe">もう一度書く</button>') + '</div></div>' + (note ? '<p class="gd-n">' + note + '</p>' : '') + (sc === 'ryu' ? '<p class="gd-n">形の見どころは<a href="../ryutai/">龍体文字図鑑</a>へ。</p>' : '') + '<p class="gd-h">同じ「' + hira(k) + '」を、八つの文字で</p><div class="gd-r">' + O.map(function (s) { return '<button type="button" data-g="' + s + ':' + k + '"' + (s === sc ? ' class="on"' : '') + '>' + J.svg(s, k) + M[s].n.replace('(古体)', '') + '</button>'; }).join('') + '</div><div class="gd-f"><button type="button" class="tool" data-g="' + sc + ':' + pr + '">← ' + hira(pr) + '</button><button type="button" class="tool" data-g="' + sc + ':' + nx + '">' + hira(nx) + ' →</button></div>';
     if (!d.open) d.showModal(); d.scrollTop = 0;
     if ($('#gdRe')) $('#gdRe').addEventListener('click', function () { $('#gdB').innerHTML = J.svg(sc, id, { anim: 1, cls: 'draw' }); });
   }
@@ -175,7 +71,89 @@
   }
   $('#tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) tab(b.dataset.t); });
   $('#tabs').addEventListener('keydown', function (e) { var i = O.indexOf((e.target.dataset || {}).t), n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (i < 0 || !n) return; e.preventDefault(); var s = O[(i + n + O.length) % O.length]; tab(s); $('#t-' + s).focus(); });
-  tab('izumo');
+  tab('kusa');
+
+  /* ===== 碑の森(ヒーロー): 灯りをかざすと、石の文字が読める ===== */
+  function slab(g) { // 拓本の石のりんかく(名前の石碑でも使う)
+    var P = [[34, 60], [58, 26], [210, 18], [390, 24], [548, 16], [574, 44], [580, 220], [572, 420], [582, 590], [560, 622], [380, 616], [200, 626], [42, 618], [22, 588], [28, 400], [20, 210]];
+    g.beginPath(); P.forEach(function (p, n) { var q = P[(n + 1) % P.length], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2; if (!n) g.moveTo(mx, my); else g.lineTo(p[0] + (mx - p[0]) * .1, p[1] + (my - p[1]) * .1), g.quadraticCurveTo(p[0], p[1], mx, my); }); g.closePath();
+  }
+  (function () {
+    var box = $('#mori'), cv = $('#moriCv'), rail = $('#moriG'), cx = cv.getContext('2d'), W = 0, H = 0, S = 1, st = [], base, lit, tmp, tx, raf = 0, on = false, t0 = 0;
+    var L = { x: 0, y: 0, tx: 0, ty: 0, free: true, back: 0 }, LET = ['ヒ', 'フ', 'ミ'];
+    // 石のかたち(幅1、高さ1のなかで)
+    var SH = [[[.1, 1], [.03, .5], [.12, .13], [.34, .02], [.66, .04], [.9, .16], [.97, .55], [.9, 1]], [[.06, 1], [.1, .4], [.16, .1], [.55, .0], [.86, .1], [.93, .5], [.96, 1]], [[.04, 1], [.0, .6], [.08, .22], [.4, .06], [.78, .0], [.98, .24], [.94, .7], [.98, 1]], [[.08, 1], [.08, .08], [.14, .03], [.86, .03], [.92, .08], [.92, 1]]];
+    var ORD = [0, 3, 2, 1, 3, 0, 1, 2], HG = [.86, 1, .8, .95, .84, 1, .88, .93];
+    rail.innerHTML = O.map(function (s, i) { return '<button type="button" data-s="' + s + '" style="--h:' + HG[i] + '" aria-label="' + M[s].n + '、' + M[s].yl + '。一覧を見る"><i></i><span><b>' + M[s].n.replace('(古体)', '') + '</b><em>' + M[s].y + '</em></span></button>'; }).join('');
+    function rng(s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+    function mk() { var c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; var g = c.getContext('2d'); g.setTransform(S, 0, 0, S, 0, 0); return [c, g]; }
+    function shape(g, r, k) {
+      var P = SH[ORD[k]].map(function (p) { return [r.x + p[0] * r.w, r.y + p[1] * r.h]; }), n;
+      g.beginPath(); g.moveTo(P[0][0], P[0][1]); for (n = 1; n < P.length - 1; n++) { var a = P[n], b = P[n + 1], e = n === P.length - 2; g.quadraticCurveTo(a[0], a[1], e ? b[0] : (a[0] + b[0]) / 2, e ? b[1] : (a[1] + b[1]) / 2); } g.closePath();
+    }
+    function letters(g, r, s, col, w) {
+      var list = LET.map(function (k) { return J.has(s, k) ? k : 'ア'; }), c = Math.min(r.w * .74, r.h * .275), y0 = r.y + r.h * .53 - c;
+      g.strokeStyle = col; g.lineCap = g.lineJoin = 'round';
+      list.forEach(function (k, i) { g.save(); g.translate(r.x + r.w / 2, y0 + i * c); var z = c / 100 * .86; g.scale(z, z); g.lineWidth = w; J.paths(s, k).forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore(); });
+    }
+    function scene(g, light) {
+      var R = rng(77), i, x, q, gy = st[0].floor, sm = W < 760;
+      q = g.createLinearGradient(0, 0, 0, H); if (light) { q.addColorStop(0, '#2B3244'); q.addColorStop(.6, '#4A4136'); q.addColorStop(1, '#4E4A2C'); } else { q.addColorStop(0, '#0B111D'); q.addColorStop(.55, '#17212E'); q.addColorStop(1, '#0D1512'); } g.fillStyle = q; g.fillRect(0, 0, W, H);
+      if (!light) { // 月と、もや
+        var mx = W * (sm ? .82 : .76), my = sm ? 78 : 150, mr = sm ? 34 : 74; q = g.createRadialGradient(mx, my, mr * .6, mx, my, mr * 5); q.addColorStop(0, 'rgba(214,224,232,.30)'); q.addColorStop(1, 'rgba(214,224,232,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); g.fillStyle = '#E4E6DF'; g.beginPath(); g.arc(mx, my, mr, 0, 7); g.fill(); g.fillStyle = 'rgba(150,164,172,.35)';[[-.3, -.2, .24], [.25, .1, .3], [-.1, .42, .16], [.34, -.42, .13]].forEach(function (p) { g.beginPath(); g.arc(mx + p[0] * mr, my + p[1] * mr, p[2] * mr, 0, 7); g.fill(); });
+      }
+      // 杉のみき(奥から手前へ)
+      for (var d = 0; d < 3; d++) { var n = Math.round(W / (sm ? 46 : 62) / (1 + d * .55)); for (i = 0; i < n; i++) { x = (i + R() * .9) / n * W; var w = (6 + d * 9 + R() * (6 + d * 8)) * (sm ? .62 : 1), sway = (R() - .5) * 16; g.fillStyle = light ? ['#3B3B3E', '#4C4338', '#5A4732'][d] : ['#1A2532', '#121B26', '#0A1119'][d]; g.beginPath(); g.moveTo(x - w * .34 + sway, 0); g.lineTo(x + w * .34 + sway, 0); g.lineTo(x + w * .5, gy); g.lineTo(x + w * 1.1, gy + 10); g.lineTo(x - w * 1.1, gy + 10); g.lineTo(x - w * .5, gy); g.fill(); if (light && d > 0) { g.strokeStyle = 'rgba(20,14,10,.35)'; g.lineWidth = 1; for (var z = -1; z <= 1; z++) { g.beginPath(); g.moveTo(x + z * w * .2 + sway, 0); g.lineTo(x + z * w * .28, gy); g.stroke(); } } } q = g.createLinearGradient(0, gy - 210 + d * 50, 0, gy + 6); q.addColorStop(0, 'rgba(120,146,160,0)'); q.addColorStop(1, light ? 'rgba(196,168,120,.16)' : 'rgba(120,146,160,.15)'); g.fillStyle = q; g.fillRect(0, gy - 210, W, 230); }
+      // 地面
+      var rows = {}; st.forEach(function (r) { rows[r.floor] = 1; }); Object.keys(rows).map(Number).sort(function (a, b) { return a - b; }).forEach(function (fy, ri) {
+        q = g.createLinearGradient(0, fy - 16, 0, fy + 130); q.addColorStop(0, light ? '#66612F' : '#16221C'); q.addColorStop(1, light ? '#3F3B22' : '#0A120E'); g.fillStyle = q; g.beginPath(); g.moveTo(0, fy - 4); for (x = 0; x <= W; x += 40) g.lineTo(x, fy - 8 + Math.sin(x * .011 + ri * 2) * 6); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+        st.forEach(function (r) { if (r.floor === fy) stone(g, r, light); });
+        for (i = 0; i < W / 4; i++) { x = R() * W; var gh = 5 + R() * 13; g.strokeStyle = light ? 'rgba(178,176,84,' + (.35 + R() * .5) + ')' : 'rgba(52,78,62,' + (.35 + R() * .5) + ')'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, fy + 9 + R() * 8); g.quadraticCurveTo(x + 1, fy - gh * .3, x + (R() - .5) * 12, fy + 4 - gh); g.stroke(); }
+      });
+    }
+    function stone(g, r, light) {
+      var R = rng(31 + r.i * 97), q, n; g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(r.x + r.w / 2, r.y + r.h, r.w * .66, 9, 0, 0, 7); g.fill();
+      g.save(); shape(g, r, r.i); q = g.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h); if (light) { q.addColorStop(0, '#A99E88'); q.addColorStop(.55, '#8F8571'); q.addColorStop(1, '#6E6853'); } else { q.addColorStop(0, '#46525D'); q.addColorStop(.4, '#2F3942'); q.addColorStop(1, '#1D2527'); } g.fillStyle = q; g.fill(); g.clip();
+      for (n = 0; n < r.w * r.h / 34; n++) { var b = R(); g.fillStyle = b > .5 ? (light ? 'rgba(255,244,214,' + (R() * .22) + ')' : 'rgba(190,206,214,' + (R() * .1) + ')') : 'rgba(16,14,12,' + (R() * .3) + ')'; g.fillRect(r.x + R() * r.w, r.y + R() * r.h, .7 + R() * 2.1, .7 + R() * 1.7); }
+      for (n = 0; n < 16; n++) { var mx = r.x + (R() < .5 ? R() * .22 : 1 - R() * .22) * r.w, my = r.y + r.h * (.62 + R() * .42), mr = r.w * (.05 + R() * .13); q = g.createRadialGradient(mx, my, 0, mx, my, mr); q.addColorStop(0, light ? 'rgba(126,136,58,.75)' : 'rgba(44,72,56,.75)'); q.addColorStop(1, 'rgba(60,90,60,0)'); g.fillStyle = q; g.fillRect(mx - mr, my - mr, mr * 2, mr * 2); } // こけ
+      g.restore(); shape(g, r, r.i); g.strokeStyle = light ? 'rgba(255,238,196,.35)' : 'rgba(176,198,212,.3)'; g.lineWidth = 1.6; g.stroke();
+      g.save(); g.translate(1.6, 2); letters(g, r, r.s, light ? 'rgba(255,246,220,.55)' : 'rgba(150,172,186,.18)', 9); g.restore(); letters(g, r, r.s, light ? '#231A12' : 'rgba(6,10,14,.62)', 8);
+    }
+    function size() {
+      var b = box.getBoundingClientRect(); W = Math.round(b.width); H = Math.round(b.height); if (!W || !H) return; S = Math.min(window.devicePixelRatio || 1, W > 1000 ? 1.5 : 2); cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+      st = [].map.call(rail.children, function (e, i) { var r = e.querySelector('i').getBoundingClientRect(), o = st[i]; return { i: i, s: O[i], e: e, x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height, floor: Math.round(r.bottom - b.top), v: o ? o.v : 0 }; });
+      var a = mk(); scene(a[1], false); base = a[0]; a = mk(); scene(a[1], true); lit = a[0]; a = mk(); tmp = a[0]; tx = a[1];
+      if (!L.x) { L.x = L.tx = st[1].x; L.y = L.ty = st[1].y + st[1].h * .5; } draw(0);
+    }
+    function draw(t) {
+      if (!base) return; var rad = Math.max(120, Math.min(230, W * .3)) * (1 + (calm ? 0 : Math.sin(t / 190) * .012 + Math.sin(t / 83) * .008)), q;
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(base, 0, 0);
+      tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'copy'; tx.drawImage(lit, 0, 0); tx.globalCompositeOperation = 'destination-in'; tx.setTransform(S, 0, 0, S, 0, 0);
+      q = tx.createRadialGradient(L.x, L.y, 0, L.x, L.y, rad); q.addColorStop(0, 'rgba(0,0,0,1)'); q.addColorStop(.42, 'rgba(0,0,0,.86)'); q.addColorStop(.75, 'rgba(0,0,0,.32)'); q.addColorStop(1, 'rgba(0,0,0,0)'); tx.fillStyle = q; tx.fillRect(0, 0, W, H); cx.drawImage(tmp, 0, 0);
+      cx.setTransform(S, 0, 0, S, 0, 0); cx.globalCompositeOperation = 'lighter'; q = cx.createRadialGradient(L.x, L.y, 0, L.x, L.y, rad * .9); q.addColorStop(0, 'rgba(255,178,84,.26)'); q.addColorStop(.3, 'rgba(255,150,60,.12)'); q.addColorStop(1, 'rgba(255,140,50,0)'); cx.fillStyle = q; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'source-over';
+      st.forEach(function (r) { if (r.v > .02) letters(cx, r, r.s, 'rgba(255,214,140,' + (r.v * .62).toFixed(3) + ')', 3); }); // 照らされた文字は、しばらく光る
+    }
+    function step(t) {
+      raf = 0; if (!on || !st.length) return; var dt = Math.min(60, t - t0 || 16); t0 = t;
+      if (L.free) { var n = st.length, p = (t / 2600) % n, i = Math.floor(p), f = p - i, a = st[i], b = st[(i + 1) % n], e = f < .55 ? 0 : (1 - Math.cos((f - .55) / .45 * Math.PI)) / 2, c = function (r, h) { return h ? r.y + r.h * .5 : r.x + r.w * .5; }; L.tx = c(a) + (c(b) - c(a)) * e; L.ty = c(a, 1) + (c(b, 1) - c(a, 1)) * e + Math.sin(t / 700) * 10; } else if (L.back && t > L.back) { L.free = true; L.back = 0; }
+      var k = 1 - Math.pow(.0022, dt / 1000 * (L.free ? .7 : 1.6)); L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k;
+      st.forEach(function (r) { var dx = Math.max(0, Math.abs(L.x - r.x - r.w / 2) - r.w * .35), dy = Math.max(0, Math.abs(L.y - r.y - r.h / 2) - r.h * .42), hit = dx * dx + dy * dy < 900; r.v += ((hit ? 1 : 0) - r.v) * (1 - Math.exp(-dt / (hit ? 260 : 1500))); r.e.classList.toggle('lit', hit); });
+      draw(t); raf = requestAnimationFrame(step);
+    }
+    function run() { if (on && !raf && !calm) { t0 = performance.now(); raf = requestAnimationFrame(step); } }
+    function to(x, y, hold) { L.free = false; L.back = hold ? performance.now() + hold : 0; L.tx = x; L.ty = y; if (calm) { L.x = x; L.y = y; draw(0); } }
+    box.addEventListener('pointermove', function (e) { var b = box.getBoundingClientRect(); to(e.clientX - b.left, e.clientY - b.top, 5000); }, { passive: true });
+    box.addEventListener('pointerleave', function () { L.back = performance.now() + 900; });
+    rail.addEventListener('focusin', function (e) { var r = st.filter(function (q) { return q.e === e.target; })[0]; if (r) to(r.x + r.w / 2, r.y + r.h / 2, 8000); });
+    rail.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { tab(b.dataset.s); go('#list'); } });
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 160); });
+    size(); if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(size, 160); }).observe(box);
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { on = e[0].isIntersecting; run(); }).observe(box); else { on = true; run(); }
+  })();
+
+  /* ===== 龍体文字図鑑への帯 ===== */
+  $('#rlG').innerHTML = 'アカサタナハマヤラワリユ'.split('').map(function (k) { return '<button type="button" data-g="ryu:' + k + '" aria-label="龍体文字の「' + hira(k) + '」">' + J.svg('ryu', k) + '<span>' + hira(k) + '</span></button>'; }).join('');
+
 
   /* ===== 阿比留文字の組み立て ===== */
   (function () {
@@ -255,21 +233,21 @@
 
   /* ===== 名前の石碑 ===== */
   (function () {
-    var cv = $('#mkCv'), sc = 'ryu', ink = 'sumi', INK = { sumi: ['#1C1A1D', '#C6361F'], shu: ['#A92A18', '#1C1A1D'], roku: ['#1F5246', '#C6361F'] };
-    $('#mkSc').innerHTML = ['ryu'].concat(O.filter(function (s) { return s !== 'ryu'; })).map(function (s) { return '<button type="button" class="chip' + (s === sc ? ' on' : '') + '" data-v="' + s + '" aria-pressed="' + (s === sc) + '">' + M[s].n.replace('(古体)', '') + '</button>'; }).join('');
+    var cv = $('#mkCv'), sc = 'kusa', ink = 'sumi', INK = { sumi: ['#1C1A1D', '#C6361F'], shu: ['#A92A18', '#1C1A1D'], roku: ['#1F5246', '#C6361F'] };
+    $('#mkSc').innerHTML = O.map(function (s) { return '<button type="button" class="chip' + (s === sc ? ' on' : '') + '" data-v="' + s + '" aria-pressed="' + (s === sc) + '">' + M[s].n.replace('(古体)', '') + '</button>'; }).join('');
     function draw() {
       var r = J.kana($('#mkIn').value, 10), L = r.list.map(function (k) { return J.sub(sc, k); }), W = 900, H = 1200, g = cv.getContext('2d'); cv.width = W; cv.height = H;
       var s = 7; function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
       g.fillStyle = '#F4EEDF'; g.fillRect(0, 0, W, H); var q, x, y;
       for (q = 0; q < 700; q++) { g.strokeStyle = 'rgba(150,120,70,' + (.05 + rnd() * .1).toFixed(2) + ')'; g.lineWidth = 1; x = rnd() * W; y = rnd() * H; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 34 - 17, y + rnd() * 34 - 17); g.stroke(); }
-      g.save(); g.translate(70, 60); g.scale(760 / 600, 960 / 640); window.JD.slab(g); g.restore(); g.fillStyle = INK[ink][0]; g.fill(); g.save(); g.clip();
+      g.save(); g.translate(70, 60); g.scale(760 / 600, 960 / 640); slab(g); g.restore(); g.fillStyle = INK[ink][0]; g.fill(); g.save(); g.clip();
       for (q = 0; q < 30; q++) { x = rnd() * W; y = rnd() * H; var R = 90 + rnd() * 200, gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, rnd() > .5 ? 'rgba(242,235,220,.09)' : 'rgba(0,0,0,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - R, y - R, 2 * R, 2 * R); }
       g.fillStyle = KAMI; for (q = 0; q < 9000; q++) { var b = rnd(); g.globalAlpha = b * b * .55; g.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 2, 1 + rnd() * 1.6); } g.globalAlpha = 1;
       var n = L.length, col = n > 5 ? 2 : 1, per = Math.ceil(n / col), cell = Math.min(col === 2 ? 300 : 430, 800 / Math.max(per, 1)), miss = false;
       g.strokeStyle = '#F4EDDD'; g.lineCap = g.lineJoin = 'round';
       L.forEach(function (k, i) { var c = Math.floor(i / per), w = i % per; x = 450 + (col === 2 ? (c ? -1 : 1) * cell * .56 : 0); y = 540 - (per - 1) * cell / 2 + w * cell; if (!J.has(sc, k)) { miss = true; g.fillStyle = 'rgba(244,237,221,.3)'; g.beginPath(); g.ellipse(x, y, cell * .22, cell * .28, .3, 0, 7); g.fill(); return; } g.save(); g.translate(x, y); var z = cell / 100 * .94; g.scale(z, z); g.lineWidth = sc === 'ryu' ? 5.6 : 7; J.paths(sc, k).forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore(); });
       g.fillStyle = INK[ink][0]; for (q = 0; q < 4200; q++) { g.globalAlpha = rnd() * .5; g.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 2.2, 1 + rnd() * 1.8); } g.globalAlpha = 1; g.restore();
-      g.fillStyle = '#2A2321'; g.textAlign = 'left'; g.font = '800 40px "Kaisei Tokumin","Zen Kaku Gothic New",serif'; g.fillText(r.list.length ? hira(r.list.join('')) : '', 84, 1108); g.font = '500 25px "Kaisei Tokumin","Zen Kaku Gothic New",serif'; g.fillText(M[sc].n + 'で書く  ·  Myon 神代文字・龍体文字図鑑', 84, 1150);
+      g.fillStyle = '#2A2321'; g.textAlign = 'left'; g.font = '800 40px "Kaisei Tokumin","Zen Kaku Gothic New",serif'; g.fillText(r.list.length ? hira(r.list.join('')) : '', 84, 1108); g.font = '500 25px "Kaisei Tokumin","Zen Kaku Gothic New",serif'; g.fillText(M[sc].n + 'で書く  ·  Myon 神代文字図鑑', 84, 1150);
       g.save(); g.translate(782, 1106); g.rotate(-.04); g.fillStyle = INK[ink][1]; g.fillRect(-40, -40, 80, 80); g.strokeStyle = KAMI; g.lineWidth = 8; g.scale(.66, .66); (J.paths(sc, 'ミ')).forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore();
       var m = []; if (!r.list.length) m.push('ひらがなか、カタカナで入れてください。'); if (r.drop.length) m.push('「' + r.drop.slice(0, 5).join('') + '」は書けないので、とばしています。'); if (r.over) m.push('はじめの10文字だけを書いています。'); if (r.changed) m.push('濁点・小さい字・「ー」は、神代文字にはありません。'); if (r.list.indexOf('ン') >= 0 && sc !== 'ryu') m.push('「ん」は「む」で書いています。'); if (miss) m.push('かすれているのは、もとの本で虫に食われていた字です。');
       $('#mkMsg').textContent = m.join(''); cv.setAttribute('aria-label', '「' + hira(r.list.join('')) + '」を' + M[sc].n + 'できざんだ石碑の拓本'); $('#mkSave').disabled = !r.list.length;

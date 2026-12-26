@@ -118,7 +118,7 @@
     var cnt = {}, cur = ''; ALL.split('').forEach(function (k) { R[k][0].split(' ').forEach(function (p) { cnt[p] = (cnt[p] || 0) + 1; }); });
     // 部品のしるし(その形を、ひと目で)
     var IC = { b: ['M-40-14H40', 'M-24-14V20', 'M22-14V20'], r: ['M0-20A20 20 0 1 1-.1-20Z'], h: ['M-38 6H38', 'M-8 6V-14C-8-34 18-34 16-14'], w: ['M-40 6C-26-26-14-26 0 4S26 32 40-6'], s: ['M-22-20H22V22H-22Z'], d: ['M-24-12H18', 'M-24 10H8', 'M26 18l4 6'] };
-    $('#pt').innerHTML = window.RP.map(function (p) { return '<button type="button" data-p="' + p[0] + '" aria-pressed="false"><svg viewBox="-50 -40 100 80" aria-hidden="true">' + J.group(IC[p[0]]) + '</svg><b>' + p[1] + '</b><em>' + cnt[p[0]] + '<small>字</small></em></button>'; }).join('');
+    $('#pt').innerHTML = window.RP.map(function (p) { return '<button type="button" data-p="' + p[0] + '" aria-pressed="false"><svg viewBox="-50 -40 100 80" aria-hidden="true">' + J.group(IC[p[0]]) + '</svg><b>' + p[1].replace(/(長い|出る|短い)/, '$1<wbr>') + '</b><em>' + cnt[p[0]] + '<small>字</small></em></button>'; }).join('');
     function set(p) {
       cur = p; $('#ptN').textContent = p ? window.RP.filter(function (x) { return x[0] === p; })[0].slice(1).join(': ') + '。48字のうち' + cnt[p] + '字にあります。' : '48字のうち43字が、上に長い横線をもっています。まず、部品を一つえらんでみてください。';
       document.querySelectorAll('#pt button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === p); });
@@ -175,7 +175,7 @@
       g.setLineDash([9, 9]); g.lineWidth = 1.2; g.beginPath(); [[W / 2, 18, W / 2, W - 18], [18, W / 2, W - 18, W / 2]].forEach(function (l) { g.moveTo(l[0], l[1]); g.lineTo(l[2], l[3]); }); g.stroke(); g.setLineDash([]);
     }
     function letter(g, col, w, f) { g.save(); g.translate(W / 2, W / 2); g.scale(5.2, 5.2); g.lineWidth = w / 5.2; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; var P = J.paths('ryu', k); P.forEach(function (d, i) { if (f === undefined || i < Math.floor(f)) g.stroke(new Path2D(d)); else if (i < f) { g.save(); g.setLineDash([(f - i) * 420 / 5.2, 9999]); g.stroke(new Path2D(d)); g.restore(); } }); g.restore(); }
-    function draw(demo) { cx.setTransform(S, 0, 0, S, 0, 0); paper(cx); if (guide) letter(cx, 'rgba(28,26,29,.13)', 26); if (demo !== undefined) letter(cx, 'rgba(47,107,92,.85)', 20, demo); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(ink, 0, 0); }
+    function draw(demo) { cx.setTransform(S, 0, 0, S, 0, 0); paper(cx); if (guide) letter(cx, '#DAD3C4', 26); if (demo !== undefined) letter(cx, 'rgba(47,107,92,.85)', 20, demo); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(ink, 0, 0); }
     function clear() { cancelAnimationFrame(raf); ix.setTransform(1, 0, 0, 1, 0, 0); ix.clearRect(0, 0, ink.width, ink.height); hit = []; draw(); }
     function say(t) { $('#trM').textContent = t; }
     function size() { S = Math.max(1, Math.min(2, (cv.clientWidth || 560) * Math.min(window.devicePixelRatio || 1, 2) / W)); cv.width = cv.height = ink.width = ink.height = Math.round(W * S); }
@@ -220,7 +220,7 @@
       g.fillStyle = '#4A3423'; g.fillRect(74, 1290, 652, 22); g.fillStyle = '#1C1A1D'; g.fillRect(40, 1284, 40, 34); g.fillRect(720, 1284, 40, 34);
       var n = L.length, cell = Math.min(330, 800 / Math.max(n, 1)); g.strokeStyle = SUMI; g.lineCap = g.lineJoin = 'round';
       L.forEach(function (k, i) { g.save(); g.translate(400, 250 + 400 - n * cell / 2 + (i + .5) * cell); var z = Math.min(3.9, cell / 100 * 1.42); g.scale(z, z); g.lineWidth = 5.2; J.paths('ryu', k).forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore(); });
-      g.fillStyle = '#5b4c45'; g.textAlign = 'left'; g.font = '800 30px "Kaisei Tokumin","Zen Kaku Gothic New",serif'; g.fillText(hira(L.join('')), 162, 1112);
+      g.fillStyle = '#5b4c45'; g.textAlign = 'left'; g.font = '800 30px "Kaisei Tokumin","Zen Kaku Gothic New",serif'; var raw = $('#mkIn').value.trim(); g.fillText(r.over || r.drop.length ? hira(L.join('')) : raw, 162, 1112);
       g.save(); g.translate(616, 1094); g.rotate(-.04); g.fillStyle = '#C6361F'; g.fillRect(-28, -28, 56, 56); g.strokeStyle = KAMI; g.lineWidth = 9; g.scale(.46, .46); J.paths('ryu', 'リ').forEach(function (p) { g.stroke(new Path2D(p)); }); g.restore();
       g.fillStyle = c[2]; g.textAlign = 'center'; g.font = '500 20px "Kaisei Tokumin","Zen Kaku Gothic New",serif'; g.fillText('Myon 龍体文字図鑑', 400, 1236);
       var m = []; if (!n) m.push('ひらがなか、カタカナで入れてください。'); if (r.drop.length) m.push('「' + r.drop.slice(0, 5).join('') + '」は書けないので、とばしています。'); if (r.over) m.push('はじめの6文字だけを書いています。'); if (r.changed) m.push('濁点・小さい字・「ー」はないので、にごらない大きな字で書いています。');

@@ -377,9 +377,12 @@ APPS = {
     "hotsuma": dict(name="ホツマツタヱ図鑑", en="Hotsuma Tsutae", url="/apps/hotsuma/",
                 desc="ヲシテ文字でつづられた、五七調の40の物語。全アヤのあらすじと48文字の組み立て、記紀とのちがいを、事実と読み解きに分けて。名前を布に織ることもできる。",
                 cta="40の物語を読む", bg="#DCEBDD", words=["ホツマツタヱ", "ホツマツタエ", "ヲシテ", "ホツマ文字", "ミカサフミ", "瀬織津姫", "アワの歌", "和仁估安聡"]),
-    "jindai": dict(name="神代文字・龍体文字図鑑", en="Jindai Moji", url="/apps/jindai/",
-                desc="こすると石碑から文字が浮かびあがる。龍体文字48音の一覧と、阿比留・出雲・阿波・豊国など八つの神代文字の見くらべを、事実と伝承に分けて。名前を石碑にもできる。",
-                cta="龍体文字を見る", bg="#EDE4D0", words=["神代文字", "龍体文字", "阿比留文字", "阿比留草文字", "豊国文字", "阿波文字", "平田篤胤", "神字日文伝"]),
+    "jindai": dict(name="神代文字図鑑", en="Jindai Moji", url="/apps/jindai/",
+                desc="灯りをかざすと、石碑の文字が読める。阿比留・出雲・阿波・豊国など八つの神代文字の五十音表と見くらべを、事実と伝承に分けて。名前を石碑にもできる。",
+                cta="神代文字を見る", bg="#CFD8DC", words=["神代文字", "阿比留文字", "阿比留草文字", "豊国文字", "阿波文字", "平田篤胤", "神字日文伝"]),
+    "ryutai": dict(name="龍体文字図鑑", en="Ryūtai Moji", url="/apps/ryutai/",
+                desc="龍体文字48音を一字ずつ。1975年の一覧とのちがい、広まるまでの道のり、よく聞く話のたしかめ。指でなぞり書き、ことばを掛け軸にもできる。",
+                cta="龍体文字を見る", bg="#EDE4D0", words=["龍体文字", "フトマニ図", "浮嶋神社"]),
     "shisoka": dict(name="日本の神秘思想家図鑑", en="Japanese Mystics", url="/apps/shisoka/",
                 desc="本居宣長・平田篤胤の国学、本田親徳の霊学、出口なお・出口王仁三郎・岡本天明。9人の関係図と年表。",
                 cta="関係図を見る", bg="#F4EAD5", words=["出口王仁三郎", "出口なお", "岡本天明", "平田篤胤", "本居宣長", "賀茂真淵", "国学", "鎮魂帰神", "川面凡児"]),
@@ -470,7 +473,7 @@ APP_CATS = [   # アプリの19のカテゴリー [英語, 名前, ひとこと,
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
     ("Wisdom", "哲学・叡智", "哲学者・ヴェーダ・錬金術・古代文字", ["philosophers", "vedic", "alchemy", "scripts"]),
     ("Japan", "神道・日本文化", "神さま・神社・お守り・干支・茶と書・神使・まじない", ["kami", "jinja", "omamori", "omikuji", "eto", "sado", "shodo", "shinshi", "jujutsu"]),
-    ("Japanese Mystic", "日本の神秘思想・宗教文化", "教派神道・神示と古史古伝・神代文字・ホツマツタヱ・カタカムナ・国学と霊学の思想家", ["kyoha", "koshiden", "jindai", "hotsuma", "katakamuna", "shisoka"]),
+    ("Japanese Mystic", "日本の神秘思想・宗教文化", "教派神道・神示と古史古伝・神代文字・龍体文字・ホツマツタヱ・カタカムナ・国学と霊学の思想家", ["kyoha", "koshiden", "jindai", "ryutai", "hotsuma", "katakamuna", "shisoka"]),
     ("Martial Arts & Body", "神秘武術・身体修養", "古神道と武術・仙道と内功・日本の身体修養・武道の心", ["kobudo", "naiko", "shugyo", "budoshin"]),
     ("Religions", "世界の宗教", "一神教・インドの宗教・東アジアの宗教・先住民の信仰", ["shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju"]),
     ("Eastern Wisdom", "仏教・東洋思想", "仏尊・禅語・老子・陰陽五行・仙道", ["butsu", "zen", "roushi", "gogyo", "inyou", "sennin"]),
@@ -713,7 +716,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "hotsuma", "jindai", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite", "katakamuna"):
+    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "hotsuma", "jindai", "ryutai", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite", "katakamuna"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -940,10 +943,14 @@ def app_art(key, seed="a"):
         elif key == "koshiden":
             o += f'<rect x="46" y="40" width="108" height="120" rx="12" fill="#F4EAD5" stroke="{B}" stroke-width="3"/><path d="M66 70h68M66 88h52" stroke="{B}" stroke-width="3" stroke-linecap="round"/><path d="M64 126H136" stroke="{B}" stroke-width="2" stroke-dasharray="4 5"/><circle cx="64" cy="126" r="8" fill="#fff" stroke="{B}" stroke-width="2.4"/><circle cx="136" cy="126" r="8" fill="#E5502E" stroke="{B}" stroke-width="2.4"/>'
         elif key == "jindai":
-            # 石碑の拓本に、龍体文字の「み」「ひ」
-            o += f'<path d="M58 34l84-4 12 12 2 112-10 14-90 2-12-12-2-108Z" fill="#1C1A1D" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
-            o += '<g fill="none" stroke="#F2EBDC" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(99 76) scale(.84)" d="M-32 -10L36 -10M-22 -24L-14 -33L-7 -27L-9 -14M2 -24L10 -33L17 -27L15 -14M-38 -4L-38 27L40 27M-6 -1L-20 1L-20 8L-8 12L-10 19L-22 19M10 0L10 20M26 0L26 20"/><path transform="translate(99 128) scale(.84)" d="M-38 -22L-28 -22L-14 -23L2 -24L14 -24L23 -24L29 -23L34 -22L38 -22L40 24M-34 -7L-33 -7L-32 -6L-30 -5L-29 -4L-28 -3L-28 -1L-27 0L-27 2L-27 4L-28 5L-28 7L-29 8L-30 9L-32 10L-33 11L-34 11L-35 11L-36 10L-38 9L-39 8L-40 7L-40 5L-41 4L-41 2L-41 0L-40 -1L-40 -3L-39 -4L-38 -5L-36 -6L-35 -7L-34 -7L-34 -7M-18 -22L-18 20M-2 -23L-2 20M8 -23L12 20L34 -20"/></g>'
-            o += '<rect x="136" y="140" width="26" height="26" rx="3" fill="#E5502E" stroke="#2A2321" stroke-width="2.4"/>'
+            # 夜の石碑に、阿比留文字の「か」「み」
+            o += f'<circle cx="100" cy="98" r="72" fill="#17212E" stroke="{B}" stroke-width="3"/><circle cx="100" cy="100" r="54" fill="#F0B75A" opacity=".32"/><circle cx="146" cy="62" r="9" fill="#E4E6DF"/>'
+            o += f'<path d="M66 162V62Q66 38 92 36L112 38Q134 42 134 66V162Z" fill="#B3A78E" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M48 162H152" stroke="{B}" stroke-width="3" stroke-linecap="round"/>'
+            o += '<g fill="none" stroke="#231A12" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(100 72) scale(0.5)" stroke-width="8" d="M-40 -24L-8 -24L-8 28M12 -28L12 28M12 -2L36 -2"/><path transform="translate(100 116) scale(0.5)" stroke-width="8" d="M-38 -24L-10 -24L-10 24L-38 24L-38 -24ZM22 -28L22 28"/></g>'
+        elif key == "ryutai":
+            # 掛け軸に、龍体文字の「り」「う」
+            o += f'<path d="M74 34L100 18L126 34" fill="none" stroke="{B}" stroke-width="3" stroke-linejoin="round"/><path d="M52 34h96v132H52Z" fill="#1F3A5A" stroke="{B}" stroke-width="3"/><path d="M64 52h72v94H64Z" fill="#F5EFDF" stroke="#C9A24A" stroke-width="3"/><path d="M44 166H156" stroke="{B}" stroke-width="9" stroke-linecap="round"/>'
+            o += '<g fill="none" stroke="#1C1A1D" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(100 84) scale(0.62)" stroke-width="7" d="M-42 -10L40 -10M-34 -20L-26 -30C-25 -29 -20.7 -26.7 -20 -24C-19.3 -21.3 -21.7 -15.7 -22 -14M-10 -20L-2 -30C-1 -29 3.3 -26.7 4 -24C4.7 -21.3 2.3 -15.7 2 -14M-24 -10L-32 2L-10 2L-12 14M-22 6L-22 26M-42 26L-2 26M28 -32C27.7 -26.7 29 -9.7 26 0C23 9.7 12.7 21.7 10 26M17 -5C18.7 -5 20.8 -4.2 22 -3C23.2 -1.8 24 0.3 24 2C24 3.7 23.2 5.8 22 7C20.8 8.2 18.7 9 17 9C15.3 9 13.2 8.2 12 7C10.8 5.8 10 3.7 10 2C10 0.3 10.8 -1.8 12 -3C13.2 -4.2 15.3 -5 17 -5ZM40 -18L40 0"/><path transform="translate(100 122) scale(0.62)" stroke-width="7" d="M-36 -20L14 -20M-33 -20C-34.3 -17.2 -40.7 -8.5 -41 -3C-41.3 2.5 -37.8 9.5 -35 13C-32.2 16.5 -25.8 17.2 -24 18M-16 -7C-14.3 -7 -12.2 -6.2 -11 -5C-9.8 -3.8 -9 -1.7 -9 0C-9 1.7 -9.8 3.8 -11 5C-12.2 6.2 -14.3 7 -16 7C-17.7 7 -19.8 6.2 -21 5C-22.2 3.8 -23 1.7 -23 0C-23 -1.7 -22.2 -3.8 -21 -5C-19.8 -6.2 -17.7 -7 -16 -7ZM14 -20L14 20M14 2L26 2M26 20C26 14.3 25.3 -7.5 26 -14C26.7 -20.5 27.3 -18 30 -19C32.7 -20 40 -19.8 42 -20"/></g><rect x="121" y="134" width="9" height="9" fill="#E5502E"/>'
         elif key == "hotsuma":
             # 織りかけの布に、ヲシテの三つのわく
             o += f'<path d="M46 40h108v110H46Z" fill="#F4EAD4" stroke="{B}" stroke-width="3"/>' + "".join(f'<path d="M{54 + i * 10.2:.1f} 151v24" stroke="{B}" stroke-width="2.4" stroke-linecap="round"/>' for i in range(10))
