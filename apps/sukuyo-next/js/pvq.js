@@ -1,12 +1,16 @@
 (function () {
-  document.body.setAttribute("aria-hidden", "true");
-  function run() {
-    var q = {}; decodeURIComponent(location.hash.slice(1)).split(";").forEach(function (t) { var i = t.indexOf("="); if (i > 0) q[t.slice(0, i)] = t.slice(i + 1); });
-    var $ = function (s) { return document.querySelector(s); };
-    if (q.b) { var b = q.b.split("-"); $("#yy").value = b[0]; $("#mm").value = b[1]; $("#dd").value = b[2]; $("#form button").click(); }
-    if (q.p) q.p.split("/").forEach(function (t) { var b = t.split("-"); $("#pn").value = b[0]; $("#py").value = b[1]; $("#pm").value = b[2]; $("#pd").value = b[3]; $("#pform button").click(); });
-    if (q.z) $(q.z).dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    if (q.s) setTimeout(function () { $(q.s).scrollIntoView({ behavior: "instant" }); if (q.o) scrollBy({ top: +q.o, behavior: "instant" }); }, 900);
-  }
-  addEventListener("hashchange", run); setTimeout(run, 300);
+  var $ = function (s) { return document.querySelector(s); }, D = document.documentElement;
+  D.style.display = "none"; setTimeout(function () { D.style.display = ""; dispatchEvent(new Event("resize")); }, 3500);
+  function to(s) { $(s).scrollIntoView({ behavior: "instant" }); }
+  function ck(s) { $(s).dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+  var K = {
+    a: function () { scrollTo({ top: 0, behavior: "instant" }); },
+    1: function () { $("#yy").value = 1965; $("#mm").value = 10; $("#dd").value = 10; $("#form button").click(); },
+    2: function () { to("#res"); }, 3: function () { to("#zukan"); }, 4: function () { to("#ai"); },
+    5: function () { [["母", 1960, 3, 2], ["父", 1958, 8, 21], ["さくら", 1988, 12, 1]].forEach(function (b) { $("#pn").value = b[0]; $("#py").value = b[1]; $("#pm").value = b[2]; $("#pd").value = b[3]; $("#pform button").click(); }); },
+    6: function () { to("#koyomi"); }, 7: function () { to("#sky"); }, 8: function () { to("#yomu"); }, 9: function () { to("#kiku"); }, 0: function () { to("#how"); },
+    q: function () { to("#rekishi"); }, w: function () { ck('.zc[data-i="18"]'); }, e: function () { $("#dlg").close(); }, r: function () { $("#dlg").scrollTop = 700; $("#dlg").querySelectorAll("*").forEach(function (x) { x.scrollTop = 700; }); },
+    n: function () { scrollBy({ top: innerHeight - 120, behavior: "instant" }); }
+  };
+  addEventListener("keydown", function (e) { if (K[e.key]) { e.preventDefault(); e.stopPropagation(); K[e.key](); } }, true);
 })();
