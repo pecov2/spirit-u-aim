@@ -219,9 +219,13 @@
     $('#skM').innerHTML = '<g transform="translate(' + sx.toFixed(0) + ' 258)"><circle r="17" fill="#E87950" stroke="#2A2321" stroke-width="3"/><text y="-26" class="sl" text-anchor="middle">太陽</text></g><g transform="translate(' + x.toFixed(0) + ' ' + y.toFixed(0) + ')"><circle r="34" fill="#FBE58F" opacity=".2"/><g transform="scale(.6)">' + A.moon(r.d, 40) + '</g><text y="-40" class="sl hi" text-anchor="middle">本当の月</text></g>';
     $$('.sg').forEach(function (g) { g.classList.toggle('cal', +g.dataset.i === r.s); g.classList.toggle('real', +g.dataset.i === i); });
     $('#skT').innerHTML = '<p>' + q.y + '年' + q.m + '月' + q.d + '日、日本時間の21時</p><div><span class="k1">暦の宿<b>' + nm(r.s) + '</b></span><span class="k2">本当の月は<b>' + nm(i) + '</b>のあたり</span></div><p>' + (d === 0 ? 'この日は、暦と空がぴったり合っています。めずらしい日です。' : '暦の宿は、本当の月より' + Math.abs(d) + 'つ' + (d > 0 ? '先を行っています。' : '後ろにいます。')) + '</p>';
-    $('#skD').value = q.y + '-' + pad(q.m) + '-' + pad(q.d); if (c) { var b = $('#skB'); b.scrollLeft = x * (SW * b.dataset.z) / SW - b.clientWidth / 2; }
+    $('#skD').value = q.y + '-' + pad(q.m) + '-' + pad(q.d); if (c) {
+      /* 月と暦の宿がいっしょに入るなら、そのあいだを真ん中に */
+      var b = $('#skB'), z = ($('#skyS').getBoundingClientRect().width || SW) / SW, xs = +$('.sg.cal text').getAttribute('x'), gap = Math.abs(xs - x) * z, mid = gap < b.clientWidth - 90 ? (x + xs) / 2 : x;
+      b.scrollLeft = mid * z - b.clientWidth / 2;
+    }
   }
-  $('#skB').dataset.z = 1;
+  var skW = 0; addEventListener('resize', function () { var w = $('#skB').clientWidth; if (w !== skW) { skW = w; skyShow(sd, true); } });
   $('#skD').onchange = function () { var p = this.value.split('-'); if (p.length === 3 && valid(+p[0], +p[1], +p[2]) && at(num(+p[0], +p[1], +p[2]))) skyShow(num(+p[0], +p[1], +p[2]), true); };
   $('#skP').onclick = function () { if (at(sd - 1)) skyShow(sd - 1, true); }; $('#skN').onclick = function () { if (at(sd + 1)) skyShow(sd + 1, true); }; $('#sk0').onclick = function () { skyShow(NOW, true); };
   $('#skBd').onclick = function () { if (saved) skyShow(num(+saved.y, +saved.m, +saved.d), true); };

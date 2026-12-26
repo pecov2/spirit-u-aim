@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1798305565">
+<link rel="stylesheet" href="style.css?v=1798305719">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/apps/myon-footer/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -94,7 +94,7 @@
 
   <section id="koyomi">
     <h2 class="sec"><span class="en">Calendar</span>宿の暦</h2>
-    <p class="note">月は毎日、宿をひとつ進みます。『宿曜経』は、その日の宿と自分の宿の関係で、することを選ぶ本でもありました。日を押すと、右にくわしく出ます。</p>
+    <p class="note">月は毎日、宿をひとつ進みます。『宿曜経』は、その日の宿と自分の宿の関係で、することを選ぶ本でもありました。日を押すと、その日のことが出ます。</p>
     <div class="cal"><div class="cal-l"><div class="cal-h"><button type="button" class="ar2" id="cP" aria-label="前の月">←</button><p id="cT"></p><button type="button" class="ar2" id="cN" aria-label="次の月">→</button></div><div class="cG" id="cG"></div><div class="cal-f"><button type="button" class="linkbtn" id="cT0">今日へもどる</button><ul class="leg"><li class="dot" style="--c:#E0A93B">甘露日</li><li class="dot" style="--c:#3C64C8">金剛峯日</li><li class="dot" style="--c:#6f6662">羅刹日</li></ul></div></div>
     <div class="cal-r"><label class="kl"><span>あなたの宿</span><select id="k1" class="field"></select></label><div class="cD" id="cD" aria-live="polite"></div></div></div>
     <p class="note af">「日のすすめ」は、千二百年あまり前の本の教えです。大切な用事や、体の調子のことは、暦だけで決めないでください。</p>
@@ -137,7 +137,8 @@
   <section id="how">
     <h2 class="sec"><span class="en">How It Works</span>計算のしかたと、流派のちがい</h2>
     
-    <div class="tw"><table class="mst"><caption>旧暦の月と、1日(ついたち)の宿</caption><tr><th scope="row">月</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><th scope="row">宿</th><td>室</td><td>奎</td><td>胃</td><td>畢</td><td>参</td><td>鬼</td><td>張</td><td>角</td><td>氐</td><td>心</td><td>斗</td><td>虚</td></tr></table></div>
+    <h3 class="h3 mh">旧暦の月と、1日(ついたち)の宿</h3>
+    <ol class="mst"><li><span>1月</span><b>室</b></li><li><span>2月</span><b>奎</b></li><li><span>3月</span><b>胃</b></li><li><span>4月</span><b>畢</b></li><li><span>5月</span><b>参</b></li><li><span>6月</span><b>鬼</b></li><li><span>7月</span><b>張</b></li><li><span>8月</span><b>角</b></li><li><span>9月</span><b>氐</b></li><li><span>10月</span><b>心</b></li><li><span>11月</span><b>斗</b></li><li><span>12月</span><b>虚</b></li></ol>
     <p class="note af">この表は、<a href="https://eco.mtk.nao.ac.jp/koyomi/wiki/C6F3BDBDC8ACBDC9.html" target="_blank" rel="noopener">国立天文台「暦Wiki」の二十七宿の解説</a>と同じです。ここから日数ぶん、宿の順に数えます。</p>
     <div class="ab"><div><b>『宿曜経』の例題で、答えあわせ</b><p>「2月5日に生まれた人は畢宿」(上巻)。2月1日の奎宿から数えて、奎・婁・胃・昴・畢。合っています。「2月17日は氐宿」(下巻)も、同じ答えになりました。</p></div><div><b>旧暦の出しかた</b><p>新月と二十四節気の時刻を計算し、天保暦の決まりで月の名前をつけています。1900年から2032年までの1645か月を確かめました。2033年は旧暦の決めかたに議論があるため、入れていません。</p></div><div><b>流派で変わるところ</b><p>閏月をどの月として数えるか、日づけがいつ変わるか、本当の月の位置を使うか。このどれかがちがうと、となりの宿になることがあります。</p></div></div>
     <p class="nt"><b>2026年12月27日に直したこと。</b>旧暦の計算にまちがいが見つかり、1965年9月25日〜11月22日と、1985年1月21日〜2月19日に生まれた方の宿が、前の版から変わりました。相性の「近・中・遠」も、どちらから見ても同じになるように直しています。</p>
@@ -199,7 +200,7 @@
 <!--/myon-footer-->
 
 <script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
-<script src="js/pvq.js?v=1798305565"></script>
-<script src="js/lunar.js?v=1798305565"></script><script src="js/stars.js?v=1798305565"></script><script src="js/data.js?v=1798305565"></script><script src="js/art.js?v=1798305565"></script><script src="js/app.js?v=1798305565"></script>
+<script src="js/pvq.js?v=1798305719"></script>
+<script src="js/lunar.js?v=1798305719"></script><script src="js/stars.js?v=1798305719"></script><script src="js/data.js?v=1798305719"></script><script src="js/art.js?v=1798305719"></script><script src="js/app.js?v=1798305719"></script>
 </body>
 </html>
