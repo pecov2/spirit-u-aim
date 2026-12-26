@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1798328624">
+<link rel="stylesheet" href="style.css?v=1798328987">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/apps/myon-footer/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -103,12 +103,15 @@
   <section id="shikumi">
     <h2 class="sec"><span class="en">How to Read</span>図の読みかた</h2>
     <p class="note">「だれが(天体)」「どんなふうに(星座)」「どこで(部屋)」。この3つを、つなげて読みます。</p>
-    <h3 class="h3 f">だれが? — 10の天体と、ひとつの点</h3><div id="pls" class="pls"></div>
-    <h3 class="h3">どこで? — 12の部屋(ハウス)</h3>
+    <h3 class="h3 f">だれが? 10の天体と、ひとつの点</h3><div id="pls" class="pls"></div>
+    <h3 class="h3">どこで? 12の部屋(ハウス)</h3>
     <div class="two"><div id="rooms" class="rooms"></div><div id="roomT" class="card"></div></div>
     <p class="small">時計と同じで、空は1日でひとまわり。12の星座は、約2時間ずつかけて東からのぼります。だから部屋を出すには、生まれた時刻がいるのです。生まれた分を正しく知るむずかしさは、<a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/3A*.html" target="_blank" rel="noopener">『テトラビブロス』</a>でも、日時計はくるいやすく、水時計はつまりやすい、とこぼされています。</p>
-    <h3 class="h3">どんなふうに? — 5つの角度(アスペクト)</h3>
+    <h3 class="h3">どうかかわる? 5つの角度(アスペクト)</h3>
     <div class="two an"><div><svg id="angS" viewBox="-136 -136 272 272" role="img" aria-label="ふたつの天体の角度"></svg><input type="range" id="angR" min="0" max="180" value="120" aria-label="角度をかえる"><div class="chips" id="angB"><button type="button" class="chip" data-a="0">0°</button><button type="button" class="chip" data-a="60">60°</button><button type="button" class="chip" data-a="90">90°</button><button type="button" class="chip" data-a="120">120°</button><button type="button" class="chip" data-a="180">180°</button></div></div><div id="angT" class="card" aria-live="polite"></div></div>
+    <h3 class="h3">つなげて、読んでみる</h3>
+    <div class="mixs"><label><span>だれが</span><select id="m1" class="field"></select></label><label><span>どんなふうに</span><select id="m2" class="field"></select></label><label><span>どこで</span><select id="m3" class="field"></select></label></div>
+    <div id="mix" class="mix" aria-live="polite"></div>
   </section>
 
   <section id="zure">
@@ -181,7 +184,7 @@
 <!--/myon-footer-->
 
 <script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
-<script src="js/pvq.js?v=1798328624"></script>
-<script src="js/astronomy.js?v=1798328624"></script><script src="js/ephem.js?v=1798328624"></script><script src="js/data.js?v=1798328624"></script><script src="js/art.js?v=1798328624"></script><script src="js/clock.js?v=1798328624"></script><script src="js/app.js?v=1798328624"></script>
+<script src="js/pvq.js?v=1798328987"></script>
+<script src="js/astronomy.js?v=1798328987"></script><script src="js/ephem.js?v=1798328987"></script><script src="js/data.js?v=1798328987"></script><script src="js/art.js?v=1798328987"></script><script src="js/clock.js?v=1798328987"></script><script src="js/app.js?v=1798328987"></script>
 </body>
 </html>
