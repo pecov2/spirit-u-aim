@@ -198,9 +198,9 @@
     var go = $('#hzMawGo'), m = $('#hzMawMsg');
     function build() {
       K = Array.from(SONG[s].k); var c = function (i, st) { return '<span class="past" data-p="' + Math.min(i, 30 - i) + '"' + (st || '') + '>' + G.svg(K[i]) + '<b>' + K[i] + '</b></span>'; }, h = '';
-      for (var i = 0; i < 15; i++) h += c(i, ' style="grid-row:1;grid-column:' + (i + 1) + '"');
-      h += c(15, ' style="grid-row:1/3;grid-column:16"');
-      for (i = 0; i < 15; i++) h += c(30 - i, ' style="grid-row:2;grid-column:' + (i + 1) + '"');
+      for (var i = 0; i < 15; i++) h += c(i, ' style="--r:1;--c:' + (i + 1) + '"');
+      h += c(15, ' style="--r:1/3;--c:16"');
+      for (i = 0; i < 15; i++) h += c(30 - i, ' style="--r:2;--c:' + (i + 1) + '"');
       b.innerHTML = h; b.setAttribute('aria-label', K.join('')); m.innerHTML = '<b>' + SONG[s].w + '。</b>' + SONG[s].t;
       $$('#hzMawT .chip').forEach(function (x) { var v = +x.dataset.s === s; x.classList.toggle('on', v); x.setAttribute('aria-pressed', v); });
     }
@@ -218,12 +218,12 @@
   function futo() {
     var b = $('#hzFut'); if (!b) return;
     var R1 = 'トヒカメヱホタミ', R2 = 'イモシフヲアヘス', R3 = 'キニチリコケオレヰサナワヌウムクヨロソノヤマハラエテネセユンツル';
-    var T = Math.PI * 2, g = function (k, r, a, sc) { return '<g class="fz-g" transform="translate(' + (r * Math.sin(a)).toFixed(1) + ' ' + (-r * Math.cos(a)).toFixed(1) + ')"><g class="wg v' + G.vi(k) + '" transform="translate(0 -5) scale(' + sc + ')">' + G.inner(k) + '</g><text y="' + (46 * sc + 8.5).toFixed(1) + '">' + k.replace('u', '') + '</text></g>'; };
+    var T = Math.PI * 2, g = function (k, r, a, sc) { return '<g class="fz-g" transform="translate(' + (r * Math.sin(a)).toFixed(1) + ' ' + (-r * Math.cos(a)).toFixed(1) + ')"><g class="wg v' + G.vi(k) + '" transform="translate(0 -7) scale(' + sc + ')">' + G.inner(k) + '</g><text y="' + (46 * sc + 5).toFixed(1) + '">' + k.replace('u', '') + '</text></g>'; };
     var ring = function (n, r1, r2, cells, off) { var o = '<path class="fz-b" fill-rule="evenodd" d="M0 ' + -r2 + 'A' + r2 + ' ' + r2 + ' 0 1 1 -.01 ' + -r2 + 'ZM0 ' + -r1 + 'A' + r1 + ' ' + r1 + ' 0 1 1 -.01 ' + -r1 + 'Z"/>'; for (var i = 0; i < cells; i++) { var a = T * (i + off) / cells; o += '<path class="fz-l" d="M' + (r1 * Math.sin(a)).toFixed(1) + ' ' + (-r1 * Math.cos(a)).toFixed(1) + 'L' + (r2 * Math.sin(a)).toFixed(1) + ' ' + (-r2 * Math.cos(a)).toFixed(1) + '"/>'; } return o; };
-    var o = '<g class="fz-r" data-r="3">' + ring(3, 190, 300, 16, 0) + Array.from(R3).map(function (k, i) { return g(k, i % 2 ? 274 : 219, T * (Math.floor(i / 2) + .5) / 16, .42); }).join('') + '</g>' +
-      '<g class="fz-r" data-r="2">' + ring(2, 130, 190, 8, 0) + Array.from(R2).map(function (k, i) { return g(k, 160, T * (i + .5) / 8, .44); }).join('') + '</g>' +
-      '<g class="fz-r" data-r="1">' + ring(1, 74, 130, 8, .5) + Array.from(R1).map(function (k, i) { return g(k, 102, T * i / 8, .42); }).join('') + '</g>' +
-      '<g class="fz-r" data-r="0"><circle class="fz-b" r="74"/>' + g('アu', 45, 0, .4) + g('ウu', 0, 0, .4) + g('ワu', -45, 0, .4) + '</g>';
+    var o = '<g class="fz-r" data-r="3">' + ring(3, 190, 300, 16, 0) + Array.from(R3).map(function (k, i) { return g(k, i % 2 ? 274 : 216, T * (Math.floor(i / 2) + .5) / 16, .38); }).join('') + '</g>' +
+      '<g class="fz-r" data-r="2">' + ring(2, 130, 190, 8, 0) + Array.from(R2).map(function (k, i) { return g(k, 160, T * (i + .5) / 8, .38); }).join('') + '</g>' +
+      '<g class="fz-r" data-r="1">' + ring(1, 74, 130, 8, .5) + Array.from(R1).map(function (k, i) { return g(k, 102, T * i / 8, .38); }).join('') + '</g>' +
+      '<g class="fz-r" data-r="0"><circle class="fz-b" r="74"/>' + g('アu', 47, 0, .36) + g('ウu', 0, 0, .36) + g('ワu', -47, 0, .36) + '</g>';
     b.innerHTML = '<svg class="fz" viewBox="-304 -304 608 608" role="img" aria-label="フトマニ図。中心にア・ウ・ワ、そのまわりにトホカミヱヒタメ、アイフヘモヲスシ、外がわに32の文字">' + o + '</svg>';
     var t = $('#hzFutT');
     function show(i) { $$('.fz-r', b).forEach(function (x) { x.classList.toggle('on', +x.dataset.r === i); }); $$('button', t).forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.r === i); }); }

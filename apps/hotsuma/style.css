@@ -160,7 +160,7 @@ main p, .zt em, .hzaq summary, .hsrc li, .hkiki td { word-break:auto-phrase; tex
 
 /* まわり歌 */
 .hmaw { padding:clamp(18px,3vw,36px); border:3px solid var(--ink); border-radius:26px; background:var(--matsu); color:var(--kinu); --wl:var(--kinu); } .hmaw .v0 { --v:#8CC9EA; } .hmaw .v1 { --v:#9ED39F; } .hmaw .v2 { --v:#FF8E74; } .hmaw .v3 { --v:#A9BDF2; } .hmaw .v4 { --v:#F2BE4B; }
-.mw { display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:10px 2px; align-items:center; } .mw span { display:grid; justify-items:center; border-radius:8px; opacity:.32; transition:opacity .3s, background .2s; } .mw span svg { width:100%; max-width:52px; height:auto; } .mw span b { font-size:clamp(9.5px,1.2vw,14px); line-height:1.4; } .mw .on { opacity:1; background:rgba(242,190,75,.24); } .mw .past { opacity:1; } .mw .fold { grid-column:16; grid-row:1/3; }
+.mw { display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:10px 2px; align-items:center; } .mw span { display:grid; justify-items:center; border-radius:8px; opacity:.32; transition:opacity .3s, background .2s; } .mw span svg { width:100%; max-width:52px; height:auto; } .mw span b { font-size:clamp(9.5px,1.2vw,14px); line-height:1.4; } .mw .on { opacity:1; background:rgba(242,190,75,.24); } .mw .past { opacity:1; } .mw span { grid-row:var(--r); grid-column:var(--c); }
 .mw-b { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 28px; align-items:center; margin-top:22px; } .mw-b p { margin:0; font-size:15px; } .mw-b p b { color:var(--kin); } .hmaw .chip { background:var(--matsu2); color:var(--kinu); min-height:44px; padding:0 18px; font-size:14px; } .hmaw .chip.on { background:var(--kinu); color:var(--ink); } .hmaw .btn { background:var(--kin); border-color:var(--kin); color:var(--ink); } .hmaw .btn:hover { background:var(--kinu); border-color:var(--kinu); } .hmaw .chips { margin-bottom:20px; }
 
 /* フトマニ図 */
@@ -201,3 +201,10 @@ main p, .zt em, .hzaq summary, .hsrc li, .hkiki td { word-break:auto-phrase; tex
 .ad-c { padding-right:52px; } .hz-d .ad-c canvas { border-right:0; }
 dialog { box-shadow:8px 8px 0 var(--kin) !important; }
 @media (min-width:1081px) { .hhero { grid-template-columns:minmax(0,1fr) 640px; gap:20px; } .hh-text { padding-left:40px; } }
+
+@media (max-width:900px) { .hst { position:sticky; top:8px; z-index:4; align-self:start; box-shadow:0 6px 18px rgba(42,35,33,.18); } }
+@media (max-width:620px) {
+  /* 布をたてに折って、右に説明 */
+  .hmaw { display:grid; grid-template-columns:112px minmax(0,1fr); grid-template-rows:auto 1fr; gap:14px 18px; padding:18px 16px; } .hmaw .chips { grid-column:2; margin:0; flex-direction:column; align-items:stretch; } .hmaw .mw { grid-column:1; grid-row:1/3; grid-template-columns:1fr 1fr; gap:5px 6px; align-content:start; } .hmaw .mw-b { grid-column:2; grid-template-columns:minmax(0,1fr); margin:0; align-content:start; position:sticky; top:12px; align-self:start; } .mw span { grid-row:var(--c); grid-column:var(--r); } .mw span svg { max-width:36px; } .mw span b { font-size:12px; line-height:1.25; }
+  .hmaw .mw-b .btn { width:100%; padding:0 10px; }
+}
