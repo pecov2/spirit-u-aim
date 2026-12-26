@@ -149,7 +149,7 @@
       var g = mv ? J.svg('ryu', 'ヱ') : has(k) ? J.svg('r75', k) : J.svg('ryu', k);
       return '<span class="' + (gone ? 'gone' : mv ? 'mv' : has(k) ? 'cg' : '') + '">' + g + '<small>' + y + '</small></span>';
     };
-    $('#chT').innerHTML = '<p class="ch-h">1975年の一覧</p><div class="ch-g">' + T.map(function (r) { return '<div>' + (typeof r === 'string' ? r.split('') : r).map(cell).join('') + '</div>'; }).join('') + '</div><p class="ch-k"><i class="gone"></i>いまの一覧にない字<i class="mv"></i>「ゑ」の場所へ移った字<i class="cg"></i>形が変わった字</p>';
+    $('#chT').innerHTML = '<p class="ch-h">1975年の一覧</p><div class="ch-g">' + T.map(function (r) { return '<div>' + (typeof r === 'string' ? r.split('') : r).map(cell).join('') + '</div>'; }).join('') + '</div><p class="ch-k"><span><i class="gone"></i>いまの一覧にない字</span><span><i class="mv"></i>「ゑ」の場所へ移った字</span><span><i class="cg"></i>形が変わった字</span></p>';
     var L = 'ケイカヌヘヨチトネヰヱ'.split(''), box = $('#chS');
     $('#chC').innerHTML = L.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="false">' + hira(k) + '</button>'; }).join('');
     function show(k) {
