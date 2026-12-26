@@ -95,7 +95,7 @@
     function lay() { var q = D.ord[o][2]; $$('.cr', b).forEach(function (r) { var i = +r.dataset.i, p = q.indexOf(i); r.style.setProperty('--p', p); r.classList.toggle('mv', o === 1 && p !== i); $('em', r).textContent = p + 1; }); press($$('.chip', T), function (x) { return +x.dataset.i === o; }); $('#tnOrdN').innerHTML = o ? '<b>' + D.ord[1][1] + '。</b>「権天使」と「力天使」の場所が、入れかわりました。ダンテは『神曲』で、「天国に来たグレゴリウスは、自分のまちがいに気づいて笑った」と書いています。' : '<b>' + D.ord[0][1] + '。</b>神に近い順に、三つずつの組。いま、いちばんよく使われる並びです。'; }
     /* せまい画面では、押した行のすぐ下に解説をひらく */
     function place(go) {
-      var ci = $('#tnChI'), nar = window.matchMedia && matchMedia('(max-width:900px)').matches, q = D.ord[o][2], pc = q.indexOf(cur), h = nar ? ci.offsetHeight + 14 : 0;
+      var ci = $('#tnChI'), nar = window.matchMedia && matchMedia('(max-width:820px)').matches, q = D.ord[o][2], pc = q.indexOf(cur), h = nar ? ci.offsetHeight + 14 : 0;
       $$('.cr', b).forEach(function (r) { r.style.setProperty('--g', (q.indexOf(+r.dataset.i) > pc ? h : 0) + 'px'); });
       b.style.height = nar ? (9 * 62 + h) + 'px' : ''; ci.style.top = nar ? ((pc + 1) * 62 + 2) + 'px' : '';
       if (go && nar) ci.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
