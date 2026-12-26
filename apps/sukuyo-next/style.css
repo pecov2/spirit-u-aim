@@ -154,3 +154,4 @@ section[id] { scroll-margin-top:16px; }
   .dh { gap:12px; padding:18px 16px; } .dh svg { width:108px; } .dh h3 { font-size:36px; } .dh h3 small { display:block; margin:0; } .db { padding:14px 12px 18px; } .t1,.t2,.t3 { padding:16px 16px; } .d2 { gap:10px 14px; } .ap-l { inset:10px 14px auto; } .ap-l span { font-size:12px; } .ap-l b { display:block; margin:0; font-size:18px; } .ap svg { padding-top:50px; } .ab1,.ab2 { padding:20px 18px; } .ab1 h3 small { display:block; margin:0; } .pform { grid-template-columns:1fr 1fr; } .skc .field { flex:1 1 150px; } .skc #skN { order:0; }
 }
 @media (prefers-reduced-motion:reduce) { .glow { animation:none !important; } * { scroll-behavior:auto !important; } }
+.hw p a { color:inherit; font-weight:700; text-underline-offset:3px; }
