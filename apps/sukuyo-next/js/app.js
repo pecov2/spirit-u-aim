@@ -210,7 +210,7 @@
     o += '<path d="M0 258H' + SW + '" stroke="#E07A5A" stroke-width="2" stroke-dasharray="10 8"/><text x="14" y="248" class="sl">太陽の通り道(黄道)</text>';
     for (i = 0; i < 27; i++) { o += '<g class="sg" data-i="' + i + '">'; var X = [], seen = {}; SKY[i].forEach(function (s) { var pr = null, d = ''; s.forEach(function (q) { var x = px(q[0]), y = pyy(q[1]); X.push([x, y]); d += (pr === null || Math.abs(pr - x) > 900 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1); pr = x; }); o += '<path d="' + d + '" fill="none" stroke="#A9A3D6" stroke-width="2.200"/>'; });
       X.forEach(function (q) { var id = q.join(); if (seen[id]) return; seen[id] = 1; o += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4.200" fill="#FBE58F"/>'; });
-      var x0 = 0, yb = 0; X.forEach(function (q) { x0 += q[0] / X.length; yb = Math.max(yb, q[1]); }); if (i === 4) x0 -= 34; if (i === 5) x0 += 10; o += '<text x="' + x0.toFixed(0) + '" y="' + (yb + 36).toFixed(0) + '" class="sn" text-anchor="middle">' + S[i].k + '</text></g>'; }
+      var x0 = 0, yb = 0, wrap = X.some(function (q) { return q[0] < 700; }) && X.some(function (q) { return q[0] > SW - 700; }); X.forEach(function (q) { x0 += (wrap && q[0] > SW - 700 ? q[0] - SW : q[0]) / X.length; yb = Math.max(yb, q[1]); }); if (i === 4) x0 -= 34; if (i === 5) x0 += 10; x0 = Math.max(24, x0); o += '<text x="' + x0.toFixed(0) + '" y="' + (yb + 36).toFixed(0) + '" class="sn" text-anchor="middle">' + S[i].k + '</text></g>'; }
     $('#skyS').innerHTML = o + '<g id="skM"></g>';
   })();
   var sd = NOW;
@@ -240,6 +240,8 @@
   if (saved) { yy.value = saved.y; mm.value = saved.m; days(yy, mm, dd); dd.value = saved.d; result(saved, false); }
   put(base.s, at(NOW).d, td[0], td[1]); sync(); skyShow(NOW, false);
   requestAnimationFrame(function () { skyShow(NOW, true); });
+  /* 画面に入ったとき、まだ動かしていなければ本当の月を真ん中に */
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); skyShow(sd, true); } }); io.observe($('#skB')); }
   window.__sukuyo = { shuku: shuku, rel: rel, sky: sky, near: near, at: at, num: num, special: special, jdAt: jdAt };
   hash();
 })();
