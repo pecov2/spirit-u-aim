@@ -93,26 +93,34 @@
     T.innerHTML = D.ord.map(function (q, i) { return '<button type="button" class="chip" data-i="' + i + '">' + q[0] + 'の順</button>'; }).join('');
     b.innerHTML = D.ch.map(function (c, i) { return '<button type="button" class="cr" data-i="' + i + '" style="--c:' + S.CH[i] + '"><svg viewBox="-3 -4 66 66" aria-hidden="true">' + S.choir(i) + '</svg><span><b>' + c[0] + '</b><small>' + c[2] + '</small></span><em></em></button>'; }).join('');
     function lay() { var q = D.ord[o][2]; $$('.cr', b).forEach(function (r) { var i = +r.dataset.i, p = q.indexOf(i); r.style.setProperty('--p', p); r.classList.toggle('mv', o === 1 && p !== i); $('em', r).textContent = p + 1; }); press($$('.chip', T), function (x) { return +x.dataset.i === o; }); $('#tnOrdN').innerHTML = o ? '<b>' + D.ord[1][1] + '。</b>「権天使」と「力天使」の場所が、入れかわりました。ダンテは『神曲』で、「天国に来たグレゴリウスは、自分のまちがいに気づいて笑った」と書いています。' : '<b>' + D.ord[0][1] + '。</b>神に近い順に、三つずつの組。いま、いちばんよく使われる並びです。'; }
-    choirShow = function (i) {
+    /* せまい画面では、押した行のすぐ下に解説をひらく */
+    function place(go) {
+      var ci = $('#tnChI'), nar = window.matchMedia && matchMedia('(max-width:900px)').matches, q = D.ord[o][2], pc = q.indexOf(cur), h = nar ? ci.offsetHeight + 14 : 0;
+      $$('.cr', b).forEach(function (r) { r.style.setProperty('--g', (q.indexOf(+r.dataset.i) > pc ? h : 0) + 'px'); });
+      b.style.height = nar ? (9 * 62 + h) + 'px' : ''; ci.style.top = nar ? ((pc + 1) * 62 + 2) + 'px' : '';
+      if (go && nar) ci.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    }
+    addEventListener('resize', function () { place(); });
+    choirShow = function (i, go) {
       cur = i; var c = D.ch[i]; press($$('.cr', b), function (r) { return +r.dataset.i === i; });
-      $('#tnChI').innerHTML = '<div class="ci-t" style="--c:' + S.CH[i] + '"><svg viewBox="-3 -4 66 66" aria-hidden="true">' + S.choir(i) + '</svg><div><p>' + c[2] + '</p><h3>' + c[0] + '<small>' + c[1] + '</small></h3></div></div><p>' + c[5] + '</p><dl><dt>ことばの意味</dt><dd>' + c[3] + '</dd><dt>名前のもと</dt><dd>' + c[4] + '</dd><dt>ダンテ『神曲』</dt><dd>' + c[6] + 'を動かす</dd></dl>';
+      $('#tnChI').innerHTML = '<div class="ci-t" style="--c:' + S.CH[i] + '"><svg viewBox="-3 -4 66 66" aria-hidden="true">' + S.choir(i) + '</svg><div><p>' + c[2] + '</p><h3>' + c[0] + '<small>' + c[1] + '</small></h3></div></div><p>' + c[5] + '</p><dl><dt>ことばの意味</dt><dd>' + c[3] + '</dd><dt>名前のもと</dt><dd>' + c[4] + '</dd><dt>ダンテ『神曲』</dt><dd>' + c[6] + 'を動かす</dd></dl>'; place(go);
     };
-    b.addEventListener('click', function (e) { var r = e.target.closest('.cr'); if (r) choirShow(+r.dataset.i); });
-    T.addEventListener('click', function (e) { var x = e.target.closest('.chip'); if (x) { o = +x.dataset.i; lay(); if (o) choirShow(6); } });
+    b.addEventListener('click', function (e) { var r = e.target.closest('.cr'); if (r) choirShow(+r.dataset.i, true); });
+    T.addEventListener('click', function (e) { var x = e.target.closest('.chip'); if (x) { o = +x.dataset.i; lay(); choirShow(o ? 6 : 0); } });
     lay(); choirShow(0);
   }
 
   /* ---------- 七大天使の表 ---------- */
   function seven() {
     var t = $('#tnSv'); if (!t) return; var s = D.seven, W = '<svg viewBox="0 0 60 34" aria-hidden="true">' + '<g transform="translate(0 -14)">' + '<path d="M30 34C26 16 10 14 4 20c1 6 5 9 10 10-3 5 1 9 9 8 0 4 5 5 7 2 2 3 7 2 7-2 8 1 12-3 9-8 5-1 9-4 10-10-6-6-22-4-26 14Z" fill="var(--c)" stroke="' + K + '" stroke-width="2.6" stroke-linejoin="round"/></g></svg>', COL = ['#A588CC', '#4B78C8', '#74B283', '#F0B436', '#E08FAA', '#C8382B'];
-    t.insertAdjacentHTML('beforeend', '<thead><tr><th scope="col">名前</th>' + s.col.map(function (c) { return '<th scope="col"><b>' + c[0] + '</b><small>' + c[1] + '</small></th>'; }).join('') + '</tr></thead><tbody>' + s.row.map(function (r, i) { return '<tr' + (i < 3 ? ' class="all"' : '') + '><th scope="row">' + (r[1] ? '<button type="button" class="tx" data-a="' + r[1] + '">' + r[0] + '</button>' : r[0]) + '</th>' + r[2].split('').map(function (v, k) { return '<td style="--c:' + COL[k] + '">' + (v === '1' ? W + '<span class="vh">あり</span>' : '<i></i><span class="vh">なし</span>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>');
+    t.insertAdjacentHTML('beforeend', '<thead><tr><th scope="col">名前</th>' + s.col.map(function (c) { return '<th scope="col"><b>' + c[0] + '</b><small>' + c[1] + '</small></th>'; }).join('') + '</tr></thead><tbody>' + s.row.map(function (r, i) { return '<tr' + (i < 3 ? ' class="all"' : '') + '><th scope="row">' + (r[1] ? '<button type="button" class="tx" data-a="' + r[1] + '">' + r[0].replace(/(\(.+\))/, '<span class="pn">$1</span>') + '</button>' : r[0]) + '</th>' + r[2].split('').map(function (v, k) { return '<td style="--c:' + COL[k] + '">' + (v === '1' ? W + '<span class="vh">あり</span>' : '<i></i><span class="vh">なし</span>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>');
   }
 
   /* ---------- 四方の守り ---------- */
   function four() {
     var b = $('#tnF4'); if (!b) return; var T = $('#tnF4t'), P = [[50, 0], [100, 50], [50, 100], [0, 50]];
     T.innerHTML = D.four.map(function (f, i) { return '<button type="button" class="chip" data-i="' + i + '">' + f[1] + '</button>'; }).join('');
-    b.innerHTML = '<svg class="f4-b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="' + K + '" stroke-width="2.500" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M200 152q20 40 82 48-62 8-82 48-20-40-82-48 62-8 82-48Z" fill="#F8D77E" stroke="' + K + '" stroke-width="2.500" stroke-linejoin="round"/></svg><div class="f4-c"></div>' + ['michael', 'gabriel', 'raphael', 'uriel'].map(function (a) { return '<button type="button" class="f4-a" data-k="' + a + '" data-a="' + a + '"><span>' + A.draw(a) + '</span><b>' + D.an[IX[a]][1] + '</b><small></small></button>'; }).join('');
+    b.innerHTML = '<svg class="f4-b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="' + K + '" stroke-width="2.500" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M200 170q17 25 80 30-63 5-80 30-17-25-80-30 63-5 80-30Z" fill="#F8D77E" stroke="' + K + '" stroke-width="2.500" stroke-linejoin="round"/></svg><div class="f4-c"></div>' + ['michael', 'gabriel', 'raphael', 'uriel'].map(function (a) { return '<button type="button" class="f4-a" data-k="' + a + '" data-a="' + a + '"><span>' + A.draw(a) + '</span><b>' + D.an[IX[a]][1] + '</b><small></small></button>'; }).join('');
     function show(i) { var f = D.four[i]; press($$('.chip', T), function (x) { return +x.dataset.i === i; }); f[2].forEach(function (a, k) { var e = $('[data-k="' + a + '"]', b); e.style.setProperty('--x', P[k][0]); e.style.setProperty('--y', P[k][1]); $('small', e).textContent = f[3][k]; }); $('.f4-c', b).textContent = f[5]; $('#tnF4n').innerHTML = '<h3>' + f[0] + '<small>' + f[1] + '</small></h3><p>' + f[4] + '</p>'; }
     T.addEventListener('click', function (e) { var x = e.target.closest('.chip'); if (x) show(+x.dataset.i); }); show(0);
   }
