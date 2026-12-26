@@ -34,9 +34,9 @@
   var list = D.an.slice();
   function grid() {
     var b = $('#tnGrid'); if (!b) return; var f = 'all', fil = $('#tnFil');
-    b.innerHTML = D.an.map(function (a, i) { return '<button type="button" class="aw" data-a="' + a[0] + '" style="--c:' + CAT[a[3]][2] + '"><span class="aw-p" data-w="' + a[0] + '"></span><b>' + a[1] + '</b><small>' + a[5] + '</small></button>'; }).join('');
+    b.innerHTML = D.an.map(function (a, i) { return '<button type="button" class="aw" data-a="' + a[0] + '" style="--c:' + CAT[a[3]][2] + '"><span class="aw-p" data-w="' + a[0] + '"></span><b>' + a[1] + '</b><small>' + a[5] + '</small></button>'; }).join('') + '<div class="aw-n" id="tnNo"><h3>28人めの天使には、名前がない</h3><p>聖書の天使のほとんどは、名のりません。名前をたずねたマノアに、天使は「なぜ、名をきくのか。それは、ふしぎというのだ」と答えました(士師記13章)。</p></div>';
     fil.innerHTML = '<button type="button" class="chip" data-f="all">ぜんぶ ' + D.an.length + '</button>' + D.cat.map(function (c) { return '<button type="button" class="chip" data-f="' + c[0] + '"><i style="background:' + c[2] + '"></i>' + c[1] + ' ' + D.an.filter(function (a) { return a[3] === c[0]; }).length + '</button>'; }).join('');
-    function go() { press($$('.chip', fil), function (x) { return x.dataset.f === f; }); list = D.an.filter(function (a) { return f === 'all' || a[3] === f; }); $$('.aw', b).forEach(function (x) { x.hidden = f !== 'all' && D.an[IX[x.dataset.a]][3] !== f; }); b.classList.toggle('fold', f === 'all' && !b.dataset.open); $('#tnMore').hidden = !(f === 'all' && !b.dataset.open); }
+    function go() { press($$('.chip', fil), function (x) { return x.dataset.f === f; }); list = D.an.filter(function (a) { return f === 'all' || a[3] === f; }); $$('.aw', b).forEach(function (x) { x.hidden = f !== 'all' && D.an[IX[x.dataset.a]][3] !== f; }); $('#tnNo').hidden = f !== 'all'; b.classList.toggle('fold', f === 'all' && !b.dataset.open); $('#tnMore').hidden = !(f === 'all' && !b.dataset.open); }
     fil.addEventListener('click', function (e) { var x = e.target.closest('.chip'); if (x) { f = x.dataset.f; go(); } });
     $('#tnMore').addEventListener('click', function () { b.dataset.open = 1; go(); });
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.innerHTML = A.draw(e.target.dataset.w); } }); }, { rootMargin: '500px' }) : null;
@@ -73,7 +73,7 @@
     function paint(k) {
       n = k; var w = S.words[cur], m = w.q.length;
       $$('.lay', st).forEach(function (g, i) { g.classList.toggle('on', i < n); }); $$('button', L).forEach(function (b, i) { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', i < n); });
-      go.textContent = n >= m ? 'はじめから描く' : 'つぎのことばを描く'; all.hidden = n >= m; $('#tnWn').classList.toggle('on', n >= m);
+      go.textContent = n >= m ? 'はじめから描く' : 'つぎのことばを描く'; all.hidden = n >= m;
     }
     function show(i, k) {
       cur = i; var w = S.words[i]; press($$('.chip', T), function (x) { return +x.dataset.i === i; });
@@ -112,7 +112,7 @@
   function four() {
     var b = $('#tnF4'); if (!b) return; var T = $('#tnF4t'), P = [[50, 0], [100, 50], [50, 100], [0, 50]];
     T.innerHTML = D.four.map(function (f, i) { return '<button type="button" class="chip" data-i="' + i + '">' + f[1] + '</button>'; }).join('');
-    b.innerHTML = '<svg class="f4-b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="' + K + '" stroke-width="2.500" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M200 96l22 82 82 22-82 22-22 82-22-82-82-22 82-22Z" fill="#F8D77E" stroke="' + K + '" stroke-width="2.500" stroke-linejoin="round"/></svg><div class="f4-c"></div>' + ['michael', 'gabriel', 'raphael', 'uriel'].map(function (a) { return '<button type="button" class="f4-a" data-k="' + a + '" data-a="' + a + '"><span>' + A.draw(a) + '</span><b>' + D.an[IX[a]][1] + '</b><small></small></button>'; }).join('');
+    b.innerHTML = '<svg class="f4-b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="' + K + '" stroke-width="2.500" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M200 128q10 62 72 72-62 10-72 72-10-62-72-72 62-10 72-72Z" fill="#F8D77E" stroke="' + K + '" stroke-width="2.500" stroke-linejoin="round"/></svg><div class="f4-c"></div>' + ['michael', 'gabriel', 'raphael', 'uriel'].map(function (a) { return '<button type="button" class="f4-a" data-k="' + a + '" data-a="' + a + '"><span>' + A.draw(a) + '</span><b>' + D.an[IX[a]][1] + '</b><small></small></button>'; }).join('');
     function show(i) { var f = D.four[i]; press($$('.chip', T), function (x) { return +x.dataset.i === i; }); f[2].forEach(function (a, k) { var e = $('[data-k="' + a + '"]', b); e.style.setProperty('--x', P[k][0]); e.style.setProperty('--y', P[k][1]); $('small', e).textContent = f[3][k]; }); $('.f4-c', b).textContent = f[5]; $('#tnF4n').innerHTML = '<h3>' + f[0] + '<small>' + f[1] + '</small></h3><p>' + f[4] + '</p>'; }
     T.addEventListener('click', function (e) { var x = e.target.closest('.chip'); if (x) show(+x.dataset.i); }); show(0);
   }
@@ -140,7 +140,7 @@
   function wingh() {
     var b = $('#tnWh7'); if (!b) return;
     b.innerHTML = D.wh.map(function (w, i) { return '<button type="button" class="wh" data-i="' + i + '"><span>' + S.wingh[i]() + '</span><b>' + w[0] + '</b></button>'; }).join('');
-    function show(i, mv) { var w = D.wh[i]; press($$('.wh', b), function (x) { return +x.dataset.i === i; }); $('#tnWh7t').innerHTML = '<p class="wh-y">' + w[0] + '</p><h3>' + w[1] + '</h3><p>' + w[2] + '</p><p class="wh-p">見られる場所・作品: ' + w[3] + '</p>'; if (mv) { var x = $$('.wh', b)[i]; b.scrollTo({ left: x.offsetLeft - b.clientWidth / 2 + x.clientWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } }
+    function show(i, mv) { var w = D.wh[i]; press($$('.wh', b), function (x) { return +x.dataset.i === i; }); $('#tnWh7t').innerHTML = '<div><p class="wh-y">' + w[0] + '</p><h3>' + w[1] + '</h3></div><div><p>' + w[2] + '</p><p class="wh-p">見られる場所・作品: ' + w[3] + '</p></div>'; if (mv) { var x = $$('.wh', b)[i]; b.scrollTo({ left: x.offsetLeft - b.clientWidth / 2 + x.clientWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } }
     b.addEventListener('click', function (e) { var x = e.target.closest('.wh'); if (x) show(+x.dataset.i, 1); }); show(0);
   }
 
