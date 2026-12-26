@@ -201,3 +201,4 @@ dialog { border-radius:8px; box-shadow:10px 10px 0 rgba(28,26,29,.35); width:min
 }
 @media (prefers-reduced-motion:reduce) { .draw .gl { animation-duration:.01s; animation-delay:0s; } .kk-s, .tool { transition:none; } }
 #dlgBody a { color:var(--shu); font-weight:700; text-underline-offset:3px; }
+.chip.on, .chip.on:hover { background:var(--sumi); color:#fff; }
