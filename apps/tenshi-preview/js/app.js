@@ -112,7 +112,7 @@
   function four() {
     var b = $('#tnF4'); if (!b) return; var T = $('#tnF4t'), P = [[50, 0], [100, 50], [50, 100], [0, 50]];
     T.innerHTML = D.four.map(function (f, i) { return '<button type="button" class="chip" data-i="' + i + '">' + f[1] + '</button>'; }).join('');
-    b.innerHTML = '<svg class="f4-b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="' + K + '" stroke-width="2.500" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M200 128q10 62 72 72-62 10-72 72-10-62-72-72 62-10 72-72Z" fill="#F8D77E" stroke="' + K + '" stroke-width="2.500" stroke-linejoin="round"/></svg><div class="f4-c"></div>' + ['michael', 'gabriel', 'raphael', 'uriel'].map(function (a) { return '<button type="button" class="f4-a" data-k="' + a + '" data-a="' + a + '"><span>' + A.draw(a) + '</span><b>' + D.an[IX[a]][1] + '</b><small></small></button>'; }).join('');
+    b.innerHTML = '<svg class="f4-b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="' + K + '" stroke-width="2.500" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M200 152q20 40 82 48-62 8-82 48-20-40-82-48 62-8 82-48Z" fill="#F8D77E" stroke="' + K + '" stroke-width="2.500" stroke-linejoin="round"/></svg><div class="f4-c"></div>' + ['michael', 'gabriel', 'raphael', 'uriel'].map(function (a) { return '<button type="button" class="f4-a" data-k="' + a + '" data-a="' + a + '"><span>' + A.draw(a) + '</span><b>' + D.an[IX[a]][1] + '</b><small></small></button>'; }).join('');
     function show(i) { var f = D.four[i]; press($$('.chip', T), function (x) { return +x.dataset.i === i; }); f[2].forEach(function (a, k) { var e = $('[data-k="' + a + '"]', b); e.style.setProperty('--x', P[k][0]); e.style.setProperty('--y', P[k][1]); $('small', e).textContent = f[3][k]; }); $('.f4-c', b).textContent = f[5]; $('#tnF4n').innerHTML = '<h3>' + f[0] + '<small>' + f[1] + '</small></h3><p>' + f[4] + '</p>'; }
     T.addEventListener('click', function (e) { var x = e.target.closest('.chip'); if (x) show(+x.dataset.i); }); show(0);
   }
@@ -173,7 +173,7 @@
   function rest() {
     var b = $('#tnSt'); if (b) b.innerHTML = D.st.map(function (s) { return '<li>' + S.story[s[0]]() + '<div><h3>' + s[1] + '</h3><p class="st-r">' + s[2] + '</p><p>' + s[3] + '</p></div></li>'; }).join('');
     b = $('#tnRd'); if (b) { b.innerHTML = D.rd.map(function (r) { return '<div class="rd t' + r[0] + '"><h3>' + r[1] + '</h3><p>' + r[2] + '</p>' + (r[3] ? '<a href="' + r[3] + '">' + r[4] + ' →</a>' : '') + '</div>'; }).join(''); $('#tnRdM').addEventListener('click', function () { b.classList.remove('fold'); this.hidden = true; }); }
-    b = $('#tnTl'); if (b) b.innerHTML = D.tl.map(function (t) { return '<li><b>' + t[0] + '</b>' + t[1] + '</li>'; }).join('');
+    b = $('#tnTl'); if (b) b.innerHTML = D.tl.map(function (t) { return '<li><b>' + t[0] + '</b><span>' + t[1] + '</span></li>'; }).join('');
     b = $('#tnDay'); if (b) {
       var t = new Date(), y = t.getFullYear(), z = new Date(y, t.getMonth(), t.getDate()), q = D.day.map(function (d) { var x = new Date(y, d[0] - 1, d[1]); if (x < z) x = new Date(y + 1, d[0] - 1, d[1]); return Math.round((x - z) / 864e5); }), m = Math.min.apply(0, q);
       b.innerHTML = D.day.map(function (d, i) { return '<li' + (q[i] === m ? ' class="nx"' : '') + '><p class="dy"><b>' + d[0] + '</b>月<b>' + d[1] + '</b>日</p><h3>' + d[2] + '</h3><p>' + d[3] + '</p>' + (q[i] === m ? '<em>' + (m ? 'つぎの天使の日まで、あと' + m + '日' : 'きょうです') + '</em>' : '') + '</li>'; }).join('');
