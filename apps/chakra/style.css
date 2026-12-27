@@ -1,0 +1,169 @@
+/* チャクラ・エネルギー図鑑 — Myon(spirit.u-aim.com)と同じデザイン。
+   HTML と js/app.js・js/energy.js が出すクラスのぶんだけを書いています */
+:root{
+  --y:#F5D66D;--o:#E87950;--p:#D985A5;--g:#78966B;--lav:#DCCFF6;--red:#E5502E;--blue:#3C64C8;
+  --red2:#B93A1C;--ink:#2A2321;--mute:#6f6662;--soft:#F6F3EE;--line:#e6e0d8;
+  --en:"Shrikhand",Georgia,serif;--bd:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --blob:46% 54% 42% 58% / 55% 44% 56% 45%;--blob2:30px 20px 34px 22px / 24px 32px 20px 30px}
+* { box-sizing:border-box; min-width:0; }
+[hidden] { display:none !important; }
+body { margin:0; background:#fff; color:var(--ink); line-height:1.8; font-family:var(--bd); overflow-x:clip; -webkit-font-smoothing:antialiased; }
+button { font:inherit; color:inherit; cursor:pointer; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+[tabindex="-1"]:focus { outline:none; }
+
+.small { font-size:13px; color:var(--mute); }
+.en { font-family:var(--en); font-weight:400; }
+.kicker { margin:0 0 6px; font:20px/1.1 var(--en); color:var(--red); }
+
+.top { display:flex; align-items:center; gap:18px; max-width:1080px; margin:0 auto; padding:18px 20px 0; flex-wrap:wrap; }
+.ttl .kicker { margin:0; font-size:18px; }
+.ttl .name { margin:2px 0 0; font:900 20px/1.3 var(--bd); }
+
+main { max-width:1080px; margin:0 auto; padding:24px 20px 56px; }
+b, strong { font-weight:900; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:54px; padding:0 30px; border:2px solid var(--ink); border-radius:999px; background:var(--ink); color:#fff; font:700 16px var(--bd); text-decoration:none; transition:transform .25s cubic-bezier(.3,1.6,.5,1), background .2s; }
+.btn:hover { transform:translateY(-3px) rotate(-1.5deg); background:var(--red); border-color:var(--red); }
+.note { font-size:14px; color:#4a423e; margin:-4px 0 18px; max-width:52em; }
+section + section { margin-top:clamp(44px,6vw,80px); }
+.sec { font:900 clamp(21px,2.8vw,28px)/1.4 var(--bd); margin:0 0 14px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+.sec .en { font-size:20px; color:var(--red); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { min-height:42px; padding:0 16px; border:0; border-radius:999px; background:var(--soft); font-weight:700; font-size:14px; transition:background .2s, color .2s; }
+.chip:hover { background:var(--lav); } .chip.on { background:var(--ink); color:#fff; }
+
+/* はじめの画面と体の図(夜の色の上で、線と光が見えるように) */
+.hero { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(24px,5vw,56px); align-items:center; }
+.hero h1 { font:900 clamp(30px,4.6vw,50px)/1.3 var(--bd); margin:0 0 14px; }
+.lead { font-size:16px; color:#3d3532; margin:0 0 22px; max-width:30em; }
+.hero-art { position:relative; isolation:isolate; width:100%; max-width:430px; margin:0 auto; padding:22px 26px; }
+.hero-art::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(circle at 50% 42%,#5a55a0 0,#33305A 62%); border:3px solid var(--ink); border-radius:47% 53% 38% 40% / 60% 58% 34% 32%; animation:wob 14s ease-in-out infinite; }
+@keyframes wob { 50% { border-radius:53% 47% 41% 37% / 57% 61% 31% 35%; } }
+.hero-art svg { width:100%; height:auto; display:block; overflow:visible; }
+#body .nd { cursor:pointer; outline:none; }
+#body .ring { transition:stroke .2s; }
+#body .nd:hover .ring, #body .nd:focus-visible .ring { stroke:#fff; stroke-width:4.5px; }
+#body .glow { transform-box:fill-box; transform-origin:center; animation:glow 5s ease-in-out infinite; }
+@keyframes glow { 50% { transform:scale(1.22); } }
+
+/* 選んだチャクラの説明 */
+.info { display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:clamp(20px,3.5vw,40px); align-items:start; scroll-margin-top:16px; }
+.hero + .info { margin-top:clamp(28px,4vw,48px); }
+.card3 { padding:24px 22px 22px; text-align:center; color:var(--fg); background:var(--bg); background:linear-gradient(var(--bg) 48%,color-mix(in srgb,var(--bg) 60%,var(--ink))); border:3px solid var(--ink); border-radius:34px 26px 38px 24px / 28px 36px 26px 34px; }
+.card3[style*="--fg:#2A2321"] { background:var(--bg) !important; }
+.card3 svg { display:block; width:min(100%,230px); height:auto; margin:0 auto 10px; }
+.card3 .no { margin:0; font:20px/1.2 var(--en); }
+.card3 h2 { margin:4px 0; font:900 clamp(22px,2.4vw,26px)/1.35 var(--bd); }
+.card3 .sk { margin:0; font-size:13.5px; font-weight:700; line-height:1.7; }
+.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.facts div { padding:10px 14px; border-radius:16px; background:var(--soft); font-weight:700; font-size:14px; line-height:1.6; }
+.facts b { display:block; font-size:12px; color:var(--red2); }
+.facts span { display:block; }
+.th { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.th span { padding:3px 14px; border:2px solid var(--ink); border-radius:999px; background:#fff; font-weight:900; font-size:13px; }
+.ib h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin:20px 0 4px; font:900 18px/1.5 var(--bd); }
+.ib h3 .en { font-size:17px; color:var(--red); }
+.ib p { margin:0; font-size:15.5px; }
+.ib .aff { margin-top:18px; padding:14px 20px; border-left:10px solid var(--c); border-radius:8px 22px 22px 8px; background:var(--soft); font-weight:900; font-size:clamp(16px,2vw,18px); }
+
+/* めぐる瞑想 */
+.mg { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:clamp(20px,4vw,48px); align-items:center; padding:clamp(24px,4vw,40px) clamp(20px,4vw,44px); border-radius:var(--blob2); background:#33305A; color:#fff; }
+.orb { --oc:#DCCFF6; position:relative; isolation:isolate; display:grid; place-items:center; width:min(200px,54vw); aspect-ratio:1; margin:28px auto; border:3px solid var(--ink); border-radius:50%; background:radial-gradient(circle at 36% 30%,#fff 0,var(--oc) 58%); transition:background .8s; }
+.orb::before, .orb::after { content:""; position:absolute; inset:-16px; z-index:-1; border-radius:50%; background:var(--oc); opacity:.28; }
+.orb::after { inset:-34px; opacity:.14; }
+.orb span { padding:2px 12px; border-radius:999px; background:rgba(255,255,255,.88); color:var(--ink); font:900 24px/1.5 var(--bd); }
+.orb span:empty { display:none; }
+.orb.run { animation:breath 9s ease-in-out infinite; }
+@keyframes breath { 0%,100% { transform:scale(.82); } 45%,55% { transform:scale(1.06); } }
+.mn { margin:0 0 6px; font:900 clamp(18px,2.3vw,22px)/1.5 var(--bd); }
+.mt { margin:0; min-height:5.4em; font-size:15.5px; color:#ece7fa; }
+.opt { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:14px 0 18px; font-weight:700; font-size:14px; }
+.mg .chip { background:rgba(255,255,255,.14); color:#fff; } .mg .chip:hover { background:rgba(255,255,255,.28); } .mg .chip.on { background:var(--y); color:var(--ink); }
+.mg:has(.orb.run) #dur { opacity:.5; } .mg:has(.orb.run) #dur .chip { cursor:default; }
+.rb { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; }
+.mg .btn, .nd2 .btn { background:var(--y); color:var(--ink); } .mg .btn { min-width:170px; } .mg .btn:hover, .nd2 .btn:hover { background:#fff; border-color:var(--ink); }
+.mg :focus-visible, .nd2 :focus-visible { outline-color:#fff; }
+.snd { display:flex; align-items:center; gap:8px; min-height:44px; font-size:14px; font-weight:700; cursor:pointer; } .snd input { width:20px; height:20px; margin:0; accent-color:var(--y); }
+
+/* 早見表 */
+.tbl { display:grid; gap:8px; }
+.tr2 { display:grid; grid-template-columns:40px minmax(0,1.35fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,.95fr) minmax(0,1.7fr); gap:14px; align-items:center; width:100%; padding:10px 18px 10px 12px; border:0; border-radius:20px 16px 22px 14px; background:var(--soft); text-align:left; font-size:13.5px; line-height:1.6; transition:background .2s, transform .2s; }
+.tr2:hover { background:var(--lav); transform:translateX(4px); }
+.tr2 i { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; border:2px solid var(--ink); background:var(--c); box-shadow:inset 0 0 0 5px var(--c), inset 0 0 0 20px #fff; font:900 15px/1 var(--bd); }
+.tr2 b { display:block; font-size:15px; } .tr2 small { display:block; font-size:12px; color:var(--mute); }
+
+/* ナーディーとクンダリニー */
+.nw { display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:clamp(18px,3vw,32px); align-items:stretch; margin-bottom:14px; }
+.nd2 { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:22px 18px; border-radius:var(--blob2); background:#33305A; }
+.nd2 svg { width:min(100%,280px); height:auto; display:block; }
+.nd2 .btn { padding:8px 22px; font-size:15px; line-height:1.4; }
+#nadi .ch { transition:opacity .5s, r .5s; } #nadi #snake { transition:opacity .5s; }
+.nl { display:grid; gap:10px; }
+.nc { display:grid; grid-template-columns:auto minmax(0,1fr); align-content:center; align-items:baseline; gap:2px 12px; padding:16px 20px; border-left:12px solid var(--c); border-radius:10px 24px 20px 10px; background:var(--soft); }
+.nc b { font-size:18px; } .nc small { margin-left:8px; font-size:13px; font-weight:400; color:var(--mute); }
+.nc > span { font-size:13px; font-weight:700; color:var(--red2); }
+.nc p { grid-column:1/-1; margin:0; font-size:14.5px; }
+
+/* 五つの風と片鼻呼吸 */
+.va { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.vy { padding:18px 16px; border-radius:var(--blob2); background:var(--soft); }
+.vy svg { display:block; width:64px; height:64px; margin-bottom:8px; }
+.vy b { display:block; font-size:17px; } .vy em { display:block; font-style:normal; font-weight:700; font-size:12.5px; line-height:1.6; color:var(--red2); }
+.vy p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+.ns { margin-top:18px; padding:22px clamp(18px,3vw,30px); border:2px solid var(--ink); border-radius:var(--blob2); background:#FBF1CC; }
+.ns h3 { margin:0 0 4px; font:900 18px/1.5 var(--bd); } .ns p { margin:0 0 12px; font-size:14.5px; }
+.ns ol { list-style:none; counter-reset:n; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 24px; }
+.ns li { counter-increment:n; position:relative; padding-left:42px; min-height:30px; font-size:14.5px; } .ns li::before { content:counter(n); position:absolute; left:0; top:0; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; font:900 14px/1 var(--bd); }
+
+/* 年表と八支則 */
+.tl { list-style:none; margin:0 0 26px 8px; padding:0 0 0 22px; border-left:3px solid var(--ink); display:grid; gap:14px; }
+.tl li { position:relative; display:grid; grid-template-columns:8.6em minmax(0,1fr); gap:0 14px; font-size:15px; } .tl li::before { content:""; position:absolute; left:-32px; top:5px; width:17px; height:17px; border-radius:50%; background:var(--y); border:3px solid var(--ink); }
+.tl b { font:900 15px/1.8 var(--bd); color:var(--red2); }
+.eight { padding:22px clamp(18px,3vw,28px) 26px; border-radius:var(--blob2); background:#EEE7FA; }
+.eight .cap { margin:0 0 12px; font-weight:900; font-size:17px; }
+.eight > div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.eight span { display:block; padding:14px 16px; border-radius:18px; background:#fff; font-weight:900; font-size:15px; line-height:1.5; }
+.eight i { display:block; font:22px/1.2 var(--en); color:var(--red); } .eight small { display:block; margin-top:4px; font-size:12.5px; font-weight:400; line-height:1.65; color:#4a423e; }
+
+.ad { margin:28px 0; } .ad-label { font-size:11px; color:var(--mute); margin-bottom:4px; }
+.about { margin-top:56px; padding:28px clamp(20px,4vw,40px); background:var(--soft); border-radius:32px 24px 36px 26px / 26px 34px 24px 32px; font-size:14px; }
+.about h2 { font:900 17px var(--bd); margin:0 0 6px; }
+.about p { margin:0 0 10px; color:#3d3532; }
+.links { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.pill { display:inline-flex; align-items:baseline; gap:10px; padding:10px 20px; border-radius:999px; background:#fff; border:2px solid var(--ink); color:var(--ink); text-decoration:none; font-weight:700; transition:background .2s, transform .2s; }
+.pill:hover { background:var(--y); transform:translateY(-2px); }
+.pill.dark { background:var(--ink); color:#fff; }
+.pill.dark .en { color:var(--y); font-size:18px; }
+.pill.dark:hover { background:var(--red); border-color:var(--red); }
+
+@media (max-width:980px) {
+  .va { grid-template-columns:repeat(6,minmax(0,1fr)); } .vy { grid-column:span 2; } .vy:nth-child(n+4) { grid-column:span 3; }
+  .tr2 { grid-template-columns:40px minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr); } .tr2 .h ~ .h { display:none; }
+  .facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .hero, .info, .mg, .nw, .ns ol { grid-template-columns:minmax(0,1fr); }
+  .hero-art { max-width:330px; }
+  .card3 { display:grid; grid-template-columns:112px minmax(0,1fr); column-gap:16px; align-items:center; padding:16px; text-align:left; }
+  .card3 svg { width:112px; margin:0; grid-row:1/4; } .card3 .no { align-self:end; } .card3 h2 { margin:2px 0; font-size:21px; } .card3 .sk { align-self:start; font-size:12.5px; }
+  .card3 { background:linear-gradient(90deg,var(--bg) 24%,color-mix(in srgb,var(--bg) 60%,var(--ink)) 46%); }
+  .mg { gap:8px; } .orb { width:150px; margin:36px auto 38px; }
+  .eight > div { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:520px) {
+  .tr2 { grid-template-columns:40px minmax(0,1fr) minmax(0,1fr); gap:12px; } .tr2 .h { display:none; }
+  .va { grid-template-columns:minmax(0,1fr); } .vy, .vy:nth-child(n+4) { grid-column:auto; } .vy { display:grid; grid-template-columns:64px minmax(0,1fr); gap:0 16px; } .vy svg { grid-row:1/4; margin:0; } .vy p { margin-top:2px; }
+  .tl li { grid-template-columns:minmax(0,1fr); }
+  .eight span { padding:12px 14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-art::before, #body .glow { animation:none; }
+  .orb.run { animation:breath-soft 9s ease-in-out infinite; } @keyframes breath-soft { 50% { opacity:.72; } }
+  .btn, .pill, .tr2, .chip, .orb, #nadi .ch { transition:none; } .btn:hover, .pill:hover, .tr2:hover { transform:none; }
+}
+
+/* Myon のロゴ(ヘッダー左) */
+.myon-logo { display:inline-flex; align-items:baseline; gap:8px; text-decoration:none; color:var(--ink); }
+.myon-logo .ml-en { font:34px/1 var(--en); }
+.myon-logo .ml-ja { font:700 11px var(--bd); color:var(--mute); letter-spacing:.2em; }
+.myon-logo:hover .ml-en { color:var(--red); }
