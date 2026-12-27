@@ -18,8 +18,7 @@
   function pos(y) { var i; if (y <= BR[0][0]) return BR[0][1]; for (i = 1; i < BR.length; i++) if (y <= BR[i][0]) return BR[i - 1][1] + (y - BR[i - 1][0]) / (BR[i][0] - BR[i - 1][0]) * (BR[i][1] - BR[i - 1][1]); return .985; }
   var ST = $('#ygStage'), AR = LS.filter(function (l) { return l.r !== null && l.e !== null; }), V = null, arcs = [], fly = [], cur = 0, tmr, on = true;
   function curve(l, v) {
-    var A = v ? 640 : 1040, ax = v ? 160 : 206, a = pos(l.r) * A, b = pos(l.e) * A, up = l.e >= l.r, dx = Math.abs(b - a), m = (v ? .34 : .43), h = Math.min(v ? 140 : 184, 20 + dx * m) * (up ? 1 : -1), s, c1, c2;
-    if (dx < 14) { s = 26; c1 = [a - s, h < 0 ? 46 : -46]; c2 = [b + s, h < 0 ? 46 : -46]; } else { c1 = [a + (b - a) * .18, -h * 1.33]; c2 = [b - (b - a) * .18, -h * 1.33]; }
+    var A = v ? 620 : 1040, ax = v ? 128 : 208, a = pos(l.r) * A, b = pos(l.e) * A, up = l.e >= l.r, dx = Math.abs(b - a), k = l.i * 7 % 26, h = up ? Math.min(v ? 176 : 192, 44 + k + dx * (v ? .42 : .44)) : -Math.min(v ? 70 : 78, 38 + k * .8 + dx * .5), c1 = [a + (b - a) * .16, -h * 1.33], c2 = [b - (b - a) * .16, -h * 1.33];
     function P(q) { return v ? [ax - q[1], q[0]] : [q[0], ax + q[1]]; }
     return [P([a, 0]), P(c1), P(c2), P([b, 0])];
   }
@@ -27,15 +26,16 @@
   function f1(n) { return n.toFixed(1); }
   function draw() {
     var v = ST.clientWidth > 0 && ST.clientWidth < 600; if (v === V) return; V = v; arcs = [];
-    var W = v ? 320 : 1040, H = v ? 640 : 400, ax = v ? 160 : 206, o = '', A = v ? 640 : 1040;
-    var tick = [[-500, '前500'], [1, '1年'], [1000, '1000'], [1500, '1500'], [1800, '1800'], [1900, '1900'], [1950, '1950'], [2000, '2000'], [5100, '未来']];
+    var W = v ? 320 : 1040, H = v ? 620 : 322, ax = v ? 128 : 208, o = '', A = v ? 620 : 1040;
+    var tick = [[-500, '前500年'], [1, '1年'], [1000, '1000年'], [1500, '1500年'], [1800, '1800年'], [1900, '1900年'], [1950, '1950年'], [2000, '2000年']];
     var now = pos(new Date().getFullYear()) * A;
     o += v ? '<rect x="0" y="' + f1(now) + '" width="' + W + '" height="' + f1(H - now) + '" fill="#DCE6F7"/>' : '<rect x="' + f1(now) + '" y="0" width="' + f1(W - now) + '" height="' + H + '" fill="#DCE6F7"/>';
+    tick.forEach(function (t) { var p = f1(pos(t[0]) * A); o += v ? '<path class="gl" d="M52 ' + p + 'H' + W + '"/><text class="tt" x="0" y="' + (+p + 4) + '">' + t[1] + '</text>' : '<path class="gl" d="M' + p + ' 0V300"/><text class="tt" text-anchor="middle" x="' + p + '" y="317">' + t[1] + '</text>'; });
+    o += v ? '<text class="tt c" x="0" y="' + f1(now + 34) + '">これから</text>' : '<text class="tt c" text-anchor="middle" x="' + f1((now + W) / 2) + '" y="317">これから</text>';
     AR.forEach(function (l, i) { var c = curve(l, v), e = c[3], col = Y.TY[l.ty][1]; arcs.push({ l: l, c: c });
       o += '<g class="ar" data-i="' + i + '"><path class="hit" d="M' + c.map(function (q, k) { return (k === 1 ? 'C' : '') + f1(q[0]) + ' ' + f1(q[1]); }).join(' ') + '"/><path class="ln" stroke="' + col + '"' + (l.ty === 'none' ? ' stroke-dasharray="5 5"' : '') + ' d="M' + c.map(function (q, k) { return (k === 1 ? 'C' : '') + f1(q[0]) + ' ' + f1(q[1]); }).join(' ') + '"/>' + (l.ty === 'miss' ? '<path class="x" stroke="' + col + '" d="M' + f1(e[0] - 4) + ' ' + f1(e[1] - 4) + 'l8 8M' + f1(e[0] + 4) + ' ' + f1(e[1] - 4) + 'l-8 8"/>' : '<circle cx="' + f1(e[0]) + '" cy="' + f1(e[1]) + '" r="3.6" fill="' + (l.ty === 'wait' ? '#fff' : col) + '" stroke="' + col + '" stroke-width="2"/>') + '</g>'; });
     o += v ? '<path d="M' + ax + ' 0V' + H + '" class="axis"/>' : '<path d="M0 ' + ax + 'H' + W + '" class="axis"/>';
-    tick.forEach(function (t) { var p = pos(t[0]) * A; if (v) o += '<g transform="translate(' + ax + ' ' + f1(p) + ')"><rect x="-25" y="-10" width="50" height="20" rx="10" class="tk"/><text y="4.500" class="tt">' + t[1] + '</text></g>'; else o += '<g transform="translate(' + f1(p) + ' ' + ax + ')"><rect x="-26" y="-11" width="52" height="22" rx="11" class="tk"/><text y="5" class="tt">' + t[1] + '</text></g>'; });
-    o += v ? '<text x="314" y="20" text-anchor="end" class="sd a">先に書かれた →</text><text x="6" y="20" class="sd b">← あとから書かれた</text>' : '<text x="16" y="28" class="sd a">線の上: 先に書かれた手紙</text><text x="16" y="386" class="sd b">線の下: あとから書かれた手紙</text><text x="' + f1((now + W) / 2) + '" y="386" class="sd c" text-anchor="middle">これから</text>';
+    $('#ygUp').textContent = v ? '線の右: 先に書かれた' : '線の上は、できごとより先に書かれた手紙'; $('#ygDn').textContent = v ? '線の左: あとから書かれた' : '線の下は、できごとのあとに書かれた手紙'; $('.sky').classList.toggle('v', v);
     o += '<g id="ygFly"></g>';
     ST.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + AR.length + '通の予言が、書かれた年からできごとの年へ飛ぶようすをあらわした図。上は先に書かれた手紙、下はあとから書かれた手紙">' + o + '</svg>'; ST.classList.toggle('v', v);
     fly = []; focus(cur, true);
@@ -65,7 +65,7 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !on) { on = true; if (!calm) requestAnimationFrame(step); } else if (!v) on = false; }).observe(ST);
   }
 
-  if ($('#ygHs')) $('#ygHs').innerHTML = stamp('nostra') + Y.mark('hit', '1555', '5月4日', { wave: 1 }).replace('<svg ', '<svg class="pm" ');
+  if ($('#ygHs')) $('#ygHs').innerHTML = stamp('nostra') + Y.mark('wide', '1555', '5月4日', { wave: 1 }).replace('<svg ', '<svg class="pm" ');
   $('#ygVs').innerHTML = stamp('vanga');
 
   /* ---------- 消印の見かた ---------- */
@@ -142,7 +142,7 @@
   $('#ygC').innerHTML = D.CLAIM.map(function (c) { return '<li style="--k:' + Y.TY[c[3]][1] + '"><h4>' + c[0] + '</h4><p class="cl-v">' + c[1] + '</p><p>' + c[2] + '</p></li>'; }).join('');
 
   /* ---------- ヴァンガの年表 ---------- */
-  $('#ygV').innerHTML = D.VL.map(function (v, i) { return '<li' + (i === 2 || i === 4 ? ' class="hot"' : '') + '><i>' + v[0] + '</i><b>' + v[1] + '</b><span>' + v[2] + '</span></li>'; }).join('');
+  $('#ygV').innerHTML = D.VL.map(function (v, i) { return '<li' + (i === 2 || i === 4 ? ' class="hot"' : '') + '><i>' + v[0] + '</i><div><b>' + v[1] + '</b><p>' + v[2] + '</p></div></li>'; }).join('');
 
   /* ---------- 消印あて ---------- */
   var Q = [], qi = 0, qs = 0, qa = null;
@@ -155,7 +155,7 @@
 
   /* ---------- 1901年の新聞 ---------- */
   var HR = ['未実現', '一部', '実現'], hs = {};
-  $('#ygH').innerHTML = D.H.map(function (h, i) { return '<button type="button" class="hc" data-h="' + i + '" aria-pressed="false"><small>' + (i + 1) + '</small><b>' + h[0] + '</b><span>' + h[1] + '</span><em class="h' + h[2] + '">' + HR[h[2]] + '</em></button>'; }).join('');
+  $('#ygH').innerHTML = D.H.map(function (h, i) { return '<button type="button" class="hc" data-h="' + i + '" aria-pressed="false"><small>' + (i + 1) + '</small><b>' + h[0] + '</b><span>' + h[1] + '</span><em class="h' + h[2] + '">' + HR[h[2]] + '</em></button>'; }).join('') + '<p class="hl">答えあわせは、文部科学省の『平成17年版 科学技術白書』の分けかたによります。文は、内容をみじかくまとめました。</p>';
   function hc() { var n = Object.keys(hs).length, c = [0, 0, 0]; Object.keys(hs).forEach(function (i) { c[D.H[i][2]]++; }); $$('.hc', $('#ygH')).forEach(function (b) { var v = !!hs[b.dataset.h]; b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }); $('#ygHn').innerHTML = n ? '<b class="h2">実現 ' + c[2] + '</b><b class="h1">一部 ' + c[1] + '</b><b class="h0">未実現 ' + c[0] + '</b><span>' + n + ' / 23</span>' : '<span>予言を押すと、答えあわせのはんこが出ます。</span>'; $('#ygHa').textContent = n === 23 ? 'はんこを消す' : 'ぜんぶ答えあわせ'; }
   $('#ygH').addEventListener('click', function (e) { var b = e.target.closest('.hc'); if (!b) return; if (hs[b.dataset.h]) delete hs[b.dataset.h]; else hs[b.dataset.h] = 1; hc(); }); $('#ygHa').onclick = function () { var all = Object.keys(hs).length === 23; hs = {}; if (!all) D.H.forEach(function (h, i) { hs[i] = 1; }); hc(); }; hc();
   $('#ygHm').onclick = function () { $('#ygH').classList.remove('fold'); this.hidden = true; };

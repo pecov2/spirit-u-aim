@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Special+Elite&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1798331909">
+<link rel="stylesheet" href="style.css?v=1798332094">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/apps/myon-footer/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -41,14 +41,15 @@
       <div class="btns"><a class="btn" href="#stamps">切手帳をひらく</a><a class="btn btn-ghost" href="#letters">消印をしらべる</a></div></div>
       <div class="air-s" id="ygHs" aria-hidden="true"></div>
     </div>
-    <div class="sky"><div id="ygStage"></div>
+    <div class="sky"><p class="lg a" id="ygUp"></p><div id="ygStage"></div><p class="lg b" id="ygDn"></p>
     <div class="tagr"><button type="button" class="ar-b" id="ygPrev" aria-label="前の手紙">←</button><button type="button" id="ygTag"></button><button type="button" class="ar-b" id="ygNext" aria-label="つぎの手紙">→</button></div></div>
   </div></section>
 
   <section id="read">
-    <h2 class="sec"><span class="en" lang="en">How to Read a Postmark</span>消印の、見かた</h2>
+    <h2 class="sec"><span class="en" lang="en">How to Read a Postmark</span>消印の見かた</h2>
     <p class="note">どの予言も、三つの日付をならべると、すがたが見えてきます。消印は6種類。押すと、その消印の手紙だけを読めます。</p>
     <div class="rd-w"><ol class="how"><li><b>書かれた日</b><span>いま確かめられる、いちばん古い記録の日付。これが消印です。</span></li><li><b>できごとの日</b><span>予言が言いあてたとされること、または、起きるはずだった日です。</span></li><li><b>結びつけられた日</b><span>「あの予言は、このことだった」と言われだした日。できごとのあとになることが、よくあります。</span></li></ol><ul class="key" id="ygKey"></ul></div>
+    <p class="r3h">解説は、三つの色で分けています。</p>
     <div class="read3"><div class="t1"><b>書かれたもの・記録</b><p>本、碑文、新聞など、いま読めるもの。</p></div><div class="t2"><b>研究者の見かた</b><p>書かれた時代や、訳のちがいなどの研究。</p></div><div class="t3"><b>広まった話・受けとめかた</b><p>うわさ、信仰、本やテレビで広まった話。</p></div></div>
     <ul class="jump"><li><a href="#x72">ノストラダムスの1999年</a></li><li><a href="#maya">マヤの暦をまわす</a></li><li><a href="#omoto">王仁三郎と日月神示</a></li><li><a href="#vanga">ババ・ヴァンガの年表</a></li><li><a href="#quiz">消印あて</a></li><li><a href="#hochi">1901年の新聞</a></li><li><a href="#poem">なぜ当たって見える?</a></li><li><a href="#write">未来へ手紙を書く</a></li></ul>
   </section>
@@ -62,7 +63,7 @@
   </section>
 
   <section id="letters">
-    <h2 class="sec"><span class="en" lang="en">47 Letters</span>消印を、しらべる</h2>
+    <h2 class="sec"><span class="en" lang="en">47 Letters</span>消印をしらべる</h2>
     <p class="note">封筒を押すと、手紙の中身と、三つの日付、たどった記録が出てきます。</p>
     <div class="chips" id="ygLf" role="group" aria-label="消印でしぼりこむ"></div>
     <p class="ld" id="ygLd" aria-live="polite"></p>
@@ -73,7 +74,7 @@
   <section id="x72">
     <h2 class="sec"><span class="en" lang="en">Century X, 72</span>1999年の詩を、ことばごとに読む</h2>
     <p class="note">たった一か所、アポストロフィがついただけで、王の顔が変わりました。下線のことばを押してください。</p>
-    <div class="x72"><div class="x-l"><p class="cap">『予言集』10巻72番。いちばん古い版は1568年</p><div id="ygX"></div><div class="xv" id="ygXv" role="group" aria-label="版をえらぶ"><button type="button" data-v="0">1568年の版で読む</button><button type="button" data-v="1">のちの版で読む</button></div><p id="ygXr" aria-live="polite"></p></div><div class="x-r" id="ygXn" aria-live="polite"></div></div>
+    <div class="x72"><div class="x-l"><p class="cap">『予言集』10巻72番。いちばん古い版は1568年</p><div id="ygX"></div><div class="xv" id="ygXv" role="group" aria-label="版をえらぶ"><button type="button" data-v="0">1568年の版で読む</button><button type="button" data-v="1">のちの版で読む</button></div></div><div class="x-r"><div id="ygXn" aria-live="polite"></div><div class="x-t"><p class="cap">日本語にすると</p><p id="ygXr" aria-live="polite"></p></div></div></div>
   </section>
 
   <section id="maya">
@@ -112,7 +113,6 @@
     <div class="hd"><div id="ygHn" aria-live="polite"></div><button type="button" class="btn" id="ygHa">ぜんぶ答えあわせ</button></div>
     <div class="hs fold" id="ygH"></div>
     <button type="button" class="btn btn-ghost more" id="ygHm">23項目ぜんぶ見る</button>
-    <p class="note" style="margin:14px 0 0">答えあわせは、文部科学省の『平成17年版 科学技術白書』の分けかたによります。予言の文は、内容をみじかくまとめました。</p>
   </section>
 
   <section id="poem">
@@ -201,6 +201,6 @@
 
 <script src="../myon-shop/shop.js?v=5f1c0c9e"></script>
 <script src="js/ads.js"></script>
-<script src="js/stamp.js?v=1798331909"></script><script src="js/data.js?v=1798331909"></script><script src="js/app.js?v=1798331909"></script>
-<script src="js/pvq.js?v=1798331909"></script></body>
+<script src="js/stamp.js?v=1798332094"></script><script src="js/data.js?v=1798332094"></script><script src="js/app.js?v=1798332094"></script>
+<script src="js/pvq.js?v=1798332094"></script></body>
 </html>
