@@ -18,7 +18,7 @@
   function pos(y) { var i; if (y <= BR[0][0]) return BR[0][1]; for (i = 1; i < BR.length; i++) if (y <= BR[i][0]) return BR[i - 1][1] + (y - BR[i - 1][0]) / (BR[i][0] - BR[i - 1][0]) * (BR[i][1] - BR[i - 1][1]); return .985; }
   var ST = $('#ygStage'), AR = LS.filter(function (l) { return l.r !== null && l.e !== null; }), V = null, arcs = [], fly = [], cur = 0, tmr, on = true;
   function curve(l, v) {
-    var A = v ? 620 : 1040, ax = v ? 128 : 208, a = pos(l.r) * A, b = pos(l.e) * A, up = l.e >= l.r, dx = Math.abs(b - a), k = l.i * 7 % 26, h = up ? Math.min(v ? 176 : 192, 44 + k + dx * (v ? .42 : .44)) : -Math.min(v ? 70 : 78, 38 + k * .8 + dx * .5), c1 = [a + (b - a) * .16, -h * 1.33], c2 = [b - (b - a) * .16, -h * 1.33];
+    var A = v ? 620 : 1040, ax = v ? 128 : 208, a = pos(l.r) * A, b = pos(l.e) * A, up = l.e >= l.r, dx = Math.abs(b - a), k = l.i * 7 % 26, h = up ? Math.min(v ? 176 : 192, 44 + k + dx * (v ? .42 : .44)) : -Math.min(v ? 70 : 78, 38 + k * .8 + dx * .5), w = Math.max(0, 15 - dx) * .75 * (b < a ? -1 : 1), c1 = [a + (b - a) * .16 - w, -h * 1.33], c2 = [b - (b - a) * .16 + w, -h * 1.33];
     function P(q) { return v ? [ax - q[1], q[0]] : [q[0], ax + q[1]]; }
     return [P([a, 0]), P(c1), P(c2), P([b, 0])];
   }
@@ -107,7 +107,7 @@
   /* ---------- 1999年の詩 ---------- */
   var XL = [[0, 1], [2, 3], [4, 5], [6]], xi = 3, xv = 0;
   function xd() {
-    $('#ygX').innerHTML = XL.map(function (r) { return '<p>' + r.map(function (i) { var t = D.X72[i][0]; if (i === 3 && xv) t = 'vn grand Roy d’effrayeur'; return '<button type="button" lang="fr" data-x="' + i + '" class="' + (i === xi ? 'on' : '') + (i === 3 ? ' key' : '') + '" aria-pressed="' + (i === xi) + '">' + t + '</button>'; }).join(' ') + '</p>'; }).join('');
+    $('#ygX').innerHTML = XL.map(function (r) { return '<p>' + r.map(function (i) { var t = D.X72[i][0]; if (i === 3 && xv) t = 'vn grand Roy d’effrayeur'; return '<button type="button" lang="fr" data-x="' + i + '" class="' + (i === xi ? 'on' : '') + (i === 3 ? ' kw' : '') + '" aria-pressed="' + (i === xi) + '">' + t + '</button>'; }).join(' ') + '</p>'; }).join('');
     var d = D.X72[xi]; $('#ygXn').innerHTML = '<p class="xn-w" lang="fr">' + (xi === 3 && xv ? 'vn grand Roy d’effrayeur' : d[0]) + '</p><h3>' + (xi === 3 ? (xv ? '恐怖の大王' : 'もてなす大王') : d[1]) + '</h3><p>' + d[2] + '</p>';
     $('#ygXr').innerHTML = xv ? '1999年、7の月。<br>天から、<mark>恐怖の大王</mark>が来るだろう。<br>アンゴルモアの大王を、よみがえらせ、<br>その前も後も、マルスがさいわいに治める。' : '1999年、7の月。<br>天から、<mark>もてなす大王</mark>が来るだろう。<br>アンゴルモアの大王を、よみがえらせ、<br>その前も後も、マルスがさいわいに治める。';
     press($$('button', $('#ygXv')), function (b) { return +b.dataset.v === xv; });
