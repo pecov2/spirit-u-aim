@@ -383,6 +383,9 @@ APPS = {
     "ryutai": dict(name="龍体文字図鑑", en="Ryūtai Moji", url="/apps/ryutai/",
                 desc="龍体文字48音を一字ずつ。1975年の一覧とのちがい、広まるまでの道のり、よく聞く話のたしかめ。指でなぞり書き、ことばを掛け軸にもできる。",
                 cta="龍体文字を見る", bg="#EDE4D0", words=["龍体文字", "フトマニ図", "浮嶋神社"]),
+    "yogen": dict(name="予言図鑑", en="Prophecies", url="/apps/yogen/",
+                desc="予言は、未来あての手紙。マヤの暦、ノストラダムス、ババ・ヴァンガ、出口王仁三郎、日月神示など29組の予言を、「いつ書かれたか」の消印で確かめる。",
+                cta="切手帳をひらく", bg="#EAF0FB", words=["予言", "預言", "ノストラダムス", "ババ・ヴァンガ", "ババヴァンガ", "マヤ暦", "日月神示", "出口王仁三郎", "聖徳太子 未来記", "ファティマ", "ケイシー", "ジョン・タイター", "2012年", "1999年", "私が見た未来"]),
     "shisoka": dict(name="日本の神秘思想家図鑑", en="Japanese Mystics", url="/apps/shisoka/",
                 desc="本居宣長・平田篤胤の国学、本田親徳の霊学、出口なお・出口王仁三郎・岡本天明。9人の関係図と年表。",
                 cta="関係図を見る", bg="#F4EAD5", words=["出口王仁三郎", "出口なお", "岡本天明", "平田篤胤", "本居宣長", "賀茂真淵", "国学", "鎮魂帰神", "川面凡児"]),
@@ -468,7 +471,7 @@ APPS = {
 APP_CATS = [   # アプリの19のカテゴリー [英語, 名前, ひとこと, アプリ]
     ("Quiz", "クイズ", "アプリの図鑑から出題される4択クイズ", ["quiz"]),
     ("Maps", "地図", "神社・世界の聖地・神話・パワースポットを地図で", ["jinjamap", "seichimap", "mythmap", "powermap"]),
-    ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso"]),
+    ("Divination", "占術・運命", "タロット・占星術・数秘・九星・宿曜・易・風水・家相・人相・予言", ["tarot", "oracle", "astro", "suuhi", "kyusei", "sukuyo", "eki", "tesou", "angel", "runes", "ninso", "fengshui", "kaso", "yogen"]),
     ("Universe", "宇宙・天体", "月・星座・星座神話・惑星と神々・隕石", ["moon", "seiza", "planets", "meteorite"]),
     ("Mythology", "神話", "世界の神話・幻獣・創世神話", ["greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "creatures", "cosmology"]),
     ("Wisdom", "哲学・叡智", "哲学者・ヴェーダ・錬金術・古代文字", ["philosophers", "vedic", "alchemy", "scripts"]),
@@ -716,7 +719,7 @@ def app_art(key, seed="a"):
         o += f'<text x="100" y="96" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="34" fill="{illus.RED}">?</text>'
         o += illus.star(160, 52, 10, illus.Y, 2.2) + illus.star(40, 60, 7, illus.C, 2)
         return f'<svg viewBox="0 0 200 200" aria-hidden="true">{o}</svg>'
-    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "hotsuma", "jindai", "ryutai", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite", "katakamuna"):
+    if key in ("shukyo", "yudaya", "kirisuto", "isuramu", "hindukyo", "bukkyo", "jaina", "sikh", "dokyo", "jukyo", "shintoshiso", "zoroaster", "bahai", "senju", "yoga", "asana", "yogaday", "uchujin", "ufo", "chitei", "kojigen", "kobudo", "naiko", "shugyo", "budoshin", "quiz", "kyoha", "koshiden", "yogen", "hotsuma", "jindai", "ryutai", "shisoka", "moon", "yume", "kyusei", "omikuji", "eto", "jinja", "breath", "oracle", "suuhi", "seasons", "kami", "roushi", "butsu", "zen", "gogyo", "inyou", "sukuyo", "eki", "omamori", "shodo", "kodo", "sado", "chakra", "astro", "seiza", "theo", "steiner", "kabbala", "mystic", "tenshi", "twinray", "starseed", "aura", "lightworker", "ascension", "geometry", "akashic", "pastlife", "frequency", "divine", "synchro", "manifest", "greek", "hindu", "norse", "egypt", "chinese", "celtic", "mesopotamia", "mesoamerica", "philosophers", "vedic", "alchemy", "planets", "runes", "scripts", "creatures", "cosmology", "sennin", "jujutsu", "shinshi", "magic", "tantra", "shaman", "herb", "fengshui", "kaso", "ninso", "vegan", "macrobi", "ayurfood", "shojin", "hakko", "nutrition", "psychic", "reino", "obe", "subtle", "guide", "parapsych", "bashar", "abraham", "seth", "lawofone", "kryon", "pleiades", "cwg", "urantia", "jinjamap", "seichimap", "mythmap", "powermap", "meteorite", "katakamuna"):
         rnd = _r.Random(seed)
         o = f'<path d="{illus.blob(100, 100, 86, rnd, .08, 10)}" fill="#fff" opacity=".55"/>'
         B, Y, R = illus.B, illus.Y, illus.RED
@@ -940,6 +943,11 @@ def app_art(key, seed="a"):
             o += f'<circle cx="100" cy="100" r="66" fill="#33305A" stroke="{B}" stroke-width="3"/><rect x="58" y="58" width="84" height="74" rx="18" fill="#fff" stroke="{B}" stroke-width="3"/><text x="100" y="114" text-anchor="middle" font-size="52" font-weight="900" fill="#E5502E">?</text>' + illus.star(150, 56, 9, Y, 2) + illus.star(48, 140, 7, Y, 2)
         elif key == "kyoha":
             o += f'<circle cx="100" cy="100" r="64" fill="#FBE6DF" stroke="{B}" stroke-width="3"/><circle cx="100" cy="74" r="18" fill="{Y}" stroke="{B}" stroke-width="2.4"/><path d="M52 104h96M60 116h80M70 116v48M130 116v48" stroke="#E5502E" stroke-width="9" stroke-linecap="round"/><path d="M52 104h96" stroke="{B}" stroke-width="2"/>'
+        elif key == "yogen":
+            # 航空便の封筒に、時計の切手と消印
+            o += f'<g transform="rotate(-6 100 100)"><rect x="24" y="48" width="152" height="106" rx="8" fill="#FFFDF6" stroke="{B}" stroke-width="3"/>' + "".join(f'<path d="M{30 + i * 18} 50h9l-6 9h-9ZM{36 + i * 18} 143h9l-6 9h-9Z" fill="{"#E5502E" if i % 2 else "#3C64C8"}"/>' for i in range(8))
+            o += f'<rect x="118" y="66" width="44" height="50" fill="#5B5FA8" stroke="#fff" stroke-width="5"/><rect x="115.500" y="63.500" width="49" height="55" fill="none" stroke="{B}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="140" cy="91" r="13" fill="{Y}" stroke="{B}" stroke-width="2.4"/><path d="M140 82v9l6 4" fill="none" stroke="#E5502E" stroke-width="2.6" stroke-linecap="round"/>'
+            o += '<g fill="none" stroke="#2F6B3A" stroke-width="3"><circle cx="84" cy="90" r="21"/><circle cx="84" cy="90" r="12"/><path d="M106 80q6-5 12 0t12 0t12 0M107 90q6-5 12 0t12 0t12 0M106 100q6-5 12 0t12 0t12 0" stroke-linecap="round"/></g>' + f'<path d="M40 126h62M40 136h42" stroke="{B}" stroke-width="3" stroke-linecap="round"/></g>'
         elif key == "koshiden":
             o += f'<rect x="46" y="40" width="108" height="120" rx="12" fill="#F4EAD5" stroke="{B}" stroke-width="3"/><path d="M66 70h68M66 88h52" stroke="{B}" stroke-width="3" stroke-linecap="round"/><path d="M64 126H136" stroke="{B}" stroke-width="2" stroke-dasharray="4 5"/><circle cx="64" cy="126" r="8" fill="#fff" stroke="{B}" stroke-width="2.4"/><circle cx="136" cy="126" r="8" fill="#E5502E" stroke="{B}" stroke-width="2.4"/>'
         elif key == "jindai":
