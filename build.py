@@ -666,11 +666,19 @@ def dress_body(h):
         if len(lis) < 2 or "<ul" in inner or "<ol" in inner or not all(kv.match(x) for x in lis):
             return m.group(0)
         out = "".join((lambda k: f'<li><b class="jp">{jp_html(k.group(2))}</b><span class="vh">: </span><span>{k.group(3).replace("</p>", "")}</span></li>')(kv.match(x)) for x in lis)
-        return f'<ul class="m-kv">{out}</ul>'
+        ks = [kv.match(x) for x in lis]
+        size = lambda x: len(html.unescape(re.sub(r"<[^>]+>", "", x)).strip())
+        short = all(size(k.group(2)) <= 10 and size(k.group(3)) <= 26 for k in ks)      # 短い「名前: 説明」は1行に横ならび
+        return f'<ul class="m-kv{" short" if short else ""}">{out}</ul>'
     h = re.sub(r"<ul>(.*?)</ul>", ul, h, flags=re.S)
     h = re.sub(r"(<h[23][^>]*>)(.*?)(</h[23]>)", lambda m: m.group(1) + f'<span class="jp">{jp_html(m.group(2))}</span>' + m.group(3), h, flags=re.S)
-    # 段落の最後の行が「ます。」だけにならないよう、終わりの6文字は離さない
-    h = re.sub(r"([^\s<>&;]{6})(</p>)", r'<span class="nb">\1</span>\2', h)
+    # 段落の最後の行が「ます。」だけにならないよう、終わりの文節(4文字以上)は離さない
+    def tail(m):
+        ws, t = phrases(m.group(1)), ""
+        while ws and len(t) < 4:
+            t = ws.pop() + t
+        return "".join(ws) + (f'<span class="nb">{t}</span>' if len(t) <= 10 and ws else t) + m.group(2)
+    h = re.sub(r"([^\s<>&;]{8,24})(</p>)", tail, h)
     k = h.rfind("<h2")
     if k >= 0 and "まとめ" in h[k:k + 200]:
         h = h[:k] + h[k:].replace("<ul>", '<ul class="m-sum">', 1)
@@ -1841,7 +1849,8 @@ def articles_page(posts):
   <div class="tagline" id="themes" aria-label="よく出てくるテーマ">{season_chips(posts)}{tags}</div>
 </div></section>
 <section class="band list-body"><div class="in">
-  <div class="hits" id="hits" aria-live="polite" hidden></div>
+  <p class="vh" id="hits-s" role="status"></p>
+  <div class="hits" id="hits" hidden></div>
   <div id="all">
     <div class="chips" id="cchips" role="group" aria-label="カテゴリーでしぼりこむ">{chips}</div>
     {months}

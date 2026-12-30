@@ -131,8 +131,8 @@ def motif(name, cx, cy, s, bg, rnd):
         d = (f"M{f(cx+s*.35)} {f(cy-s*.94)}A{f(s)} {f(s)} 0 1 0 {f(cx+s*.35)} {f(cy+s*.94)}"
              f"A{f(s*.78)} {f(s*.78)} 0 1 1 {f(cx+s*.35)} {f(cy-s*.94)}Z")
         o += shape(d, Y if bg != Y else C, off)
-        o += f'<path d="M{f(cx-s*.62)} {f(cy-s*.08)}q{f(s*.12)} {f(s*.12)} {f(s*.24)} 0" fill="none" stroke="{B}" stroke-width="{SW-1}" stroke-linecap="round"/>'
-        o += f'<circle cx="{f(cx-s*.5)}" cy="{f(cy+s*.25)}" r="{f(s*.09)}" fill="{P}"/>'
+        o += f'<path d="M{f(cx-s*.92)} {f(cy-s*.06)}q{f(s*.11)} {f(s*.11)} {f(s*.22)} 0" fill="none" stroke="{B}" stroke-width="{SW-1}" stroke-linecap="round"/>'
+        o += f'<circle cx="{f(cx-s*.74)}" cy="{f(cy+s*.24)}" r="{f(s*.08)}" fill="{P}"/>'
         for k in range(3):
             o += star(cx + s * (0.9 + k * .35), cy - s * (0.7 - k * .55), s * (.16 - k * .03), C)
     elif name == "planet":
