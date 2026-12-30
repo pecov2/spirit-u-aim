@@ -1093,3 +1093,6 @@ header.site .in,header.site nav.gnav{flex-wrap:wrap}
   .hero-art{height:clamp(130px,38vw,300px)}
   .hero-art svg{margin-top:-17vw}
 }
+
+.hits > .btn.sm { margin-right: 10px; }
+.hits > .btn.sm + .btn.sm { margin-top: 12px; }
