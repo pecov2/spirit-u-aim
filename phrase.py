@@ -16,7 +16,7 @@ _M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "to
 _T = sum(sum(g.values()) for g in _M.values())
 # 日付・時刻・数え方は、ひとかたまりのまま折り返さない
 _KEEP = re.compile(r"\d+年(?:\d+月)?(?:\d+日)?(?:\([月火水木金土日](?:・祝)?\))?|\d+月\d+日(?:\([月火水木金土日](?:・祝)?\))?|\([月火水木金土日]・[^)]{2,8}\)|\d+時\d+分|[0-9A-Za-z.,〜/%:-]+[年月日時分歳本冊枚度回章級]?(?:\([月火水木金土日]\))?|「[^「」]{1,7}」"
-                   r"|しくみ|ふたご座|めでたい|三が日|松の内|初日の出|母天体|ならわし|ご利益|もののけ|うるう年|あけまして")
+                   r"|しくみ|ふたご座|めでたい|三が日|松の内|初日の出|母天体|ならわし|ご利益|もののけ|うるう年|笑顔|あけまして")
 _NOHEAD = set("、。,.!?!?)]」』】〉》・ー〜…:;々ぁぃぅぇぉっゃゅょァィゥェォッャュョ")
 _NOTAIL = set("([「『【〈《")
 
@@ -46,7 +46,13 @@ def split(s):
     for i in cut + [n]:
         out.append(s[a:i])
         a = i
-    return [x for x in out if x]
+    r = []
+    for x in out:
+        if x and r and len(x) == 2 and x[1] in "。、?!?!" and r[-1][-1] not in "。?!?!":
+            r[-1] += x           # 「九紫火星の / 年。」のように1文字だけが残る切れ目は、前とつなげる
+        elif x:
+            r.append(x)
+    return r
 
 
 def jp(s):

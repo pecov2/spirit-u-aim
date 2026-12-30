@@ -4,7 +4,7 @@ date: 2026-12-28
 description: 寒の入りから9日目に汲む「寒九の水」は、薬を飲むのによい水、餅や酒にふさわしい水と言い伝えられてきました。寒の水が特別視された理由と、江戸時代に酒造りが冬へ集まっていった「寒造り」の歴史をたどります。
 category: science
 related_to: shokan-kan-no-iri-2027
-motif: hourglass
+motif: oke
 cover: 寒九の水
 tags: [季節の行事, 二十四節気]
 apps: [seasons, hakko]

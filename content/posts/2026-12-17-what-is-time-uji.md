@@ -4,7 +4,7 @@ date: 2026-12-17
 related_to: time-flies-janet
 description: 時間は外を流れるもの?それとも心のなかにあるもの?過去と未来を心の広がりととらえたアウグスティヌス、時計では測れない時間を見つめたベルクソン、「有時」を説いた道元。三人の考えをやさしく紹介します。
 category: philosophy
-motif: head
+motif: hourglass
 cover: 時間とは
 tags: [哲学, 時間, 手放す]
 apps: [philosophers, zen]

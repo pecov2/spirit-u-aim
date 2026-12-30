@@ -3,7 +3,7 @@ title: トナカイのふしぎ|冬に角があるのはメス?青く変わる�
 date: 2026-12-21
 description: サンタのそりを引くトナカイは、メスにも角があり、冬に角を残しているのは主にメスです。季節で金色から青に変わる目の奥、毛細血管の多い鼻、雪に強いひづめ、名前の由来まで、トナカイの体のふしぎを研究をもとに紹介します。
 category: nature
-motif: tree
+motif: deer
 cover: トナカイ
 related_to: santa-claus-origin
 apps: [shaman, seasons]

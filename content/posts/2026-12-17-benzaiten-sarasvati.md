@@ -4,7 +4,7 @@ date: 2026-12-17
 related_to: shichifukujin-2027
 description: 七福神の紅一点、弁財天のふるさとはインドの川でした。女神サラスヴァティーが言葉と音楽の神となり、八本の腕の姿や琵琶を持つ姿で日本へ。蛇との結びつき、江の島や竹生島、12月21日の己巳の日まで紹介します。
 category: mythology
-motif: lotus
+motif: biwa
 cover: 弁財天
 tags: [開運, 仏像, 季節の行事]
 apps: [hindu, kaiun]

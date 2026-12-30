@@ -3,7 +3,7 @@ title: 若水とは?元日の朝にくむ水のならわし|宮中の立春の�
 date: 2026-12-26
 description: 元日の朝、その年はじめてくむ水を「若水」と呼びます。平安時代の宮中で立春に天皇へ奉られた水が始まりとされ、年男がくむ若水迎え、唱え言や供え物、沖縄で額を3回なでる「お水撫で」、若返りの水の信仰までを紹介します。
 category: spiritual
-motif: moon
+motif: oke
 cover: 若水
 tags: [季節の行事, 年神様]
 related_to: ozoni-imi

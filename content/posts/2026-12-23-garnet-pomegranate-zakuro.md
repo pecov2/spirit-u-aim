@@ -3,7 +3,7 @@ title: ガーネットとザクロ|宝石の名前になった果実と、ペル
 date: 2026-12-23
 description: 1月の誕生石ガーネットの名前は、ザクロを意味するラテン語から。西南アジア生まれのザクロが日本へ来た道のり、朱赤色の花と実の姿、ギリシャ神話のペルセポネとザクロの種の物語を、宝石の名前の由来からたどります。
 category: mythology
-motif: flower
+motif: zakuro
 cover: ザクロ
 related_to: january-birthstone-garnet
 tags: [誕生石, ギリシャ神話, 植物]

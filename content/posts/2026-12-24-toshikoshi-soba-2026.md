@@ -3,7 +3,7 @@ title: 年越しそばはいつ食べる?2026年大晦日の意味と由来、�
 date: 2026-12-24
 description: 2026年の大晦日は12月31日(木)。年越しそばを食べる時間に決まりはあるのか、細く長い・切れやすいにこめられた意味、江戸の商家の晦日そば、金細工師の言い伝え、えびやねぎなど具材の縁起、地域ごとのそばをまとめました。
 category: mythology
-motif: hourglass
+motif: soba
 cover: 年越しそば
 related_to: soba-plant-tadeka
 tags: [季節の行事, 手放す]

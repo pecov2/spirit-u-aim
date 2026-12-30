@@ -44,7 +44,7 @@ var hs = $$('.post .body h2[id]'), rl = rail ? $$('a', rail) : [], cl = chap ? $
 var lastY = scrollY, acc = 0;
 function chapOpen(v) {
   if (!chap) return; var b = $('button', chap), l = $('#chap-l');
-  b.setAttribute('aria-expanded', v); l.hidden = !v; if (v) h.classList.remove('up');
+  b.setAttribute('aria-expanded', v); l.hidden = !v;
 }
 var curK = -2;
 function onScroll() {
@@ -169,9 +169,12 @@ function near(list, s) {
   L.sort(function (a, b) { return b[0] - a[0]; });
   return L.filter(function (r) { return r[0] >= L[0][0] * .34; }).slice(0, 30);
 }
-function words(s) { return String(s || '').split(/[\s　、,]+/).map(function (w) { return norm(w.replace(/^[おご](?=[一-龥々]{2})/, '')); }).filter(Boolean); }
+function words(s) { var t = String(s || '').trim(), u = t.replace(/[\s　]*の?(?:無料)?(?:アプリ|記事)$/, ''); return (u || t).split(/[\s　、,]+/).map(function (w) { return norm(w.replace(/^[おご](?=[一-龥々]{2})/, '')); }).filter(Boolean); }
 /* 1つの言葉が、題名・キーワード・見出し・説明のどこに出てくるかの点。つき → 月 のような読みかたは、漢字のほうを重く見る */
-function score(x, w) {
+function score(x, w) {      // 本文にだけ出てくる言葉は、低い点で拾う
+  return score0(x, w) || (x._b && w.length > 1 && x._b.indexOf(w) >= 0 ? 1 : 0);
+}
+function score0(x, w) {
   var f = function (k) { if (!k) return 0; var i = x._t.indexOf(k); return (i === 0 ? 14 : i > 0 ? 9 : 0) + (x._k.indexOf(k) >= 0 ? 5 : 0) + (x._h.indexOf(k) >= 0 ? 3 : 0) + (x._d.indexOf(k) >= 0 ? 3 : 0); };
   var s = SYN[w] ? Math.max(f(norm(SYN[w])), f(w) * .3) : f(w);
   if (s && TOPIC[w] && TOPIC[w].test(x.t || '')) s += 8;
@@ -205,16 +208,17 @@ if (ag) {
   }
   nw = nw.filter(function (x) { return !read[x]; });
   save('myon-home-v1', { t: now, ids: ids, nw: nw });
-  nw.forEach(function (x) { var c = $('#latest [data-p="' + x + '"]'), m = c && $('.bc-meta', c); if (m) m.appendChild(el('span', 'rd new', 'NEW')); });
+  nw.forEach(function (x) { var c = $('#latest [data-p="' + x + '"]'), m = c && $('.bc-meta', c); if (m) m.insertBefore(el('span', 'rd new', 'NEW'), m.firstChild); });
   var g = $('.again-g', ag), n = 0;
   var tile = function (href, k, t) { var a = el('a', 'again-c'); a.href = href; a.appendChild(el('span', 'again-k', k)); a.appendChild(el('span', 'again-t', t)); g.appendChild(a); n++; };
   var mid = Object.keys(read).filter(function (x) { var r = read[x]; return r.n && !r.d && r.p >= .08; }).sort(function (x, y) { return read[y].t - read[x].t; })[0];
   if (nw.length) {
     var t1 = $('#latest [data-p="' + nw[0] + '"] .jp');
     tile('/posts/' + nw[0] + '/', '前回のあとの新着 ' + nw.length + (nw.length === ids.length ? '本以上' : '本'), t1 ? t1.textContent : '');
-    if (nw.length > 1) { var mr = el('a', 'again-m', 'ほかの新着を見る ↓'); mr.href = '#latest'; $('.again-h', ag).appendChild(mr); }
+    var t2 = nw.length > 1 && $('#latest [data-p="' + nw[1] + '"] .jp'); if (t2) tile('/posts/' + nw[1] + '/', 'もう1本の新着', t2.textContent);
+    if (nw.length > 2) { var mr = el('a', 'again-m', 'ほかの新着を見る ↓'); mr.href = '#latest'; $('.again-h', ag).appendChild(mr); }
   }
-  if (mid) tile('/posts/' + mid + '/#resume', '読みかけの記事', read[mid].n);
+  if (mid) tile('/posts/' + mid + '/#resume', read[mid].s ? '読みかけ: 「' + read[mid].s + '」から' : '読みかけの記事の続き', read[mid].n);
   var fv = favs(), rc = recents(), box = el('div', 'again-a'), seen = {}, cnt = 0;
   var chip = function (k, name, star) { if (seen[k] || cnt >= 6 || !name) return; seen[k] = 1; cnt++; var a = el('a', '', (star ? '★ ' : '') + name); a.href = urlOf(k); box.appendChild(a); };
   var names = {}; (load(FB, []) || []).forEach(function (f) { if (f) names[f.k] = f.n; }); rc.forEach(function (f) { if (f.n) names[f.k] = f.n; });
@@ -228,14 +232,19 @@ addEventListener('pageshow', function (e) { if (e.persisted && (ag || $('#all'))
 /* ---- 記事一覧: しぼりこみと検索 ---- */
 var all = $('#all');
 if (all) {
-  var cc = $('#cchips'), rowsA = $$('.row', all), mons = $$('.mon', all), hits = $('#hits'), q = $('#q-page'), idx = null, qp = new URLSearchParams(location.search);
+  var cc = $('#cchips'), rowsA = $$('.row', all), mons = $$('.mon', all), wks = $$('.wk', all), hits = $('#hits'), q = $('#q-page'), idx = null, qp = new URLSearchParams(location.search);
   var filt = function (c) {
     $$('button', cc).forEach(function (b) { var on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     rowsA.forEach(function (r) { r.hidden = !!c && r.dataset.c !== c; });
+    wks.forEach(function (m) { m.hidden = !$('.row:not([hidden])', m); });
     mons.forEach(function (m) { var k = $$('.row:not([hidden])', m).length; m.hidden = !k; $('.mon-h small', m).textContent = k + '本'; });
   };
-  cc.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) filt(b.dataset.c); });
+  var here = function () { var c = $('.on', cc).dataset.c; return location.pathname + (c ? '?c=' + c : ''); };
+  cc.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; filt(b.dataset.c); try { history.replaceState(null, '', here()); } catch (x) {} });
+  var c0 = (qp.get('c') || '').replace(/[^a-z]/g, ''); if (c0 && $('button[data-c="' + c0 + '"]', cc)) filt(c0);      // 記事から「戻る」で来ても、しぼりこみをそのままに
   var line = function (x) {
+    var o = x.g === 'p' && $('[data-p="' + x.u.split('/')[2] + '"]', all);      // 記事は、下の一覧と同じ行に説明を足して出す
+    if (o) { o = o.cloneNode(true); o.hidden = false; $$('.rd', o).forEach(function (r) { r.parentNode.removeChild(r); }); $('.row-b', o).insertBefore(el('span', 'row-d', x.d), $('.row-m', o)); return o; }
     var li = el('li', 'row' + (x.i ? '' : ' noimg')), a = el('a'); a.href = x.u; if (x.g === 'p') li.dataset.p = x.u.split('/')[2];
     if (x.i) { var im = el('span', 'row-img'), g = new Image(); g.src = x.i; g.alt = ''; g.loading = 'lazy'; g.width = 400; g.height = 300; im.appendChild(g); a.appendChild(im); }
     var b = el('span', 'row-b'); b.appendChild(el('span', 'row-h', x.t.replace(' | ', '｜'))); b.appendChild(el('span', 'row-d', x.d));
@@ -245,7 +254,7 @@ if (all) {
   var G = [['p', '記事'], ['a', '無料アプリ'], ['n', 'Myon Natural の記事'], ['t', 'Myon Travel の記事']];
   var run = function () {
     var v = q.value.trim(), ws = words(v);
-    try { history.replaceState(null, '', v ? '?q=' + encodeURIComponent(v) : location.pathname + location.hash); } catch (e) {}
+    try { history.replaceState(null, '', v ? '?q=' + encodeURIComponent(v) : here() + location.hash); } catch (e) {}
     hits.hidden = !ws.length; all.hidden = !!ws.length; hits.textContent = '';
     if (!ws.length) return;
     var res = {}, tot = 0, soft = false;
@@ -253,6 +262,8 @@ if (all) {
       var s = 0, ok = ws.every(function (w) { var a = score(x, w); s += a; return a; });
       if (ok) { (res[x.g] = res[x.g] || []).push([s, x]); tot++; }
     });
+    var strong = 0; G.forEach(function (t) { (res[t[0]] || []).forEach(function (r) { if (r[0] > ws.length * 2) strong++; }); });
+    if (strong >= 4) { tot = strong; G.forEach(function (t) { if (res[t[0]]) { res[t[0]] = res[t[0]].filter(function (r) { return r[0] > ws.length * 2; }); if (!res[t[0]].length) delete res[t[0]]; } }); }      // 本文にちらっと出るだけのものは、ほかに見つからないときだけ出す
     if (!tot || (tot < 3 && terms(v).length > 1)) {       // ぴったりのものが少ないときは、近いものも足す
       var had = []; Object.keys(res).forEach(function (k) { res[k].forEach(function (r) { had.push(r[1]); }); });
       near(idx, v).forEach(function (r) { if (had.indexOf(r[1]) < 0) { (res[r[1].g] = res[r[1].g] || []).push(r); tot++; soft = true; } });
@@ -260,7 +271,11 @@ if (all) {
     hits.appendChild(el('p', 'hits-n', soft ? '「' + v + '」に近いもの ' + tot + '件' : '「' + v + '」に合うもの ' + tot + '件'));
     var clr = el('button', 'btn sm', '検索をやめて一覧にもどる'); clr.type = 'button'; clr.onclick = function () { q.value = ''; run(); q.focus(); };
     if (!tot) hits.appendChild(el('p', 'empty', '見つかりませんでした。短い言葉や、べつの言い方でためしてみてください(例: 「お正月の飾り」→「正月」)。'));
-    G.forEach(function (t) {
+    if (!tot) {
+      var th = $('#themes').cloneNode(true), ap = el('a', 'btn sm', '無料アプリの一覧を見る'); th.removeAttribute('id'); ap.href = '/apps/';
+      hits.appendChild(el('p', 'hits-k', 'よく読まれるテーマから')); hits.appendChild(th); hits.appendChild(ap);
+    }
+    (/アプリ|占い|うらない|診断|図鑑|ゲーム|クイズ/.test(v) ? [G[1], G[0], G[2], G[3]] : G).forEach(function (t) {      // アプリを探していそうな言葉なら、アプリを先に
       var L = res[t[0]]; if (!L) return; L.sort(function (a, b) { return b[0] - a[0] || (b[1].m || '').localeCompare(a[1].m || ''); });
       var s = el('section', 'mon'), hh = el('h2', 'mon-h', t[1]); hh.appendChild(el('small', '', L.length + '件')); s.appendChild(hh);
       var ul = el('ul', 'rows'), lim = t[0] === 'p' ? 12 : 6; L.forEach(function (r, i) { var li = line(r[1]); if (i >= lim) li.hidden = true; ul.appendChild(li); }); s.appendChild(ul);
@@ -272,7 +287,7 @@ if (all) {
   var tm = 0, start = function () {
     if (idx) { run(); return; }
     fetch('/search.json').then(function (r) { return r.json(); }).then(function (j) {
-      j.forEach(function (x) { x._t = norm(x.t); x._k = norm(x.k); x._h = norm(x.h); x._d = norm(x.d); }); idx = j; run();
+      j.forEach(function (x) { x._t = norm(x.t); x._k = norm(x.k); x._h = norm(x.h); x._d = norm(x.d); x._b = norm(x.b); }); idx = j; run();
     }).catch(function () { hits.hidden = false; hits.textContent = '検索の準備ができませんでした。通信を確かめて、もう一度お試しください。下の一覧からも探せます。'; });
   };
   q.addEventListener('input', function (e) { if (e.isComposing) return; clearTimeout(tm); tm = setTimeout(start, 140); });
@@ -282,7 +297,7 @@ if (all) {
   var toFind = function () { scrollTo({ top: 0, behavior: 'auto' }); q.focus({ preventScroll: true }); };
   if (location.hash === '#find') { toFind(); addEventListener('load', function () { setTimeout(toFind, 60); }); }
   $$('.nav-find').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); toFind(); }); });
-  var hm2 = load('myon-home-v1', null); ((hm2 && hm2.nw) || []).forEach(function (x) { var c = !read[x] && $('#all [data-p="' + x + '"] .row-m'); if (c) c.appendChild(el('span', 'rd new', 'NEW')); });
+  var hm2 = load('myon-home-v1', null); ((hm2 && hm2.nw) || []).forEach(function (x) { var c = !read[x] && $('#all [data-p="' + x + '"] .row-m'); if (c) c.insertBefore(el('span', 'rd new', 'NEW'), c.firstChild); });
 }
 
 /* ---- アプリ一覧: 検索・お気に入り・さいきん開いたアプリ ---- */
@@ -303,11 +318,11 @@ if (fq) {
       if (L.length > 6) L = L.filter(function (r) { return r[0] >= L[0][0] * .3; });     // 名前が合うものがあるとき、説明にちらっと出るだけのものは省く
     }
     fres.textContent = ''; fres.hidden = !L.length;       // 名前が合うものから順に並べる
-    L.forEach(function (r) { fres.appendChild(r[1].c.cloneNode(true)); });
+    L.forEach(function (r) { fres.appendChild(cell(r[1].c)); }); fpaint(1);
     cats.forEach(function (s) { s.classList.toggle('hide', !!ws.length); });
     $('#fcount').textContent = ws.length ? (soft ? '近いもの ' : '') + L.length + '件' : '';
     $$('button', tg).forEach(function (b) { var on = b.textContent === fq.value; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    ['#ffav', '#frec', '.cat-nav', '#fpick'].forEach(function (s) { var e = $(s); if (e) e.classList.toggle('hide', !!ws.length); });
+    ['#ffav', '#frec', '#fstart', '.cat-nav', '#fpick'].forEach(function (s) { var e = $(s); if (e) e.classList.toggle('hide', !!ws.length); });
     none.hidden = !ws.length || L.length > 0; none.textContent = '';
     if (!none.hidden) {
       none.appendChild(el('p', '', '「' + v + '」に合うアプリは、まだありません。'));
@@ -316,27 +331,40 @@ if (fq) {
   };
   fq.addEventListener('input', appRun);
   tg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; fq.value = fq.value === b.textContent ? '' : b.textContent; appRun(); });
-  cards.forEach(function (c) {
-    var w = el('div', 'app-cell'); c.parentNode.insertBefore(w, c); w.appendChild(c);
-    var b = el('button', 'fav-star'); b.type = 'button'; b.dataset.k = appKey(c.getAttribute('href')); b.dataset.n = $('.at-name', c).textContent; w.appendChild(b);
+  var star = function (w, c) { var b = el('button', 'fav-star'); b.type = 'button'; b.dataset.k = appKey(c.getAttribute('href')); b.dataset.n = $('.at-name', c).textContent; w.appendChild(c); w.appendChild(b); return w; };
+  var cell = function (c) { return star(el('div', 'app-cell'), c.cloneNode(true)); };
+  cards.concat($$('#fstart .at')).forEach(function (c) { var w = el('div', 'app-cell'); c.parentNode.insertBefore(w, c); star(w, c); });
+  /* スマホ: ジャンルごとに5つまで出し、残りは押したら出す(幅の広い画面では CSS が全部出す) */
+  var unfold = function (s) { if (!s || !s.classList.contains('fold')) return; s.classList.remove('fold'); $('.fold-b', s).hidden = true; };
+  cats.forEach(function (s) {
+    var n = $$('.at', s).length - 5; if (n < 2) return; s.classList.add('fold');
+    var m = el('button', 'more fold-b', 'あと' + n + '件を見る'); m.type = 'button'; m.onclick = function () { var x = $$('.at', s)[5]; unfold(s); x.focus({ preventScroll: true }); }; s.appendChild(m);
   });
   var clone = function (k) { var c = cards.filter(function (x) { return appKey(x.getAttribute('href')) === k; })[0]; if (!c) return null; c = c.cloneNode(true); c.classList.remove('hide'); return c; };
-  var fpaint = function () {
+  var fpaint = function (only) {
     var F = favs();
     $$('.fav-star').forEach(function (b) { var on = F.indexOf(b.dataset.k) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆'; b.setAttribute('aria-label', b.dataset.n + (on ? 'をお気に入りから外す' : 'をお気に入りに追加')); });
-    var put = function (box, grid, L) { grid.textContent = ''; L.forEach(function (k) { var c = clone(k); if (c) grid.appendChild(c); }); box.hidden = !grid.children.length; };
+    var put = function (box, grid, L) { grid.textContent = ''; L.forEach(function (k) { var c = clone(k); if (c) grid.appendChild(cell(c)); }); box.hidden = !grid.children.length; };
+    if (only === 1) return;
     put($('#ffav'), $('#ffavg'), F); put($('#frec'), $('#frecg'), recents().map(function (r) { return r.k; }).filter(function (k) { return F.indexOf(k) < 0; }).slice(0, 4));
+    $('#fstart').hidden = !$('#ffav').hidden || !$('#frec').hidden;      // 2回目からは、自分のアプリを先に
+    fpaint(1);
   };
   D.addEventListener('click', function (e) { var b = e.target.closest('.fav-star'); if (b) { favToggle(b.dataset.k, b.dataset.n); fpaint(); } });
   addEventListener('pageshow', fpaint); fpaint();
   /* アプリから「アプリ一覧」で戻ったら、見ていた場所へ */
   var AY = 'myon-apps-y';
-  D.addEventListener('click', function (e) { if (e.target.closest('.at')) try { sessionStorage.setItem(AY, JSON.stringify([scrollY, fq.value])); } catch (x) {} });
+  D.addEventListener('click', function (e) { if (e.target.closest('.at')) try { sessionStorage.setItem(AY, JSON.stringify([scrollY, fq.value, cats.map(function (s, i) { return s.classList.contains('fold') ? -1 : i; }).filter(function (i) { return i >= 0; })])); } catch (x) {} });
+  if (location.hash.length > 1 && location.hash !== '#back') unfold(D.getElementById(location.hash.slice(1)));
   if (location.hash === '#back') {
-    try { history.replaceState(null, '', location.pathname); var ay = JSON.parse(sessionStorage.getItem(AY)); if (ay) { if (ay[1]) { fq.value = ay[1]; appRun(); } addEventListener('load', function () { setTimeout(function () { scrollTo({ top: ay[0], behavior: 'auto' }); }, 60); }); } } catch (x) {}
+    try { history.replaceState(null, '', location.pathname); var ay = JSON.parse(sessionStorage.getItem(AY)); if (ay) { (ay[2] || []).forEach(function (i) { unfold(cats[i]); }); if (ay[1]) { fq.value = ay[1]; appRun(); } addEventListener('load', function () { setTimeout(function () { scrollTo({ top: ay[0], behavior: 'auto' }); }, 60); }); } } catch (x) {}
   }
   $('#frand').addEventListener('click', function () { var c = cards[Math.floor(Math.random() * cards.length)].cloneNode(true); c.classList.remove('hide'); var d = $('#fpick'); d.textContent = ''; d.appendChild(c); });
-  var nv = $('.cat-nav-in'), ls = $$('a', nv);
+  var nv = $('.cat-nav-in'), ls = $$('a', nv), cn = $('#cnav'), cb = $('#cnavb');
+  var cnOpen = function (v) { cn.classList.toggle('open', v); cb.setAttribute('aria-expanded', v); cb.textContent = v ? 'とじる' : '全ジャンル'; };
+  cb.hidden = false; cb.onclick = function () { cnOpen(!cn.classList.contains('open')); };
+  nv.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) { cnOpen(false); unfold($(a.getAttribute('href'))); } });
+  D.addEventListener('click', function (e) { if (!cn.contains(e.target)) cnOpen(false); });
   addEventListener('scroll', function () {
     var k = -1; cats.forEach(function (s, i) { if (s.getBoundingClientRect().top < 160) k = i; });
     if (k < 0 && nv.scrollLeft > 0 && scrollY < 400) nv.scrollTo({ left: 0 });

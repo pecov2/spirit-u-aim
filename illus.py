@@ -23,7 +23,8 @@ SCHEME = {
     LAV: dict(alt="#BBA5EC", off=BLUE, fills=[Y, O, P, C]),
 }
 MOTIFS = ["sun", "moon", "planet", "eye", "flower", "tree", "torii", "pyramid", "head", "atom", "galaxy",
-          "bell", "lotus", "gem", "meteor", "candle", "citrus", "book", "sheep", "sprig", "broom", "mochi", "hourglass"]
+          "bell", "lotus", "gem", "meteor", "candle", "citrus", "book", "sheep", "sprig", "broom", "mochi", "hourglass",
+          "snow", "taru", "bowl", "soba", "fish", "letter", "calendar", "deer", "santa", "orion", "constellation", "kame", "takarabune", "fude", "zakuro", "orbit", "oke", "tori", "kadomatsu", "omikuji", "sakazuki", "jubako", "hashi", "kozuchi", "biwa", "eclipse", "number"]
 
 
 def f(x):
@@ -369,7 +370,218 @@ def motif2(name, cx, cy, s, bg, rnd, F, off):
         for xx in (-1.0, 1.0):
             o += f'<path d="M{f(cx+xx*s)} {f(cy-s*1.1)}V{f(cy+s*1.15)}" stroke="{B}" stroke-width="{SW+3}" stroke-linecap="round"/>'
         o += star(cx + s * 1.55, cy - s * .6, s * .22, Y, 2.5) + star(cx - s * 1.5, cy + s * .4, s * .16, C, 2)
+    else:
+        o += motif3(name, cx, cy, s, bg, rnd, F, off)
     return o
+
+
+def motif3(name, cx, cy, s, bg, rnd, F, off):
+    """話題そのものを描いたモチーフ。中心(0,0)・半径60の座標で描き、大きさは最後に合わせる。"""
+    p = lambda c, alt: _pick(c, bg, alt)
+    ink = lambda d, w=SW, c=B: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+    dot = lambda x, y, r, c, w=3: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="{B}" stroke-width="{w}"/>'
+    S = lambda d, c, k=5, w=SW: shape(d, c, off, k, k, w)
+    white = C if bg != C else "#FFFDF6"
+    red = O if bg != O else "#FFFDF6"
+    steam = "".join(f'<path class="steam" style="animation-delay:-{k*.7:.1f}s" d="M{x} -42q-10 -12 0 -23t0 -23" fill="none" stroke="{B}" stroke-width="{SW}" stroke-linecap="round"/>' for k, x in enumerate((-26, 0, 26)))
+    o = ""
+    if name == "snow":   # 雪の結晶
+        c = white if bg != C else "#5B7FD6"
+        for w, col in ((SW + 10, B), (SW + 3, c)):
+            for a in range(0, 360, 60):
+                o += f'<g transform="rotate({a})">{ink("M0 0V-84M0 -34l-17 -15M0 -34l17 -15M0 -58l-14 -13M0 -58l14 -13", w, col)}</g>'
+        o += S("M0 -20L17.3 -10V10L0 20L-17.3 10V-10Z", p(Y, LAV), 3)
+        o += star(84, -52, 14, Y, 2.5) + star(-88, 40, 11, white, 2)
+    elif name == "taru":   # 菰樽(こもだる)
+        o += S("M-62 -48Q-74 10 -60 72Q0 90 60 72Q74 10 62 -48Z", p(Y, "#FFFDF6"))
+        o += S("M-62 -48A62 17 0 1 0 62 -48A62 17 0 1 0 -62 -48Z", "#E9C58F", 3)
+        o += ink("M-30 -57L-24 -36M4 -64V-32M34 -58L28 -37", 2.5)
+        o += ink("M-67 -22Q0 0 67 -22M-64 58Q0 78 64 58", SW + 3, B) + ink("M-67 -22Q0 0 67 -22M-64 58Q0 78 64 58", SW - 1, red)
+        o += dot(0, 25, 25, red, 4) + ink("M-11 25H11M0 14V37M-9 37H9", 5)
+        o += star(88, -58, 13, Y, 2.5)
+    elif name in ("bowl", "soba"):   # おわん(七草粥・お雑煮) / 年越しそば
+        dark = p(O, BLUE) if name == "bowl" else p(BLUE, O)
+        fill = white if name == "bowl" else "#8A5A3A"
+        o += steam
+        if name == "soba":
+            o += S("M34 -36L82 -92L88 -87L46 -28Z", p(Y, O), 2, 3) + S("M48 -34L98 -82L103 -76L58 -24Z", p(Y, O), 2, 3)
+        o += S("M-30 62H30L36 84H-36Z", dark, 4)
+        o += S("M-82 -14Q-76 66 0 68Q76 66 82 -14Z", dark)
+        o += S("M-82 -14A82 24 0 1 0 82 -14A82 24 0 1 0 -82 -14Z", fill, 3)
+        if name == "bowl":
+            for x, y, a in ((-34, -14, -30), (-6, -6, 20), (22, -18, -50), (44, -8, 30), (-52, -12, 60)):
+                d, tr = petal(x, y, 9, 24, a)
+                o += shape(d, G if bg != G else "#7FA06D", off, 1, 1, 2.5, tr)
+            o += dot(6, -23, 5, red, 2.5) + dot(-20, -2, 5, red, 2.5)
+        else:
+            for k in range(5):
+                o += ink(f"M-62 {-20+k*4}q22 {-12+k*2} 44 0t44 0t36 0", 3.2, "#F1DDB6")
+            o += S("M-46 -8Q-20 -40 24 -30Q34 -26 26 -18Q-8 -14 -32 4Q-46 4 -46 -8Z", Y, 2, 3) + S("M24 -31L44 -42L40 -28L50 -20L28 -17Z", red, 1, 3)
+            o += dot(44, -8, 4, G, 2) + dot(54, -14, 4, G, 2) + dot(36, 0, 4, G, 2)
+        o += ink("M-62 22Q-46 50 -14 54", 4, white)
+    elif name == "fish":   # 年取り魚
+        o += S("M52 0L96 -36Q86 0 96 36Z", red)
+        o += S("M-88 4Q-52 -48 12 -40Q50 -34 62 0Q50 34 12 42Q-52 48 -88 4Z", p("#7FA0EE", red))
+        o += S("M-88 4Q-40 20 60 6Q46 34 12 42Q-52 48 -88 4Z", white, 0, 3)
+        o += S("M-14 -40Q6 -70 34 -60Q30 -48 32 -37Z", red, 3)
+        o += ink("M-42 -28Q-26 2 -42 32", SW) + dot(-60, -6, 6, white, 3) + f'<circle cx="-60" cy="-6" r="2.4" fill="{B}"/>'
+        o += ink("M-16 -20q10 8 0 18M8 -22q10 8 0 18M30 -18q8 7 0 14M-16 14q10 7 0 14M8 12q10 7 0 14", 3)
+        o += ink("M-104 66q13 -11 26 0t26 0t26 0t26 0t26 0t26 0t26 0", SW)
+    elif name == "letter":   # 年賀はがき・封筒
+        o += f'<g transform="rotate(-7)">{S("M-86 -56H86V58H-86Z", white)}'
+        o += ink("M-86 -56L0 18L86 -56", SW) + ink("M-86 58L-24 0M86 58L24 0", 3)
+        o += S("M46 -84H92V-26H46Z", red, 3, 3) + dot(69, -55, 14, Y, 3) + "</g>"
+        o += S("M0 6q-15 -20 -27 -4q-6 15 27 34q33 -19 27 -34q-12 -16 -27 4Z", p(P, O), 3)
+        o += star(-92, -70, 13, Y, 2.5)
+    elif name == "calendar":   # 日めくり
+        o += S("M-70 -58H70V78H-70Z", white)
+        o += S("M-70 -58H70V-22H-70Z", red, 0)
+        for x in (-38, 38):
+            o += ink(f"M{x} -74V-44", SW + 6) + ink(f"M{x} -74V-44", SW, white)
+        for j in range(3):
+            for i in range(4):
+                x, y = -45 + i * 30, 2 + j * 27
+                o += dot(x, y, 13, Y, 3) + ink(f"M{x-5} {y}l4 5l7 -10", 3) if (i, j) == (2, 1) else f'<rect x="{x-8}" y="{y-7}" width="16" height="14" rx="3" fill="{LAV if (i + j) % 3 else P}" stroke="{B}" stroke-width="2.5"/>'
+        o += S("M70 50L44 78H70Z", p(Y, LAV), 0, 3) + star(90, -66, 13, Y, 2.5)
+    elif name == "deer":   # トナカイ
+        for m in (1, -1):
+            o += f'<g transform="scale({m} 1)">'
+            for w, c in ((SW + 9, B), (SW + 2, p(Y, "#B98A55"))):
+                o += ink("M20 -26Q44 -44 46 -90M42 -56Q64 -58 74 -80M33 -40Q58 -36 78 -50", w, c)
+            o += S("M36 -14Q66 -34 76 -16Q66 6 38 4Z", "#B98A55", 3) + "</g>"
+        o += S("M-42 -22Q0 -44 42 -22Q48 20 30 58Q0 88 -30 58Q-48 20 -42 -22Z", "#B98A55")
+        o += S("M-26 34Q0 18 26 34Q34 64 0 76Q-34 64 -26 34Z", "#F3E3C6", 0, 3)
+        o += f'<circle cx="-20" cy="6" r="5" fill="{B}"/><circle cx="20" cy="6" r="5" fill="{B}"/>' + dot(0, 42, 13, RED) + ink("M-9 62q9 7 18 0", 3)
+    elif name == "santa":   # サンタの帽子とひげ
+        o += S("M-52 -22Q-40 -84 24 -86Q64 -84 84 -38Q58 -52 48 -22Z", RED)
+        o += dot(84, -32, 14, "#fff", 4)
+        o += S("M-46 -16H46V30H-46Z", "#F6CFAE", 0)
+        o += S("M-56 8Q-62 88 0 90Q62 88 56 8Q34 30 0 22Q-34 30 -56 8Z", "#fff")
+        o += S("M-62 -34H62Q74 -34 74 -21Q74 -8 62 -8H-62Q-74 -8 -74 -21Q-74 -34 -62 -34Z", "#fff", 3)
+        o += f'<circle cx="-18" cy="6" r="4.5" fill="{B}"/><circle cx="18" cy="6" r="4.5" fill="{B}"/>' + dot(0, 18, 9, P, 3) + ink("M-22 34Q0 24 22 34", 3) + ink("M-10 46q10 9 20 0", 3)
+    elif name in ("orion", "constellation"):   # オリオン座 / 星座の線
+        P0 = ([(-40, -62), (34, -56), (-14, -2), (2, 2), (18, 6), (-30, 64), (46, 58), (6, -86)], ((0, 2), (1, 4), (2, 3), (3, 4), (2, 5), (4, 6), (0, 7), (7, 1))) if name == "orion" else \
+             ([(-84, 24), (-46, -34), (-4, -10), (34, -66), (78, -34), (56, 26), (10, 56)], ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 2)))
+        line = "#FFF3D6" if bg == NIGHT else B
+        for a, b in P0[1]:
+            (x1, y1), (x2, y2) = P0[0][a], P0[0][b]
+            o += f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{line}" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>'
+        for i, (x, y) in enumerate(P0[0]):
+            o += star(x, y, 23 if i in ((0, 6) if name == "orion" else (3, 0)) else 16, (O if i == 0 else Y if i % 2 else white) if bg != O else white, 3)
+    elif name == "kame":   # 洛書の亀
+        for x, y in ((-54, 48), (54, 48), (-54, -36), (54, -36)):
+            o += S(f"M{x-17} {y}a17 15 0 1 0 34 0a17 15 0 1 0 -34 0Z", p(G, "#8FB07C"), 3)
+        o += S("M-20 -58Q-24 -92 0 -92Q24 -92 20 -58Z", p(G, "#8FB07C"), 3) + f'<circle cx="-8" cy="-76" r="3.4" fill="{B}"/><circle cx="8" cy="-76" r="3.4" fill="{B}"/>'
+        o += S("M-68 4Q-66 -64 0 -64Q66 -64 68 4Q66 74 0 74Q-66 74 -68 4Z", p(Y, "#FFFDF6"))
+        for i, n in enumerate((4, 9, 2, 3, 5, 7, 8, 1, 6)):
+            gx, gy = -34 + (i % 3) * 34, -30 + (i // 3) * 35
+            for k in range(n):
+                a = 2 * math.pi * k / n - math.pi / 2
+                r = 0 if n == 1 else 9.5
+                o += f'<circle cx="{f(gx+r*math.cos(a))}" cy="{f(gy+r*math.sin(a))}" r="3" fill="{B if n % 2 else "#fff"}" stroke="{B}" stroke-width="1.6"/>'
+    elif name == "takarabune":   # 宝船
+        o += ink("M0 -90V20", SW + 3)
+        o += S("M-54 -76Q0 -64 54 -76Q66 -34 50 6Q0 -8 -50 6Q-66 -34 -54 -76Z", white)
+        o += dot(0, -36, 21, red, 4) + ink("M-9 -36H9M0 -46V-26", 4)
+        for x, y, c in ((-44, 14, Y), (-20, 8, P), (6, 10, Y), (30, 8, G), (50, 14, Y)):
+            o += dot(x, y, 14, c if c != bg else "#fff", 3)
+        o += S("M-98 6Q-84 22 -66 24H66Q88 22 98 -6Q104 44 62 62H-58Q-96 50 -98 6Z", p(O, Y))
+        o += ink("M-80 36Q0 48 84 32", 3)
+        o += ink("M-104 76q13 -11 26 0t26 0t26 0t26 0t26 0t26 0t26 0", SW)
+    elif name == "fude":   # 筆と半紙
+        o += f'<g transform="rotate(-6)">{S("M-66 -76H34V80H-66Z", "#fff")}{ink("M-40 -40Q-16 -52 8 -42M-16 -62V-6Q-18 14 -40 18M-20 -14Q0 2 12 18", 9)}{ink("M-30 46H0", 7, RED)}</g>'
+        o += f'<g transform="translate(46 6) rotate(18)">{S("M-8 -92H8V28H-8Z", p(Y, "#D9A766"), 3)}{S("M-10 24H10L12 46Q6 74 0 84Q-6 74 -12 46Z", B, 2)}{ink("M-9 24H9", SW)}</g>'
+    elif name == "zakuro":   # ざくろ
+        o += S("M-20 -58L-28 -86L-8 -72L0 -90L8 -72L28 -86L20 -58Z", red, 3)
+        o += S("M0 -62Q74 -64 74 8Q72 76 0 78Q-72 76 -74 8Q-74 -64 0 -62Z", RED if bg != O else "#C8476A")
+        o += S("M-6 -40Q44 -36 48 8Q42 52 -4 58Q-34 30 -30 2Q-28 -26 -6 -40Z", "#FBE7D0", 0, 3)
+        for x, y in ((-2, -22), (18, -16), (-12, -4), (8, 0), (29, 0), (-12, 17), (8, 20), (28, 20), (0, 38), (19, 38)):
+            o += dot(x, y, 9, "#D94F6E", 2.5) + f'<circle cx="{x-3}" cy="{y-3}" r="2.2" fill="#fff" opacity=".85"/>'
+    elif name == "orbit":   # 太陽をまわる地球(近日点)
+        o += f'<ellipse cx="22" cy="0" rx="96" ry="56" fill="none" stroke="{B}" stroke-width="{SW}" stroke-dasharray="4 10" stroke-linecap="round"/>'
+        for a in range(0, 360, 45):
+            o += f'<g transform="translate(-18 0) rotate({a})">{ink("M0 -40V-51", SW + 1)}</g>'
+        o += S("M-50 0a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z", p(Y, O)) + face(-18, 0, 30)
+        o += dot(-74, 0, 17, "#7FA0EE", 4) + f'<path d="M-84 -6q8 -7 14 0t10 2M-80 9q6 -6 13 0" fill="none" stroke="#5E8A4E" stroke-width="5" stroke-linecap="round"/>'
+        o += dot(118, 0, 9, white, 3)
+    elif name == "oke":   # 手桶とひしゃく(若水)
+        o += ink("M-52 -20Q-50 -88 0 -88Q50 -88 52 -20", SW + 9) + ink("M-52 -20Q-50 -88 0 -88Q50 -88 52 -20", SW + 2, "#E0B071")
+        o += S("M-62 -20H62L48 76H-48Z", "#E9C58F")
+        o += S("M-62 -20A62 15 0 1 0 62 -20A62 15 0 1 0 -62 -20Z", "#9FC0F2", 0)
+        o += ink("M-32 0L-26 74M0 0V76M32 0L26 74", 2.5) + ink("M-58 14Q0 30 58 14M-51 56Q0 70 51 56", SW + 4) + ink("M-58 14Q0 30 58 14M-51 56Q0 70 51 56", SW - 1, p(Y, "#D8B24A"))
+        o += ink("M-30 -21q10 -6 20 0t20 0", 3, "#fff")
+        for x, y in ((82, -44), (-86, -30), (92, 8)):
+            o += S(f"M{x} {y}q-12 17 0 24q12 -7 0 -24Z", "#9FC0F2", 2, 3)
+    elif name == "tori":   # 鳥(七草ばやし)
+        o += S("M-88 -14L-58 -22L-60 0Z", p(Y, O), 3)
+        o += S("M44 6L104 -30L96 2L106 26L52 32Z", p(BLUE, "#7FA0EE"))
+        o += S("M-68 -12Q-62 -50 -24 -48Q2 -46 14 -22Q60 -22 66 14Q58 60 -4 58Q-52 54 -58 14Q-68 2 -68 -12Z", p("#7FA0EE", white))
+        o += S("M-10 0Q34 -16 62 12Q36 46 0 32Q-16 18 -10 0Z", p(P, Y), 3)
+        o += ink("M8 10Q28 4 44 14M4 22Q22 18 36 26", 3)
+        o += dot(-38, -22, 7, "#fff", 3) + f'<circle cx="-39" cy="-22" r="3" fill="{B}"/>' + ink("M-12 58V80M10 58V80M-22 80H-4M0 80H18", SW)
+    elif name == "kadomatsu":   # 門松(松竹梅)
+        g = G if bg != G else "#A9C891"
+        for x, y, h in ((-26, -46, 104), (26, -58, 116), (0, -88, 146)):
+            o += S(f"M{x-15} {y+16}L{x+15} {y-10}V{y+h}H{x-15}Z", g, 3)
+            o += S(f"M{x-15} {y+16}Q{x-8} {y-6} {x+15} {y-10}Q{x+10} {y+12} {x-15} {y+16}Z", "#F4EBC8", 0, 3) + ink(f"M{x-15} {y+44}H{x+15}", 3)
+        for x, a in ((-52, -52), (52, 52), (-38, -28), (38, 28)):
+            for k in (-22, -8, 6, 20):
+                o += f'<g transform="translate({x*.8} 34) rotate({a+k})">{ink("M0 0V-46", SW + 4)}{ink("M0 0V-46", SW - .5, "#5E8A4E")}</g>'
+        o += S("M-56 34H56L50 84H-50Z", "#E9C58F") + ink("M-55 48H55M-52 68H52", SW + 4) + ink("M-55 48H55M-52 68H52", SW - 1, red)
+        for x, y in ((-48, 22), (46, 18)):
+            for k in range(5):
+                a = math.radians(72 * k - 90)
+                o += dot(f(x + 9 * math.cos(a)), f(y + 9 * math.sin(a)), 7, p(P, "#fff"), 2.5)
+            o += dot(x, y, 4.5, Y, 2)
+    elif name == "omikuji":   # みくじ筒
+        o += S("M-10 -98H8V-50H-10Z", white, 2, 3) + f'<path d="M-10 -98H8V-84H-10Z" fill="{RED}" stroke="{B}" stroke-width="3"/>'
+        o += S("M-42 -54L-20 -68H22L44 -54V66L22 82H-20L-42 66Z", red)
+        o += S("M-42 -54L-20 -68H22L44 -54L22 -40H-20Z", p(Y, "#E9C58F"), 0, 3) + dot(0, -54, 7, B, 0)
+        o += ink("M-20 -40V82M22 -40V82", 3) + S("M-14 -22H16V48H-14Z", "#fff", 0, 3) + ink("M1 -12V6M-7 -3H9M-6 16H8M-6 26H8M-6 36H4", 4)
+        o += f'<g transform="translate(76 22) rotate(12)">{S("M-15 -44H15V44H-15Z", "#fff", 3, 3)}{ink("M-6 -30H6M0 -18V-6M0 4V14M0 24V32", 3)}</g>'
+        o += star(-76, -46, 14, Y, 2.5)
+    elif name == "sakazuki":   # 三つ重ねの盃(お屠蘇)
+        o += ink("M-58 84H58", SW)
+        for y, w in ((40, 78), (2, 60), (-32, 43)):
+            o += S(f"M-15 {y+24}H15L20 {y+42}H-20Z", RED if bg != O else "#B53417", 0, 3)
+            o += S(f"M{-w} {y}Q{-w*.7:.0f} {y+30} 0 {y+30}Q{w*.7:.0f} {y+30} {w} {y}Z", RED if bg != O else "#B53417")
+            o += S(f"M{-w} {y}A{w} {w*.17:.0f} 0 1 0 {w} {y}A{w} {w*.17:.0f} 0 1 0 {-w} {y}Z", "#F2C35B", 0, 3)
+        o += S("M0 -86q-14 20 0 28q14 -8 0 -28Z", "#fff", 2, 3) + star(74, -52, 14, Y, 2.5) + star(-78, -36, 11, white, 2)
+    elif name == "jubako":   # おせちの重箱
+        o += S("M-80 14H80V78H-80Z", "#3A2C29" if bg != NIGHT else "#6B3A34") + ink("M-80 46H80", SW + 2, red)
+        o += S("M-80 -46H80V22H-80Z", RED if bg != O else "#B53417")
+        o += '<g transform="translate(0 -12)">' + "".join(f'<rect x="{x}" y="{y}" width="46" height="25" fill="{c}" stroke="{B}" stroke-width="3"/>' for x, y, c in (
+            (-70, -26, "#FBE7D0"), (-23, -26, "#fff"), (24, -26, "#FBE7D0"), (-70, 1, "#fff"), (-23, 1, "#FBE7D0"), (24, 1, "#fff")))
+        o += "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="{B}"/>' for x, y in ((-59, -18), (-46, -18), (-34, -18), (-53, -8), (-40, -8)))
+        o += "".join(f'<path d="M{x} -5V-14A8 8 0 0 1 {x+16} -14V-5Z" fill="{P}" stroke="{B}" stroke-width="2.5"/>' for x in (-18, 2))
+        o += f'<path d="M30 -8Q42 -26 58 -20L66 -25L64 -9L56 -12Q42 -2 30 -8Z" fill="{O}" stroke="{B}" stroke-width="2.5"/>' + dot(-54, 14, 9, Y, 2.5) + dot(-34, 14, 9, Y, 2.5)
+        o += f'<path d="M-16 22L0 5L16 22Z" fill="{G}" stroke="{B}" stroke-width="2.5"/>' + dot(38, 13, 8, "#fff", 2.5) + dot(56, 13, 8, O, 2.5) + "</g>"
+        o += star(92, -68, 13, Y, 2.5) + star(-92, -62, 10, white, 2)
+    elif name == "hashi":   # 祝い箸と箸袋
+        o += f'<g transform="rotate(28)">{S("M-15 -96Q-11 -100 -7 -96L-5 -10L-7 90Q-11 96 -15 90L-19 -10Z", "#F1DDB6", 3, 3)}{S("M11 -96Q15 -100 19 -96L23 -10L19 90Q15 96 11 90L7 -10Z", "#F1DDB6", 3, 3)}'
+        o += S("M-34 -16H38V88H-34Z", "#fff") + f'<path d="M-34 -16L2 14L38 -16V8L2 40L-34 8Z" fill="{RED}" stroke="{B}" stroke-width="3" stroke-linejoin="round"/>'
+        o += ink("M-34 58H38", 5, "#D8B24A") + ink("M-34 66H38", 5, RED) + S("M2 62q-24 -20 -26 0q2 18 26 0q24 -20 26 0q-2 18 -26 0Z", "#F2C35B", 0, 3) + "</g>"
+    elif name == "kozuchi":   # 打ち出の小槌
+        o += f'<g transform="rotate(-24)">{S("M-9 10H9V92H-9Z", "#E0B071", 3)}{S("M-68 -50H68Q82 -20 68 12H-68Q-82 -20 -68 -50Z", p(Y, "#F2C35B"))}'
+        o += ink("M-52 -50Q-62 -20 -52 12M52 -50Q62 -20 52 12", SW) + dot(0, -19, 20, red, 4) + ink("M-8 -19H8M0 -28V-10", 4) + ink("M-9 70H9M-9 78H9", 4, RED) + "</g>"
+        for x, y in ((74, 46), (52, 74), (90, 80)):
+            o += dot(x, y, 13, "#F2C35B", 3) + f'<rect x="{x-3.5}" y="{y-3.5}" width="7" height="7" fill="#fff" stroke="{B}" stroke-width="2"/>'
+    elif name == "biwa":   # 琵琶(弁財天)
+        o += f'<g transform="rotate(26)">{S("M-8 -100H8L12 -26H-12Z", "#7A4A2E", 3)}{ink("M-22 -88H22M-20 -74H20", 5)}'
+        o += S("M0 -40Q26 -34 42 12Q58 66 0 84Q-58 66 -42 12Q-26 -34 0 -40Z", "#E0A768")
+        o += ink("M-4 -92V62M4 -92V62", 2) + ink("M-20 62H20", SW + 3) + ink("M-24 16q-6 9 0 18M24 16q6 9 0 18", SW) + ink("M-10 -26H10M-10 -14H10", 3) + "</g>"
+        o += ink("M-104 82q13 -11 26 0t26 0t26 0t26 0t26 0t26 0t26 0", SW) + star(74, -54, 15, Y, 2.5) + star(-74, -42, 11, white, 2)
+    elif name == "eclipse":   # 皆既日食
+        for a in range(0, 360, 15):
+            r = 96 if a % 45 == 0 else 78 if a % 30 == 0 else 70
+            o += f'<g transform="rotate({a})"><path d="M-7 -56L0 -{r}L7 -56Z" fill="{p(Y, "#fff")}" stroke="{B}" stroke-width="2.5" stroke-linejoin="round"/></g>'
+        o += dot(0, 0, 58, p(Y, "#fff"), SW) + dot(0, 0, 48, "#221F3E", SW)
+        o += f'<circle cx="36" cy="-34" r="10" fill="#fff" stroke="{B}" stroke-width="2.5"/>' + ink("M-24 -8q6 6 12 0M12 -8q6 6 12 0M-8 14q8 7 16 0", 3, "#F6E7C8")
+    elif name == "number":   # 数の札
+        for x, y, a, c, d in ((-52, 6, -13, Y, "M-9 -18L4 -28V26M-9 26H17"), (52, 6, 13, P, "M-16 -14Q-14 -30 2 -29Q17 -26 13 -9Q8 6 -16 26H17"), (0, -12, 0, white, "M-15 -22Q-2 -34 11 -26Q20 -10 -1 -3Q24 2 15 20Q0 34 -16 21")):
+            o += f'<g transform="translate({x} {y}) rotate({a})">{S("M-34 -56H34V56H-34Z", c if c != bg else "#fff")}{ink(d, 10)}</g>'
+        o += star(88, -72, 14, Y, 2.5) + star(-90, -66, 11, white, 2)
+    return f'<g transform="translate({f(cx)} {f(cy)}) scale({s/56:.3f})">{o}</g>'
 
 
 def stars(w, h, rnd, n, avoid, bg):

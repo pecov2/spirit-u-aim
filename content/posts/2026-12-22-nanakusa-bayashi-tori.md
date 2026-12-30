@@ -3,7 +3,7 @@ title: 七草ばやしの「唐土の鳥」とは?七草をたたく歌の意味
 date: 2026-12-22
 description: 「七草なずな 唐土の鳥が…」と歌いながら七草をたたく七草ばやし。歌に出てくる唐土の鳥とはどんな鳥なのか、鬼車鳥の言い伝えや小正月の鳥追いとのつながり、七つ道具や土地ごとの歌詞のちがいを紹介します。
 category: mythology
-motif: moon
+motif: tori
 cover: 七草ばやし
 related_to: nanakusa-gayu-2027
 tags: [季節の行事, 幻獣]

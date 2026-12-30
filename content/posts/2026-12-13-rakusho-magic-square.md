@@ -3,7 +3,7 @@ title: 九星のもとになった「洛書」とは?亀の甲羅に浮かんだ
 date: 2026-12-13
 description: 九星気学の盤のもとになったとされる古代中国の「洛書」。洪水を治めた禹と神亀の伝説、縦・横・ななめのどれを足しても15になる3×3魔方陣のしくみ、河図や八卦とのつながり、自分で魔方陣を作る方法を紹介します。
 category: science
-motif: book
+motif: kame
 cover: 洛書
 related_to: kyusei-2027-kyushi-kasei
 apps: [kyusei, eki]

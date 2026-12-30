@@ -3,7 +3,7 @@ title: 雪の結晶はなぜ六角形?中谷宇吉郎「雪は天から送られ
 date: 2026-12-29
 description: 雪の結晶はなぜ六角形なのでしょう。水の分子の形と氷のつくり、人工雪を世界で初めてつくった中谷宇吉郎の「雪は天から送られた手紙」、江戸の殿さまの『雪華図説』、家でできる観察のしかたをまとめます。
 category: science
-motif: gem
+motif: snow
 cover: 雪の結晶
 tags: [雪の結晶, 感謝]
 apps: [seasons, zen]

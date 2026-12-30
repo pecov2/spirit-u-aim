@@ -3,7 +3,7 @@ title: 冬の満月はなぜ高い?月の通り道と18.6年の周期、季節�
 date: 2026-12-13
 description: 冬の満月が天頂近くまでのぼり、夏の満月が低い空を渡るのはなぜ?満月と太陽の位置関係、月の通り道が18.6年でゆらぐ「月の停留」、冬の月がさえざえと見える理由まで、季節で変わる月の高さのしくみをやさしく解説します。
 category: science
-motif: planet
+motif: moon
 cover: 月の高さ
 related_to: cold-supermoon-2026
 apps: [moon, seasons]

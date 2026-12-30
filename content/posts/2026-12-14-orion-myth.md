@@ -3,7 +3,7 @@ title: オリオン座の神話。狩人オリオンとアルテミス、さそ�
 date: 2026-12-14
 description: 冬の星座オリオン座には、どんな神話が伝わっているのでしょう。さそりに倒された狩人の話、月の女神アルテミスとの悲しい物語、海の上を歩いたオリオン、日本の鼓星・平家星・源氏星まで、いくつもの語りをたどります。
 category: mythology
-motif: book
+motif: orion
 cover: オリオン神話
 related_to: winter-triangle-orion-2026
 apps: [greek, seiza]

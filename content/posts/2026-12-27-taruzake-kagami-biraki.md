@@ -3,7 +3,7 @@ title: 樽酒の鏡開きとは?酒樽のふたを「鏡」と呼ぶ理由と菰
 date: 2026-12-27
 description: お祝いの席で木づちを振り下ろす樽酒の鏡開き。丸い木のふたを「鏡」と呼ぶ理由、「鏡割り」「鏡抜き」との言葉の違い、菰樽が生まれた江戸の酒の船旅、吉野杉の樽のつくり、神社に酒樽が並ぶわけ、掛け声の回数までを紹介します。
 category: mythology
-motif: tree
+motif: taru
 cover: 樽酒
 tags: [季節の行事, 年神様]
 related_to: kagami-biraki-2027

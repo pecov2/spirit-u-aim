@@ -4,7 +4,7 @@ date: 2026-12-15
 description: 60日に1度の甲子(きのえね)の日は、大黒さまの縁日。インドの黒い神マハーカーラが、大国主命と結びつき、袋と小槌の福の神になるまでの道のりと、ねずみが使いとされる理由、2027年の甲子の日をやさしくたどります。
 category: mythology
 related_to: tenshanichi-2026-12-16
-motif: lotus
+motif: kozuchi
 cover: 大黒さま
 apps: [butsu, kami]
 tags: [仏像, 開運, 干支, 季節の行事]

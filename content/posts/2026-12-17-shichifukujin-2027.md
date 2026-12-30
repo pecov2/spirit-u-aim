@@ -3,7 +3,7 @@ title: 七福神めぐり2027はいつから?七柱の意味と由来、1月の�
 date: 2026-12-17
 description: 2027年のお正月に七福神めぐりをしたい人へ。恵比寿さまから布袋さままで七柱の出身と持ちもの、室町時代に生まれ江戸で広まった由来、確認できた東京・横浜・京都の日程、歩くときの支度と心がけをまとめます。
 category: mythology
-motif: torii
+motif: takarabune
 cover: 七福神
 tags: [開運, 季節の行事, 年神様]
 apps: [jinjamap, omikuji]

@@ -3,7 +3,7 @@ title: ピタゴラスと「万物は数」— 数秘術のルーツといわれ
 date: 2026-12-15
 description: 数秘術の源流として名前があがるピタゴラス。実はピタゴラス本人は何も書き残していません。ピタゴラス派の「数」の思想、音の比と「天球の音楽」、近代の数秘術とのつながりを、哲学の研究をもとにたどります。
 category: philosophy
-motif: pyramid
+motif: number
 cover: 万物は数
 related_to: numerology-2027-year-11
 apps: [philosophers, suuhi]

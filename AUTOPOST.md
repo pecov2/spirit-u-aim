@@ -60,10 +60,11 @@ Myon の記事の底には、ひとつの願いが静かに流れている。読
 - description: 80〜120字の要約。
 - tags: 2〜4個。既存のタグ(`tags/` フォルダ名)をなるべく再利用する。
 - category: 次の6つから1つ。cosmos(宇宙・天体・月・暦の天文現象) / spiritual(精神・意識・開運・占い・数字) / mythology(神話・神道・神社・仏教・古いならわし) / philosophy(哲学・思想・生き方) / nature(自然・生命・植物・動物・パワーストーン) / science(科学・人体・脳・心理学)
-- motif: アイキャッチのイラスト。sun / moon / planet / eye / flower / tree / torii / pyramid / head / atom / galaxy / bell / lotus / gem / meteor / candle / citrus / book / sheep / sprig / broom / mochi / hourglass から、記事の話題にいちばん近いものを1つ(省略するとタイトルの言葉から自動で選び、なければカテゴリーの代表モチーフ)。同じモチーフが続かないようにする。
+- motif: アイキャッチのイラスト。sun / moon / planet / eye / flower / tree / torii / pyramid / head / atom / galaxy / bell / lotus / gem / meteor / candle / citrus / book / sheep / sprig / broom / mochi / hourglass / snow(雪の結晶) / taru(菰樽) / bowl(おかゆ・雑煮) / soba(年越しそば) / fish(魚) / letter(はがき・手紙) / calendar(暦・日取り) / deer(トナカイ・鹿) / santa / orion(オリオン座) / constellation(星座の線) / kame(亀・洛書) / takarabune(宝船) / fude(筆・書) / zakuro(ざくろ) / orbit(太陽と地球の軌道) / oke(手桶・水) / tori(鳥) / kadomatsu(門松・松竹梅) / omikuji / sakazuki(盃・お酒) / jubako(重箱) / hashi(箸) / kozuchi(打ち出の小槌) / biwa(琵琶) / eclipse(日食) / number(数字の札) から、記事の話題にいちばん近いものを1つ(省略するとタイトルの言葉から自動で選び、なければカテゴリーの代表モチーフ)。同じモチーフが続かないようにする。
 - cover: 表紙の絵に貼る短いことば(2〜8文字。例: 除夜の鐘、冬至、ゆず湯)。記事の話題そのものを書く。省略するとタイトルの頭から自動で作る。
 - products: 記事の内容に自然に関係する商品を1〜3個(なければ0個でよい)。各商品に name(一般名。特定ブランド名は避ける)、keyword(ショップで検索する言葉)、note(この記事の流れでなぜ役立つかを1文)、motif(省略可)。
   - 本文の、その商品が話題に出る段落のすぐ後に `{{product 0}}` のように番号で置く(番号は products の順で0から)。置かなかった商品は、本文のおわりに自動で入る。
+- 章の挿し絵: 見出しや本文の言葉(流星、おせち、書き初めなど)に合う絵を、build.py が章のはじめに1〜2枚まで自動で入れる。書くことは何もない。合う絵がない章には入らない。
   - 選び方: 記事で紹介した過ごし方や行事にそのまま使える日用品・本・季節の品(例: 入浴剤、手帳、星座早見盤、神話の本、お香立て、観葉植物)。押し売りにならないよう、本文の流れを止めない場所に置く。
   - 書かないこと: 「これを持てば運気が上がる」「〜が叶う」などの効果の約束、病気・健康への効果、高額な開運グッズや鑑定・セミナー、医薬品・サプリ。
   - 商品ボックスと「PR」表記はテンプレートが自動で付ける。本文に「Amazonで買える」などのリンクを直接書かない。

@@ -3,7 +3,7 @@ title: しぶんぎ座はどこへ消えた?壁面四分儀座とラランド、
 date: 2026-12-19
 description: 1月のしぶんぎ座流星群の名前に残る「しぶんぎ座」は、いまの88星座にはありません。1795年にフランスの天文学者ラランドが星空に置いた観測道具の星座が、なぜ生まれ、どうして消えたのか。消えた星座たちの物語をたどります。
 category: cosmos
-motif: galaxy
+motif: constellation
 cover: 消えた星座
 related_to: quadrantids-2027
 apps: [seiza]

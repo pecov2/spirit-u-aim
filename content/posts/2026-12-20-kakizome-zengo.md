@@ -4,7 +4,7 @@ date: 2026-12-20
 description: 書き初めの言葉に迷ったら、短い文字に深い意味をもつ禅語はいかがでしょう。お正月らしい「開門福寿多」「松樹千年翠」から、肩の力がぬける「日日是好日」「放下着」まで、12の禅語の読み方・出典・意味と、書くときのヒントを紹介します。
 category: philosophy
 related_to: kakizome-2027
-motif: tree
+motif: fude
 cover: 禅語
 tags: [季節の行事, 手放す, 哲学]
 apps: [zen, shodo]

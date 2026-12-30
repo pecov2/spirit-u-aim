@@ -420,7 +420,7 @@ html.menu-open header.site{background:transparent;backdrop-filter:none;box-shado
 .cat-cosmos{--ch:#33305A;--ct:#fff;--ca:#F5D66D}
 .cat-spiritual{--ch:#F5C2D6;--ca:#2A2321}
 .cat-mythology{--ch:#F8C4A8;--ca:#2A2321}
-.cat-philosophy{--ch:#F8E27F;--ca:#E5502E}
+.cat-philosophy{--ch:#F8E27F;--ca:#B53417}
 .cat-nature{--ch:#C9DCB4;--ca:#2A2321}
 .cat-science{--ch:#CFE1F5;--ca:#3C64C8}
 .cat-head-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 48px;align-items:center}
@@ -984,8 +984,7 @@ a.again-c:hover{background:var(--y)}
 header.site .logo{min-height:44px;align-items:center}
 header.site .logo-ja{align-self:flex-end;margin-bottom:9px}
 .copy-btn{min-height:40px}
-.hero-motto{white-space:nowrap;font-size:clamp(1.0625rem,2vw,1.5rem)}
-@media(max-width:360px){.hero-motto{font-size:1rem}}
+.hero-motto{white-space:nowrap;font-size:min(clamp(1.0625rem,2vw,1.5rem),5.2vw)}
 .body .follow h2:not(:has(.h2n)){padding:0}
 .m-tbl.dense .jp{word-break:keep-all}
 #fpick.hide{display:none}
@@ -1027,3 +1026,52 @@ header.site .in,header.site nav.gnav{flex-wrap:wrap}
 @media(max-width:600px){.pts{margin-bottom:22px}}
 @media(max-width:600px){.feat-k{font-size:min(3rem,14vw)}}
 @media(max-width:600px){.list-head{padding-bottom:8px}}
+/* 2026-12-30 3回目の直し: 章の帯・アプリ一覧・記事一覧の週・メール登録(スマホ) */
+.chap-l li{display:block;width:100%}
+.chap-l a{width:100%;border-radius:0;box-sizing:border-box}
+.wk{margin:0 0 10px}
+.wk[hidden]{display:none}
+.wk-h{margin:18px 0 0;padding:0;font:700 .9375rem/1.5 var(--hd);color:var(--redt)}
+.fold-b{display:none}
+.f-fav[hidden]{display:none}
+@media(max-width:600px){
+  .at-desc{-webkit-line-clamp:2}
+  .app-cat.fold .app-cell:nth-child(n+6){display:none}
+  .app-cat.fold .fold-b{display:block;width:100%}
+  .follow.post .follow-body>p:not(.follow-alt):not(.kicker),.follow.post .kicker{display:none}
+  .follow.post{padding:26px 26px 28px;margin-top:36px}
+  .follow.post h2{margin-bottom:12px}
+}
+#chap-l a{border-radius:0;width:100%;padding-inline:4px}
+#chap-l a.cur{border-radius:12px;border-top-color:transparent}
+#fstart{margin-bottom:44px}
+/* 章のはじめの挿し絵(build.py の cut_ins) */
+.body .cut{margin:0 0 1.4em;line-height:0}
+.body .cut img{display:block;width:100%;height:auto;aspect-ratio:680/170;object-fit:cover;border:2px solid var(--ink);border-radius:26px 18px 30px 20px / 20px 28px 18px 26px}
+.body h2:has(+.cut){margin-bottom:18px}
+/* 章の番号と題のあいだ */
+.body h2:has(.h2n){padding-left:calc(18px + 3.4rem)}
+.body p,.body li,.pts li,.post-src,.prod,.row-d,.row-h,.appbox{line-break:strict}
+/* アプリのジャンル: 1列で流れる帯 + 「全ジャンル」で全部を見渡す */
+.cat-nav-w{display:flex;align-items:flex-start;max-width:1200px;margin:0 auto;padding-right:max(4.5vw,20px)}
+.cat-nav-in{flex:1;min-width:0;margin:0;padding-right:12px}
+#cnavb{flex:none;margin:10px 0;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--y);color:var(--ink);font:900 .8125rem var(--hd);cursor:pointer}
+#cnavb[hidden]{display:none}
+.cat-nav.open .cat-nav-in{flex-wrap:wrap;overflow:auto;max-height:min(70vh,560px)}
+#ffav,#frec{margin-bottom:40px}
+.row-m .rd.new{margin:0}
+.hits-k{margin:22px 0 4px;font:900 1rem var(--hd)}
+.again-m{min-height:40px;display:inline-flex;align-items:center}
+.fsize button{min-width:44px;min-height:44px}
+.cat-last{font-size:.75rem}
+.nat-promo-k{color:#8F4A28}
+.appbox-k{color:#8F2A12}
+@media(max-width:600px){
+  .body h2:has(.h2n){padding-left:calc(12px + 2.9rem)}
+  .body .cut{margin-bottom:1.2em}
+  .body .cut img{aspect-ratio:680/210;border-width:1.5px;border-radius:20px 14px 22px 16px}
+  .cat-nav.open .cat-nav-in{max-height:62vh}
+}
+.nb{white-space:nowrap}
+@media(max-width:600px){.fsize button{min-width:36px}.fsize>span{margin-right:0}}
+@media(max-width:600px){.fsize{gap:0}.fsize button{min-width:42px;min-height:42px;padding:0}}

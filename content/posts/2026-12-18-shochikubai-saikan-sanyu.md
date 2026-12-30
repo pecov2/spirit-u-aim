@@ -3,7 +3,7 @@ title: 松竹梅はなぜめでたい?「歳寒三友」と論語から読む、
 date: 2026-12-18
 description: お正月やお祝いに欠かせない松竹梅。もとは中国で「歳寒三友」と呼ばれ、苦しい時の生き方をうつす絵の題材でした。論語の松柏の言葉、日本でめでたい印になるまで、松・竹・梅の順番の理由をたどります。
 category: philosophy
-motif: tree
+motif: kadomatsu
 cover: 松竹梅
 related_to: nanten-shogatsu
 tags: [哲学, 植物, 季節の行事]
