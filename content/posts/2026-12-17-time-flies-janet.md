@@ -3,7 +3,7 @@ title: 1年があっという間に感じるのはなぜ?ジャネーの法則�
 date: 2026-12-17
 description: 「今年もあっという間だった」と感じるのはなぜでしょう。ジャネーの法則の意味と、年齢よりも忙しさが関わるという心理学の調査、思い出の数と時間の長さの関係、年末年始の時間をゆっくり味わう工夫をまとめます。
 category: science
-motif: hourglass
+motif: clock
 cover: 時間の感覚
 tags: [心理学, 時間, 振り返り]
 apps: [breath]

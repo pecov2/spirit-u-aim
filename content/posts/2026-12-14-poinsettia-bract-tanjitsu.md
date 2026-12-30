@@ -3,7 +3,7 @@ title: ポインセチアの赤は花じゃない?苞(ほう)のしくみと短�
 date: 2026-12-14
 description: ポインセチアの赤い部分は、花びらではなく「苞」という葉の仲間。日が短くなると色づくのは、植物が夜の長さで季節を知る「光周性」のはたらきです。苞のしくみ、短日処理のやり方、ほかの苞の植物まで紹介します。
 category: science
-motif: sprig
+motif: poinsettia
 cover: 苞と短日
 related_to: poinsettia-christmas
 tags: [植物, クリスマス]

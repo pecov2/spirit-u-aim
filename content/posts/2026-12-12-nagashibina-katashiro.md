@@ -4,7 +4,7 @@ date: 2026-12-12
 description: 大祓で使う紙の人形「形代」と、ひな祭りの「流し雛」は同じ根っこを持っています。上巳の節句の水辺の祓い、紙の立ち雛から段飾りへの移り変わり、下鴨神社や鳥取・用瀬の流しびなまで、人形に託してきた日本人の祈りをたどります。
 category: mythology
 related_to: toshikoshi-oharae-2026
-motif: flower
+motif: hina
 cover: 流し雛
 apps: [seasons, kami]
 tags: [大祓, 季節の行事, ひな祭り]

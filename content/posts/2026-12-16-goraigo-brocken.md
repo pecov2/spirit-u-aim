@@ -4,7 +4,7 @@ date: 2026-12-16
 description: 山の日の出を指す「御来光」と、仏の出迎えを意味する「御来迎」。芭蕉の旅の日記、富士山の参詣、播隆上人の記録をたどりながら、雲に光の輪と人影があらわれるブロッケン現象のしくみまで、やさしく紹介します。
 category: nature
 related_to: hatsuhinode-2027
-motif: lotus
+motif: halo
 cover: 御来迎
 tags: [初日の出, 仏像, 季節の行事]
 apps: [butsu, shugyo]

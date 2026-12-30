@@ -2,8 +2,8 @@
 title: お年玉付き年賀はがきはなぜ生まれた?1949年、ひとりの市民の発案と最初の賞品
 date: 2026-12-23
 description: 1949年12月に生まれたお年玉付き年賀はがき。戦後の混乱で途絶えた年賀状をよみがえらせたいという、京都に住むひとりの市民の思いつきから始まりました。発案のいきさつ、寄付金、当時の賞品をたどります。
-category: philosophy
-motif: letter
+category: koyomi
+motif: pochi
 cover: お年玉くじ
 related_to: nengajo-2027
 tags: [季節の行事, 感謝]

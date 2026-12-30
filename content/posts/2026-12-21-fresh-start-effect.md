@@ -4,7 +4,7 @@ date: 2026-12-21
 related_to: new-year-goals-2027-psychology
 description: 新年や月曜日、誕生日に「今日から始めよう」と思えるのはなぜでしょう。ダイエットの検索やジム通いのデータから見つかった「フレッシュスタート効果」の研究と、心のしくみの考え方、暦の区切りを上手に使うヒントを紹介します。
 category: science
-motif: sun
+motif: door
 cover: 区切りの日
 tags: [心理学, 時間, 季節の行事]
 apps: [seasons]

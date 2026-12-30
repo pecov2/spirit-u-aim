@@ -3,7 +3,7 @@ title: ソバはどんな植物?タデ科の白い花と三角の実、縄文か
 date: 2026-12-24
 description: 年越しそばのもとになるソバは、イネや麦の仲間ではなく、タデ科の植物です。2種類の花が虫の力で実を結ぶしくみ、三角の実、70〜90日で収穫できる早さ、続日本紀の722年の詔に残る救荒作物としての歴史を紹介します。
 category: nature
-motif: sprig
+motif: sobaflower
 cover: ソバの花
 related_to: toshikoshi-soba-2026
 tags: [植物, 季節の行事]

@@ -2,7 +2,7 @@
 title: 年越の大祓とは?2026年12月31日に知りたい意味と由来、人形で一年の穢れを祓う受け方
 date: 2026-12-12
 description: 大晦日に全国の神社で行われる「年越の大祓」。半年分の罪や穢れを祓い、清らかな心で新年を迎えるための神事です。古事記や延喜式にさかのぼる由来、人形(ひとがた)の使い方、茅の輪くぐり、参列するときの心がまえをやさしくまとめました。
-category: mythology
+category: koyomi
 motif: torii
 cover: 年越の大祓
 apps: [jinja, shintoshiso]

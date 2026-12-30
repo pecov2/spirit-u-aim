@@ -2,8 +2,9 @@
 title: 小寒・寒の入り2027はいつ?1月5日から始まる「寒の内」の意味と過ごし方
 date: 2026-12-28
 description: 2027年の小寒は1月5日。この日が「寒の入り」で、立春前日の2月3日までのおよそ30日が「寒の内」です。寒九・大寒・七十二候の流れと、寒中見舞いや寒稽古など、寒の内ならではの過ごし方をまとめます。
-category: cosmos
-motif: sun
+category: koyomi
+event: "2027-01-05"
+motif: icicle
 cover: 寒の入り
 tags: [季節の行事, 二十四節気]
 apps: [seasons]

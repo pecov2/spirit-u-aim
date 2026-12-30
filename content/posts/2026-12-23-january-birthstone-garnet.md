@@ -3,7 +3,7 @@ title: 1月の誕生石ガーネットの意味と種類|赤だけではない5�
 date: 2026-12-23
 description: 1月の誕生石は、2021年の改定後もガーネットひとつ。名前の由来、パイロープやアルマンディンなど色のちがう5つの仲間、古代エジプトから続く歴史、硬さとお手入れ、自分らしい選び方を紹介します。
 category: nature
-motif: gem
+motif: garnet
 cover: ガーネット
 apps: [birth, stone]
 stones: [garnet]

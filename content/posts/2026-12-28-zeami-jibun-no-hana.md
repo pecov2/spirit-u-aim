@@ -4,7 +4,7 @@ date: 2026-12-28
 description: 世阿弥が『風姿花伝』に書いた「年来稽古条々」は、7歳から50歳すぎまでの7つの年代ごとに、稽古の心がまえを説いた章です。若さがくれる「時分の花」と、一生かけて育てる「まことの花」の違いを、年代ごとにたどります。
 category: philosophy
 related_to: shoshin-wasurubekarazu
-motif: flower
+motif: ougi
 cover: 時分の花
 tags: [哲学, 時間]
 apps: [philosophers, zen]

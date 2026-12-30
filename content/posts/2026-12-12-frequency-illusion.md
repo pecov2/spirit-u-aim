@@ -3,7 +3,7 @@ title: 同じ数字ばかり目に入るのはなぜ?「頻度の錯覚」バー
 date: 2026-12-12
 description: ゾロ目や同じ数字を急によく見かけるようになるのはなぜでしょう。心理学で「頻度の錯覚」「バーダー・マインホフ現象」と呼ばれる心のしくみと、選択的注意・確証バイアスの働き、上手なつき合い方を紹介します。
 category: science
-motif: head
+motif: eye
 cover: 頻度の錯覚
 related_to: angel-number-1212
 apps: [synchro, angel]

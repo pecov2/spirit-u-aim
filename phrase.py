@@ -15,8 +15,8 @@ import re
 _M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "budoux-ja.json"), encoding="utf-8"))
 _T = sum(sum(g.values()) for g in _M.values())
 # 日付・時刻・数え方は、ひとかたまりのまま折り返さない
-_KEEP = re.compile(r"\d+年(?:\d+月)?(?:\d+日)?(?:\([月火水木金土日](?:・祝)?\))?|\d+月\d+日(?:\([月火水木金土日](?:・祝)?\))?|\([月火水木金土日]・[^)]{2,8}\)|\d+時\d+分|[0-9A-Za-z.,〜/%:-]+[年月日時分歳本冊枚度回章級]?(?:\([月火水木金土日]\))?|「[^「」]{1,7}」"
-                   r"|しくみ|ふたご座|めでたい|三が日|松の内|初日の出|母天体|ならわし|ご利益|もののけ|うるう年|笑顔|わが家|いつ食べる|あけまして")
+_KEEP = re.compile(r"\d+年(?:\d+月)?(?:\d+日)?(?:\([月火水木金土日](?:・祝)?\))?|\d+月\d+日(?:\([月火水木金土日](?:・祝)?\))?|\([月火水木金土日]・[^)]{2,8}\)|\d+時\d+分|[0-9A-Za-z.,〜/%:-]+[年月日時分歳本冊枚度回章級]?(?:\([月火水木金土日]\))?|「[^「」]{1,11}」"
+                   r"|寒の入り|寒の内|お年玉付き|年賀はがき|初詣|鏡開き|しくみ|ふたご座|めでたい|三が日|松の内|初日の出|母天体|ならわし|ご利益|もののけ|うるう年|笑顔|わが家|いつ食べる|あっという間に|月立ち」だった。|って何|あけまして")
 _NOHEAD = set("、。,.!?!?)]」』】〉》・ー〜…:;々ぁぃぅぇぉっゃゅょァィゥェォッャュョ")
 _NOTAIL = set("([「『【〈《")
 
@@ -48,6 +48,16 @@ def split(s):
         a = i
     r = []
     for x in out:
+        # 「有時」/ にたずねる → 「有時」に / たずねる(かぎかっこのすぐあとの助詞は、前の行に付ける)
+        q = re.match(r"(?:とは|では|には|から|まで|って|だけ|[をはがにのとでもへや])(?![ぁ-ん]?[。、?!?!])", x) if x and r and r[-1][-1] in "」』)" else None
+        if q or (x and r and r[-1][-1] in "」』)" and re.match(r"[ぁ-ん]", x) and len(x) <= 4):
+            k = q.end() if q else len(x)
+            r[-1] += x[:k]
+            x = x[k:]
+        # 「呼ばれる / わけ」「こんな / ふうに」のように、前とつなげて読む短い言葉の前では切らない
+        if x and r and r[-1][-1] not in "。、?!?!|・」』)" and len(r[-1]) + len(x) <= 13 and re.match(r"(?:さ?れ[るたて]|して|した|する|なる|なった|ある|ない|いる|いた|ふうに|こと|もの|わけ|とき|まで|ため)", x):
+            r[-1] += x
+            continue
         if x and r and len(x) == 2 and x[1] in "。、?!?!" and r[-1][-1] not in "。?!?!":
             r[-1] += x           # 「九紫火星の / 年。」のように1文字だけが残る切れ目は、前とつなげる
         elif x:
@@ -55,9 +65,34 @@ def split(s):
     return r
 
 
+def _nb(h):
+    """「…」に の「」」と「に」のあいだで折り返さない。"""
+    return re.sub(r"([^<>&;\s][」』)])([ぁ-ん])", r'<span class="nb">\1\2</span>', h)
+
+
 def jp(s):
     """ふつうの文字列 → 切れ目つきの HTML(エスケープ済み)。"""
-    return "<wbr>".join(html.escape(x, quote=True) for x in split(str(s)))
+    return _nb("<wbr>".join(html.escape(x, quote=True) for x in split(str(s))))
+
+
+def jp_title(s):
+    """題名・見出し: 「、」や「?」までのひと続きを、なるべく同じ行にまとめる(入りきらないときだけ、文節で折り返す)。"""
+    out, cl = [], []
+    for x in split(str(s)):
+        cl.append(x)
+        if x[-1] in "、。?!?!|:":
+            out.append(cl)
+            cl = []
+    out += [cl] if cl else []
+    i = 0
+    while i < len(out) - 1:      # 「1949年、」「ベルクソン、」だけの行をつくらない
+        if sum(map(len, out[i])) <= 7:
+            out[i:i + 2] = [out[i] + out[i + 1]]
+        else:
+            i += 1
+    if len(out) < 2:
+        return jp(s)
+    return "<wbr>".join(('<span class="cl ask">' if c[-1][-1] in "??" else '<span class="cl">') + _nb("<wbr>".join(html.escape(x, quote=True) for x in c)) + "</span>" for c in out)
 
 
 def jp_html(h):

@@ -2,7 +2,7 @@
 title: 六曜はどうやって決まる?大安・仏滅の順番が飛ぶ理由と旧暦のしくみ、元日が仏滅の年
 date: 2026-12-24
 description: カレンダーの大安や仏滅は、旧暦の月と日の組み合わせで決まります。14世紀ごろ中国から伝わり幕末以降に広まった六曜の歩み、先勝から赤口までの意味、順番がときどき飛ぶ理由と自分で計算する方法を、2027年の元日を例にやさしく紹介します。
-category: cosmos
+category: koyomi
 motif: calendar
 cover: 六曜
 related_to: kaiun-days-2027-january

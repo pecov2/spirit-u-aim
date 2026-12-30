@@ -5,6 +5,7 @@ hero(uid)                         トップページのメインビジュアル
 モチーフ: sun moon planet eye flower tree torii pyramid head atom galaxy
 """
 import math, random
+import art4
 
 Y, O, P, G, C = "#F5D66D", "#E87950", "#D985A5", "#78966B", "#F4EBD5"
 B = "#2A2321"      # 線(インク)
@@ -24,7 +25,7 @@ SCHEME = {
 }
 MOTIFS = ["sun", "moon", "planet", "eye", "flower", "tree", "torii", "pyramid", "head", "atom", "galaxy",
           "bell", "lotus", "gem", "meteor", "candle", "citrus", "book", "sheep", "sprig", "broom", "mochi", "hourglass",
-          "snow", "taru", "bowl", "soba", "fish", "letter", "calendar", "deer", "santa", "orion", "constellation", "kame", "takarabune", "fude", "zakuro", "orbit", "oke", "tori", "kadomatsu", "omikuji", "sakazuki", "jubako", "hashi", "kozuchi", "biwa", "eclipse", "number"]
+          "snow", "taru", "bowl", "soba", "fish", "letter", "calendar", "deer", "santa", "orion", "constellation", "kame", "takarabune", "fude", "zakuro", "orbit", "oke", "tori", "kadomatsu", "omikuji", "sakazuki", "jubako", "hashi", "kozuchi", "biwa", "eclipse", "number"] + art4.NAMES
 
 
 def f(x):
@@ -581,6 +582,8 @@ def motif3(name, cx, cy, s, bg, rnd, F, off):
         for x, y, a, c, d in ((-52, 6, -13, Y, "M-9 -18L4 -28V26M-9 26H17"), (52, 6, 13, P, "M-16 -14Q-14 -30 2 -29Q17 -26 13 -9Q8 6 -16 26H17"), (0, -12, 0, white, "M-15 -22Q-2 -34 11 -26Q20 -10 -1 -3Q24 2 15 20Q0 34 -16 21")):
             o += f'<g transform="translate({x} {y}) rotate({a})">{S("M-34 -56H34V56H-34Z", c if c != bg else "#fff")}{ink(d, 10)}</g>'
         o += star(88, -72, 14, Y, 2.5) + star(-90, -66, 11, white, 2)
+    elif name in art4.NAMES:      # 追加分(art4.py)
+        o += art4.draw(name, S, ink, dot, star, p, white, bg, bg == NIGHT)
     return f'<g transform="translate({f(cx)} {f(cy)}) scale({s/56:.3f})">{o}</g>'
 
 
@@ -596,9 +599,9 @@ def stars(w, h, rnd, n, avoid, bg):
     return out
 
 
-def art(name, bg, seed, w=400, h=300, uid="a", pattern=None):
+def art(name, bg, seed, w=400, h=300, uid="a", pattern=None, k=.2):
     rnd = random.Random(seed)
-    cx, cy, s = w / 2, h / 2 + 4, min(w, h) * .2
+    cx, cy, s = w / 2, h / 2 + 4, min(w, h) * k
     kind = pattern or rnd.choice(["rays", "rings", "waves", "dots"])
     if kind == "waves":
         cy -= h * .06

@@ -3,7 +3,7 @@ title: 屠蘇散に入っている植物たち|オケラ・桔梗・防風・陳
 date: 2026-12-20
 description: お屠蘇のもとになる屠蘇散には、どんな植物が入っているのでしょう。白朮になるオケラ、秋の七草の桔梗、江戸時代に中国から来た防風、みかんの皮の陳皮など、一つひとつの植物の姿と、八坂神社のをけら詣りとのつながりを紹介します。
 category: nature
-motif: flower
+motif: spice
 cover: 屠蘇散の草
 related_to: otoso-imi
 tags: [植物, 季節の行事]

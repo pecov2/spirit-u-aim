@@ -23,7 +23,7 @@
     if (!on) { a.unshift({ k: app, n: nm, t: Date.now() }); l.unshift('/apps/' + app + '/'); }
     save(K, a.slice(0, 60)); save(L, l); paint();
   });
-  paint(); box.appendChild(back); box.appendChild(b); top.appendChild(box);
+  paint(); box.appendChild(back); box.appendChild(b); if (matchMedia('(max-width:520px)').matches) top.insertBefore(box, top.firstChild); else top.appendChild(box);      // スマホでは、どのアプリでもいちばん上の段にそろえる
 
   /* 長いページの途中でも戻れるように: 画面を動かしているあいだだけ、小さな「アプリ一覧」を右上に出す(止めて3秒で消える) */
   var fl = back.cloneNode(true), tm = 0; fl.className = 'favbtn appfloat'; fl.setAttribute('tabindex', '-1'); fl.setAttribute('aria-hidden', 'true'); document.body.appendChild(fl);

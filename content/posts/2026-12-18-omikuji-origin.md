@@ -2,7 +2,7 @@
 title: おみくじはどこから来た?元三大師の「観音百籤」と、凶が3割近いおみくじのわけ
 date: 2026-12-18
 description: 初詣で引くおみくじのルーツは、平安時代の比叡山の高僧・元三大師(良源)にさかのぼるといわれます。漢詩で書かれた「観音百籤」、江戸に広めた天海の話、凶が多いおみくじがある理由、引いたあとの読み方までたどります。
-category: spiritual
+category: mythology
 related_to: hatsumode-2027
 motif: omikuji
 cover: おみくじ

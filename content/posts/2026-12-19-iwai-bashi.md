@@ -2,7 +2,7 @@
 title: 祝い箸はなぜ両端が細い?柳の箸に込められた「神人共食」と、お正月の使い方
 date: 2026-12-19
 description: お正月に使う祝い箸は、両端が細く、まん中がふっくらした柳の箸です。片方は神さま、片方は人のためといわれる「神人共食」の考え方、長さが八寸の理由、箸袋に名前を書くならわし、使ったあとの納め方までを紹介します。
-category: mythology
+category: koyomi
 motif: hashi
 cover: 祝い箸
 related_to: osechi-imi
