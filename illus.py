@@ -450,14 +450,29 @@ def hero(uid="h"):
 def card_blob(seed, w=300, h=400):
     """カードの背景にする、ゆがんだ角丸四角の形(Palette 風)。"""
     rnd = random.Random(seed)
-    pts = []
-    m = 10
-    for t in [i / 16 for i in range(16)]:
-        a = 2 * math.pi * t
-        # 角丸の四角に近い超楕円
-        cx, cy = math.cos(a), math.sin(a)
-        ex = 2 / 4.5
-        x = w / 2 + (w / 2 - m) * math.copysign(abs(cx) ** ex, cx) + rnd.uniform(-9, 9)
-        y = h / 2 + (h / 2 - m) * math.copysign(abs(cy) ** ex, cy) + rnd.uniform(-12, 12)
-        pts.append((x, y))
-    return smooth(pts)
+    m = 7
+    R = [rnd.uniform(.11, .2) * w for _ in range(4)]           # 角の丸み(左上・右上・右下・左下)
+    D = [rnd.uniform(-6, 7) for _ in range(4)]                 # 辺のまんなかの、ふくらみとへこみ(上・右・下・左)
+    K = [rnd.uniform(.36, .64) for _ in range(4)]
+    f = lambda *v: " ".join(f"{x:.1f}" for x in v)
+    x0, y0, x1, y1 = m, m, w - m, h - m
+    P = f"M{f(x0 + R[0], y0)}"
+
+    def edge(ax, ay, bx, by, d, k, vert):
+        """辺: まんなかで少しずれる、なめらかな2本の曲線。"""
+        mx, my = ax + (bx - ax) * k, ay + (by - ay) * k
+        if vert:
+            mx += d
+            return f"C{f(ax, ay + (my - ay) * .5, mx, my - (my - ay) * .4, mx, my)}C{f(mx, my + (by - my) * .4, bx, by - (by - my) * .5, bx, by)}"
+        my += d
+        return f"C{f(ax + (mx - ax) * .5, ay, mx - (mx - ax) * .4, my, mx, my)}C{f(mx + (bx - mx) * .4, my, bx - (bx - mx) * .5, by, bx, by)}"
+    c = .5
+    P += edge(x0 + R[0], y0, x1 - R[1], y0, -D[0], K[0], False)
+    P += f"C{f(x1 - R[1] * c, y0, x1, y0 + R[1] * c, x1, y0 + R[1])}"
+    P += edge(x1, y0 + R[1], x1, y1 - R[2], D[1], K[1], True)
+    P += f"C{f(x1, y1 - R[2] * c, x1 - R[2] * c, y1, x1 - R[2], y1)}"
+    P += edge(x1 - R[2], y1, x0 + R[3], y1, D[2], K[2], False)
+    P += f"C{f(x0 + R[3] * c, y1, x0, y1 - R[3] * c, x0, y1 - R[3])}"
+    P += edge(x0, y1 - R[3], x0, y0 + R[0], -D[3], K[3], True)
+    P += f"C{f(x0, y0 + R[0] * c, x0 + R[0] * c, y0, x0 + R[0], y0)}Z"
+    return P

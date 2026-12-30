@@ -3,8 +3,8 @@
 .mrel-q { display:flex; align-items:center; gap:14px; margin-top:12px; padding:14px 18px; border-radius:20px; background:#33305A; color:#fff; text-decoration:none; } .mrel-q > b { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--y); color:var(--ink); font:900 24px var(--bd); flex:none; } .mrel-q span { font:900 16px var(--bd); } .mrel-q small { display:block; font-weight:700; font-size:12px; color:#d9d3ef; } .mrel-q:hover { background:#E5502E; }
 @media (max-width:860px) { .mrel-g { grid-template-columns:repeat(2,minmax(0,1fr)); } } @media (max-width:520px) { .mrel-g { grid-template-columns:minmax(0,1fr); } }
 .myonft, .mfcta, .mrel { --y:#F5D66D; --p:#D985A5; --c:#F4EBD5; --ink:#2A2321; --en:"Shrikhand",Georgia,serif; --bd:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; }
-.favbtn { margin-left:auto; display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border:2px solid #2A2321; border-radius:999px; background:#fff; color:#2A2321; font:900 13px "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; cursor:pointer; white-space:nowrap; } .favbtn span { font-size:16px; color:#F2A33A; } .favbtn.on { background:#FBF1CC; } header.top { display:flex; align-items:center; gap:14px; }
-@media (max-width:520px) { .favbtn { padding:6px 10px; font-size:12px; } }
+.favbtn { margin-left:auto; display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border:2px solid #2A2321; border-radius:999px; background:#fff; color:#2A2321; font:900 13px "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif; cursor:pointer; white-space:nowrap; } .favbtn span { font-size:16px; color:#B36B00; } .apptools { margin-left:auto; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; } .apptools .favbtn { margin-left:0; min-height:44px; box-sizing:border-box; text-decoration:none; } .appfloat { position:fixed; top:10px; right:max(12px,env(safe-area-inset-right)); z-index:60; min-height:44px; box-sizing:border-box; text-decoration:none; box-shadow:0 3px 12px rgba(42,35,33,.22); opacity:0; visibility:hidden; transform:translateY(-12px); transition:opacity .25s, transform .25s, visibility .25s; } .appfloat.on { opacity:1; visibility:visible; transform:none; } .appback i, .appfloat i { font-style:normal; } .appback:hover { background:#F5D66D; } .favbtn.on { background:#FBF1CC; } header.top { display:flex; align-items:center; gap:14px; }
+@media (max-width:520px) { .favbtn { padding:6px 12px; font-size:13px; } }
 .mfcta { margin:56px 0 0; padding:0 max(4.5vw,20px); }
 .mfcta-in { max-width:1040px; margin:0 auto; padding:32px 28px; border:3px solid var(--ink); border-radius:34px 28px 38px 26px; background:#FBF1CC; text-align:center; }
 .mfcta-en { margin:0; font:18px var(--en); color:#E5502E; }
@@ -25,7 +25,7 @@
 .myonft .f-motto { margin:4px 0 8px; font:18px var(--en); color:var(--y); }
 .myonft .f-col h2 { font:20px var(--en); color:var(--p); margin:0 0 12px; }
 .myonft .f-col ul { list-style:none; margin:0; padding:0; font-size:14px; }
-.myonft .f-col li { margin:7px 0; }
+.myonft .f-col li { margin:1px 0; } .myonft .f-col li a { display:inline-block; padding:6px 0; }
 .myonft .f-col a { text-decoration:none; color:#f3ece4; } .myonft .f-col a:hover { color:var(--y); }
 .myonft .f-cats .en { display:inline-block; width:7.5em; font:14px var(--en); color:var(--y); }
 .myonft .copy { background:var(--ink); text-align:center; font:15px var(--en); color:#b8aca1; margin:0; padding:20px 0 30px; border-top:1px solid #3d3431; }
