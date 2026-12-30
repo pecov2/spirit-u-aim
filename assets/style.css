@@ -1242,6 +1242,7 @@ header.site .in,header.site nav.gnav{flex-wrap:wrap}
 /* 使いかたでしぼったときは、ジャンルの見出しをはさまず続けて並べる */
 .using .cat-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .using .app-cat{margin-top:0;padding-bottom:12px}
+.using .app-cat .at-grid,.using .app-cat{display:contents}.using .app-cat.hide{display:none}.using .apps-body-l{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.using.mini .apps-body-l{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:761px){.using .app-cat{display:contents}.using .app-cat.hide{display:none}.using .apps-body-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.using .app-cat .at-grid{display:contents}.using.mini .apps-body-l{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 @media(max-width:760px){.using .app-cat{padding-bottom:8px}}
 /* 暦・行事のカード(PC) */
@@ -1352,7 +1353,7 @@ footer.site .dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
 .grp-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.grp-nav a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 .875rem var(--hd);text-decoration:none}.grp-nav a:hover{background:var(--y)}.grp-nav small{color:var(--mute);font-size:.75rem}
 .grp{scroll-margin-top:90px}.row[hidden]{display:none!important}
 html:not(.js) .rp{display:none}
-.m-tbl .jp{word-break:keep-all;overflow-wrap:anywhere}
+.m-tbl .jp{word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:760px){
   .m-tbl.dense table{font-size:calc(.9375rem*var(--fz))}
   .finder .fu-l{flex-wrap:wrap;overflow:visible;gap:7px}.finder .fu-l .fu-k{flex-basis:100%;margin:0 0 -1px}.finder .fu-l button{min-height:42px;padding:0 12px;font-size:.8125rem}
@@ -1387,3 +1388,19 @@ html.mflow .menu-main a,html.mflow .menu-cats a,html.mflow .menu-k,html.mflow .m
 @media(max-width:760px){.f-col li a{min-height:44px}.f-col li{margin:0}.want .row-m{column-gap:7px}.want .row-m>span:last-child:not(.rd):not(.pas):not(.row-c){display:none}
   .cat-tabs{position:relative}.cat-tabs::after{content:"";position:absolute;right:0;top:0;bottom:0;width:44px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 75%);pointer-events:none}}
 @media(min-width:761px){.finder .f-row{margin-top:14px}}
+
+body:has(.apps-body.using) .cat-nav:not(.open) .cat-nav-in{display:none}
+#themes[hidden]{display:none}
+@media(max-width:760px){
+  .menu-bg{display:none}
+  .row-m:has(.rd,.pas) .mi{display:none}
+  #latest .grid>.bc:nth-child(n+4){display:none}
+  .mini .at{padding-right:32px;gap:6px}.mini .fav-star{width:34px;right:-1px}.mini .at-name{overflow-wrap:break-word}
+  .again-a{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);padding-right:24px}
+  .hero{overflow-x:clip}
+}
+@media(max-width:374px){.m-tbl .jp{overflow-wrap:anywhere}}
+.m-tbl.tight .jp{overflow-wrap:anywhere}
+body:has(.apps-body.using) .cat-nav:not(.open) .cat-nav-w{justify-content:flex-end}
+@media(max-width:760px){.mini .at-name{font-size:.75rem;line-break:strict}}
+@media(max-width:760px){.m-tbl.tight table{font-size:calc(.875rem*var(--fz))}.m-tbl.tight th,.m-tbl.tight td{padding-inline:7px}}

@@ -305,6 +305,9 @@ if (tes.length) {
   $$('#fsize button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(tidy, 60); }); });
 }
 
+/* 表が枠からはみ出すときだけ、文字の途中でも折り返す */
+var tfit = function () { $$('.m-tbl').forEach(function (t) { t.classList.remove('tight'); if (t.scrollWidth > t.clientWidth + 1) t.classList.add('tight'); }); };
+if ($('.m-tbl')) { tfit(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(tfit); addEventListener('resize', tfit); addEventListener('load', tfit); $$('#fsize button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(tfit, 30); }); }); }
 var ev = $('#ev');
 if (ev) {
   var td = new Date(), t0 = new Date(td.getFullYear(), td.getMonth(), td.getDate()).getTime(), left = 0;
@@ -367,7 +370,7 @@ if (all) {
     var v = q.value.trim(), ws = words(v);
     try { history.replaceState(null, '', v ? '?q=' + encodeURIComponent(v) : here() + location.hash); } catch (e) {}
     hits.hidden = !ws.length; all.hidden = !!ws.length; hits.textContent = '';
-    if (!ws.length) return;
+    if (!ws.length) { $('#themes').hidden = false; return; }
     var res = {}, tot = 0, soft = false, gd = wants(guides, v), bodyL = [], ak = asks(v), fx1 = '';
     if (!gd.length && !ak.length && ws.length === 1 && !idx.some(function (x) { return score(x, ws[0]); }) && !near(idx, v).length) { fx1 = fix1(idx, ws[0]); if (fx1) ws = [fx1]; }
     if (ak.length) idx.forEach(function (x) {              // 問いかけの答えになる記事を先頭に
@@ -401,8 +404,8 @@ if (all) {
     var zero = !tot && !gd.length && !bodyL.length;
     if (zero) hits.appendChild(el('p', 'empty', '見つかりませんでした。短い言葉や、べつの言い方でためしてみてください(例: 「お正月の飾り」→「正月」)。'));
     if (zero) {
-      var th = $('#themes').cloneNode(true), ap = el('a', 'btn sm', '無料アプリの一覧を見る'); th.removeAttribute('id'); ap.href = '/apps/';
-      hits.appendChild(el('p', 'hits-k', 'よく読まれるテーマから')); hits.appendChild(th); hits.appendChild(ap);
+      var th = el('p', 'tagline'), ap = el('a', 'btn sm', '無料アプリの一覧を見る'); $$('.menu-cats a').forEach(function (a) { th.appendChild(a.cloneNode(true)).className = 'tag'; }); ap.href = '/apps/';
+      hits.appendChild(el('p', 'hits-k', 'カテゴリーからさがす')); hits.appendChild(th); hits.appendChild(ap);
     }
     (/アプリ|占い|うらない|診断|図鑑|ゲーム|クイズ/.test(v) ? [G[1], G[0], G[2], G[3]] : G).forEach(function (t) {      // アプリを探していそうな言葉なら、アプリを先に
       var L = res[t[0]]; if (!L) return; var wh = /いつ|何時|時間|日時|時刻|何日|見ごろ/.test(v); L.forEach(function (r) { if (r[1].e && r[1].e < TODAY) r[0] *= .3; else if (r[1].e && wh) r[0] *= 1.6; }); L.sort(function (a, b) { return b[0] - a[0] || (b[1].m || '').localeCompare(a[1].m || ''); });
@@ -416,7 +419,7 @@ if (all) {
       var bs = el('details', 'bodyhit'), sm = el('summary', '', '本文に「' + v + '」が出てくる記事 ' + bodyL.length + '件'), bu = el('ul', 'rows'); if (!tot && !gd.length) bs.open = true;
       bodyL.slice(0, 40).forEach(function (r) { bu.appendChild(line(r[1])); }); bs.appendChild(sm); bs.appendChild(bu); hits.appendChild(bs);
     }
-    hits.appendChild(clr); markRead(hits);
+    hits.appendChild(clr); markRead(hits); $('#themes').hidden = zero;
   };
   var tm = 0, start = function () {
     if (idx) { run(); return; }

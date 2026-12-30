@@ -40,6 +40,8 @@ def split(s):
         if (hard or 2 * v - _T > 0) and s[i] not in _NOHEAD and s[i-1] not in _NOTAIL:
             cut.append(i)
     cut = sorted(set(cut) | {m.start() for m in re.finditer(r"(?<=[)日])\d+時|(?<=日)\([月火水木金土日]・[^)]{2,8}\)", s)})      # 日付と時刻のあいだは折り返してよい
+    for m in re.finditer(r"\d{1,4}年\d{1,2}月(?:\d{1,2}日)?|\d{1,2}月\d{1,2}日|\d{1,2}時\d{1,2}分", s):      # 日付・時刻の中では切らない
+        cut = [i for i in cut if not m.start() < i < m.end()]
     for m in _KEEP.finditer(s):
         cut = [i for i in cut if not (m.start() < i < m.end() or (i == m.start() and s[i:m.end()].strip() in "|｜"))]
     out, a = [], 0

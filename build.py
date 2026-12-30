@@ -670,6 +670,7 @@ def dress_table(m, body_html="", title=""):
             if i == 1 and tl and "<" not in r[i]:
                 x = re.sub(r"^\s*([^()]{2,})(\([^()]{4,}\))\s*$", r'\1<small class="par">\2</small>', r[i]) if re.fullmatch(r"\s*[^()]{2,}\([^()]{4,}\)\s*", r[i]) else x
             x = re.sub(r"<wbr>([^<\s]{1,2})$", r"\1", x)
+            x = re.sub(r'(\d+)<span class="te">(?=<i class="u">[時年月日分]|[時年月日分])', r'<span class="te">\1', x)      # 「10 / 時28分」と切れないように
             if i:
                 x = figs.share_bar(figs.cell_icon(x))
             if pill and i == len(hs) - 1:
@@ -1373,7 +1374,7 @@ def row(p, label=""):
             + (f'<span class="row-l">{esc(label)}</span>' if label else "") +
             f'<span class="row-h">{title_html(p["title"])}</span>'
             f'<span class="row-m"><span class="row-c"><i class="dot" style="background:{CAT_DOT[k]}"></i>{CATS[k][1]}</span>'
-            f'<time datetime="{p["date"]}">{short_date(p["date"])}</time><span>{p["_min"]}分</span></span></span></a></li>')
+            f'<time datetime="{p["date"]}">{short_date(p["date"])}</time><span class="mi">{p["_min"]}分</span></span></span></a></li>')
 
 
 def rows(posts, labels=None):
@@ -1862,12 +1863,7 @@ def post_page(p, prev, nxt, related):
         note = ("動画の内容は各チャンネルのものです。" if has_video(p) else "") + "この記事は、話題になっているテーマについて編集部が独自にまとめたものです。"
         src = f'<details class="post-src"><summary><h2>話題のきっかけ・参考</h2><small>{len(p["sources"])}件</small></summary><ul>{items}</ul><p class="note">{note}</p></details>'
     embed = yt_embed(p["youtube"]) if p.get("youtube") else ""
-    nav = ""
-    shown = {q["slug"] for q in related} | {q["slug"] for q in p.get("_children") or []} | ({p["_parent"]["slug"]} if p.get("_parent") else set())
-    prev, nxt = (None if q and q["slug"] in shown else q for q in (prev, nxt))
-    if prev or nxt:
-        nav = '<nav class="pn" aria-label="前後の記事">' + (f'<a href="/posts/{esc(prev["slug"])}/"><small>← 前の記事</small>{title_html(prev["title"])}</a>' if prev else "<span></span>") + \
-              (f'<a class="r" href="/posts/{esc(nxt["slug"])}/"><small>次の記事 →</small>{title_html(nxt["title"])}</a>' if nxt else "") + "</nav>"
+    nav = ""      # 前後の記事は出さない(「つぎに読む」と、カテゴリーの一覧へのリンクがある)
     tags = "".join(f'<a class="tag" href="/tags/{esc(t)}/">#{esc(t)}</a>' for t in p["tags"])
     ld = json.dumps([{"@context": "https://schema.org", "@type": "Article", "headline": p["title"],
                       "datePublished": p["date"], "description": p["description"],
