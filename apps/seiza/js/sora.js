@@ -34,7 +34,7 @@ var BC=[];for(i=0;i<N;i++)BC.push(bvc(S[i*5+3]/10));
 /* 描く。P(x,y,z)->[X,Y] か null。M=J2000→カメラ */
 function ren(g,o){var M=o.M,P=o.P,sc=o.sc,i,p,L=o.lit,A=o.fa===undefined?1:o.fa;
  function pt(a,k){var x=a[k],y=a[k+1],z=a[k+2];return P(M[0]*x+M[1]*y+M[2]*z,M[3]*x+M[4]*y+M[5]*z,M[6]*x+M[7]*y+M[8]*z)}
- if(o.mw){g.fillStyle=o.mwc||'rgba(247,234,211,.34)';var r=o.mw;for(i=0;i<MW.length;i+=3){p=pt(MW,i);if(p)g.fillRect(p[0]-r,p[1]-r,r*2,r*2)}}
+ if(o.mw){g.fillStyle=o.mwc||'rgba(247,234,211,.34)';var r=Math.min(1.5,o.mw);for(i=0;i<MW.length;i+=3){p=pt(MW,i);if(p)g.fillRect(p[0]-r,p[1]-r,r*2,r*2)}}
  if(o.grid)o.grid(g,pt);
  var ids=o.ids||ALL;
  if(o.fig)ids.forEach(function(id){var f=L?(L[id]?1:o.dim===undefined?.2:o.dim):A;if(f<=0)return;var c=cen(id).v,q=ap(M,c);if(q[2]<(o.zc===undefined?-.35:o.zc))return;var c2=P(q[0],q[1],q[2]);if(c2&&o.box&&(c2[0]<-o.box[2]||c2[1]<-o.box[2]||c2[0]>o.box[0]+o.box[2]||c2[1]>o.box[1]+o.box[2]))return;

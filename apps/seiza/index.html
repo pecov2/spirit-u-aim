@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=GFS+Neohellenic:wght@700&family=Kaisei+Tokumin:wght@800&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20270101a">
+<link rel="stylesheet" href="style.css?v=20270101b">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/apps/myon-footer/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -64,7 +64,7 @@
         <div class="skm" id="skm" hidden></div><div class="zm"><button type="button" id="zin" aria-label="大きくする">＋</button><button type="button" id="zout" aria-label="広く見る">−</button><button type="button" id="zu" aria-label="上を見る">↑</button><button type="button" id="zd" aria-label="下を見る">↓</button></div></div>
       <div class="scb"><div class="seg sd" id="dirs" role="group" aria-label="方角"><button type="button" data-a="0">北</button><button type="button" data-a="90">東</button><button type="button" data-a="180">南</button><button type="button" data-a="270">西</button><button type="button" data-a="180" data-h="80">真上</button></div>
         <div class="seg sd" id="lay" role="group" aria-label="見せるもの"><button type="button" data-k="fig" aria-pressed="true">絵</button><button type="button" data-k="line" aria-pressed="true">線</button><button type="button" data-k="name" aria-pressed="true">名前</button><button type="button" data-k="gd" aria-pressed="true">目じるし</button></div>
-        <div class="mgw"><span id="mgl">空の暗さ</span><div class="seg sd" id="mag" role="group" aria-labelledby="mgl"></div></div><div class="seg sd nsg"><button type="button" id="nite" aria-pressed="false">外で見る(赤く暗く)</button><button type="button" id="ori" aria-pressed="false">スマホの向きに合わせる</button><button type="button" id="niteX" hidden>もとの画面へ</button></div><p class="skh2">空をなぞると、向きがかわります。星座を押すと、まんなかに来て、もう一度押すと、神話が開きます。</p></div>
+        <div class="mgw"><span id="mgl">空の暗さ</span><div class="seg sd" id="mag" role="group" aria-labelledby="mgl"></div></div><div class="seg sd nsg"><button type="button" id="nite" aria-pressed="false">外で見る(赤く暗く)</button><button type="button" id="ori" aria-pressed="false">スマホの向きに合わせる</button><button type="button" id="niteX" hidden>もとの画面へ</button></div><p class="skh2">空をなぞると、向きがかわります。星座を押すと、まんなかに来て、もう一度押すと、神話が開きます。<button type="button" class="lk" id="skl">この空のリンクをコピー</button></p></div>
     </div>
     <div class="sk2">
       <div id="mid" class="mid" aria-live="polite"></div>
@@ -112,8 +112,8 @@
 
   <div class="pn0" id="p-birth" role="tabpanel" aria-labelledby="t-birth" hidden>
     <h2>誕生日の星座は、空のどこに?</h2>
-    <p class="sub">占いの星座は、二千年ほど前の空をもとに、一年を12に等しく分けたもの。いまの空で、太陽が本当にいる星座と、くらべてみます。</p>
-    <div class="bw"><canvas id="plate" class="plate" role="img" aria-label="太陽の通り道の皿"></canvas><div class="bx"><div class="bs"><label>生まれた月<select id="bm" class="field"></select></label><label>日<select id="bd" class="field"></select></label></div><div id="bres" class="bres" aria-live="polite"></div></div></div>
+    <p class="sub">占いの星座は、二千年ほど前の空をもとに、太陽の通り道を12に等しく分けたもの。いまの空で、太陽が本当にいる星座と、くらべてみます。</p>
+    <div class="bw"><div><canvas id="plate" class="plate" role="img" aria-label="太陽の通り道の皿"></canvas><p class="small plc">外の輪は、占いの12星座。内の輪は、空の13星座。絵の上の黄色い点が、その日の太陽です。内の輪の細いところは、さそり座(太陽がいるのは6日だけ)。</p></div><div class="bx"><div class="bs"><label>生まれた月<select id="bm" class="field"></select></label><label>日<select id="bd" class="field"></select></label></div><div id="bres" class="bres" aria-live="polite"></div></div></div>
     <h3>太陽がいる星座と、占いの星座</h3>
     <div class="tw" tabindex="0" role="region" aria-label="太陽がいる星座の表"><table id="sunt" class="sunt"></table></div>
     <p>ずれの理由は、二つあります。ひとつは、星座の大きさがばらばらなこと。太陽がおとめ座を通るのに45日ほど、さそり座は6日ほどしかかかりません。もうひとつは、地球の軸の首ふりで、春分の日の太陽の場所が、二千年でひとつ分ずれたことです。</p>
@@ -193,6 +193,6 @@
 
 <script src="../myon-shop/shop.js?v=fc6b9207"></script>
 <script src="js/ads.js"></script>
-<script src="js/sky.js?v=20270101a"></script><script src="js/kit.js?v=20270101a"></script><script src="js/figs.js?v=20270101a"></script><script src="js/sora.js?v=20270101a"></script><script src="js/data1.js?v=20270101a"></script><script src="js/data2.js?v=20270101a"></script><script src="js/data3.js?v=20270101a"></script><script src="js/data4.js?v=20270101a"></script><script src="js/data5.js?v=20270101a"></script><script src="js/pot.js?v=20270101a"></script><script src="js/potgl.js?v=20270101a"></script><script src="js/app.js?v=20270101a"></script><script src="js/app2.js?v=20270101a"></script>
+<script src="js/sky.js?v=20270101b"></script><script src="js/kit.js?v=20270101b"></script><script src="js/figs.js?v=20270101b"></script><script src="js/sora.js?v=20270101b"></script><script src="js/data1.js?v=20270101b"></script><script src="js/data2.js?v=20270101b"></script><script src="js/data3.js?v=20270101b"></script><script src="js/data4.js?v=20270101b"></script><script src="js/data5.js?v=20270101b"></script><script src="js/pot.js?v=20270101b"></script><script src="js/potgl.js?v=20270101b"></script><script src="js/app.js?v=20270101b"></script><script src="js/app2.js?v=20270101b"></script>
 </body>
 </html>
