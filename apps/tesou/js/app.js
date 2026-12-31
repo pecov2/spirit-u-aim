@@ -1,114 +1,153 @@
-/* 手相のてならい */
-{
-const LINES=[
- {id:'life',n:'生命線',y:'せいめいせん',d:'M300 268 C252 300 236 385 262 472',lx:300,ly:500,a:'middle',
-  where:'人差し指と親指のあいだから、親指の付け根(金星丘)を囲むように手首へ',mean:'生命力・体力・活力',
-  r:[['弧が大きく張り出す','エネルギッシュで行動的'],['弧が小さく親指寄り','慎重で、無理をしないタイプ'],['寄り添う線がある(副生命線)','体力や周りの支えに恵まれる'],['途中で切れて別の線に続く','暮らしや環境の大きな変化']],
-  tip:'長さは寿命を表すものではありません。濃さやハリで元気の度合いを見ます。'},
- {id:'head',n:'頭脳線',y:'ずのうせん',d:'M300 274 C250 300 180 322 112 352',lx:80,ly:357,a:'end',
-  where:'生命線と同じあたりから始まり、手のひらを小指側へ横切る線',mean:'考え方・才能・判断のくせ',
-  r:[['まっすぐ横に伸びる','現実的で論理的'],['月丘へ下がる','想像力が豊かで芸術向き'],['生命線から離れて始まる','大胆で決断が早い'],['先が二股に分かれる','多才で、ものの見方が柔軟']],
-  tip:'長い・短いに良し悪しはなく、考え方の向きを示すと読みます。'},
- {id:'heart',n:'感情線',y:'かんじょうせん',d:'M90 290 C140 272 200 262 258 238',lx:80,ly:294,a:'end',
-  where:'小指の下の側面から、人差し指の方向へ伸びる線',mean:'感情・愛情表現・人との関わり',
-  r:[['人差し指の下まで届く','面倒見がよく、情が深い'],['中指の下で止まる','クールでマイペース'],['上向きのカーブ','気持ちを素直に表に出す'],['鎖のように乱れる','感受性が強く繊細']],
-  tip:'手のひらの一番上を横に走る線です。頭脳線と混同しないように。'},
- {id:'fate',n:'運命線',y:'うんめいせん',d:'M196 476 C201 400 206 320 212 242',lx:196,ly:516,a:'middle',
-  where:'手首のあたりから中指の付け根へ、縦にのびる線',mean:'人生の流れ・仕事・社会での役割',
-  r:[['濃くまっすぐ','目標がはっきりし、着実に進む'],['月丘から始まる','人の助けや人気で道が開ける'],['生命線の内側から始まる','家族や身近な人の支え'],['見当たらない','型にはまらない自由な生き方']],
-  tip:'運命線がない人も多く、悪い意味ではありません。'},
- {id:'sun',n:'太陽線',y:'たいようせん',d:'M166 332 C164 302 162 276 160 252',lx:174,ly:350,a:'middle',
-  where:'薬指の付け根に向かう縦の線',mean:'人気・成功・満足感',
-  r:[['1本くっきり','好きなことで認められやすい'],['何本もある','いろいろな分野に才能がある'],['手のひらの上の方だけにある','年を重ねてから花開く']],
-  tip:'「幸運線」とも呼ばれます。はっきり出ている人は多くありません。'},
- {id:'marr',n:'結婚線',y:'けっこんせん',d:'M90 262 L124 257',lx:80,ly:264,a:'end',
-  where:'小指の付け根と感情線のあいだ、手の側面にある短い横線',mean:'恋愛観・結婚観・パートナーとの縁',
-  r:[['長い線が1本','一途で、ひとりを大切にする'],['先が上向き','満ち足りた関係を築ける'],['先が下向き','気持ちのすれ違いに注意'],['何本もある','出会いや縁が多い']],
-  tip:'本数＝結婚の回数ではありません。恋愛への向き合い方を見ます。'},
- {id:'money',n:'財運線',y:'ざいうんせん',d:'M126 345 C123 320 119 300 116 278',lx:118,ly:376,a:'middle',
-  where:'小指の付け根に向かう縦の短い線',mean:'お金の感覚・商才',
-  r:[['濃くまっすぐ','お金を稼ぎ、上手に使える'],['何本もある','収入源がいくつもある'],['うすい・ない','お金にあまり執着しない']],
-  tip:'流派によって「金運線」とも呼ばれます。'}
-];
-const MOUNTS=[
- {id:'jup',n:'木星丘',y:'もくせいきゅう',x:272,yy:266,rx:22,ry:16,where:'人差し指の付け根',mean:'向上心・リーダーシップ',r:[['ふっくら','人をまとめる力、野心'],['平ら','控えめで協調的']]},
- {id:'sat',n:'土星丘',y:'どせいきゅう',x:214,yy:256,rx:20,ry:14,where:'中指の付け根',mean:'慎重さ・忍耐・探究心',r:[['ふっくら','じっくり考え、こつこつ続ける'],['平ら','明るく楽観的']]},
- {id:'apo',n:'太陽丘',y:'たいようきゅう',x:160,yy:262,rx:20,ry:14,where:'薬指の付け根',mean:'芸術性・人気・明るさ',r:[['ふっくら','華やかで人を引きつける'],['平ら','地道で目立つのを好まない']]},
- {id:'mer',n:'水星丘',y:'すいせいきゅう',x:110,yy:270,rx:18,ry:13,where:'小指の付け根',mean:'コミュニケーション・商才',r:[['ふっくら','話し上手で商売の才覚がある'],['平ら','口数少なく聞き上手']]},
- {id:'ma1',n:'第一火星丘',y:'だいいちかせいきゅう',x:296,yy:312,rx:22,ry:16,where:'親指の付け根の上、生命線の起点の内側',mean:'行動力・闘争心',r:[['ふっくら','負けず嫌いで積極的'],['平ら','争いを好まない穏やかさ']]},
- {id:'ma2',n:'第二火星丘',y:'だいにかせいきゅう',x:104,yy:332,rx:18,ry:16,where:'小指側、感情線と頭脳線のあいだ',mean:'忍耐力・自制心',r:[['ふっくら','逆境に強く、くじけない'],['平ら','気持ちの切り替えが早い']]},
- {id:'pla',n:'火星平原',y:'かせいへいげん',x:200,yy:350,rx:30,ry:22,where:'手のひらの中央のくぼみ',mean:'心のバランス・現実への対応力',r:[['ほどよくくぼむ','気持ちが安定している'],['深くくぼむ','気を使いすぎて疲れやすい']]},
- {id:'lun',n:'月丘',y:'げっきゅう',x:122,yy:428,rx:28,ry:36,where:'小指側の手首寄り、ふくらんだ部分',mean:'想像力・感受性・人気',r:[['ふっくら','空想好きで感性が豊か'],['平ら','現実的で地に足がついている']]},
- {id:'ven',n:'金星丘',y:'きんせいきゅう',x:282,yy:412,rx:28,ry:40,where:'親指の付け根、生命線に囲まれた部分',mean:'愛情・体力・生きる楽しみ',r:[['ふっくら','愛情深く、元気で人生を楽しむ'],['平ら','淡白で物静か']]}
-];
-const $=s=>document.querySelector(s);
-const F=[[86,150,40,110,-10,106,255],[134,92,46,165,-4,157,255],[188,70,50,185,0,213,255],[246,96,46,160,6,269,255],[318,210,46,130,32,341,340]];
-function hand(p){
- const fin=F.map(([x,y,w,h,r,cx,cy])=>`<g transform="rotate(${r} ${cx} ${cy})"><rect class="sk" x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}"/><path class="cr" d="M${x+10} ${y+h*.3}h${w-20}M${x+10} ${y+h*.58}h${w-20}"/></g>`).join('');
- const mts=MOUNTS.map(m=>`<ellipse class="mt" id="${p}m-${m.id}" data-k="m:${m.id}" cx="${m.x}" cy="${m.yy}" rx="${m.rx}" ry="${m.ry}"/>`).join('');
- const mlb=MOUNTS.map(m=>`<text class="lb" id="${p}ml-${m.id}" x="${m.x}" y="${m.yy+4}" text-anchor="middle">${m.n}</text>`).join('');
- const lns=LINES.map(l=>`<path class="ln" id="${p}l-${l.id}" d="${l.d}"/>`).join('');
- const hits=LINES.map(l=>`<path class="hit" tabindex="0" role="button" aria-label="${l.n}" data-k="l:${l.id}" d="${l.d}"/>`).join('');
- const llb=LINES.map(l=>`<text class="lb" id="${p}ll-${l.id}" x="${l.lx}" y="${l.ly}" text-anchor="${l.a}">${l.n}</text>`).join('');
- return `<svg viewBox="0 0 400 540" role="img" aria-label="左手の手のひらの図"><g class="handg"><rect class="sk" x="138" y="460" width="128" height="80"/>${fin}<path class="sk" d="M86 248 C78 330 92 420 132 478 Q200 502 268 480 C296 450 316 400 332 345 C338 318 318 290 298 250 Z"/></g><path class="wrist" d="M150 500 Q202 510 256 500"/><g class="mts">${mts}</g><g>${lns}</g><g class="hits">${hits}</g><g class="mlb">${mlb}</g><g class="llb">${llb}</g></svg>`;
-}
-let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('tesou-seen')||'[]'))}catch(e){}
-const save=()=>{try{localStorage.setItem('tesou-seen',JSON.stringify([...seen]))}catch(e){}};
-let mode='line',cur={line:'life',mount:'ven'};
-const fig=$('#fig');fig.innerHTML=hand('a-');
-function item(k){const[t,id]=k.split(':');return t==='l'?LINES.find(x=>x.id===id):MOUNTS.find(x=>x.id===id)}
-function prog(){$('#prog').textContent=`覚えた項目 ${seen.size} / ${LINES.length+MOUNTS.length}`}
-function show(){
- const isL=mode==='line',id=cur[mode],k=(isL?'l:':'m:')+id,it=item(k);
- seen.add(k);save();prog();
- fig.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
- if(isL){$('#a-l-'+id).classList.add('on');$('#a-ll-'+id).classList.add('on')}else{$('#a-m-'+id).classList.add('on');$('#a-ml-'+id).classList.add('on')}
- const det=$('#det');det.innerHTML=`<h2></h2><p class="where"></p><p class="mean">表すもの：<b></b></p><dl></dl>${it.tip?'<p class="tip"></p>':''}`;
- det.querySelector('h2').innerHTML=`${it.n}<small>${it.y}</small>`;
- det.querySelector('.where').textContent='場所：'+it.where;det.querySelector('.mean b').textContent=it.mean;
- det.querySelector('dl').innerHTML=it.r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
- if(it.tip)det.querySelector('.tip').textContent=it.tip;
- const list=isL?LINES:MOUNTS;
- $('#chips').innerHTML=list.map(x=>`<button data-k="${isL?'l':'m'}:${x.id}" class="${x.id===id?'on':''} ${seen.has((isL?'l:':'m:')+x.id)?'seen':''}">${x.n}</button>`).join('');
-}
-function pick(k){const[t,id]=k.split(':');cur[t==='l'?'line':'mount']=id;show()}
-fig.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)pick(k)});
-fig.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.k){e.preventDefault();pick(e.target.dataset.k)}});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
-function setMode(m){
- mode=m;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
- const q=m==='quiz';$('#learn').style.display=q?'none':'';$('#quiz').style.display=q?'block':'none';
- if(q){startQuiz();return}
- fig.className='fig mode-'+m;
- $('#hint').textContent=m==='line'?'図は左手(手のひら側)です。線をタップしてください。':'点線の丸が「丘」です。ふくらみの具合で読みます。';
- show();
-}
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
-// quiz
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let Q=[],qi=0,score=0;
-function startQuiz(){
- const pool=[];
- LINES.forEach(l=>{pool.push({kind:'l',hl:l.id,q:'朱色に光っている線の名前は？',ans:l.n,from:LINES.map(x=>x.n)});pool.push({kind:'l',q:`「${l.mean}」を表す線は？`,ans:l.n,from:LINES.map(x=>x.n)})});
- MOUNTS.forEach(m=>{pool.push({kind:'m',hl:m.id,q:'朱色に光っている丘の名前は？',ans:m.n,from:MOUNTS.map(x=>x.n)});pool.push({kind:'m',q:`${m.n}が表すものは？`,ans:m.mean,from:MOUNTS.map(x=>x.mean)})});
- Q=shuf(pool).slice(0,8).map(x=>({...x,opts:shuf([x.ans,...shuf(x.from.filter(o=>o!==x.ans)).slice(0,3)])}));qi=0;score=0;ask();
-}
-function ask(){
- const box=$('#qbox');
- if(qi>=Q.length){box.innerHTML=`<div style="text-align:center;padding:40px 0"><p class="qcount">結果</p><p class="score">${score} / ${Q.length}</p><p>${score===Q.length?'満点！手相見の素質ありです。':score>=5?'よく覚えています。もう一度で満点を目指しましょう。':'線と丘のタブで復習してから、もう一度挑戦してみましょう。'}</p><button class="go" id="again">もう一度</button></div>`;$('#again').onclick=startQuiz;return}
- const x=Q[qi];
- box.innerHTML=`<div class="qgrid"><div class="fig mode-${x.kind==='l'?'line':'mount'}" id="qfig"></div><div><p class="qcount">第${qi+1}問 / ${Q.length}　正解 ${score}</p><h2 class="qq"></h2><div class="opts">${x.opts.map((o,i)=>`<button data-i="${i}"></button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="go" id="next" hidden>次へ</button></div></div>`;
- box.querySelector('.qq').textContent=x.q;
- box.querySelectorAll('.opts button').forEach((b,i)=>b.textContent=x.opts[i]);
- const qf=$('#qfig');qf.innerHTML=hand('q-');qf.querySelectorAll('.llb,.mlb,.hits').forEach(g=>g.style.display='none');
- if(x.hl)qf.querySelector(x.kind==='l'?'#q-l-'+x.hl:'#q-m-'+x.hl).classList.add('on');
- box.querySelector('.opts').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||box.querySelector('.ok'))return;
-  const right=x.opts[b.dataset.i]===x.ans;if(right)score++;
-  box.querySelectorAll('.opts button').forEach((c,i)=>{if(x.opts[i]===x.ans)c.classList.add('ok')});if(!right)b.classList.add('ng');
-  $('#fb').textContent=right?'正解です。':`残念。正解は「${x.ans}」です。`;
-  const n=$('#next');n.hidden=false;n.textContent=qi===Q.length-1?'結果を見る':'次へ';n.focus();n.onclick=()=>{qi++;ask()};
- });
-}
-setMode('line');
-}
+// 手相のてならい: 手をうつす・読み・手形帖
+(()=>{
+const T=TE,D=TD,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={g:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const src=(a,l)=>a&&a.length>2?`<details class="sd"><summary>出典 ${a.length}件</summary>${src0(a,l)}</details>`:src0(a,l);
+const src0=(a,l)=>a&&a.length?`<p class="srcs"><b>${l||'出典'}</b>${a.map(k=>`<a href="${D.S[k][1]}" target="_blank" rel="noopener">${esc(D.S[k][0])}</a>`).join('')}</p>`:'';
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),Math.max(3200,m.length*170))};
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---- 手の記号 ----
+const KEYS={side:'LR',heart:'JBSUFM',head:'FGD',gap:'01',life:'WNT',fate:'NWMLKC',fork:'01',short:'01',lsh:'01',kus:'01',nj:'01',fta:'01',f2:'01',fcu:'01',dbl:'01',br:'01',cut:'01',sun:'012',money:'012',mar:'0123',mdir:'012',palm:'012',fing:'012'};
+const PK=['heart','head','life','fate'];
+function enc(h){let s=Object.keys(KEYS).map(k=>h[k]).join('')+h.tip.join('')+h.on.toString(36).padStart(2,'0')+h.ex.toString(36).padStart(2,'0');PK.forEach((k,i)=>{if(h.pt[k])s+='-'+i+h.pt[k].map(p=>p.map(v=>Math.max(0,Math.min(1295,Math.round(v))).toString(36).padStart(2,'0')).join('')).join('')});return s}
+function dec(s){try{const [a,...r]=s.split('-'),h=T.def();const K=Object.keys(KEYS);if(a.length!==K.length+9||!/^([0-9a-e][0-9a-z]){2}$/.test(a.slice(-4)))return null;K.forEach((k,i)=>{if(!KEYS[k].includes(a[i]))throw 0;h[k]=/[0-9]/.test(a[i])?+a[i]:a[i]});h.on=parseInt(a.slice(-4,-2),36)&511;h.ex=parseInt(a.slice(-2),36)&511;h.tip=[...a.slice(K.length,-4)].map(c=>{if(!'0123'.includes(c))throw 0;return+c});r.forEach(x=>{const k=PK[+x[0]],b=x.slice(1);if(!k||b.length%4||b.length<12||b.length>24||/[^0-9a-z]/.test(b))throw 0;const P=[];for(let i=0;i<b.length;i+=4)P.push([Math.min(720,parseInt(b.slice(i,i+2),36)),Math.min(880,parseInt(b.slice(i+2,i+4),36))]);h.pt[k]=P});return h}catch(e){return null}}
+let h=dec(LS.g('myon-tesou-now-v1','')||'')||T.def(),st=0,shown=null,resumed=h.on>0||h.ex>0||h.palm>0||h.fing>0,prev=null;
+const has=T.has,set=T.set;
+const keep=()=>{resumed=false;prev=null;LS.s('myon-tesou-now-v1',enc(h))};
+const SN={L:'左手',R:'右手'};
+// ---- 手形を描く ----
+let raf=0,photo=null;
+function paint(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!photo)T.draw($('#prn'),h);ov();mirror()})}
+// スマホで、えらぶ所のそばに出す小さな手形
+function mirror(){const c=$('#pmc');if(!c.offsetParent)return;const x=c.getContext('2d'),L=h.side==='L'?120:160;x.fillStyle='#F2C230';x.fillRect(0,0,330,360);const p=$('#prn');if(p.width)x.drawImage(p,L*1.5,370*1.5,440*1.5,480*1.5,0,0,330,360);$('#pms').setAttribute('viewBox',`${L} 370 440 480`);$('#pms').innerHTML=$('#ov').innerHTML.replace(/<g class="dot"[\s\S]*?<\/g>/g,'')}
+const act=()=>[h.heart==='M'?'mas':'heart',h.heart==='M'?'mas':'head','life','fate','more','more'][st];
+const pk=()=>[ 'heart','head','life','fate'][st];
+function ov(){const o=$('#ov'),k=pk(),a=act();let s='';
+ if(photo){s+=`<path class="ph-o" d="${T.outP(h)}"/>`;T.lines(h).filter(l=>!l[3]).forEach(([t,P])=>{s+=`<path d="${T.D(T.map(T.cr(P),h))}" class="ph-l" stroke="${T.C[t]}"/>`})}
+ if(st<4){const L=T.lines(h).filter(x=>x[0]===a||(st===1&&a==='mas'&&x[0]==='mas'));L.forEach(([t,P,w])=>{s+=`<path d="${T.D(T.map(T.cr(P),h))}" class="hi${has(h,k)?'':' yet'}" stroke="${T.C[t]}" stroke-width="${w>.9?9:6}"/>`});
+  const kk=k==='head'&&h.heart==='M'?'heart':k,P=T.pts(h,kk);if(P)T.map(P,h).forEach((p,i)=>{if(kk==='life'&&h.lsh&&i>2)return;s+=`<g class="dot" data-i="${i}" data-k="${kk}" tabindex="0" role="button" aria-label="${NM[kk]}の点${i+1}。矢印キーで動かせます" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle r="38" class="ht"/><circle r="12.5" class="dd" stroke="${T.C[a]}"/></g>`})}
+ else{T.lines(h).filter(x=>['sun','money','mar','ex'].includes(x[0])).forEach(([t,P])=>{s+=`<path d="${T.D(T.map(T.cr(P),h))}" class="hi" stroke="${T.C[t]}" stroke-width="6"/>`})}
+ const f=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('dot')?document.activeElement.dataset.i:null;o.innerHTML=s;if(f!=null){const e=o.querySelector(`[data-i="${f}"]`);if(e)e.focus({preventScroll:true})}$('#mih').hidden=h.on>0||!!photo}
+const NM={heart:'感情線',head:'頭脳線',life:'生命線',fate:'運命線'};
+// 点を動かす
+let drag=null;
+const toU=e=>{const r=$('#ov').getBoundingClientRect();let x=(e.clientX-r.left)/r.width*720,y=(e.clientY-r.top)/r.height*880;return[T.mx(x,h),T.iy(y,h)]};
+// 線が折れたり、別の線の場所へ行ったりしない範囲
+const BX={heart:[[190,556],[398,560]],head:[[186,540],[450,770]],life:[[186,404],[470,830]],fate:[[200,500],[398,826]]};
+function lim(k,P,i,p){const B=BX[k],c=(v,a,b)=>Math.max(a,Math.min(b,v));let x=c(p[0],...B[0]),y=c(p[1],...B[1]);const a=P[i-1],b=P[i+1];
+ if(k==='heart'||k==='head'){const s=k==='heart'?-1:1;if(a)x=s>0?Math.max(x,a[0]+22):Math.min(x,a[0]-22);if(b)x=s>0?Math.min(x,b[0]-22):Math.max(x,b[0]+22);[a,b].forEach(q=>{if(q)y=c(y,q[1]-90,q[1]+110)})}
+ else{const s=k==='life'?1:-1;if(a)y=s>0?Math.max(y,a[1]+22):Math.min(y,a[1]-22);if(b)y=s>0?Math.min(y,b[1]-22):Math.max(y,b[1]+22);[a,b].forEach(q=>{if(q)x=c(x,q[0]-120,q[0]+120)})}return[x,y]}
+function setPt(k,i,p){const P=(h.pt[k]||T.pts(h,k)).map(q=>[...q]);const n=P.length-1;if(i===0||i===n){// はしの点は、線ぜんたいを連れて動く
+  const o=P[n-i],B=BX[k],q=[0,1].map(j=>Math.max(B[j][0],Math.min(B[j][1],p[j]))),ax=k==='heart'||k==='head'?0:1,sg=Math.sign(P[i][ax]-o[ax]);if((q[ax]-o[ax])*sg<110)q[ax]=o[ax]+sg*110;const d=[q[0]-P[i][0],q[1]-P[i][1]],m=P.map(v=>[...v]);P.forEach((v,j)=>{const t=Math.abs(j-(n-i))/n;v[0]=m[j][0]+d[0]*t;v[1]=m[j][1]+d[1]*t*t})}
+ else P[i]=lim(k,P,i,p);h.pt[k]=P;const g=T.read(h);['heart','head','life','fate','gap','short'].forEach(q=>h[q]=g[q]);if(h.short&&h.pt.head)h.short=g.short;set(h,k);if(k==='head'||k==='life'){const o=k==='head'?'life':'head';if(has(h,o)||i===0)set(h,'gap')}}
+$('#ov').addEventListener('pointerdown',e=>{let d=e.target.closest('.dot');if(d){const u=toU(e),k=d.dataset.k,Q=T.pts(h,k);let b=1e9;Q.forEach((q,i)=>{const z=Math.hypot(q[0]-u[0],q[1]-u[1]);if(z<b){b=z;d=$(`#ov .dot[data-i="${i}"]`)}});drag={k:d.dataset.k,i:+d.dataset.i};$('#ov').setPointerCapture(e.pointerId);e.preventDefault()}else if(photo){drag={ph:1,x:e.clientX,y:e.clientY,px:photo.x,py:photo.y};$('#ov').setPointerCapture(e.pointerId)}});
+$('#ov').addEventListener('pointermove',e=>{if(!drag)return;if(drag.ph){const r=$('#ov').getBoundingClientRect();photo.x=drag.px+(e.clientX-drag.x)/r.width*100;photo.y=drag.py+(e.clientY-drag.y)/r.height*100;phT();return}setPt(drag.k,drag.i,toU(e));paint()});
+const up=()=>{if(drag&&!drag.ph){keep();panel()}drag=null};$('#ov').addEventListener('pointerup',up);$('#ov').addEventListener('pointercancel',up);
+$('#ov').addEventListener('keydown',e=>{const d=e.target.closest('.dot');if(!d)return;const m={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key];if(!m)return;e.preventDefault();const k=d.dataset.k,i=+d.dataset.i,P=T.pts(h,k)[i];setPt(k,i,[P[0]+(h.side==='R'?-m[0]:m[0]),P[1]+m[1]]);keep();ov();paint();panel()});
+// ---- 段どり ----
+const STP=['感情線','頭脳線','生命線','運命線','細い線','形'];
+const VB={L:'138 372 420 456',R:'162 372 420 456'};
+const opt=(k,v,lab,g,hi)=>{const x={...h,pt:{...h.pt},...g};delete x.pt[k==='gap'?'head':k];if(k==='gap'){delete x.pt.life}if(k==='heart'&&v!=='M'&&h.heart==='M'){delete x.pt.head}return`<button type="button" class="op" data-k="${k}" data-v="${v}" aria-pressed="${has(h,k)&&h[k]==v}">${T.mini(x,hi,{vb:VB[h.side],w:22,all:1})}<span>${lab}</span></button>`};
+const tog=(k,lab)=>`<button type="button" class="tg" data-t="${k}" aria-pressed="${!!h[k]}">${lab}</button>`;
+const GK={mdir:'mar',palm:'',fing:''};
+const seg=(k,a)=>`<div class="seg" role="group">${a.map(([v,l])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${(k==='palm'||k==='fing'||has(h,GK[k]||k))&&h[k]==v}">${l}</button>`).join('')}</div>`;
+const dn=(i,g=h)=>i<4?has(g,pkk(i)):i===4?['sun','money','mar'].some(k=>has(g,k))||g.ex>0:has(g,'tip')||g.palm>0||g.fing>0,pkk=i=>i===1&&h.heart==='M'?'heart':['heart','head','life','fate'][i];
+function panel(){const R=D.R;
+ $('#stp').innerHTML=STP.map((n,i)=>`<button type="button" data-s="${i}" aria-current="${i===st?'step':'false'}" style="--c:${[T.C.heart,T.C.head,T.C.life,T.C.fate,'#B0480B','#17110E'][i]}" class="${dn(i)?'dn':''}"><i>${dn(i)?'✓':i+1}</i>${n}${dn(i)?'<span class="vh">(うつした)</span>':''}</button>`).join('');
+ let b='';
+ if(st===0)b=`<h2>感情線は、どこで終わりますか</h2><p class="ds">${R.heart.q0}</p><div class="ops o6">${['J','B','U','S','F','M'].map(v=>opt('heart',v,R.heart[v].n,{heart:v},v==='M'?['mas']:['heart'])).join('')}</div><div class="tgs">${h.heart==='M'?'':tog('fta','先が二股')}${tog('nj','上にもう一本')}${tog('kus','鎖のように、もこもこ')}</div>`;
+ if(st===1)b=h.heart==='M'?`<h2>頭脳線は、感情線と一本です</h2><p class="ds">ますかけ線の手です。まん中にもう一本見えるときは、感情線の形を選びなおしてください。</p>`:`<h2>頭脳線は、どう下がりますか</h2><p class="ds">${R.head.q0}</p><div class="ops o3">${['F','G','D'].map(v=>opt('head',v,R.head[v].n,{head:v},['head'])).join('')}</div><div class="tgs">${tog('short','短め(中指の下まで)')}${tog('fork','先が二股')}</div>`;
+ if(st===2)b=`<h2>生命線は、どこまで張り出しますか</h2><p class="ds">${R.life.q0}</p><div class="ops o3">${['W','N','T'].map(v=>opt('life',v,R.life[v].n,{life:v},['life'])).join('')}</div>${h.heart==='M'?'':`<p class="ds2">始まりは、頭脳線と</p>${seg('gap',[[0,'くっつく'],[1,'少し離れる']])}`}<div class="tgs">${tog('lsh','短い(途中で終わる)')}${tog('dbl','内側にもう一本')}${tog('br','下で分かれる')}${tog('cut','切れ目がある')}</div>`;
+ if(st===3)b=`<h2>中指へのぼる縦の線はありますか</h2><p class="ds">${R.fate.q0}</p><div class="ops o6">${['W','M','L','K','C','N'].map(v=>opt('fate',v,R.fate[v].n,{fate:v},['fate'])).join('')}</div>${h.fate==='N'&&has(h,'fate')?'':`<div class="tgs">${tog('f2','二本ある')}${tog('fcu','切れ目がある')}</div>`}`;
+ if(st===4)b=`<h2>細い線は、ありますか</h2><p class="ds">見えるものだけで大丈夫です。</p><div class="mo5">
+ <div><p>薬指の下の縦線</p>${seg('sun',[[0,'なし'],[1,'一本'],[2,'何本も']])}</div><div><p>小指の下の縦線</p>${seg('money',[[0,'なし'],[1,'一本'],[2,'何本も']])}</div>
+ <div><p>小指の下、手のはしの横線(結婚線)</p>${seg('mar',[[0,'なし'],[1,'一本'],[2,'二本'],[3,'三本']])}${has(h,'mar')&&h.mar?seg('mdir',[[0,'まっすぐ'],[1,'上向き'],[2,'下向き']]):''}</div>
+ <div class="tipw"><p>見つけた線やしるし<small>いくつでも選べます。めずらしい線なので、無いのがふつうです</small></p><div class="ops ox">${T.EX.map((k,i)=>`<button type="button" class="op" data-x="${i}" aria-pressed="${!!(h.ex>>i&1)}" ${k==='trig'&&h.heart==='M'?'disabled':''}>${T.mini({...T.def(),side:h.side,fate:'N',ex:1<<i},['ex'],{vb:h.side==='R'?'146 366 520 470':'54 366 520 470',w:17,all:1})}<span>${xn(k)}</span></button>`).join('')}</div></div></div>`;
+ if(st===5)b=`<h2>手の形と、指先</h2><p class="ds">分かるところだけで大丈夫です。</p><div class="mo5">
+ <div><p>手のひらの形</p>${seg('palm',[[0,'わからない'],[1,'四角い'],[2,'縦長']])}</div><div><p>指の長さ<small>中指と手のひらをくらべて</small></p>${seg('fing',[[0,'わからない'],[1,'短い'],[2,'長い']])}</div>
+ <div class="tipw"><p>指先のもよう<small>押すたびに、ながれ・うず・ゆみ・まだ</small></p><div class="tips">${T.FK.map((f,i)=>`<button type="button" data-tip="${i}" class="${h.tip[i]===3?'un':''}" aria-label="${f==='人'?'人差し':f}指: ${TN[h.tip[i]]||'まだ'}">${h.tip[i]===3?'<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C32 2 38 12 38 24S33 44 20 44 2 36 2 24 8 2 20 2Z" class="tu"/></svg>':tipS(h.tip[i])}<span>${f==='人'?'人差し':f}</span></button>`).join('')}</div></div></div>`;
+ b+=`<div class="nx">${st<5?`<button type="button" class="btn" data-n>つぎは${STP[st+1]}</button>`:''}<button type="button" class="btn ${st<5?'btn-g':''}" data-read>${st<5?'ここまでで読む':'この手を読む'}</button></div>${prev?'<p class="rst">まっさらにしました。<button type="button" class="lk" data-back>もとに戻す</button></p>':h.on||h.ex||h.palm||h.fing?`<p class="rst">${resumed?'前にうつした手の、つづきです。':''}<button type="button" class="lk" data-reset>はじめからうつす</button></p>`:''}`;
+ $('#stb').innerHTML=b;under()}
+const TN=['ながれ','うず','ゆみ'];
+const XL={trig:['','感情線の先が三つに分かれる',,,'「福の神の相」。人にも運にも好かれるしるしとされます。','','','',['Zh']]},xl=k=>XL[k]||D.L.find(l=>l[0]===k),xn=k=>k==='trig'?'感情線の先が三つ':xl(k)[1];
+const tipS=k=>`<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2C32 2 38 12 38 24S33 44 20 44 2 36 2 24 8 2 20 2Z" class="tb"/>${[['M9 40C9 24 15 16 21 16s8 6 5 12','M4 34C5 18 13 9 21 9s14 8 9 20','M15 42c0-12 3-19 6-19','M31 40c3-6 4-10 4-15'],['M20 24a3 3 0 1 0 .1 0','M20 18a8 8 0 1 0 .1 0','M20 11a14 15 0 1 0 .1 0','M5 14C9 7 31 7 35 14'],['M4 30c8 0 10-9 16-9s8 9 16 9','M4 23c8 0 10-9 16-9s8 9 16 9','M4 37c8 0 10-8 16-8s8 8 16 8','M6 16c6 0 9-7 14-7s8 7 14 7']][k].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+function under(){$('#under').innerHTML=`<div class="seg" role="group" aria-label="うつす手"><button type="button" data-side="L" aria-pressed="${h.side==='L'}">左手</button><button type="button" data-side="R" aria-pressed="${h.side==='R'}">右手</button></div>${photo?`<div class="pc"><label>大きさ<input type="range" id="phS" min="40" max="260" value="${photo.s}"></label><label>かたむき<input type="range" id="phR" min="-180" max="180" value="${photo.r}"></label><button type="button" class="tg" data-ph="c" aria-pressed="${photo.c}">線を濃く見る</button><button type="button" class="tg" data-ph="x">写真をはずす</button></div><p>写真を動かして輪郭に合わせ、線の点をなぞってください。写真はこの端末の中だけで表示しています。</p>`:`<p>${st<4?'点を動かすと、もっと似ます。':'手のひらを見た向きです。'}</p><label class="phb">写真を下に敷く<input type="file" id="phF" accept="image/*"></label>`}`}
+$('#pmb').addEventListener('click',()=>$('#stage').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'}));
+$('#stp').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){st=+b.dataset.s;panel();ov();$(`#stp [data-s="${st}"]`).focus({preventScroll:true})}});
+$('#stb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k){const v=/^\d$/.test(d.v)?+d.v:d.v;if(['heart','head','life','fate'].includes(d.k)){delete h.pt[d.k];if(d.k==='head')h.short=0}if(d.k==='gap'){delete h.pt.head;delete h.pt.life}if(d.k==='heart'&&(v==='M'||h.heart==='M'))delete h.pt.head;h[d.k]=v;if(T.ON.includes(d.k))set(h,d.k);if(d.k==='heart'&&v==='M'&&h.ex>>3&1)h.ex^=8;if(d.k==='fate'&&v==='N')h.f2=h.fcu=0;if(d.k==='fate'&&v==='N'&&h.ex&1){h.ex^=1;toast('運命線が無い手なので、覇王線もはずしました')}if(d.k==='mar'&&!v)h.mdir=0;done(b)}
+ else if(d.t){if(d.t==='short')delete h.pt.head;h[d.t]=h[d.t]?0:1;if(['f2','fcu'].includes(d.t)&&h.fate==='N')h.fate='W';if(d.t==='fta'&&h.fta)h.ex&=~8;const q=['kus','nj','fta'].includes(d.t)?'heart':['f2','fcu'].includes(d.t)?'fate':['short','fork'].includes(d.t)?'head':'life';if(d.t==='lsh'&&h.lsh)h.cut=0;if(d.t==='cut'&&h.cut)h.lsh=0;if(!has(h,q)){set(h,q);toast(`${NM[q]}の形は「${D.R[q][h[q]].n}」にしました。ちがえば選びなおしてください`)}done(b)}
+ else if('x'in d){h.ex^=1<<+d.x;if(+d.x===3&&h.ex&8)h.fta=0;if(T.EX[+d.x]==='haou'&&h.ex&1&&(h.fate==='N'||!has(h,'fate'))){h.fate='W';delete h.pt.fate;set(h,'fate');toast('覇王線は運命線から枝が出る形なので、運命線も一本うつしました')}done(b)}
+ else if('tip'in d){set(h,'tip');h.tip[+d.tip]=(h.tip[+d.tip]+1)%4;if(h.tip.every(t=>t===3))h.on&=255;done(b)}
+ else if('reset'in d){const p=enc(h),sd=h.side;h=T.def();h.side=sd;st=0;keep();LS.s('myon-tesou-now-v1','');prev=p;toast('まっさらにしました。「もとに戻す」で戻せます');$('#res').hidden=true;shown=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}panel();paint();$('#stb [data-back]').focus({preventScroll:true})}
+ else if('back'in d){h=dec(prev);keep();panel();paint();$('#stb .op')?.focus({preventScroll:true})}
+ else if('n'in d){st++;panel();ov();const q=$('#stb h2');q.tabIndex=-1;q.focus({preventScroll:true});const pt=$('#pan').getBoundingClientRect().top;if(innerWidth<760||pt<0)$('#pan').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
+ else if('read'in d)readIt()});
+function done(b){keep();const s=b.dataset.k?`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`:b.dataset.t?`[data-t="${b.dataset.t}"]`:b.dataset.x?`[data-x="${b.dataset.x}"]`:`[data-tip="${b.dataset.tip}"]`;panel();const n=$('#stb '+s);if(n)n.focus({preventScroll:true});paint();$('#seal').hidden=true}
+$('#under').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.side){h.side=b.dataset.side;keep();panel();paint();$(`#under [data-side="${h.side}"]`).focus({preventScroll:true})}if(b.dataset.ph==='x'){URL.revokeObjectURL(photo.u);photo=null;$('#pho').hidden=true;$('#pho').removeAttribute('src');$('#stage').classList.remove('ph');under();paint()}if(b.dataset.ph==='c'){photo.c=!photo.c;phT();under()}});
+$('#under').addEventListener('input',e=>{if(e.target.id==='phS'){photo.s=+e.target.value;phT()}if(e.target.id==='phR'){photo.r=+e.target.value;phT()}});
+$('#under').addEventListener('change',e=>{if(e.target.id!=='phF'||!e.target.files[0])return;const f=e.target.files[0];if(!/^image\//.test(f.type)){toast('写真のファイルを選んでください');return}const u=URL.createObjectURL(f),i=$('#pho');i.onload=()=>{photo={u,x:0,y:0,s:100,r:0,c:false};i.hidden=false;$('#stage').classList.add('ph');$('#seal').hidden=true;phT();if(st>4)st=0;panel();ov()};i.onerror=()=>{URL.revokeObjectURL(u);toast('この写真は開けませんでした。JPEGかPNGで試してください')};i.src=u});
+const phT=()=>{const i=$('#pho');i.style.transform=`translate(-50%,-50%) translate(${photo.x/100*$('#stage').clientWidth}px,${photo.y/100*$('#stage').clientHeight}px) rotate(${photo.r}deg) scale(${photo.s/100})`;i.style.filter=photo.c?'grayscale(1) contrast(1.9) brightness(1.08)':''};
+// ---- 読む ----
+const FX={fork:'fork',short:'short',dbl:'dbl',br:'br',cut:'cut'};
+function items(h){const R=D.R,o=[];const M=h.heart==='M';if(has(h,'heart'))o.push(['heart',M?'mas':'heart',R.heart[h.heart]]);if(!M&&has(h,'head'))o.push(['head','head',R.head[h.head]]);if(has(h,'life'))o.push(['life','life',R.life[h.life]]);if(!M&&has(h,'gap'))o.push(['gap','life',R.gap[h.gap],['head','life']]);if(has(h,'fate'))o.push(['fate','fate',R.fate[h.fate]]);return o}
+const rest=h=>[0,1,2,3].filter(i=>!dn(i,h)&&!(i===1&&h.heart==='M'&&has(h,'heart')));
+function small2(h){const O=D.R.opt,o=[];if(h.heart!=='M'){if(h.short)o.push([O.short,'head']);if(h.fork)o.push([O.fork,'head'])}{const c=h.heart==='M'?'mas':'heart';if(h.fta&&c==='heart')o.push([O.fta,c]);if(h.nj)o.push([O.nj,c]);if(h.kus)o.push([O.kus,c])}if(h.lsh)o.push([O.lsh,'life']);if(h.dbl)o.push([O.dbl,'life']);if(h.br)o.push([O.br,'life']);if(h.cut)o.push([O.cut,'life']);if(h.fate!=='N'){if(h.f2)o.push([O.f2,'fate']);if(h.fcu)o.push([O.fcu,'fate'])}if(has(h,'sun')&&h.sun)o.push([O['sun'+h.sun],'sun']);if(has(h,'money')&&h.money)o.push([O['money'+h.money],'money']);if(has(h,'mar'))o.push([O['mar'+h.mar],'mar']);if(has(h,'mar')&&h.mar&&h.mdir)o.push([O[h.mdir===1?'mup':'mdn'],'mar']);T.EX.forEach((k,i)=>{if(h.ex>>i&1){const l=xl(k);o.push([{n:l[1],j:l[4],s:l[8],o:[],ow:k==='trig'?'1890年の日本の本でも、先が三つに分かれる線は「富と幸運」のしるしでした。':l[5],oc:l[6],go:k==='trig'?'heart':k},'ex'])}});return o}
+const RL={s:['いまと近い','r-s'],d:['別の話','r-d'],o:['いまと逆','r-o'],n:['','']};
+const OR={o:0,s:1,d:2,n:3},old=(o)=>{const a=[...o].sort((x,y)=>OR[x[3]]-OR[y[3]]);return old1(a.slice(0,2))+(a.length>2?`<details class="mr m2"><summary>ほかの本も見る(${a.length-2}冊)</summary>${old1(a.slice(2))}</details>`:'')};
+const old1=(o)=>o.length?`<ul class="old">${o.map(([b,t,q,r])=>`<li><p class="yr"><b>${D.BK[b][0]}</b>${typeof D.BK[b][0]==='number'?'年':''}<span>${D.BK[b][1]}<small>${D.BK[b][2]}</small></span></p><div><p class="tr">${q?'「'+t+'」':t}${RL[r][0]?`<i class="${RL[r][1]}">${RL[r][0]}</i>`:''}</p>${q?`<details><summary>もとの文</summary><p lang="${b==='MJ'?'ja':b==='SX'?'zh-Hant':'en'}">${q}</p></details>`:''}</div></li>`).join('')}</ul>`:'';
+const allS=(x)=>[...new Set([...(x.s||[]),...x.o.map(o=>o[0])])];
+const vb=h=>h.side==='R'?'110 340 500 510':'110 340 500 510';
+function readIt(from){if(!items(h).length&&!small2(h).length&&!h.palm&&!h.fing&&!has(h,'tip')){toast('線の形を一つ選ぶと、読めます');const f=$('#stb .op,#stb .seg button');if(f)f.focus({preventScroll:true});return}$('#toast').classList.remove('on');shown=enc(h);const mine=shown===LS.g('myon-tesou-now-v1','');const g=h,I=items(g),X=small2(g),ALL=[...I.map(i=>i[2]),...X.map(x=>x[0])],cnt={s:0,d:0,o:0};ALL.forEach(x=>x.o.forEach(o=>{if(cnt[o[3]]!=null)cnt[o[3]]++}));const n=cnt.s+cnt.d+cnt.o,op=ALL.flatMap(x=>x.o.filter(o=>o[3]==='o'&&o[2]).map(o=>[x,o]))[0],mix=has(g,'heart')&&(g.heart==='M'||has(g,'head'))?(D.MIX[g.heart]||{})[g.heart==='M'?'M':g.head]:'',RS=rest(g),sum=[mix,has(g,'life')&&mix?D.SUM.life[g.life]:'',has(g,'fate')&&mix?D.SUM.fate[g.fate]:'',mix&&g.ex?(k=>`めずらしい「${xn(k)}」もあります。`)(T.EX.find((k,i)=>g.ex>>i&1)):''].filter(Boolean).join(''),th=D.TH.map(([n,m,i])=>[n,Object.entries(m).map(([k,v])=>(['dbl','br','lsh'].includes(k)||has(g,k)&&!(g.heart==='M'&&(k==='head'||k==='gap')))?v[g[k]]:'').concat(i===1&&g.heart==='M'&&has(g,'heart')?['一つのことを、やり抜く仕事が向くとされます。']:[]).filter(Boolean),i]),tc=[1,0,2].map(k=>g.tip.filter(t=>t===k).length),sh=D.SHAPE[g.palm+'-'+g.fing]||(g.palm?[g.palm===1?'四角い手のひら':'縦長の手のひら',null,g.palm===1?'指が短ければ「地の手」、長ければ「風の手」':'指が短ければ「火の手」、長ければ「水の手」']:g.fing?[g.fing===1?'短い指':'長い指',null,g.fing===1?'手のひらが四角ければ「地の手」、縦長なら「火の手」':'手のひらが四角ければ「風の手」、縦長なら「水の手」']:null);
+ const r=$('#res');r.hidden=false;
+ r.innerHTML=`<div class="rs"><div class="rl"><div class="rp"><canvas id="rpc" width="810" height="990" role="img" aria-label="うつした${SN[g.side]}の手形"></canvas><svg id="rpo" viewBox="0 0 720 880" aria-hidden="true"></svg></div><p class="cap">${SN[g.side]}${from&&!mine?'(リンクで届いた手)':''}<small>手のひらを見た向きです。本物の手形は、左右が逆に写ります。</small></p></div>
+ <div class="rr"><h2 tabindex="-1">この${SN[g.side]}の読み</h2><p class="sub">いまの日本の手相の記事をもとに、ひとことにしました。</p>
+ ${I.length?'':'<p>大きな線をうつすと、ここにひとことが出ます。</p>'}<ul class="kws">${I.map(([k,c,x])=>`<li><span style="--c:${T.C[c]}">${k==='heart'&&g.heart==='M'?'ますかけ線':k==='gap'?'二本の始まり':NM[k]}</span><b>${x.k}${x.kn?`<small>${x.kn}</small>`:''}</b></li>`).join('')}</ul>${RS.length?`<p class="rest"><b>まだうつしていない線</b>${RS.map(i=>`<button type="button" class="tg" data-st="${i}">${STP[i]}</button>`).join('')}</p>`:''}
+ ${sum?`<p class="mix"><small>ひと続きにすると(Myonの見立て)</small>${sum}</p>`:''}
+ ${n?`<div class="cnt"><p>昔の本 ${n}か所と、いまの読みをくらべると</p><div class="cb" role="img" aria-label="近い ${cnt.s}、逆 ${cnt.o}、別の話 ${cnt.d}">${[['s','近い'],['o','逆'],['d','別の話']].filter(a=>cnt[a[0]]).map(([k,l])=>`<span class="c-${k}" style="flex:${cnt[k]}">${l} ${cnt[k]}</span>`).join('')}</div><p class="cn">近いは、言うことも良し悪しも似ている読み。逆は、良し悪しが反対の読み。ほかは「別の話」です。Myonが読んで分けました。</p></div>`:''}
+ <div class="acts"><button type="button" class="btn" data-a="save">手形帖にのこす</button><button type="button" class="btn btn-g" data-a="png">画像で保存</button><button type="button" class="btn btn-g" data-a="link">リンクをコピー</button><button type="button" class="btn btn-g" data-a="other">${g.side==='L'?'右手':'左手'}もうつす</button></div></div></div>
+ ${op?`<figure class="gy"><figcaption>いまと、いちばん反対だった読み</figcaption><div><p><small>いまの日本</small>${op[0].k||op[0].j.split('。').filter(Boolean)[0]+'。'}</p><p><small>${D.BK[op[1][0]][0]}年 ${D.BK[op[1][0]][1]}</small>${op[1][1]}</p></div><p class="small">${op[0].t||op[0].n}の読みです。</p></figure>`:''}
+ <section class="thm"><h3>知りたいことから<small>上の読みを、Myonの言葉で言いかえました</small></h3><ul>${th.map(([n,a,i])=>`<li><h4>${n}</h4>${a.length?a.map(t=>`<p>${t}</p>`).join(''):`<p class="small">${[STP[0],STP[1],STP[2]][i]}をうつすと、ここに出ます。</p>`}</li>`).join('')}</ul></section>
+ <div class="rls">${I.map(([k,c,x,hi])=>`<article class="ln" data-c="${c}"><div class="lt">${T.mini(g,hi||[c],{vb:vb(g),w:20})}</div><div class="lb"><h3>${x.t}</h3><p class="now"><b class="tag">いまの日本</b>${x.j}${x.jn?`<small>${x.jn}</small>`:''}</p>${x.f?`<p class="now"><b class="tag t-k">しらべると</b>${x.f}</p>`:''}${x.q?`<p class="ask"><small>この線をきっかけに</small>${x.q}</p>`:''}</div><div class="lo"><h4>昔の本では</h4>${old(x.o)}${src(allS(x))}</div></article>`).join('')}</div>
+ ${X.length||sh||has(g,'tip')?`<h3 class="h3b">細かい線${sh||has(g,'tip')?'と、手の形':''}</h3><div class="sml">${sh?`<div><h4>${sh[0]}</h4>${sh[1]?`<p>${sh[2]}とされます。<br><small>${sh[1]}。20世紀に広まった、四つに分ける見かたです。</small></p>`:`<p>${sh[2]}と読みます。もう片方も選ぶと決まります。</p>`}${src(['GT'])}</div>`:''}${X.map(([x,c])=>`<div><h4><i style="background:${T.C[c]}"></i>${x.n}</h4><p>${x.j}</p>${x.o.map(o=>`<p class="so"><b>${D.BK[o[0]][0]}${typeof D.BK[o[0]][0]==='number'?'年':''} ${D.BK[o[0]][1]}</b>${o[1]}${RL[o[3]][0]?`<i class="${RL[o[3]][1]}">${RL[o[3]][0]}</i>`:''}</p>`).join('')}${x.f?`<p class="so"><b class="kk">しらべると</b>${x.f}</p>`:''}${x.go?`${x.ow||x.oc?[['昔の本',x.ow],['昔の中国',x.oc]].filter(a=>a[1]).map(a=>`<p class="so"><b>${a[0]}</b>${a[1]}</p>`).join(''):'<p class="so"><b>昔の本</b>読んだ本には、見つかりませんでした。</p>'}${src(x.s)}<button type="button" class="lk" data-line="${x.go}">場所を地図で見る</button>`:src([...allS(x),...(x.fs||[])])}</div>`).join('')}${has(g,'tip')?`<div><h4>指先は、うず${tc[0]}・ながれ${tc[1]}・ゆみ${tc[2]}${tc[0]+tc[1]+tc[2]<5?'(見た'+(tc[0]+tc[1]+tc[2])+'本)':''}</h4><p>${tc[0]+tc[1]+tc[2]<3?'三本より多く見ると、どんな手か分かってきます。日本の人は、うずとながれが半々くらいです。':tc[2]?'ゆみは、日本の人では百本に二、三本。めずらしい型が入っています。':tc[0]>tc[1]?'うずの多い手。日本の人は、うずとながれが半々くらいです。':tc[0]?'うずとながれが、まざった手。日本の人に多い組み合わせです。':'ながれだけの手。小指は、ほとんどの人がながれです。'}</p><p class="so"><b class="kk">しらべると</b>指紋の型で性格が分かる、という証拠は見つかっていません。</p>${src(['OY','NJ'])}</div>`:''}</div>`:''}
+ <p class="note">死や病気を言いあてる読みは、昔の本にたくさんありますが、ここには出していません。変わっていったようすは<button type="button" class="lk" data-go="michi" data-to="inochi">寿命の読みの130年</button>に。</p>`;
+ T.load().then(()=>T.draw($('#rpc'),g));
+ $$('.ln').forEach(a=>{const f=()=>{$('#rpo').innerHTML=T.lines(g).filter(x=>x[0]===a.dataset.c&&!x[3]).map(([t,P])=>`<path d="${T.D(T.map(T.cr(P),g))}" class="hi" stroke="${T.C[t]}" stroke-width="10"/>`).join('')};a.addEventListener('pointerenter',f)});
+ try{history.replaceState(null,'','#h-'+shown)}catch(e){}
+ if(from!==1){const s=$('#seal');s.hidden=false;s.classList.remove('go');void s.offsetWidth;s.classList.add('go');go('utsusu',0);setTimeout(()=>{r.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});$('#res h2').focus({preventScroll:true})},rm?0:620)}}
+$('#res').addEventListener('click',async e=>{const q=e.target.closest('[data-st]');if(q){st=+q.dataset.st;panel();paint();$(innerWidth<760?'#pan':'#top').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});const f=$('#stb .op');if(f)f.focus({preventScroll:true});return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='save'){const B=LS.g(BKK,[]);if(B[0]&&B[0].h===shown){toast('この手は、もう帖にあります');return}B.unshift({h:shown,d:Date.now()});if(!LS.s(BKK,B.slice(0,40))){toast('この端末には保存できませんでした');return}toast('手形帖にのこしました');book()}
+ if(a==='link'){const u=location.origin+location.pathname+'#h-'+shown;try{await navigator.clipboard.writeText(u);toast('リンクをコピーしました')}catch(x){prompt('このリンクをコピーしてください',u)}}
+ if(a==='other'){const s0=dec(shown).side,s=s0==='L'?'R':'L',B=LS.g(BKK,[]);if(!B.some(x=>x.h===shown)){B.unshift({h:shown,d:Date.now()});LS.s(BKK,B.slice(0,40));book()}h=T.def();h.side=s;st=0;keep();panel();paint();$(innerWidth<760?'#pan':'#top').scrollIntoView({behavior:rm?'auto':'smooth'});toast(SN[s0]+'を手形帖にのこしました。'+SN[s]+'は、まっさらから')}
+ if(a==='png')png()});
+// ---- 画像 ----
+async function png(){await T.load();const g=dec(shown),c=document.createElement('canvas');c.width=1200;c.height=1500;const x=c.getContext('2d');x.fillStyle='#F2C230';x.fillRect(0,0,1200,1500);const p=document.createElement('canvas');p.width=1080;p.height=1320;T.draw(p,g);x.drawImage(p,g.side==='L'?222:118,40,860,1051);x.fillStyle='#17110E';x.textAlign='center';const F=(n,f)=>x.font=n+'px "'+f+'",sans-serif';try{await document.fonts.load('40px "Dela Gothic One"','手')}catch(e){}
+ const I=items(g).slice(0,g.heart==='M'?3:5);let y=1172+(5-I.length)*26;I.forEach(([k,cc,q])=>{x.textAlign='right';F(25,'Zen Kaku Gothic New');x.fillText(k==='heart'&&g.heart==='M'?'ますかけ線':k==='gap'?'二本の始まり':NM[k],352,y-2);x.textAlign='left';F(40,'Dela Gothic One');x.fillText(q.k,384,y);y+=58});x.textAlign='center';F(24,'Zen Kaku Gothic New');x.fillText(`${SN[g.side]}・${new Date().toLocaleDateString('ja-JP')}　手相のてならい｜Myon ミュオン`,600,1462);
+ x.save();x.translate(1010,985);x.rotate(.06);x.fillStyle='#D32A12';x.beginPath();x.roundRect?x.roundRect(-46,-46,92,92,12):x.rect(-46,-46,92,92);x.fill();x.fillStyle='#F2C230';F(58,'Dela Gothic One');x.textBaseline='middle';x.fillText('写',0,4);x.restore();
+ c.toBlob(async b=>{const f=new File([b],'tegata.png',{type:'image/png'});if(/Android|iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='tegata.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('画像を保存しました')},'image/png')}
+// ---- 手形帖 ----
+const BKK='myon-tesou-book-v1';let sel=[];
+const dt=d=>{const t=new Date(d);return`${t.getFullYear()}年${t.getMonth()+1}月${t.getDate()}日`};
+const ds=h=>{const o=items(h).map(([k,c,x])=>[k==='gap'?'始まり':h.heart==='M'&&k==='heart'?'ますかけ線':NM[k],x.n]);return o};
+function book(){const B=LS.g(BKK,[]).filter(b=>dec(b.h)),e=$('#book');sel=sel.filter(i=>i<B.length);
+ if(!B.length){const sa={...T.def(),on:31,heart:'J',head:'G',life:'W',fate:'W'},sb={...sa,heart:'B',head:'F',life:'N'};e.innerHTML=`<h2>手形帖</h2><div class="bk0"><svg viewBox="90 340 540 510" aria-hidden="true"><path class="mo" d="${T.outP(sa)}"/>${[[sa,1],[sb,0]].map(([q,c])=>T.lines(q).map(([k,P,s])=>`<path d="${T.D(T.cr(P))}" fill="none" stroke="${c?T.C[k]:'#17110E'}" stroke-width="${c?14:9}" stroke-linecap="round" ${c?'':'stroke-dasharray="10 16"'}/>`).join('')).join('')}</svg><div><p>うつした手をのこすと、右手と左手、去年と今年を重ねて見られます。</p><p class="small">大きな三本はほとんど変わらず、細い線は変わるとされます。半年後にもう一枚うつすと、確かめられます。記録は、この端末の中だけに残ります。</p></div></div>`;return}
+ e.innerHTML=`<h2>手形帖</h2><p class="sub">${B.length>1?'二枚選ぶと、線を重ねてくらべます。':'もう一枚のこすと、重ねてくらべられます。'}記録は、この端末の中だけに残ります。</p><ul class="bks">${B.map((b,i)=>{const g=dec(b.h);return`<li class="${sel.includes(i)?'on':''}"><button type="button" class="bt" data-b="${i}" aria-pressed="${sel.includes(i)}" aria-label="${dt(b.d)}の${SN[g.side]}を選ぶ">${T.mini(g,null,{vb:'0 0 720 880',w:15})}</button><p><b>${SN[g.side]}</b>${dt(b.d)}</p><p class="bo"><button type="button" class="lk" data-open="${i}">読む</button><button type="button" class="lk" data-del="${i}">消す</button></p></li>`}).join('')}</ul><div id="cmp"></div>`;cmp()}
+function cmp(){const B=LS.g(BKK,[]).filter(b=>dec(b.h)),e=$('#cmp');if(!e)return;if(sel.length<2){e.innerHTML='';return}const a=dec(B[sel[0]].h),b=dec(B[sel[1]].h),b2={...b,side:a.side},A=ds(a),C=ds(b),d=[];const mA=Object.fromEntries(A),mC=Object.fromEntries(C);[...new Set([...Object.keys(mA),...Object.keys(mC)])].forEach(k=>d.push([k,mA[k]||'まだ',mC[k]||'まだ']));const lab=i=>`${SN[dec(B[i].h).side]} ${dt(B[i].d)}`;
+ const KI=g=>Object.fromEntries(items(g).filter(q=>q[0]!=='gap').map(([k,c,x])=>[k,x.k])),ka=KI(a),kb=KI(b),dk=['heart','head','life','fate'].filter(k=>ka[k]&&kb[k]&&ka[k]!==kb[k]);const L=a.side==='L'?ka:kb,R=a.side==='L'?kb:ka,older=B[sel[0]].d<=B[sel[1]].d,O1=older?ka:kb,N1=older?kb:ka;const say=a.side!==b.side?(dk.length?`いまの日本によくある見かたでは、左が生まれつき、右がいまの自分。${dk.slice(0,2).map(k=>`${NM[k]}は、もとが「${L[k]}」、いまは「${R[k]}」。`).join('')}`:'うつした線は、左右で同じ形。生まれつきと、いまの自分が近い手と読みます。'):(dk.length?`${dk.slice(0,2).map(k=>`${NM[k]}は、前が「${O1[k]}」、あとが「${N1[k]}」。`).join('')}`:'大きな線の形は、二枚とも同じです。');
+ e.innerHTML=`<p class="mix say2">${say}</p><div class="cm"><svg viewBox="90 330 540 530" role="img" aria-label="二枚の線を重ねた図"><path class="mo" d="${T.outP({...a,palm:0,fing:0})}"/>${[[a,'',14],[b2,'10 16',12]].map(([q,da,w],i)=>T.lines({...q,palm:0,fing:0}).filter(l=>!l[3]).map(([k,P,s])=>`<path d="${T.D(T.map(T.cr(P),{...q,palm:0,fing:0}))}" fill="none" stroke="${i?'#17110E':T.C[k]}" stroke-width="${w*(s<.6?.6:1)}" stroke-linecap="round" stroke-dasharray="${da}"/>`).join('')).join('')}</svg><div><p class="lg"><i></i>${lab(sel[0])}(色の線)<br><i class="ds"></i>${lab(sel[1])}${a.side!==b.side?'(左右を返して重ねています)':''}</p><table><caption class="vh">形のくらべ</caption><tr><th></th><th scope="col">${lab(sel[0]).replace(' ','<br>')}</th><th scope="col">${lab(sel[1]).replace(' ','<br>')}</th></tr>${d.map(([k,x,y])=>`<tr class="${x===y||x==='まだ'||y==='まだ'?'':'df'}"><th scope="row">${k}</th><td>${x}</td><td>${x===y?'同じ':y}</td></tr>`).join('')}</table><p class="small">${a.side!==b.side?'138組のふたごを調べた研究では、同じ人の右手と左手で線の型がそろうのは、およそ三人に二人でした。':'大きな三本がちがって見えたら、うつしかたの差かもしれません。写真を敷くと正確になります。'}</p></div></div>`}
+$('#book').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const B=LS.g(BKK,[]).filter(x=>dec(x.h));if('b'in b.dataset){const i=+b.dataset.b;sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i].slice(-2);book();const n=$(`#book [data-b="${i}"]`);if(n)n.focus({preventScroll:true})}
+ if('open'in b.dataset){h=dec(B[+b.dataset.open].h);keep();panel();paint();readIt()}
+ if('del'in b.dataset){const i=+b.dataset.del,x=B.splice(i,1)[0];LS.s(BKK,B);sel=[];book();const p=document.createElement('p');p.className='undo';p.innerHTML='一枚消しました。<button type="button" class="lk">もとに戻す</button>';$('#book').append(p);p.querySelector('button').onclick=ev=>{ev.stopPropagation();B.splice(i,0,x);LS.s(BKK,B);book()}}});
+// ---- 左右 ----
+$('#lr').innerHTML=`<h2>右手と左手、どちらを見る?</h2><p class="sub">答えは、本によってちがいます。</p><ul class="lrs">${D.LR.map(([n,a,b,l,r,s])=>{const H=(sd,c,t)=>`<figure class="${c}"><svg viewBox="30 30 660 830" aria-hidden="true"><path class="l-${c}" d="${T.outP({...T.def(),side:sd})}"/></svg><figcaption><b>${SN[sd]}</b>${t}</figcaption></figure>`;return`<li><h3>${n}</h3><div class="lh">${H('L',l,a)}${H('R',r,b)}</div>${src(s)}</li>`}).join('')}</ul>`;
+// ---- タブ ----
+const TB=$$('#tabs button'),IDS=TB.map(b=>b.id.slice(2)),built={};
+function go(id,scroll=1,to){if(!IDS.includes(id))id='utsusu';$('#top').classList.toggle('slim',id!=='utsusu');TB.forEach(b=>{const o=b.id==='t-'+id;b.setAttribute('aria-selected',o);b.tabIndex=o?0:-1;$('#p-'+b.id.slice(2)).hidden=!o});if(!built[id]&&window.TP&&TP[id]){TP[id]($('#p-'+id));built[id]=1}const tb=$('#t-'+id);tb.parentNode.scrollLeft=tb.offsetLeft-60;if(to&&document.getElementById(to)){document.getElementById(to).scrollIntoView({block:'start'})}else if(scroll){const y=$('#tabs').offsetTop;scrollTo({top:y,behavior:'instant'})}}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id.slice(2);const was=$('#top').classList.contains('slim');go(id,0);const y0=$('#top').offsetTop+$('#top').offsetHeight,far=scrollY>y0;if(id==='utsusu')paint();if(id==='utsusu'&&was){if($('#res').hidden)scrollTo({top:0,behavior:'instant'});else $('#res').scrollIntoView({behavior:'instant'})}else if(scrollY>y0)scrollTo({top:y0,behavior:far||rm?'instant':'smooth'});try{history.pushState(null,'',id==='utsusu'?location.pathname+location.search:'#'+id)}catch(e){}});
+$('#tabs').addEventListener('keydown',e=>{const i=TB.indexOf(document.activeElement),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:TB.length-1}[e.key];if(n==null)return;e.preventDefault();const b=TB[(n+TB.length)%TB.length];b.focus();b.click()});
+document.addEventListener('click',e=>{const l=e.target.closest('[data-line]');if(l){go('chizu');TP.pick('line',l.dataset.line,1);return}const b=e.target.closest('[data-go]');if(b){go(b.dataset.go,1,b.dataset.to);if(b.dataset.go==='utsusu'){scrollTo({top:0,behavior:'instant'});paint()}}});
+function hash(first){let s='';try{s=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!s)return;if(s.startsWith('h-')){const g=dec(s.slice(2));if(g&&(g.on||g.ex)){h=g;resumed=false;panel();paint();readIt(first?1:0);if(first)setTimeout(()=>$('#res').scrollIntoView(),350)}else toast('このリンクの手は読みとれませんでした');return}if(IDS.includes(s)){go(s);return}const m=s.match(/^(line|mount|gong|mark|body)-(\w+)$/);if(m){go('chizu');TP.pick(m[1],m[2]);return}if(/^faq-\d$/.test(s)){const d=document.getElementById(s);if(d){d.open=true;d.scrollIntoView()}return}const t={inochi:'michi',namae:'michi',ryunen:'chizu',katachi:'chizu'}[s];if(t)go(t,1,s)}
+window.TA={esc,LS,src,toast,rm,go,dec,enc,SN,NM,get h(){return h},tipS,TN};window.TP={};
+panel();
+document.addEventListener('DOMContentLoaded',()=>{book();T.load().then(()=>{paint();$('#stage').classList.add('ok')}).catch(()=>{$('#stage').classList.add('ok','ng');photo||ov()});hash(1);addEventListener('popstate',()=>{if(location.hash.length<2)go('utsusu',0);else hash(0)})});
+})();
