@@ -116,7 +116,7 @@ def fig_compare(f):
     trs = ""
     mk = f.get("marks") or []
     for ri, r in enumerate(rows):
-        tds = "".join(f'<td{" class=nf-e" if str(r[i + 1] if i + 1 < len(r) else "").strip() in ("", "—", "-", "―") else ""}><span class="nf-c-n" aria-hidden="true"><i>{chr(65 + i)}</i><span class="jp">{phrase.jp(c)}</span></span><span class="nf-v">{care_mark(mk[ri][i]) if ri < len(mk) and i < len(mk[ri]) and mk[ri][i] else ""}{inline(r[i + 1] if i + 1 < len(r) else "")}</span></td>' for i, c in enumerate(cols))
+        tds = "".join(f'<td{" class=nf-e" if str(r[i + 1] if i + 1 < len(r) else "").strip() in ("", "—", "-", "―") else ""}><span class="nf-c-n" aria-hidden="true"><i>{chr(65 + i)}</i><span class="jp">{phrase.jp(c)}</span></span><span class="nf-v jp">{care_mark(mk[ri][i]) if ri < len(mk) and i < len(mk[ri]) and mk[ri][i] else ""}{phrase.jp_html(inline(r[i + 1] if i + 1 < len(r) else ""))}</span></td>' for i, c in enumerate(cols))
         gone = [chr(65 + i) for i in range(n) if str(r[i + 1] if i + 1 < len(r) else "").strip() in ("", "—", "-", "―")]      # スマホでは、空のますを1行にまとめる
         if gone:
             tds += f'<td class="nf-rest" aria-hidden="true">{"・".join(gone)} は —</td>'
@@ -156,7 +156,7 @@ def render(f, no):
         raise SystemExit(f"natural: figures の type は {', '.join(KINDS)} のどれかにしてください(いまは {t})")
     body = KINDS[t](f)
     note = f'<p class="nf-note">{inline(f["note"])}</p>' if f.get("note") else ""
-    return (f'<figure class="nf nf-k-{t} rv" id="fig-{no}"><figcaption><span class="nf-no">Fig. {no}</span><span class="nf-kind">{KIND_JA[t]}</span>'
+    return (f'<figure class="nf nf-k-{t} rv" id="fig-{no}"{f' data-s="{esc(f["short"])}"' if f.get("short") else ""}><figcaption><span class="nf-no">Fig. {no}</span><span class="nf-kind">{KIND_JA[t]}</span>'
             f'<span class="nf-t">{inline(f.get("title", ""))}</span></figcaption><div class="nf-in">{body}</div>{note}</figure>')
 
 

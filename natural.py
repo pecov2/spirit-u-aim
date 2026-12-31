@@ -130,7 +130,9 @@ def load(root):
         body = NF.place(body, meta["figures"], fn)
         text = re.sub(r"<[^>]+>", "", m.group(2))
         meta["_min"] = max(1, round(len(re.sub(r"\s", "", text)) / 500))
-        meta["_figs"] = [(int(a), b, html.unescape(re.sub(r"<[^>]+>", "", t)), k) for k, a, b, t in re.findall(r'<figure class="nf nf-k-(\w+)[^"]*" id="fig-(\d+)">.*?<span class="nf-kind">(.*?)</span><span class="nf-t">(.*?)</span></figcaption>', body, re.S)]
+        meta["_figs"] = [(int(a), b, html.unescape(re.sub(r"<[^>]+>", "", t)), k) for k, a, b, t in re.findall(r'<figure class="nf nf-k-(\w+)[^"]*" id="fig-(\d+)"[^>]*>.*?<span class="nf-kind">(.*?)</span><span class="nf-t">(.*?)</span></figcaption>', body, re.S)]
+        meta["_short"] = {int(a): html.unescape(s) for a, s in re.findall(r'id="fig-(\d+)" data-s="([^"]*)"', body)}      # 「すぐ見る」に出す短い名前(figures の short:)
+        meta["_ftx"] = {int(a): re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))[:420] for a, x in re.findall(r'<figure class="nf [^>]*id="fig-(\d+)"[^>]*>(.*?)</figure>', body, re.S)}
         meta["_toc"] = [(i, re.sub(r"<[^>]+>", "", t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)]
         n = [0]
 
@@ -366,7 +368,7 @@ class Site:
 
     def fig_item(self, p, f):
         n, kind, t, k = f
-        w = esc(" ".join([p["title"]] + [TOPICS[x][0] for x in p["_topics"]]))
+        w = esc(" ".join([p["title"]] + [TOPICS[x][0] for x in p["_topics"]] + ([p["_ftx"].get(n, "")] if k != "tbl" else [])))
         return (f'<li data-f="kind:{"cmp" if k in ("compare", "tbl") else "read" if k in ("label", "order") else "how"} theme:{p["theme"]}" data-w="{w}"><a href="{BASE}{esc(p["slug"])}/#{n if k == "tbl" else f"fig-{n}"}"><span class="nt-fg-ic" aria-hidden="true">{FIG_IC[k]}</span>'
                 f'<span class="nt-fg-b"><span class="nt-fg-k">{FIG_JA[k]}</span><b class="jp">{phrase.jp(t)}</b><span class="nt-fg-p">{esc(p.get("cover") or "")}</span></span></a></li>')
 
@@ -384,7 +386,7 @@ class Site:
         """さがす: 検索らんと、章・話題の絞りこみ、すべての記事の一覧。"""
         th = "".join(f'<button type="button" data-k="theme" data-v="{k}" data-n="{v[1]}" aria-pressed="false"><i style="background:{v[3]}"></i>{v[1]}<small></small></button>' for k, v in THEMES.items())
         tp = "".join(f'<button type="button" data-k="topic" data-v="{t}" data-n="{v[0]}" aria-pressed="false">{v[0]}<small></small></button>' for t, v in TOPICS.items() if any(t in p["_topics"] for p in posts))
-        return (f'{side.form(BASE, "list", "例: 石けん、電気毛布")}<p class="sd-emp" hidden>とっておいた記事は、まだありません。記事の「とっておく」を押すと、この端末のここに並びます。</p><button type="button" class="sd-fold" hidden aria-expanded="true">しぼりこみ<small>場所・話題・しるし</small></button>'
+        return (f'{side.form(BASE, "list", "例: 石けん、電気毛布")}<p class="sd-emp" hidden>とっておいた記事は、まだありません。記事の「とっておく」を押すと、この端末のここに並びます。下は、すべての記事です。</p><button type="button" class="sd-fold" hidden aria-expanded="true">しぼりこみ<small>場所・話題・しるし</small></button>'
                 f'<div class="sd-fs"><div class="sd-f"><span id="f-th">場所</span><div role="group" aria-labelledby="f-th">{th}</div></div><div class="sd-f"><span id="f-tp">話題</span><div role="group" aria-labelledby="f-tp">{tp}</div></div><div class="sd-f sd-mine" hidden><span id="f-me">しるし</span><div role="group" aria-labelledby="f-me"><button type="button" data-k="mine" data-v="saved" data-n="とっておき" aria-pressed="false" hidden>とっておき<small></small></button><button type="button" data-k="mine" data-v="half" data-n="読みかけ" aria-pressed="false" hidden>読みかけ<small></small></button><button type="button" data-k="mine" data-v="new" data-n="新着" aria-pressed="false" hidden>前に来てからの新着<small></small></button></div></div></div>'
                 f'<div class="sd-list" data-src="{BASE}search.json"><div class="sd-bar"><p class="sd-count" role="status">{len(posts)}本(新しい順)</p><button type="button" class="sd-clear" hidden>条件を消す</button></div>'
                 f'<div class="sd-none" hidden><p>見つかりませんでした。短い言葉や、べつの言い方でためしてみてください(例: 「台所用ラップ」→「ラップ」)。</p><ul>{"".join(f'<li><a href="{BASE}list/?topic={t}">{v[0]}</a></li>' for t, v in TOPICS.items() if any(t in p["_topics"] for p in posts))}</ul><p><a class="sd-main" href="/articles/">Myon 全体の記事とアプリからさがす →</a></p></div>'
@@ -532,7 +534,7 @@ class Site:
         figl = "".join(f'<li><a href="#fig-{n}"><span class="sd-n">{n}</span><span class="jp">{phrase.jp(t)}</span></a></li>' for n, kind, t, k in p["_figs"])
         figbox = f'<div class="sd-figl"><p class="sd-figl-h">図と比較表</p><ol>{figl}</ol></div>' if figl else ""
         figl += "".join(f'<li><a href="#{i}"><span class="sd-n">表</span><span class="jp">{phrase.jp(t)}</span></a></li>' for i, t in p["_tbls"])
-        jumps = "".join(f'<a href="#fig-{n}">{FIG_JA[k]}' + (f' {n}' if sum(1 for x in p["_figs"] if x[3] == k) > 1 else "") + '</a>' for n, kind, t, k in p["_figs"][:4]) + "".join(f'<a href="#{i}">一覧表</a>' for i, t in p["_tbls"][:1])
+        jumps = "".join(f'<a href="#fig-{n}">{esc(p["_short"].get(n) or FIG_JA[k])}</a>' for n, kind, t, k in p["_figs"][:4]) + "".join(f'<a href="#{i}">一覧表</a>' for i, t in p["_tbls"][:1])
         pr = '<p class="nt-prnote">この記事には、商品の紹介(PR・アフィリエイト広告)が含まれます。</p>' if p.get("products") else ""
         a, b = side.split_title(p["title"])
         body = f"""<article class="nt-post" data-slug="{esc(p['slug'])}" data-name="{esc(a)}">

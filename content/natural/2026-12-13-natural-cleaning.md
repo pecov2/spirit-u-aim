@@ -23,6 +23,7 @@ plant: lemon
 figures:
   - type: scale
     title: 汚れと、それを落とすものの性質(pH)
+    short: 汚れと洗剤のpH
     min: 0
     max: 14
     left: 酸性
@@ -39,6 +40,7 @@ figures:
     note: 汚れは、反対の性質のもので中和すると落としやすくなります。pHの数字は目安です。
   - type: compare
     title: 重曹・セスキ・クエン酸の使い分け
+    short: 3つの使い分け
     cols: [重曹, セスキ炭酸ソーダ, クエン酸]
     sub: [弱アルカリ性, 弱アルカリ性, 酸性]
     rows:

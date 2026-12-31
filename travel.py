@@ -673,6 +673,9 @@ class Site:
         out = ""
         for r, k in ((MINE, "時間"), (re.compile("最寄り駅|バス|行き方|アクセス|電車"), "行き方")):
             x = next((x for x in p["info"] if r.search(str(x.get("k"))) and (k == "行き方" or re.search(r"\d", str(x.get("v"))))), None)
+            if not x and k == "時間":      # 三山のように、場所ごとに時間がちがうとき
+                y = next((x for x in p["info"] if re.search(r"(?:参拝|開門|拝観|受付)時間.*\d:\d", str(x.get("v")))), None)
+                x = {"v": f'{y["k"]} {y["v"]}'} if y else None
             if x:
                 v = str(x["v"])
                 v = (self.months(v) if k == "時間" else "") or self.short(v)
@@ -797,7 +800,7 @@ class Site:
         have = {m for p in posts for e in p["events"] for m in ev_months(e)}
         mo = "".join(f'<button type="button" data-k="m" data-v="{m}" data-n="{m}月に行事" aria-pressed="false">{m}月<small></small></button>' for m in [(self.today.month - 1 + i) % 12 + 1 for i in range(12)] if m in have)
         grp = lambda i, t, b: f'<div class="sd-f"><span id="f-{i}">{t}</span><div{" class=g6" if i == "m" else ""} role="group" aria-labelledby="f-{i}">{b}</div></div>'
-        return (f'{side.form(BASE, "list", "例: 初詣、京都")}<p class="sd-emp" hidden>行きたい駅は、まだありません。記事の「行きたい駅に入れる」を押すと、この端末のここに並びます。</p><button type="button" class="sd-fold" hidden aria-expanded="true">しぼりこみ<small>種類・地方・行事の月・しるし</small></button>'
+        return (f'{side.form(BASE, "list", "例: 初詣、京都")}<p class="sd-emp" hidden>行きたい駅は、まだありません。記事の「行きたい駅に入れる」を押すと、この端末のここに並びます。下は、すべての駅です。</p><button type="button" class="sd-fold" hidden aria-expanded="true">しぼりこみ<small>種類・地方・行事の月・しるし</small></button>'
                 f'<div class="sd-fs">{grp("k", "種類", kd)}{grp("a", "地方", ar)}{grp("m", "行事の月", mo)}<div class="sd-f sd-mine" hidden><span id="f-me">しるし</span><div role="group" aria-labelledby="f-me"><button type="button" data-k="mine" data-v="saved" data-n="行きたい駅" aria-pressed="false" hidden>行きたい駅<small></small></button><button type="button" data-k="mine" data-v="half" data-n="読みかけ" aria-pressed="false" hidden>読みかけ<small></small></button><button type="button" data-k="mine" data-v="new" data-n="新着" aria-pressed="false" hidden>前に来てからの新着<small></small></button></div></div></div>'
                 f'<div class="sd-list" data-src="{BASE}search.json"><div class="sd-bar"><p class="sd-count" role="status">{len(posts)}本(新しい順)</p><button type="button" class="sd-clear" hidden>条件を消す</button></div>'
                 f'<div class="sd-none" hidden><p>見つかりませんでした。短い言葉でためすか、地方からえらんでみてください。</p><ul>{"".join(f'<li><a href="{BASE}list/?area={k}"><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}</a></li>' for k in self.used_areas)}</ul><p><a class="sd-main" href="/articles/">Myon 全体の記事とアプリからさがす →</a></p></div>'
@@ -969,6 +972,8 @@ class Site:
     def hours(self, p):
         """トップの「行きたい駅」に添える、時間の1行。"""
         x = next((x for x in p["info"] if x.get("k") and MINE.search(str(x["k"])) and re.search(r"\d", str(x.get("v", "")))), None)
+        if not x:
+            x = next((x for x in p["info"] if re.search(r"(?:参拝|開門|拝観|受付)時間.*\d:\d", str(x.get("v")))), None)
         if not x:
             return ("お正月: " + re.split("。", self.ny(p))[0]) if self.ny(p) else ""
         v = str(x["v"])

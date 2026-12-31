@@ -23,6 +23,7 @@ products:
 figures:
   - type: steps
     title: 洗濯表示は、この順に並んでいる
+    short: 記号の並び
     items:
       - [洗濯(おけの形), 家で洗えるか。数字は液温の上限、手の形は手洗い, oke]
       - [漂白(三角), 漂白剤を使えるか、どの種類なら使えるか, sankaku]
@@ -32,6 +33,7 @@ figures:
     note: 5つの基本記号に×が重なっていると、その処理はできないという意味です。
   - type: compare
     title: 自然乾燥の記号(四角の中の線)
+    short: 干し方の記号
     cols: [つり干し, 平干し]
     sub: [縦の線, 横の線]
     marks:

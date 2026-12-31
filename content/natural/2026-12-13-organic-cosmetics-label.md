@@ -15,6 +15,7 @@ plant: chamomile
 figures:
   - type: order
     title: 全成分表示の並び方
+    short: 成分の並び順
     above: 配合量の多い順
     below: ここから下は、配合量1%以下の成分と着色剤。順番を問わずに並べてよい
     items: [水, グリセリン, BG, スクワラン, ホホバ種子油, カミツレ花エキス, トコフェロール, 酸化鉄]
@@ -22,6 +23,7 @@ figures:
     note: 成分名と並びは説明のための例で、実在の商品ではありません。横棒の長さも、量の目安ではなくイメージです。
   - type: compare
     title: 代表的な民間の認証
+    short: 認証の比較
     cols: [COSMOS, ECOCERT, NATRUE, USDA Organic]
     sub: [コスモス, エコサート, ネイトゥルー, アメリカの有機認証]
     rows:

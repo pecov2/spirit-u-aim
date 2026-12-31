@@ -703,3 +703,10 @@ html:not(.js) .tv-nav .tv-nav-myon{margin:0}
 .tv-evs .tv-tt-b>small{font-size:.9em}
 .tv-vig{height:210px}
 @media(max-width:45em){.tv-vig{height:136px}}
+
+.tv-skip{color:#FBF8F0!important}
+.tv-body p,.tv-body li,.tv-post-lead{text-wrap:pretty}
+.tv-post-ticket .tv-tk-r{font-size:calc(.9rem*var(--fz,1))}.tv-body .tv-prod-note{font-size:calc(.92rem*var(--fz,1))}
+.tv-body .tv-src li a{display:inline;padding:0}.tv-body .tv-src li{margin:.85em 0}
+.tv-cont{order:0}.tv-cont.end{order:8}
+@media(max-width:45em){.tv-post-ticket .tv-tk-r{font-size:calc(.92rem*var(--fz,1))}.tv-rw .t-m{display:none}.tv-rw .t-s{margin-top:0}.tv-head-in{flex-wrap:wrap;padding-block:6px}.tv-logo{min-width:0}}

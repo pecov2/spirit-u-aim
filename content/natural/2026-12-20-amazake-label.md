@@ -29,6 +29,7 @@ products:
 figures:
   - type: compare
     title: 米麹の甘酒と、酒粕の甘酒をくらべる
+    short: 2つの甘酒
     cols: [米麹の甘酒, 酒粕の甘酒]
     sub: [ご飯と麹からつくる, 酒粕をお湯でとかす]
     rows:

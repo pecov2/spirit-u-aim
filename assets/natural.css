@@ -633,3 +633,19 @@ html:not(.js) .nt-nav .nt-nav-myon{margin:0;padding:6px 14px}
 @media(max-width:45em){.nt-body .nf-steps.v{grid-template-columns:1fr;gap:0}.nf-steps.v li:not(:last-child)::before{display:block}
  .nt-jmp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -18px 0;padding:0 18px;gap:12px}.nt-jmp::-webkit-scrollbar{display:none}.nt-jmp>*{flex:none}}
 .nf-steps.v li{align-content:start}
+
+.nt-skip{color:var(--sd-on)!important}
+.nt-body p,.nt-body li,.nt-post-lead{text-wrap:pretty}
+.nt-toc a:focus-visible,.tv-toc a:focus-visible{outline-offset:-2px}
+.nf-seg{display:none}
+.nf-cmp th[scope=row]{min-width:7em}
+.nt-fg-k,.nt-jmp small{font-size:.82rem}
+@media(max-width:45em){
+ .nf-seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 18px 14px;margin:0 0 6px}.nf-seg::-webkit-scrollbar{display:none}
+ .nf-seg button{flex:none;min-height:40px;padding:0 13px;font:inherit;font-size:.86rem;font-weight:700;color:var(--moss2);background:none;border:1px solid var(--line2);border-radius:99px;cursor:pointer}
+ .nf-seg button[aria-pressed=true]{background:var(--moss2);color:var(--sd-on);border-color:var(--moss2)}
+ .nf-off,.nf-cmp.only .nf-rest{display:none!important}
+ .nt-jmp{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0;gap:2px 14px}.nt-jmp>span{flex:1 1 100%}
+ .nt-head-in{flex-wrap:wrap}
+}
+@media(max-width:45em){.nf-seg+.nf-cmp{margin-top:0!important}}

@@ -24,6 +24,7 @@ products:
 figures:
   - type: compare
     title: 乾燥した黒豆と、黒豆の煮豆。表示のちがい
+    short: 乾燥豆と煮豆
     cols: [乾燥した黒豆, 黒豆の煮豆]
     sub: [農産物(生鮮食品), 加工食品]
     rows:

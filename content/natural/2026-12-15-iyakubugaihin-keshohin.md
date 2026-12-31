@@ -20,6 +20,7 @@ sources:
 figures:
   - type: compare
     title: 化粧品と医薬部外品(薬用化粧品)のちがい
+    short: 2つのちがい
     cols: [化粧品, 医薬部外品(薬用化粧品など)]
     sub: [作用が緩和なもの, 作用が緩和で、国が指定するもの]
     rows:

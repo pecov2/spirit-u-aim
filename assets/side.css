@@ -110,8 +110,15 @@ html:not(.js) .sd-f,html:not(.js) .sd-find,html:not(.js) .sd-clear{display:none}
 
 .sd-fold{display:none}
 .sd-f.none,.sd-fs.q button.zero{display:none}
-.sd-row{position:relative}.sd-off{position:absolute;right:0;top:12px;min-height:44px;padding:0 12px;font:inherit;font-size:.84rem;font-weight:700;color:var(--sd-acc);background:var(--sd-panel);border:1px solid var(--sd-line2);cursor:pointer}.sd-off:hover{border-color:var(--sd-acc)}
-@media(max-width:45em){.sd-off{position:static;display:block;margin:-6px 0 14px auto}}
+/* 一覧の行のしおり */
+.sd-row{position:relative}.js .sd-list .sd-row>a{padding-right:52px!important}
+.sd-bm{position:absolute;right:0;top:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--sd-key);background:none;border:1px solid transparent;cursor:pointer}.sd-bm:hover{border-color:var(--sd-line2);background:var(--sd-panel)}
+.sd-bm svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.sd-bm[aria-pressed=true]{color:var(--sd-acc)}.sd-bm[aria-pressed=true] svg{fill:currentColor}
+/* 動きの部品があとから出ても、下の文がずれないように場所を空けておく */
+.js .sd-tools[hidden]{display:flex!important;visibility:hidden}
+/* 前の続きから開いたときの知らせ */
+.sd-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100% - 28px);padding:6px 8px 6px 18px;font-family:var(--sd-sans);font-size:.9rem;color:var(--sd-on);background:var(--sd-key);box-shadow:0 10px 26px -10px rgba(0,0,0,.5);white-space:nowrap}.sd-toast button{min-height:40px;padding:0 14px;font:inherit;font-weight:700;color:inherit;background:none;border:1px solid currentColor;cursor:pointer}
+.sd-tofig{font-size:.88rem;color:var(--sd-acc);font-weight:700}
 .sd-see{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:.86rem;font-weight:700;color:var(--sd-acc);white-space:nowrap}
 .sd-emp{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--sd-acc);background:var(--sd-panel);font-size:.92rem}
 @media(max-width:45em){.sd-fold{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin:12px 0 0;padding:0 14px;font:inherit;font-size:.9rem;font-weight:700;color:var(--sd-key);background:var(--sd-panel);border:1px solid var(--sd-line2);text-align:left}.sd-fold::after{content:"";width:8px;height:8px;border-right:2px solid var(--sd-acc);border-bottom:2px solid var(--sd-acc);transform:rotate(-135deg) translate(-2px,-2px);margin-left:auto}.sd-fold[aria-expanded=false]::after{transform:rotate(45deg) translate(-2px,-2px)}.sd-fold small{font-weight:400;color:var(--sd-ink2)}.sd-fs{margin-top:12px}.sd-fs.fold{display:none}.sd-bar{margin-top:16px}.sd-f button.zero{display:none}}
@@ -160,6 +167,7 @@ html:not(.js) .sd-f,html:not(.js) .sd-find,html:not(.js) .sd-clear{display:none}
  .tb-card thead,.tb-order thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .tb-card tr{border:1px solid var(--sd-line2)!important;background:var(--sd-panel);margin:0 0 12px;padding:0}
  .tb-card .tb-h{padding:11px 16px!important;border:0!important;border-bottom:1px solid var(--sd-line2)!important;background:var(--sd-head-bg)!important;color:var(--sd-key)!important;font-family:var(--sd-head);font-weight:800;font-size:1rem}
+ .tb-card .tb-h[data-l]::before{content:attr(data-l) ": ";font-family:var(--sd-sans);font-size:.8em;font-weight:700;color:var(--sd-ink2)}
  .tb-card td{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:0 12px;padding:9px 16px!important;border:0!important;border-top:1px dotted var(--sd-line2)!important;line-height:1.75}
  .tb-card .tb-h+td{border-top:0!important}
  .tb-num tr{display:grid;grid-template-columns:3.1em minmax(0,1fr)}
@@ -184,3 +192,6 @@ html:not(.js) .sd-f,html:not(.js) .sd-find,html:not(.js) .sd-clear{display:none}
 @media(max-width:22em){.sd-tools{flex-wrap:wrap}}
 @media print{.sd-tools,.sd-toc,.sd-chap,.sd-resume,.sd-jump{display:none!important}}
 @media(max-width:16em){.nb{white-space:normal}.tv-app-n,.nt-app-n{min-width:0;overflow-wrap:anywhere}}
+.sd-cut{display:none!important}
+.sd-more{display:block;width:100%;min-height:46px;margin:12px 0 0;font:inherit;font-size:.92rem;font-weight:700;color:var(--sd-key);background:none;border:1px solid var(--sd-key);cursor:pointer}
+@media(max-width:45em){.js .sd-list .sd-row>a{padding-right:0!important}.sd-list .sd-row .tv-rw-k{padding-right:46px}.sd-list .nt-row .nt-lab{max-width:calc(100% - 50px)}.sd-bm{top:5px}}

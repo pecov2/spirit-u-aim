@@ -43,6 +43,7 @@ figures:
     note: 説明のための例です。実在の商品のものではありません。
   - type: compare
     title: GOTSとOCS、ラベルの区分をくらべる
+    short: 認証の比較
     cols: [GOTS, OCS]
     sub: [加工の工程まで見る基準, 有機の原料をたどる基準]
     rows:

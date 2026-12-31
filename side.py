@@ -170,7 +170,7 @@ def tables(body):
         if order:      # 順番の表は、線でつないだ道すじの形
             trs = "".join("<tr>" + f'<td class="tb-n"><span>{strip(c[0]).strip()}</span></td><td class="tb-h">{c[1]}</td>' + "".join(f'<td data-l="{esc(heads[i])}"><span class="tb-v">{c[i]}</span></td>' for i in range(2, len(c))) + "</tr>" for c in cells if len(c) > 1)
         else:
-            trs = "".join("<tr>" + "".join((f'<th scope="row" class="tb-h jp">{phrase.jp_html(x)}</th>' if i == 0 else f'<td data-l="{esc(heads[i]) if i < n else ""}"{" class=tb-e" if strip(x).strip() in ("", "—", "-", "―") else ""}><span class="tb-v">{x}</span></td>') for i, x in enumerate(c)) + "</tr>" for c in cells)
+            trs = "".join("<tr>" + "".join((f'<th scope="row" class="tb-h jp"{f' data-l="{esc(heads[0])}"' if n > 2 and re.search("[(（]", heads[0]) else ""}>{phrase.jp_html(x)}</th>' if i == 0 else f'<td data-l="{esc(heads[i]) if i < n else ""}"{" class=tb-e" if strip(x).strip() in ("", "—", "-", "―") else ""}><span class="tb-v">{x}</span></td>') for i, x in enumerate(c)) + "</tr>" for c in cells)
         return f'<div class="tbl {kind}{blank}"><table>{head}<tbody>{trs}</tbody></table></div>'
     return re.sub(r"<table>.*?</table>", one, body, flags=re.S)
 
@@ -258,9 +258,9 @@ def css(root):
 
 
 # ---------- 数字と単位を、行の終わりで分けない ----------
-_NB = re.compile(r"(?:約|およそ)?\d[\d,.]*(?:〜約?\d[\d,.]*)?(?:km|cm|mm|kg|mg|mL|ml|m|g|L|℃|%|分|時間|時|円|段|年|台|本|回|日|月|人|番|体|社|つ|か所|ヶ所|歳)(?:\d{1,2}(?:分|日|月))?|(?<![ァ-ヴー])[ァ-ヴー]{5,7}(?![ァ-ヴー])")
+_NB = re.compile(r"(?:約|およそ)?\d[\d,.]*(?:〜約?\d[\d,.]*)?(?:km|cm|mm|kg|mg|mL|ml|m|g|L|℃|%|分|時間|時|円|段|年|台|本|回|日|月|人|番|体|社|つ|か所|ヶ所|歳)(?:\d{1,2}(?:分|日|月))?|(?<![ァ-ヴー])[ァ-ヴー]{5,6}(?![ァ-ヴー])")
 
 
 def nb(h):
-    """本文の「約7.5km」「2,446段」などを、途中で折り返さないようにする(タグの中は触らない)。カタカナの言葉(5〜7文字)も分けない。"""
+    """本文の「約7.5km」「2,446段」などを、途中で折り返さないようにする(タグの中は触らない)。カタカナの言葉(5〜6文字)も分けない。"""
     return "".join(x if x.startswith("<") else _NB.sub(lambda m: f'<span class="nb">{m.group(0)}</span>', x) for x in re.split(r"(<[^>]+>)", h))

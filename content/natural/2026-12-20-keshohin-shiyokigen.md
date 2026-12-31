@@ -18,6 +18,7 @@ sources:
 figures:
   - type: compare
     title: 使用期限が「書いてある化粧品」と「書いていない化粧品」
+    short: 期限の有無
     cols: [使用期限が書いてある, 使用期限が書いていない]
     sub: [国が指定する化粧品, それ以外の化粧品]
     rows:
