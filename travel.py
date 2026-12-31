@@ -515,7 +515,7 @@ def place_products(p, aff):
     if rest:
         k = body.rfind("<h2")
         body = body[:k] + rest + body[k:] if k > 0 else body + rest
-    return number_products(body)
+    return side.no_marks(number_products(body), p["slug"])
 
 
 def fmt_date(d):
