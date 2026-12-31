@@ -132,7 +132,14 @@ def calm(h):
 
 def tail(h):
     """段落や行の最後の3字だけを、ひとかたまりにする(最後の行が「す。」だけにならず、前の行も大きく空かない)。"""
-    return re.sub(r"([^<>&;]{10,}?)([^<>&;\s]{3})(\s*</(?:p|li)>)", r'\1<span class="nb tl">\2</span>\3', h)
+    return re.sub(r"([^<>&;{}]{10,}?)([^<>&;{}\s]{3})(\s*</(?:p|li)>)", r'\1<span class="nb tl">\2</span>\3', h)
+
+
+def no_marks(body, slug):
+    """{{product 0}} のような置き場所の印が、置きかわらずに残っていたら、ビルドを止める。"""
+    if "{{" in body:
+        raise SystemExit(f"{slug}: 本文に {{{{…}}}} の印が残っています: {re.sub(r'<[^>]+>', '', body[body.find('{{'):])[:40]}")
+    return body
 
 
 def save_end(slug):
