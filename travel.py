@@ -676,10 +676,13 @@ class Site:
             if not x and k == "時間":      # 三山のように、場所ごとに時間がちがうとき
                 y = next((x for x in p["info"] if re.search(r"(?:参拝|開門|拝観|受付)時間.*\d:\d", str(x.get("v")))), None)
                 x = {"v": f'{y["k"]} {y["v"]}'} if y else None
+            if k == "時間" and x and "お朝事" in str(x.get("k", "")):      # お朝事は法要の始まる時刻なので、内陣に入れる時間があればそちらを出す
+                x = next((y for y in p["info"] if "内陣" in str(y.get("k"))), x)
             if x:
+                lab = "内陣" if k == "時間" and "内陣" in str(x.get("k", "")) else "お朝事" if k == "時間" and "お朝事" in str(x.get("k", "")) else k
                 v = str(x["v"])
                 v = (self.months(v) if k == "時間" else "") or self.short(v)
-                out += f'<span><b>{k}</b><span>{side.nb(esc(v))}</span></span>'
+                out += f'<span><b>{lab}</b><span>{side.nb(esc(v))}</span></span>'
                 if k == "時間" and self.ny(p):
                     out += f'<span><b>正月</b><span>{side.nb(esc(re.split(r"。", self.ny(p))[0]))}</span></span>'
             elif k == "時間" and p["kind"] in ("shrine", "temple"):      # 時間がわからない駅は、わかっている正月のことだけを出す
@@ -960,6 +963,9 @@ class Site:
         """1文目だけ。短すぎるときは2文目まで、長いときは「〜分」までで切る。"""
         a = [x for x in re.split(r"(?<=。)", v) if x]
         s = a[0] if len(a[0]) > 7 or len(a) < 2 else a[0] + a[1]
+        if len(a) > 1 and s == a[0] and "時間" in s and not re.search(r"\d:\d", s) and re.search(r"\d:\d", a[1]):
+            s = a[0] + a[1]
+        s = s.rstrip("。") + (")" if s.count("(") > s.count(")") else "")      # かっこの中の「。」で切れたとき
         m = re.match(r"^.{8,}?分(?=、)", s) if len(s) > 45 else None
         return (m.group(0) if m else s).rstrip("。")
 

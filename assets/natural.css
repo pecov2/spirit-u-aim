@@ -641,7 +641,7 @@ html:not(.js) .nt-nav .nt-nav-myon{margin:0;padding:6px 14px}
 .nf-cmp th[scope=row]{min-width:7em}
 .nt-fg-k,.nt-jmp small{font-size:.82rem}
 @media(max-width:45em){
- .nf-seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 18px 14px;margin:0 0 6px}.nf-seg::-webkit-scrollbar{display:none}
+ .nf-seg{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 14px;margin:0 0 6px}.nf-seg::-webkit-scrollbar{display:none}
  .nf-seg button{flex:none;min-height:40px;padding:0 13px;font:inherit;font-size:.86rem;font-weight:700;color:var(--moss2);background:none;border:1px solid var(--line2);border-radius:99px;cursor:pointer}
  .nf-seg button[aria-pressed=true]{background:var(--moss2);color:var(--sd-on);border-color:var(--moss2)}
  .nf-off,.nf-cmp.only .nf-rest{display:none!important}
@@ -649,3 +649,7 @@ html:not(.js) .nt-nav .nt-nav-myon{margin:0;padding:6px 14px}
  .nt-head-in{flex-wrap:wrap}
 }
 @media(max-width:45em){.nf-seg+.nf-cmp{margin-top:0!important}}
+@media(max-width:17em){.nf-cmp.stack td{grid-template-columns:1fr!important}.nf-cmp.side tbody tr{grid-template-columns:1fr!important}.nf-cmp.side td+td{border-left:0!important;border-top:1px dotted var(--line2)!important}}
+@media(min-width:45.01em){.nf-k-compare .nf-in{font-size:calc(.92rem*min(var(--fz,1),1.1))}}
+.sd-figs.q{display:flex;flex-direction:column}
+@media(max-width:45em){.nf-cmp.stack td:not(.nf-e):not(.nf-off){display:flex;flex-wrap:wrap}.nf-cmp.stack td:not(.nf-e)>.nf-c-n{flex:0 0 8.6em;max-width:100%}.nf-cmp.stack td:not(.nf-e)>:not(.nf-c-n){flex:1 1 9em;min-width:0}.nf-seg button{max-width:100%;text-align:left}}

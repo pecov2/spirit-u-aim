@@ -550,7 +550,7 @@ class Site:
 </div></header>
 <div class="nt-w nt-post-grid">
   <aside class="nt-side"><nav class="nt-toc" aria-label="この記事の目次"><p class="nt-toc-h">目次</p><ol>{side.toc_list(p)}</ol>{figbox}</nav></aside>
-  <div class="nt-body{" nocap" if re.search(r"</?p>\s*[一-龥々]{2}", body_html[:40]) else ""}">
+  <div class="nt-body{" nocap" if re.search(r"</?p>\s*(?:[一-龥々]{2}|[0-9])", body_html[:40]) else ""}">
 {side.points(p, jumps, pr)}
 {pr if not p["_points"] else ""}
 {side.toc_box(p, figbox)}
