@@ -137,3 +137,4 @@ body .appfloat{top:auto;bottom:14px}@media (max-width:900px){body{position:relat
 @media (max-width:15em){.rs>.rp,.rs>.rh{grid-column:1/-1}.pk{display:none}}
 .old{opacity:.3}.plb{position:absolute;left:0;bottom:0;background:#fff;color:var(--red);font-weight:900;padding:5px 14px 5px 10px;border-radius:0 8px 0 0}.ge .lk{padding:0 10px 0 0}
 @media (min-width:560px) and (max-width:900px){.stw{width:100%;max-width:520px;margin:0 auto}}
+html{overflow-x:clip}
