@@ -1,60 +1,289 @@
-(function () {
-  'use strict';
-  var $ = function (s) { return document.querySelector(s); }, T = window.TRI, H = window.HEX, YAO = window.YAO;
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var ORDER = ['qian', 'dui', 'li', 'zhen', 'xun', 'kan', 'gen', 'kun'];
-  var BG = { qian: '#F8E27F', dui: '#CFE1F5', li: '#F8C4A8', zhen: '#DCCFF6', xun: '#C9DCB4', kan: '#DDEBF5', gen: '#F4EBD5', kun: '#F5C2D6' };
-  function triOf(lines) { for (var k in T) { var l = T[k][5]; if (l[0] === lines[0] && l[1] === lines[1] && l[2] === lines[2]) return k; } }
-  function hexOf(lines) { var lo = triOf(lines.slice(0, 3)), up = triOf(lines.slice(3, 6)); for (var i = 0; i < H.length; i++) if (H[i][3] === up && H[i][4] === lo) return H[i]; }
-  function full(h) { var u = T[h[3]], l = T[h[4]]; return h[3] === h[4] ? h[1] + '為' + u[2] : u[2] + l[2] + h[1]; }
-  function linesOf(h) { return T[h[4]][5].concat(T[h[3]][5]); }
-  function drawMini(lines, chg) { return '<div class="mini">' + lines.map(function (y, i) { var c = chg && chg[i]; return '<div class="ln ' + (y ? 'yang' : 'yin') + (c ? ' chg' : '') + '"' + (c ? ' data-m="' + (y ? '○' : '×') + '"' : '') + '><i></i><i></i></div>'; }).join('') + '</div>'; }
-  /* 占う */
-  var throws = [];
-  function coinsHTML(c, anim) { return c.map(function (v) { return '<div class="coin ' + (v === 3 ? 'omote' : 'ura') + (anim ? ' flip' : '') + '">' + (v === 3 ? '表' : '裏') + '</div>'; }).join(''); }
-  function build() {
-    var o = ''; for (var i = 0; i < 6; i++) { var t = throws[i]; if (!t) { o += '<div class="ln ph"><i></i></div>'; continue; } var y = t % 2, chg = t === 6 || t === 9; o += '<div class="ln ' + (y ? 'yang' : 'yin') + (chg ? ' chg' : '') + '"' + (chg ? ' data-m="' + (y ? '○' : '×') + '"' : '') + '><i></i><i></i></div>'; }
-    $('#build').innerHTML = o;
-  }
-  var NAMES = { 6: '老陰(変わる陰)', 7: '少陽', 8: '少陰', 9: '老陽(変わる陽)' };
-  function toss(anim) {
-    if (throws.length >= 6) return;
-    var c = [0, 0, 0].map(function () { return Math.random() < .5 ? 3 : 2; }), s = c[0] + c[1] + c[2];
-    throws.push(s); $('#coins').innerHTML = coinsHTML(c, anim); build();
-    $('#msg').textContent = throws.length + '回目: 合計' + s + ' → ' + NAMES[s] + (throws.length < 6 ? '(下から' + throws.length + '本目)' : '');
-    $('#one').textContent = throws.length < 6 ? 'コインをなげる(' + (throws.length + 1) + '/6)' : '卦ができました';
-    $('#one').disabled = throws.length >= 6; $('#all').hidden = throws.length >= 6; $('#reset').hidden = throws.length < 6;
-    if (throws.length === 6) setTimeout(result, 500);
-  }
-  function reset() { throws = []; $('#coins').innerHTML = coinsHTML([3, 2, 3]); build(); $('#msg').textContent = ''; $('#one').disabled = false; $('#one').textContent = 'コインをなげる(1/6)'; $('#all').hidden = false; $('#reset').hidden = true; $('#res').hidden = true; }
-  $('#one').onclick = function () { toss(true); };
-  $('#all').onclick = function () { var n = 6 - throws.length, k = 0; (function go() { toss(true); if (++k < n) setTimeout(go, 280); })(); };
-  $('#reset').onclick = reset;
-  $('#qform').onsubmit = function (e) { e.preventDefault(); };
-  function card(h, label, en, lines, chg) {
-    return '<div class="hx" style="--bg:' + BG[h[3]] + '">' + drawMini(lines, chg) + '<div><p class="k"><span class="en">' + en + '</span>' + label + '</p><h2>' + h[1] + '<small>' + h[2] + '・第' + h[0] + '卦</small></h2><p class="full">' + full(h) + '(上:' + T[h[3]][2] + '・下:' + T[h[4]][2] + ')</p><span class="kw">' + h[5] + '</span><p>' + h[6] + '</p><p class="adv">' + h[7] + '</p></div></div>';
-  }
-  function result() {
-    var lines = throws.map(function (t) { return t % 2; }), chg = throws.map(function (t) { return t === 6 || t === 9; });
-    var hon = hexOf(lines), nc = chg.filter(Boolean).length, q = $('#q').value.trim(), html = '';
-    var to = nc ? hexOf(lines.map(function (y, i) { return chg[i] ? 1 - y : y; })) : null;
-    html += q ? '<p class="note">問い: 「' + esc(q) + '」</p>' : '';
-    html += '<div class="pair">' + card(hon, '本卦(いまの状況)', 'Present', lines, chg) + (to ? card(to, '之卦(これからの流れ)', 'Future', linesOf(to)) : '<div class="guide"><h3>変爻なし</h3><p>変わる線(変爻)が出なかったので、本卦そのものが答えです。状況はしばらく今のまま続きそうです。本卦の言葉をじっくり味わってみてください。</p></div>') + '</div>';
-    var g = '<div class="guide"><h3>読み方のヒント</h3>';
-    if (nc === 0) g += '<p>本卦の意味とアドバイスを、問いにあてはめて読んでみてください。</p>';
-    else {
-      g += '<p>変爻(○は陽から陰へ、×は陰から陽へ変わる線)が<b>' + nc + '本</b>出ました。</p><ul>' + chg.map(function (c, i) { return c ? '<li>' + YAO[i] + '</li>' : ''; }).join('') + '</ul>';
-      g += nc === 1 ? '<p>変爻が1本のときは、その爻の位置が、いちばん大切なポイントを示すと読みます。本卦をいまの状況、之卦をこれからの流れとして見てください。</p>' : nc >= 4 ? '<p>変爻が多いときは、大きな変化のさなかです。之卦のほうを中心に読む考え方もあります。</p>' : '<p>本卦をいまの状況、之卦をこれからの流れとして、両方をあわせて読んでみてください。</p>';
-    }
-    g += '<p class="small">易は「どうなるか」を決めつけるものではなく、「どう向きあうか」を考えるためのヒントです。</p></div>';
-    $('#res').innerHTML = html + g; $('#res').hidden = false; $('#res').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  reset();
-  /* 八卦 */
-  $('#tris').innerHTML = ORDER.map(function (k) { var t = T[k]; return '<div class="tr" style="background:' + BG[k] + '">' + drawMini(t[5]) + '<b>' + t[0] + '</b><small>' + t[1] + '・' + t[2] + '</small><small>' + t[3] + '</small><small>' + t[4] + '</small></div>'; }).join('');
-  /* 64卦 */
-  var o = '<div class="hd">下＼上</div>' + ORDER.map(function (k) { return '<div class="hd">' + T[k][0] + '<br>' + T[k][2] + '</div>'; }).join('');
-  ORDER.forEach(function (lo) { o += '<div class="hd">' + T[lo][0] + '<br>' + T[lo][2] + '</div>'; ORDER.forEach(function (up) { var h = H.filter(function (x) { return x[3] === up && x[4] === lo; })[0]; o += '<button data-n="' + h[0] + '"><b>' + h[1] + '</b><small>' + h[0] + '</small></button>'; }); });
-  $('#h64').innerHTML = o;
-  $('#h64').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var h = H[+b.dataset.n - 1]; [].forEach.call(document.querySelectorAll('#h64 button'), function (x) { x.classList.toggle('on', x === b); }); $('#hinfo').innerHTML = card(h, '六十四卦', 'Hexagram', linesOf(h)); $('#hinfo').hidden = false; $('#hinfo').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+(function(){
+'use strict';
+var G=window.EKG,D=window.EKD,E=window.EKS,$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var RM=matchMedia('(prefers-reduced-motion:reduce)');
+var TO=['qian','dui','li','zhen','xun','kan','gen','kun'],PN=['初','二','三','四','五','上'];
+/* 漢字(よみ) → ルビ。/ はルビの区切り */
+function rb(s){return esc(s).replace(/([\u3400-\u9fff々\u{20000}-\u{2ffff}]+)\(([ぁ-んー]+)\)/gu,'<ruby>$1<rt>$2</rt></ruby>').replace(/([^<])\/(?!ruby|rt)/g,'$1')}
+var BYB={};G.forEach(function(h){if(h)BYB[h.b]=h});
+function full(h){var u=D.TRI[h.up],l=D.TRI[h.lo],w=function(t){return t[2].split('・')[0]};return h.up===h.lo?h.c+'為'+w(u):w(u)+w(l)+h.c}
+function nm(h){return '<b>'+h.c+'</b>('+h.y+')'}
+function lab(h){return '第'+h.n+'卦 '+h.c+'('+h.y+')'}
+/* 線の図: v は '101010' か [6..9] */
+function hx(b,o){o=o||{};var s='',L=typeof b==='string'?b.split('').map(function(x){return+x?7:8}):b;
+for(var i=0;i<6;i++){var y=100-i*18,v=L[i],yang=v%2,ch=v===6||v===9,cl='x'+(ch?' ch':'')+(o.on===i?' on':'');s+='<g class="'+cl+'">'+(yang?'<rect x="4" y="'+y+'" width="92" height="11" rx="2"/>':'<rect x="4" y="'+y+'" width="40" height="11" rx="2"/><rect x="56" y="'+y+'" width="40" height="11" rx="2"/>')+(ch&&!o.plain?(yang?'<circle cx="112" cy="'+(y+5.5)+'" r="5.5" class="mk"/>':'<path d="M107 '+(y+.5)+'l10 10m0-10l-10 10" class="mk"/>'):'')+'</g>'}
+return '<svg class="hx" viewBox="0 5 '+(o.plain?100:122)+' 111" '+(o.alt?'role="img" aria-label="'+o.alt+'"':'aria-hidden="true"')+'>'+s+'</svg>'}
+function scn(h,o){o=o||{};if(o.alt===undefined&&o.big)o.alt=full(h)+'の絵。'+h.C[0];return E.svg(h.n,h.up,h.lo,o)}
+/* 大きい字で、小さい「っ」などが行の頭に来ないように */
+function ph(s){return rb(s).replace(/([ぁ-んァ-ヶ])([っゃゅょー])/g,'$1\u2060$2')}
+function srx(a){return '<details class="sx"><summary>出典</summary>'+srcs(a)+'</details>'}
+function srcs(a){return '<p class="srcs">'+a.map(function(k){return '<a href="'+D.S[k][1]+'" target="_blank" rel="noopener">'+D.S[k][0]+'</a>'}).join('')+'</p>'}
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var tt;function toast(s,ms){var t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},ms||2600)}
+document.body.insertAdjacentHTML('afterbegin',E.defs());
+
+/* ================= 毛氈の上 ================= */
+var st=$('#stg'),SVG='http://www.w3.org/2000/svg',stk=[],mode='ryaku',busy=false,S,gap=24,topic='',seqT=[];
+var MODE={ryaku:['三回、分ける',3],hon:['十八回、分ける',18],coin:['コインを六回',6]};
+(function(){var o='';for(var i=0;i<49;i++){var c=['#F2DDAA','#E9CD90','#F6E6BF','#E4C383'][i*7%4];o+='<g class="sk" data-i="'+i+'"><rect x="-4.6" y="-205" width="9.2" height="410" rx="3.6" fill="'+c+'"/><rect x="-4.6" y="-205" width="3" height="410" rx="1.5" fill="#fff" opacity=".38"/><rect x="-4.6" y="184" width="9.2" height="21" rx="3" fill="#8C1C14"/><path d="M-4.6 '+(-60+i*37%150)+'h9.2" stroke="#B78E4B" stroke-width="1.6"/></g>'}
+st.innerHTML='<g id="sks">'+o+'</g><g id="cns"></g><g id="cnt"></g>';stk=$$('.sk',st)})();
+function pl(e,x,y,r,s,o){e.style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+(s||1)+')';e.style.opacity=o==null?1:o}
+function fan(n,g){for(var i=0;i<49;i++){if(i>=n){pl(stk[i],340+(i-24)*1,-260,0,1,0);continue}var k=i-(n-1)/2,sp=g==null?0:(i<g?-1:1)*17;pl(stk[i],340+k*11*(49/Math.max(n,30))+sp,256+Math.abs(k)*1.9,k*1.05+sp*.12)}$('#cnt').innerHTML=''}
+function clr(){seqT.forEach(clearTimeout);seqT=[]}
+function later(f,ms,x){seqT.push(setTimeout(f,RM.matches?ms*.25+(x||0):ms))}
+function fresh(m){clr();busy=false;if(m)mode=m;S={v:[],tri:[],n:49,step:0,rem:[],done:false};st.setAttribute('class','m-'+mode);$$('#mds button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});
+$$('.felt h1 span').forEach(function(e,i){e.textContent=(mode==='coin'?['コインを三枚、','ぽんと','投げてみる。']:['竹をひと束、','すきな所で','分けてみる。'])[i]});$('#ld1').textContent={ryaku:'三回で六十四の景色から一枚がひらきます。',hon:'十八回で六十四の景色から一枚がひらきます。',coin:'六回で六十四の景色から一枚がひらきます。'}[mode];gap=24;$('#cns').innerHTML='';if(mode==='coin'){stk.forEach(function(s,i){pl(s,340+(i-24)*1,-300,0,1,0)});coins([3,2,3],false)}else fan(49,null);
+st.setAttribute('role',mode==='coin'?'button':'slider');if(mode==='coin'){['aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'].forEach(function(a){st.removeAttribute(a)});st.setAttribute('aria-label','三枚のコインを投げる')}else{st.setAttribute('aria-label','竹の束を分ける場所');st.setAttribute('aria-valuemin',1);st.setAttribute('aria-valuemax',48);val()}
+slots();say(mode==='ryaku'?'はじめてなら、三回で。束の好きなところを押してください。':mode==='hon'?'古い手順です。三回分けるごとに、線が一本。変わる線が何本も出ることがあります。':'六回で六本。コインの上を押すと、三枚いっしょに投げます。');ctl()}
+function val(){st.setAttribute('aria-valuenow',gap);st.setAttribute('aria-valuetext','左に'+gap+'本くらい')}
+function say(s,big){$('#say').innerHTML=(big?'<b>'+big+'</b>':'')+'<span>'+s+'</span>'}
+function ctl(){var a=$('#auto'),r=$('#redo'),n=MODE[mode][1];a.hidden=S.done||mode==='ryaku';a.textContent=mode==='coin'?'のこりをまとめて投げる':S.step%3?'この線はおまかせ':'のこりはおまかせ';r.hidden=!S.step||S.done;var wt=busy&&mode==='ryaku'&&!S.done;$('#cutB').setAttribute('aria-disabled',wt);$('#cutB').textContent=wt?'数えています':S.done?(S.shown?'もう一度はじめから':'結果をひらく'):mode==='coin'?'三枚を投げる':'このへんで分ける';$('#res').classList.toggle('old',!!(R&&!S.shown&&(S.step||busy)));$('#cntr').textContent=S.done?'卦ができました':(S.step+1)+'回目 / '+n+'回'}
+/* 右のわく: 六本の線がたまる */
+function slots(){var L=S.v,s='',tr=S.tri;for(var i=0;i<6;i++){var y=252-i*46,v=L[i];if(v==null&&mode==='ryaku'){var t=tr[i<3?0:1];if(t)v=+D8[t].b[i%3]?7:8}
+if(v==null)s+='<rect class="em" x="6" y="'+y+'" width="148" height="26" rx="5"/>';else{var ya=v%2,ch=v===6||v===9;s+='<g class="fx'+(ch?' ch':'')+'">'+(ya?'<rect x="6" y="'+y+'" width="148" height="26" rx="4"/>':'<rect x="6" y="'+y+'" width="64" height="26" rx="4"/><rect x="90" y="'+y+'" width="64" height="26" rx="4"/>')+'</g>'}}
+$('#slt').innerHTML=s;var d=L.length?L.map(function(v,i){return PN[i]+'爻は'+(v%2?'陽':'陰')+(v===6||v===9?'(変わる)':'')}).join('、'):tr.map(function(t,i){return(i?'上':'下')+'の卦は'+D.TRI[t][0]}).join('、');$('#slt').setAttribute('aria-label',d||'まだ線はありません')}
+var D8={};TO.forEach(function(k){D8[k]={b:{qian:'111',dui:'110',li:'101',zhen:'100',xun:'011',kan:'010',gen:'001',kun:'000'}[k]}});
+function ri(n){if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=m);return a[0]%n}return Math.floor(Math.random()*n)}
+/* 竹は指の下ですべる: 数えかたの一周ぶんだけずらすので、どこを分けても出やすさは同じ */
+function slip(g,n,m){g=Math.max(m,Math.min(n-m-1,g));return g-(m>>1)+ri(m)}
+function cut(g){if(busy&&mode==='hon'&&!S.auto&&!S.done){S.qd=1;return}if(busy||S.done)return;busy=true;if(mode==='hon')return cutH(g);ctl();var m=S.step<2?8:6,L=slip(g,49,m),n=L+1,r=n%m||m,q=(n-r)/m,i;
+gap=L;fan(49,L);later(function(){for(i=0;i<49;i++){if(i<L)pl(stk[i],196+(i-L/2)*4.4,276,-4+(i-L/2)*.25);else pl(stk[i],500+(i-L-(49-L)/2)*4.4,276,4+(i-L-(49-L)/2)*.25)}say('左に'+L+'本。右の束から、一本かります。')},260);
+later(function(){var a=[];for(i=0;i<49;i++)if(i<=L)a.push(stk[i]);else pl(stk[i],720+(i-L)*2,300,8,1,0);
+a.forEach(function(s,k){var grp=Math.floor(k/m),inr=grp>=q,x=inr?0:0;var tot=q+1,w=Math.min(108,620/tot),gx=340-(tot-1)*w/2+grp*w;pl(s,gx+(k%m-(m-1)/2)*(w/(m+2.4)),268,0,.56)});say(m+'本ずつ、のけていきます。')},1150);
+for(i=0;i<q;i++)(function(k){later(function(){for(var j=0;j<m;j++)pl(stk[k*m+j],340+(k-3)*40+j*3,640,0,.56,0)},1750+k*170)})(i);
+var e=1750+q*170+160;later(function(){for(i=q*m;i<=L;i++){var k=i-q*m-(r-1)/2;pl(stk[i],340+k*30,262,0,.86)}
+var t,mm;if(m===8){t=TO[r-1];var d=D.TRI[t];say((S.step?'上':'下')+'の三本は、'+d[2]+'の卦「'+d[0]+'('+d[1]+')」。','のこり '+r+'本')}else say('変わるのは、下から'+r+'番目の線。','のこり '+r+'本');
+if(m===8){S.tri.push(t);S.step++}else{S.step++;var b=D8[S.tri[0]].b+D8[S.tri[1]].b;S.v=b.split('').map(function(x,k){return k===r-1?(+x?9:6):(+x?7:8)});S.done=true}slots();ctl()},e);
+later(function(){if(S.done)return fin();fan(49,null);gap=24;busy=false;ctl();say(S.step===1?'もう一度。こんどは、上の三本です。':'さいごの一回。どの線が変わるかを決めます。')},e+1150,1500)}
+function cutH(g){var n=S.n,L=slip(Math.round(g*n/49),n,4),R=n-L-1,a=L%4||4,b=R%4||4,x=1+a+b,i,fast=S.auto;fan(n,L);
+var t0=fast?90:260;later(function(){for(i=0;i<n;i++){var l=i<L;pl(stk[i],(l?200:480)+((l?i-L/2:i-L-(n-L)/2))*4.6,270,l?-4:4)}if(!fast)say('左に'+L+'本、右に'+(n-L)+'本。一本をよけて、四本ずつ数えます。')},t0);
+later(function(){for(i=0;i<x;i++)pl(stk[n-1-i],560+i*7,420,70,.6,.0);S.n=n-x;S.step++;var last=S.step%3===0;if(last){var v=S.n/4;S.v.push(v);slots();say('のこり'+S.n+'本 ÷ 4 = '+v+'。'+({6:'変わる陰',7:'陽',8:'陰',9:'変わる陽'})[v]+'の線です。',PN[S.v.length-1]+'爻');S.n=49;if(S.v.length===6)S.done=true}else if(!fast)say('のけた竹は'+x+'本。のこり'+S.n+'本で、もう一度。');ctl()},fast?260:1000);
+later(function(){if(S.done)return fin();fan(S.n,null);gap=24;busy=false;if(S.auto&&(S.auto===2||S.step%3)){cut(hand())}else{S.auto=0;if(S.qd){S.qd=0;cut(hand())}}},fast?(S.step%3===2?620:380):(S.step%3===2?2000:1500))}
+function hand(){var s=0;for(var i=0;i<48;i++)s+=ri(2);return s}
+/* コイン */
+function cface(v){return v===2?'<circle r="66" fill="#C98F2E"/><circle r="66" fill="none" stroke="#7A4C10" stroke-width="5"/><circle r="55" fill="none" stroke="#7A4C10" stroke-width="2"/><rect x="-15" y="-15" width="30" height="30" fill="#8E1B13" stroke="#7A4C10" stroke-width="4"/><g font-size="25" font-weight="900" fill="#4A2C06" text-anchor="middle"><text y="-25">易</text><text y="45">銭</text><text x="-35" y="9">通</text><text x="35" y="9">宝</text></g>':'<circle r="66" fill="#F4CF6B"/><circle r="66" fill="none" stroke="#A9741A" stroke-width="5"/>'+[0,45,90,135,180,225,270,315].map(function(a){return '<ellipse cy="-39" rx="9.5" ry="15" fill="#FFF3CB" stroke="#A9741A" stroke-width="3" transform="rotate('+a+')"/>'}).join('')+'<rect x="-15" y="-15" width="30" height="30" fill="#8E1B13" stroke="#A9741A" stroke-width="4"/>'}
+function coins(c,an){$('#cns').innerHTML=c.map(function(v,i){return '<g transform="translate('+(150+i*190)+' '+(250+(i%2)*34)+')"><g class="cn'+(an?' fl':'')+'" style="animation-delay:'+i*70+'ms">'+cface(v)+'</g></g>'}).join('')}
+function toss(){if(busy||S.done)return;busy=true;var c=[2+ri(2),2+ri(2),2+ri(2)],s=c[0]+c[1]+c[2];coins(c,true);later(function(){S.v.push(s);S.step++;slots();say(c.join(' + ')+' = '+s+'。'+({6:'変わる陰',7:'陽',8:'陰',9:'変わる陽'})[s]+'の線です。',PN[S.v.length-1]+'爻');if(S.v.length===6)S.done=true;ctl()},S.auto?260:620);later(function(){if(S.done)return fin();busy=false;if(S.auto)toss()},S.auto?560:760)}
+function hold(){try{sessionStorage.setItem('uaim_eki_now',JSON.stringify(R))}catch(e){}history.replaceState(null,'','#r-'+R.v.join(''))}
+function fin(){later(opn,650)}
+function opn(){if(S.shown)return;clr();S.shown=1;busy=false;R={v:S.v.slice(),q:$('#q').value.trim(),tp:topic,m:mode,d:Date.now()};show(true);hold();ctl()}
+function agn(){if(S.shown)fresh();else opn()}
+/* 動かす */
+document.addEventListener('keydown',function(){document.documentElement.classList.add('kb')},true);document.addEventListener('pointerdown',function(){document.documentElement.classList.remove('kb')},true);
+function g2(ev){var r=st.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*704-12,n=mode==='hon'?S.n:49;return Math.max(1,Math.min(n-1,Math.round((x-340)/(11*(49/Math.max(n,30)))+(n-1)/2)))}
+var pd=null;st.addEventListener('pointermove',function(e){if(busy||S.done||mode==='coin'||e.pointerType==='touch')return;var g=g2(e);if(g!==gap||pd!==1){gap=g;pd=1;fan(mode==='hon'?S.n:49,g);val()}});
+st.addEventListener('pointerleave',function(){if(busy||S.done||mode==='coin')return;pd=0;fan(mode==='hon'?S.n:49,null)});
+st.addEventListener('click',function(e){if(S.done){agn();return}if(mode==='coin')toss();else cut(g2(e)*(mode==='hon'?49/S.n:1))});
+st.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(S.done)agn();else if(mode==='coin')toss();else cut(gap*(mode==='hon'?49/S.n:1));return}if(mode==='coin'||busy)return;var n=mode==='hon'?S.n:49,d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-6,PageUp:6}[e.key];if(e.key==='Home')gap=1;else if(e.key==='End')gap=n-1;else if(d)gap=Math.max(1,Math.min(n-1,gap+d));else return;e.preventDefault();fan(n,gap);val()});
+$('#cutB').onclick=function(){if(S.done)agn();else if(mode==='coin')toss();else cut(pd===0||gap===24?hand():gap)};
+$('#auto').onclick=function(){if(busy){if(!S.done&&!S.auto){S.auto=mode==='coin'?1:this.textContent.indexOf('のこり')<0?1:2;this.textContent='おまかせ中'}return}if(mode==='coin'){S.auto=1;toss()}else{S.auto=S.step%3?1:2;cut(hand())}};
+$('#redo').onclick=function(){fresh()};
+$('#mds').onclick=function(e){var b=e.target.closest('button');if(b)fresh(b.dataset.m)};
+$('#tps').onclick=function(e){var b=e.target.closest('button');if(!b)return;topic=topic===b.dataset.t?'':b.dataset.t;$$('#tps button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===topic)});if(R){R.tp=topic;}};
+$('#qf').onsubmit=function(e){e.preventDefault();$('#q').blur();st.focus({preventScroll:true})};
+
+/* ================= よみ ================= */
+var R=null;
+function parts(v){var b=v.map(function(x){return x%2}).join(''),h=BYB[b],c=v.map(function(x){return x===6||x===9}),k=c.filter(Boolean).length,z=k?BYB[v.map(function(x,i){return c[i]?1-x%2:x%2}).join('')]:null;return{h:h,c:c,k:k,z:z}}
+/* 朱熹の決まり: 読む所 [卦, 爻(0-5) か -1=卦のことば か 6=用, 主] */
+function rule(P){var h=P.h,z=P.z,o=[],i;if(P.k===0)return[[h,-1,1]];if(P.k===1)return[[h,P.c.indexOf(true),1]];if(P.k===2){for(i=5;i>=0;i--)if(P.c[i])o.push([h,i,!o.length]);return o}if(P.k===3)return[[h,-1,!P.c[0]?0:1],[z,-1,!P.c[0]?1:0]].sort(function(a,b){return b[2]-a[2]});if(P.k===4){for(i=0;i<6;i++)if(!P.c[i])o.push([z,i,!o.length]);return o}if(P.k===5)return[[z,P.c.indexOf(false),1]];return h.n<3?[[h,6,1]]:[[z,-1,1]]}
+function tq(r){return !R.tp?'':r[1]>=0&&r[1]<6?r[0].w[r[1]]['WHJ'.indexOf(R.tp)]:rb(r[0][R.tp])}
+function wd(h,i){return i<0?h.g:h.l[i]}
+function wn(h,i){return h.c+'の'+(i<0?'卦のことば':i===6?(h.n===1?'用九':'用六'):h.p[i])}
+function kd(a){return '<div class="kd"><p class="gen"><small>原文</small><span lang="zh-Hant">'+a[0]+'</span></p><p class="yom"><small>読み下し</small><span>'+rb(a[1])+'</span></p><p class="yak"><small>訳</small><span>'+rb(a[2])+'</span></p>'+(a[4]?'<p class="nt"><small>注</small><span>'+rb(a[4])+'</span></p>':'')+'</div>'}
+var TP={W:'仕事・学び',H:'人づきあい',J:'暮らし・自分'};
+var PO=['いちばん下は、はじまりの席。まだ小さくて、動かしやすい所です。','二番目は、下の三本のまん中。『易経』の解説が「誉れ多し」と言う、落ちついた席です。','三番目は、下の三本のてっぺん。つぎへ移る境目で、「凶多し」と言われる、むずかしい席です。','四番目は、上の三本の入り口。「懼(おそ)れ多し」と言われる、気をつかう席です。','五番目は、上の三本のまん中。「功多し」と言われる、いちばんよい席です。','いちばん上は、ものごとの終わりの席。この先がないので、引きぎわを考える所です。'];
+function why(P){var h=P.h.c,z=P.z?P.z.c:'';return[
+['変わる線は、なし。','「'+h+'」の、卦のことばを読みます。'],
+['変わる線は、下から'+(P.c.indexOf(true)+1)+'番目。','その線のことばを読みます。'],
+['変わる線は、2本。','その二本のことばを読みます。上の線が主です。'],
+['変わる線は、3本。','いまの「'+h+'」と、変わったあとの「'+z+'」、両方の卦のことばを読みます。いちばん下の線が'+(P.c[0]?'変わったので、「'+h+'」':'変わらなかったので、「'+z+'」')+'が主です。'],
+['変わる線は、4本。','ここまで変わると、変わったあとの卦「'+z+'」の、動かなかった二本を読みます。下の線が主です。'],
+['変わる線は、5本。','変わったあとの卦「'+z+'」の、ひとつだけ動かなかった線を読みます。'],
+['六本とも、変わりました。',P.h.n<3?'「'+h+'」だけにある、特別なことばを読みます。':'変わったあとの卦「'+z+'」の、卦のことばを読みます。']][P.k]}
+function show(anim,shared){var P=parts(R.v),h=P.h,z=P.z,ru=rule(P),m=ru[0],wy=why(P);
+var o='<div class="rs">'+(shared||R.q?'<div class="r0">'+(shared?'<p class="sh">送られてきた卦です。</p>':'')+(R.q?'<p class="qq">「'+esc(R.q)+'」</p>':'')+'</div>':'')+'<div class="rp"><div class="pic" id="pic"><div class="pa">'+scn(h,{big:1})+'</div>'+(z?'<div class="pb">'+scn(z,{big:1})+'<span class="plb">変わったあと「'+z.c+'」</span></div>':'')+'</div>'+(z?'<div class="seg sw" role="group" aria-label="絵のきりかえ"><button type="button" data-w="0" aria-pressed="true" aria-label="いまの卦、'+h.c+'の絵"><small>いま</small>'+h.c+'</button><button type="button" data-w="1" aria-pressed="false" aria-label="変わったあとの卦、'+z.c+'の絵"><small>あと</small>'+z.c+'</button></div>':'')+'</div>';
+o+='<div class="rh">'+hx(R.v,{alt:'六本の線。'+R.v.map(function(v,i){return PN[i]+'は'+(v%2?'陽':'陰')+(P.c[i]?'で、変わる':'')}).join('、')})+'<div><p class="no">第'+h.n+'卦 '+full(h)+'</p><h2 id="resH" tabindex="-1">'+h.c+'<small>'+h.y+'</small></h2><p class="ti">'+h.t+'</p>'+(P.k?'<p class="mkx">赤い線が、変わる線。○は陽から陰へ、×は陰から陽へ。</p>':'')+'</div></div>';
+o+='<div class="mn"><p class="ml">'+wy[0]+'<span>'+wy[1]+'</span></p>';
+ru.forEach(function(r,i){var a=wd(r[0],r[1]),fz=r[0]===z;o+='<div class="wd'+(r[2]?' main':'')+(fz?' fz':'')+'">'+(fz?'<button type="button" class="mi" data-k="'+z.n+'" aria-label="'+lab(z)+'をひらく">'+scn(z)+'</button>':'')+'<h3>'+(fz?'<i>変わったあと</i>':'')+wn(r[0],r[1])+(r[1]>=0&&r[1]<6?'<em>'+['いちばん下','下から二番目','下から三番目','下から四番目','下から五番目','いちばん上'][r[1]]+'の'+(+r[0].b[r[1]]?'陽':'陰')+'</em>':'')+(ru.length>1?'<small>'+(r[2]?'こちらが主':'あわせて読む')+'</small>':'')+'</h3>'+(a[3]?'<p class="ima">'+ph(a[3])+'</p>':'')+(r[2]?'<p class="stp"><small>きょうの一歩</small>'+r[0].e[r[1]+1]+'</p>'+'<div class="tpq"><p id="tqL">この言葉を、どの場面で読みますか</p><div class="seg sm" role="group" aria-labelledby="tqL">'+['W','H','J'].map(function(k){return '<button type="button" data-tq="'+k+'" aria-pressed="'+(k===R.tp)+'">'+TP[k]+'</button>'}).join('')+'</div><p class="tpn" aria-live="polite">'+tq(m)+'</p></div>':'')+kd(a)+(r[2]&&r[1]>=0&&r[1]<6?'<p class="pos">'+rb(PO[r[1]])+'</p>':'')+'</div>'});
+if(ru.length>1)o+='<p class="cmb"><b>二つの言葉の、合わせかた。</b>主のほうを答えとして読み、もうひとつを「ただし、」でつなげてみてください。向きがちがう時は、主のほうを大きく。これは Myon からの提案です。</p><p class="cmb">「'+rb(wd(ru[0][0],ru[0][1])[3])+'」<b>ただし、</b>「'+rb(wd(ru[1][0],ru[1][1])[3])+'」</p>';
+o+='<p class="small">どこを読むかは、朱熹『易学啓蒙』の決まりによります。<button type="button" class="lk" data-go="shiku" data-to="yomu">読みかたの表</button></p></div></div>';
+o+='<div class="rb2"><section><h3>「'+h.c+'」はこんな卦</h3><p class="M">'+rb(h.M)+'</p>'+(m[1]<0&&m[0]===h||ru.length>1&&ru[1][1]<0&&ru[1][0]===h?'':'<h4>卦のことば</h4>'+kd(h.g))+'<h4>形を見て昔の人が考えたこと</h4>'+kd(h.s)+'<button type="button" class="btn btn-s btn-g" data-k="'+h.n+'" data-l="'+(m[0]===h&&m[1]>=0?m[1]+1:1)+'">六本の線のことばを全部読む</button></section>';
+var hk=m[0]===h&&(m[1]<0||m[1]>5);o+='<section>'+(hk?'<h3>この卦からの問いかけ</h3>':'<h3>「'+h.c+'」を場面におきかえると</h3><p class="small">ここは、出た線ではなく、卦ぜんたいから見た話です。線の言葉と向きがちがう時は、線のほうを先に。どれも Myon が書きました。</p><dl class="tp3">'+['W','H','J'].map(function(k){return '<div><dt>'+TP[k]+'</dt><dd>'+rb(h[k])+'</dd></div>'}).join('')+'</dl>')+'<p class="ask">'+(hk?'':'<small>この卦からの問いかけ</small>')+h.Q+'</p>';
+if(z)o+='<h4>線が動くと、「'+z.c+'」へ</h4><button type="button" class="zc" data-k="'+z.n+'">'+scn(z)+'<span><b>'+z.c+'<small>'+z.y+'</small></b>'+z.t+'<i>'+rb(z.g[3])+'</i></span></button><p class="small">之卦(しか)といい、このあとの流れや、ちがう見かたとして読みます。</p>';
+o+='</section></div>';
+o+='<div class="act2"><button type="button" class="btn" id="kp">'+(R.kept?'日記を見る':'日記にのこす')+'</button><button type="button" class="btn btn-g" id="im">絵にして保存</button><button type="button" class="btn btn-g" id="ln">リンクを送る</button><button type="button" class="btn btn-g" id="ag">もう一度占う</button></div><p class="small ce">占いは、考えるきっかけです。体のこと、お金や契約の大きな判断は、それぞれの専門家に相談してください。</p>';
+var e=$('#res');e.innerHTML=o;e.hidden=false;$('#today').classList.add('aft');tab('tate',true);
+$('#res').onclick=function(ev){var t=ev.target.closest('button');if(!t)return;if(t.dataset.tq){R.tp=topic=R.tp===t.dataset.tq?'':t.dataset.tq;$$('.tpq button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tq===R.tp)});$('.tpn').innerHTML=tq(rule(parts(R.v))[0]);$$('#tps button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===topic)});hold()}else if(t.dataset.w!=null){$('#pic').classList.toggle('z',t.dataset.w==='1');$$('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b===t)})}else if(t.id==='kp')keep(t);else if(t.id==='ln')link('#r-'+R.v.join(''));else if(t.id==='im')image(R);else if(t.id==='ag'){history.replaceState(null,'',location.pathname);fresh();$('#q').value='';$('#top').scrollIntoView({behavior:RM.matches?'auto':'smooth'});st.focus({preventScroll:true})}};
+if(anim){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}
+var y=e.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:RM.matches?'auto':'smooth'});$('#resH').focus({preventScroll:true})}
+function link(h){var u=location.origin+location.pathname+h;if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'易経｜Myon ミュオン',url:u}).catch(function(){})}else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('リンクをコピーしました。問いの文は入っていません')},function(){prompt('このリンクをコピーしてください',u)});else prompt('このリンクをコピーしてください',u)}
+
+/* ================= 日記 ================= */
+var LK='uaim_eki_log_v1',LOG=ls(LK,[]);if(!Array.isArray(LOG))LOG=[];LOG=LOG.filter(function(x){return x&&/^[6-9]{6}$/.test(x.v)});
+function keep(b){if(R.kept){$('#log').scrollIntoView({behavior:RM.matches?'auto':'smooth'});return}var x={v:R.v.join(''),q:R.q,t:R.tp,m:R.m,d:R.d||Date.now(),n:''};LOG.unshift(x);LOG=LOG.slice(0,300);if(!sv(LK,LOG)){toast('このブラウザーにはのこせませんでした');LOG.shift();return}R.kept=1;hold();b.textContent='日記を見る';toast('日記にのこしました');log();mark()}
+function dt(t){var d=new Date(t);return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'}
+function met(){var s={};LOG.forEach(function(x){var P=parts(x.v.split('').map(Number));s[P.h.n]=1;if(P.z)s[P.z.n]=s[P.z.n]||2});return s}
+var allL=false;function log(){var e=$('#log');if(!LOG.length){e.innerHTML='<h2>占いの日記</h2><p class="sub">占った卦を「日記にのこす」と、ここに絵がならびます。あとから「どうなったか」を書きたせます。記録は、この端末の中だけに入ります。</p>';return}
+var m=met(),c=Object.keys(m).filter(function(k){return m[k]===1}).length;
+e.innerHTML='<h2>占いの日記</h2><p class="sub">'+LOG.length+'回占って、出会った景色は 64枚のうち <b>'+c+'枚</b>。</p><ol class="lg">'+LOG.slice(0,allL?300:6).map(function(x,i){var v=x.v.split('').map(Number),P=parts(v),r=rule(P)[0];return '<li><button type="button" class="lt" data-o="'+i+'" aria-label="'+dt(x.d)+'の'+P.h.c+'をひらく">'+scn(P.h)+'</button><div><p class="ld">'+dt(x.d)+'</p><h3>'+P.h.c+(P.z?'<i aria-label="から">→</i>'+P.z.c:'')+'</h3>'+(x.q?'<p class="lq">「'+esc(x.q)+'」</p>':'')+'<p class="lw">'+wn(r[0],r[1])+'「'+rb(wd(r[0],r[1])[3])+'」</p><label>どうなりましたか?<textarea rows="1" data-n="'+i+'" maxlength="300" placeholder="あとから書けます">'+esc(x.n||'')+'</textarea></label><button type="button" class="lk" data-x="'+i+'">消す</button></div></li>'}).join('')+'</ol>'+(LOG.length>6&&!allL?'<button type="button" class="btn btn-s btn-g" id="lgA">のこり'+(LOG.length-6)+'件も見る</button>':'')+'<button type="button" class="lk" id="lgC">ぜんぶの記録を文字でコピー</button>'}
+$('#log').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(t.dataset.o!=null){var x=LOG[+t.dataset.o];R={v:x.v.split('').map(Number),q:x.q,tp:x.t,m:x.m,d:x.d,kept:1};show(true);hold()}else if(t.dataset.x!=null){if(t.dataset.s){LOG.splice(+t.dataset.x,1);sv(LK,LOG);log();mark();toast('消しました')}else{t.dataset.s=1;t.textContent='ほんとうに消す'}}else if(t.id==='lgA'){allL=true;log()}else if(t.id==='lgC'){var s=LOG.map(function(x){var P=parts(x.v.split('').map(Number));return dt(x.d)+'\t'+(x.q||'')+'\t'+lab(P.h)+(P.z?' → '+lab(P.z):'')+'\t'+(x.n||'').replace(/\s+/g,' ')}).join('\n');navigator.clipboard?navigator.clipboard.writeText(s).then(function(){toast('コピーしました')},function(){toast('コピーできませんでした')}):toast('コピーできませんでした')}});
+$('#log').addEventListener('input',function(e){if(e.target.dataset.n!=null){LOG[+e.target.dataset.n].n=e.target.value;sv(LK,LOG);e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px'}});
+
+/* ================= きょうの卦(卦気) ================= */
+function sunL(jd){var T=(jd-2451545)/36525,L=280.46646+36000.76983*T+.0003032*T*T,M=(357.52911+35999.05029*T-.0001537*T*T)*Math.PI/180,C=(1.914602-.004817*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M),O=(125.04-1934.136*T)*Math.PI/180;return((L+C-.00569-.00478*Math.sin(O))%360+360)%360}
+function solst(y){var j=2451545+(y-2000)*365.2422+355.6;for(var i=0;i<6;i++){var d=270-sunL(j);if(d>180)d-=360;if(d<-180)d+=360;j+=d*365.2422/360}return(j-2440587.5)*864e5-69e3}
+function kiki(t){var y=new Date(t+324e5).getUTCFullYear(),a=solst(y),b;if(t>=a)b=solst(y+1);else{b=a;a=solst(y-1)}var w=(b-a)/60,i=Math.min(59,Math.floor((t-a)/w));return{i:i,h:G[D.KK[i]],s:a+i*w,e:a+(i+1)*w,a:a,w:w}}
+function jd(t){var d=new Date(t+324e5);return(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日'}
+var K0=kiki(Date.now());
+(function(){var h=K0.h,n=G[D.KK[(K0.i+1)%60]];$('#today').innerHTML='<div class="td"><button type="button" class="tp" data-k="'+h.n+'" aria-label="'+lab(h)+'をひらく">'+scn(h)+'</button><div><p class="ml">漢の時代のこよみで、きょうの卦</p><h2>'+h.c+'<small>'+h.y+'</small></h2><p class="ti">'+h.t+'</p><p>'+rb(h.M)+'</p><p class="small">漢の学者は、冬至を出発点に、六十の卦を六日あまりずつ一年へ割りふりました。'+jd(K0.s)+'から'+jd(K0.e)+'ごろまでが「'+h.c+'」、つぎは「'+n.c+'」です。<button type="button" class="lk" data-go="shiku" data-to="wa">一年の輪を見る</button></p></div></div>'})();
+
+/* ================= 六十四の景色 ================= */
+var ord='hon',flt=[],kw='',fb='000000'.split('').map(function(){return null});
+var ORD={hon:['本の順',function(){return range(64)},'『易経』の本にならぶ順番。となりあう二つが、ひと組です。'],hyo:['上と下の表',function(){var o=[];TO.forEach(function(l){TO.forEach(function(u){o.push(BYB[D8[l].b+D8[u].b].n)})});return o},'よこが上の三本、たてが下の三本。同じ自然が、列でそろいます。'],nis:['二進の順',function(){return range(64).sort(function(a,b){return bin(a)-bin(b)})},'陰を0、陽を1として、いちばん下の線から二進法で読んだ順。11世紀の「先天図」と同じならびです。'],toshi:['一年の順',function(){return D.KK.concat([29,51,30,58])},'冬至からの、漢のこよみの順。さいごの四つは、四季を受けもつ特別な卦です。']};
+function range(n){var a=[];for(var i=1;i<=n;i++)a.push(i);return a}
+function bin(n){return parseInt(G[n].b,2)}
+function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)}).replace(/\s+/g,'')}
+var KA={qian:'てん',dui:'たく',li:'か',zhen:'らい',xun:'ふう',kan:'すい',gen:'さん',kun:'ち'};
+function pln(t){return String(t).replace(/([\u3400-\u9fff々]+)\(([ぁ-んー]+)\)\/?/g,'$1').replace(/\//g,'')}
+function kan(t){return(String(t).match(/\([ぁ-んー]+\)/g)||[]).join('')}
+var XW=G.map(function(h,n){return h?D.KX.filter(function(x){return x[1].indexOf(n)>=0}).map(function(x){return x[0]}).join(' '):''});
+var IDX=G.map(function(h,n){if(!h)return['','',''];var L=[].concat(h.g,h.s,h.T,h.M,h.Q,h.W,h.H,h.J,h.C,[].concat.apply([],h.l),D.W.filter(function(x){return x[2]===n}).map(function(x){return x[0]}));return[norm([h.c,h.y,h.a,pln(h.t),full(h),h.up===h.lo?h.y+'い'+KA[h.up]:KA[h.up]+KA[h.lo]+h.y,h.k.join('|'),pln(h.C[0]),'第'+n+'卦',XW[n]].join('|')),(function(){var L=[].concat(h.g,h.s,h.T,h.M,h.Q,h.W,h.H,h.J,h.C,[].concat.apply([],h.l)).join('|'),w=D.W.filter(function(x){return x[2]===n}).map(function(x){return x[0]+'|'+x[1]}).join('|');return '|'+norm([h.y,h.a.replace('・','|'),h.up===h.lo?h.y+'い'+KA[h.up]:KA[h.up]+KA[h.lo]+h.y,h.k.join('|'),XW[n].replace(/ /g,'|'),w].join('|'))+'|'+(L.match(/\(([ぁ-んー]{2,})\)/g)||[]).map(function(x){return x.slice(1,-1)}).join('|')})(),norm(L.map(function(x){return pln(x)+kan(x)}).join('|'))]});
+$('#g64').innerHTML=range(64).map(function(n){var h=G[n];return '<button type="button" class="tl" data-k="'+n+'">'+scn(h)+hx(h.b,{plain:1})+'<span class="tn"><b>'+h.c+'</b><small>'+h.y+'</small></span><i class="nb"></i></button>'}).join('');
+var TL={};$$('#g64 .tl').forEach(function(b){TL[b.dataset.k]=b;var h=G[b.dataset.k];b.setAttribute('aria-label',lab(h)+'。'+h.t)});
+function mark(){var m=met();for(var k in TL)TL[k].classList.toggle('met',m[k]===1)}
+function hits(n){var a=kw.split(/[\s、]+/).map(norm).filter(Boolean);return !a.length||a.some(function(w){return hit(n,w)})}
+function hit(n,w){if(!w)return true;var kx=D.KX.filter(function(x){return norm(x[0].replace(/ /g,'|')).split('|').indexOf(w)>=0});if(kx.length)return kx.some(function(x){return x[1].indexOf(n)>=0})||G[n].c===w;if(/^[ぁ-んー]+$/.test(w))return IDX[n][1].indexOf('|'+w)>=0||w.length>3&&IDX[n][2].indexOf(w)>=0;return IDX[n][0].indexOf(w)>=0||IDX[n][2].indexOf(w)>=0}
+function score(n,w){var h=G[n];return h.c===w||h.y===w||h.a.split('・').indexOf(w)>=0?0:IDX[n][0].indexOf(w)>=0?1:2}
+function grid(an){var g=$('#g64'),o=ORD[ord],a=o[1](),bf={};if(an&&!RM.matches)$$('.tl',g).forEach(function(b){var r=b.getBoundingClientRect();if(!b.hidden)bf[b.dataset.k]=r});
+g.className='g64 o-'+ord+(an?' mv':'');if(an)setTimeout(function(){g.classList.remove('mv')},800);$('#ordT').textContent=o[2];var w=norm(kw),c=0;if(w&&ord!=='hyo')a=a.map(function(n,i){return[n,score(n,w),i]}).sort(function(x,y){return x[1]-y[1]||x[2]-y[2]}).map(function(x){return x[0]});$$('#kws button').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===kw)});a.forEach(function(n,i){var b=TL[n],h=G[n],ok=flt.every(function(f){return h.up===f||h.lo===f})&&hits(n)&&fb.every(function(x,j){return x===null||x===+h.b[j]});if(ord==='hyo'){b.hidden=false;b.classList.toggle('dim',!ok)}else{b.hidden=!ok;b.classList.remove('dim')}if(ok)c++;$('.nb',b).textContent=ord==='nis'?bin(n):ord==='toshi'?(i<60?jd(K0.a+i*K0.w).replace('月','/').replace('日',''):''):n;b.classList.toggle('td2',ord==='toshi'&&n===K0.h.n);g.appendChild(b)});
+$('#hd8').hidden=$('#vd8').hidden=ord!=='hyo';$('#gn').textContent=c===64?'64枚':c+'枚';$('#g0').hidden=!!c;
+if(an&&!RM.matches)$$('.tl',g).forEach(function(b){var p=bf[b.dataset.k];if(!p||b.hidden)return;var r=b.getBoundingClientRect(),x=p.left-r.left,y=p.top-r.top;if((x||y)&&b.animate)b.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.3,.9,.3,1)'})})}
+$('#hd8').innerHTML=TO.map(function(k){return '<span>'+D.TRI[k][2].split('・')[0]+'</span>'}).join('');$('#vd8').innerHTML=TO.map(function(k){return '<span>'+D.TRI[k][2].split('・')[0]+'</span>'}).join('');
+$('#ords').innerHTML=Object.keys(ORD).map(function(k){return '<button type="button" data-o="'+k+'" aria-pressed="'+(k===ord)+'">'+ORD[k][0]+'</button>'}).join('');
+$('#ords').onclick=function(e){var b=e.target.closest('button');if(!b)return;ord=b.dataset.o;$$('#ords button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});grid(true)};
+$('#flts').innerHTML=TO.map(function(k){return '<button type="button" data-f="'+k+'" aria-pressed="false" style="--c:'+E.COL[k][0]+'"><i></i>'+D.TRI[k][2]+'</button>'}).join('');
+function setF(a){flt=a.slice(-2);$$('#flts button').forEach(function(x){x.setAttribute('aria-pressed',flt.indexOf(x.dataset.f)>=0)});grid(false)}
+$('#flts').onclick=function(e){var b=e.target.closest('button');if(b){var f=b.dataset.f;setF(flt.indexOf(f)>=0?flt.filter(function(x){return x!==f}):flt.concat(f))}};
+$('#kws').innerHTML=D.KX.filter(function(x){return x[2]}).map(function(x){return '<button type="button" aria-pressed="false">'+x[2]+'</button>'}).join('');$('#kws').onclick=function(e){var b=e.target.closest('button');if(!b)return;kw=kw===b.textContent?'':b.textContent;$('#kw').value=kw;grid(false)};
+$('#moB').onclick=function(){var o=$('.kc').classList.toggle('op');this.setAttribute('aria-expanded',o)};
+$('#kw').oninput=function(){kw=this.value;grid(false)};
+function fbD(){$('#fb').innerHTML=[5,4,3,2,1,0].map(function(i){var v=fb[i];return '<button type="button" data-i="'+i+'" class="'+(v===null?'n':v?'ya':'yi')+'" aria-label="'+PN[i]+'の線: '+(v===null?'どちらでも':v?'陽':'陰')+'"><i></i><i></i></button>'}).join('')}
+$('#fb').onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;fb[i]=fb[i]===null?1:fb[i]===1?0:null;fbD();$('#fb [data-i="'+i+'"]').focus();grid(false)};
+$('#fbC').onclick=function(){fb=fb.map(function(){return null});kw='';$('#kw').value='';setF([]);fbD();grid(false)};fbD();
+$('#g64').addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowLeft:-1}[e.key];var v=$$('.tl',this).filter(function(b){return!b.hidden}),i=v.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){var c=0,t=v[0].offsetTop;while(v[c]&&v[c].offsetTop===t)c++;d=e.key==='ArrowDown'?c:-c}if(!d)return;var n=v[i+d];if(n){e.preventDefault();n.focus()}});
+
+/* ================= 一枚をひらく ================= */
+var dlg=$('#dlg'),cur=0,opener=null,psh=false,ign=0;
+function rel(h){var b=h.b,rv=b.split('').reverse().join(''),cp=b.replace(/./g,function(x){return 1-x}),go=b.slice(1,4)+b.slice(2,5);return{rv:BYB[rv],cp:BYB[cp],go:BYB[go]}}
+function th(h,t,s,x){return '<button type="button" class="rlb" data-k="'+h.n+'">'+scn(h)+(x||'')+'<span>'+(t?'<small>'+t+'</small>':'')+'<b>'+h.c+'</b>'+(s?'<i>'+s+'</i>':'')+'</span></button>'}
+function hex(n,line,nohash){n=+n;var h=G[n];if(!h)return;cur=n;var r=rel(h),o='<div class="dv"><div class="dvl"><div class="pic">'+scn(h,{big:1})+'</div><p class="small"><b>'+h.C[0]+'。</b>'+rb(h.C[1])+'</p></div><div class="dr"><p class="no">第'+h.n+'卦 '+full(h)+'</p>'+hx(h.b,{plain:1,alt:'下から、'+h.b.split('').map(function(x){return+x?'陽':'陰'}).join('、')})+'<h2 id="dlgH" tabindex="-1">'+h.c+'<small>'+h.y+(h.a?'・'+h.a:'')+'</small></h2><p class="ti">'+h.t+'</p><p class="M">'+rb(h.M)+'</p><p class="ask"><small>この卦からの問いかけ</small>'+h.Q+'</p></div></div>';
+o+='<h3>卦のことば</h3>'+'<p class="ima">'+ph(h.g[3])+'</p>'+kd(h.g)+'<h3>なぜこの意味になるのか<small>彖伝(たんでん)から</small></h3>'+kd(h.T)+'<h3>形を見て昔の人が考えたこと<small>大象(たいしょう)</small></h3>'+kd(h.s);
+o+='<h3>六本の線のことば</h3><p class="small">下から上へ読みます。線を押すと、ひらきます。</p><div class="six">';
+var idx=h.l.length===7?[0,1,2,3,4,5,6]:[0,1,2,3,4,5];o+=idx.map(function(i){var a=h.l[i],ya=i<6&&+h.b[i];return '<details class="ln" id="ln-'+(i+1)+'"'+(line&&+line===i+1?' open':'')+'><summary><span class="bar '+(i===6?'yo':ya?'ya':'yi')+'"><i></i><i></i></span><b>'+(i===6?(h.n===1?'用九':'用六'):h.p[i])+'</b><span class="im">'+rb(a[3])+'</span></summary>'+kd(a)+(i<6?'<button type="button" class="lk" data-k="'+BYB[h.b.slice(0,i)+(1-h.b[i])+h.b.slice(i+1)].n+'">この線が変わると「'+BYB[h.b.slice(0,i)+(1-h.b[i])+h.b.slice(i+1)].c+'」へ →</button>':'<p class="small">六本とも変わったときだけ読む、特別なことばです。</p>')+'</details>'}).join('')+'</div>';
+o+='<h3>場面におきかえると</h3><dl class="w3">'+['W','H','J'].map(function(k){return '<div><dt>'+TP[k]+'</dt><dd>'+rb(h[k])+'</dd></div>'}).join('')+'</dl>';
+o+='<h3>つながる景色</h3><div class="rls">'+(r.rv===h?'':th(r.rv,'上下さかさ','綜卦'))+th(r.cp,'陰と陽を逆に','裏の卦')+(r.go===h?'':th(r.go,'中の四本から','互卦'))+'</div><p class="small">上下さかさは、相手の側から見た景色。裏は、正反対の景色。中の四本は、内側にかくれた景色、と読まれてきました。</p>';
+
+o+='<div class="act2"><button type="button" class="btn btn-s btn-g" data-pv="-1">← '+G[n===1?64:n-1].c+'</button><button type="button" class="btn btn-s btn-g" data-ln="1">リンクを送る</button><button type="button" class="btn btn-s btn-g" data-pv="1">'+G[n===64?1:n+1].c+' →</button></div>';
+$('#dlgB').innerHTML=o;var fr=!dlg.open;if(fr){opener=document.activeElement;dlg.showModal();document.documentElement.classList.add('nos')}dlg.scrollTop=0;$('#dlgH').focus({preventScroll:true});if(!nohash){var ha='#k-'+n+(line?'-'+line:'');if(fr){history.pushState(null,'',ha);psh=true}else history.replaceState(null,'',ha)}$('#dlgN').textContent='第'+n+'卦 '+h.c;if(line){var t=$('#ln-'+line);if(t)setTimeout(function(){t.scrollIntoView({block:'center'})},60)}}
+dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();return}var t=e.target.closest('button');if(!t)return;if(t.id==='dlgX')dlg.close();else if(t.dataset.k)hex(t.dataset.k);else if(t.dataset.pv)hex((cur-1+ +t.dataset.pv+64)%64+1);else if(t.dataset.ln)link('#k-'+cur)});
+dlg.addEventListener('close',function(){document.documentElement.classList.remove('nos');if(psh){psh=false;ign=Date.now()+500;history.back()}else if(/^#k-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);if(opener&&opener.focus)opener.focus({preventScroll:true})});
+dlg.addEventListener('keydown',function(e){if(e.target.tagName==='SUMMARY')return;if(e.key==='ArrowRight')hex(cur%64+1);if(e.key==='ArrowLeft')hex((cur+62)%64+1)});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-k]');if(t&&!dlg.contains(t)){hex(t.dataset.k,t.dataset.l);return}t=e.target.closest('[data-go]');if(t){tab(t.dataset.go);if(t.dataset.or)$('#ords [data-o='+t.dataset.or+']').click();var x=t.dataset.to&&document.getElementById(t.dataset.to);if(x)x.scrollIntoView({behavior:RM.matches?'auto':'smooth'})}});
+
+/* ================= しくみ ================= */
+(function(){
+$('#tri8').innerHTML=TO.map(function(k){var d=D.TRI[k],b=D8[k].b;return '<li><div class="t8"><svg viewBox="0 0 320 200" aria-hidden="true"><use href="#eu-'+k+'" width="320" height="400"/></svg>'+'<svg class="hx3" viewBox="0 0 100 62" aria-hidden="true">'+[0,1,2].map(function(i){var y=46-i*21;return+b[i]?'<rect x="4" y="'+y+'" width="92" height="13" rx="2"/>':'<rect x="4" y="'+y+'" width="40" height="13" rx="2"/><rect x="56" y="'+y+'" width="40" height="13" rx="2"/>'}).join('')+'</svg></div><h4>'+d[2]+'<small>'+d[0]+'('+d[1]+')</small></h4><p>'+d[3]+'。'+d[4]+'、'+d[5]+'、'+d[6]+'、'+d[7]+'。</p><button type="button" class="lk" data-tri="'+k+'">この自然がある景色</button></li>'}).join('');
+$('#tri8').onclick=function(e){var b=e.target.closest('[data-tri]');if(b){tab('kei');setF([b.dataset.tri]);$('#p-kei').scrollIntoView()}};
+/* 出やすさ */
+var TH={t:[1/16,5/16,7/16,3/16],c:[1/8,3/8,3/8,1/8]},NA=['変わる陰','陽','陰','変わる陽'],cnt={t:[0,0,0,0],c:[0,0,0,0]},N=0;
+function one(w){if(w==='c')return ri(2)+ri(2)+ri(2);var n=49;for(var i=0;i<3;i++){var L=slip(24*n/49|0,n,4),R=n-L-1;n-=1+(L%4||4)+(R%4||4)}return n/4-6}
+function draw(){$('#odd').innerHTML=['t','c'].map(function(w){return '<div><h4>'+(w==='t'?'竹を十八回':'コインを六回')+'</h4>'+[3,2,1,0].map(function(i){var p=TH[w][i]*100,q=N?cnt[w][i]/N*100:0;return '<div class="ob"><span>'+NA[i]+'</span><div class="obr"><i style="width:'+p*2+'%"></i>'+(N?'<b style="left:'+q*2+'%"></b>':'')+'</div><span class="on">'+(w==='t'?[1,5,7,3][i]+'/16':[1,3,3,1][i]+'/8')+(N?'<small>'+q.toFixed(1)+'%</small>':'')+'</span></div>'}).join('')+'</div>'}).join('');$('#oddN').textContent=N?N.toLocaleString()+'本の線を引きました。黒い印が、じっさいの割合です。':'色の帯が、計算した割合です。'}
+$('#oddB').onclick=function(){for(var i=0;i<1000;i++){cnt.t[one('t')]++;cnt.c[one('c')]++}N+=1000;draw()};draw();
+/* どこを読む */
+var pr=['17.8','35.6','29.7','13.2','3.3','0.4','0.02'];$('#zhu').innerHTML='<table><thead><tr><th>本数</th><th>読むところ</th><th>割合</th></tr></thead><tbody>'+D.ZHU.map(function(z,i){return '<tr><th scope="row">'+z[0]+'</th><td><b>'+z[1]+'</b><small>'+z[2]+'</small></td><td>'+pr[i]+'%</td></tr>'}).join('')+'</tbody></table>';
+/* 左伝の実例 */
+$('#reiL').innerHTML=[['問い','むほんを起こしたい','魯(ろ)の国の南蒯(なんかい)は、主人にそむくつもりで竹を分け、だれのことかは言わずに、結果だけを人に見せました。'],['出た卦','「坤」が「比」へ','変わる線は、下から五番目の一本だけ。',1],['読むところ','黄裳、元吉','一本だけなので、その線を読みます。「黄色いもすそ。おおいに吉」。南蒯は大吉だとよろこびました。'],['読みかた','まごころの事なら、よい','相談された子服恵伯(しふくけいはく)は、「忠信の事ならばよい。そうでなければ、かならず失敗する」と答えました。']].map(function(x,i){return '<li><small>'+x[0]+'</small><h4>'+x[1]+'</h4>'+(x[3]?'<div class="rp2">'+[2,8].map(function(n){return '<button type="button" data-k="'+n+'"'+(n===2?' data-l="5"':'')+' aria-label="'+lab(G[n])+'をひらく">'+scn(G[n])+'</button>'}).join('<span aria-hidden="true">→</span>')+'</div>':'')+'<p>'+rb(x[2])+'</p></li>'}).join('');
+/* 384本 */
+var kichi=[0,0,0,0,0,0],kyo=[0,0,0,0,0,0],W=1024,cs='';range(64).forEach(function(n,j){for(var i=0;i<6;i++){var t=G[n].l[i][0],a=t.indexOf('吉')>=0,b=t.indexOf('凶')>=0;if(a)kichi[i]++;if(b)kyo[i]++;cs+='<rect x="'+j*16+'" y="'+(5-i)*30+'" width="14" height="27" rx="3" class="'+(a&&b?'ab':a?'a':b?'b':'n')+'" data-c="'+n+'" data-l="'+(i+1)+'"/>'}});
+var N2=matchMedia('(max-width:480px)').matches,l6='<div class="ml6" aria-hidden="true">'+[5,4,3,2,1,0].map(function(i){return '<span>'+PN[i]+'</span>'}).join('')+'</div>';if(N2)cs=cs.replace(/<rect x="(\d+)" y="(\d+)"/g,function(m,x,y){return +x<512?m:'<rect x="'+(x-512)+'" y="'+(+y+197)+'"'});
+var mx=29,ms=[49,6];$('#m384').innerHTML='<div class="mrow'+(N2?' m2':'')+'">'+(N2?'<div class="l12">'+l6+l6+'</div>':l6)+'<svg viewBox="0 0 '+(N2?'512 375':'1024 178')+'" preserveAspectRatio="none" tabindex="0" role="application" aria-label="三百八十四本の線の図。矢印キーで動かし、Enterでひらきます" aria-describedby="mrT">'+cs+'</svg></div><div class="mrd"><button type="button" class="ar" data-mv="-1" aria-label="左の卦">←</button><p id="mrT" aria-live="polite"></p><button type="button" class="ar" data-mv="1" aria-label="右の卦">→</button></div><table class="mt"><thead><tr><th></th><th>「吉」のある線</th><th>「凶」のある線</th></tr></thead><tbody>'+[5,4,3,2,1,0].map(function(i){return '<tr><th scope="row">'+(i===5?'いちばん上':i?'下から'+(i+1)+'番目':'いちばん下')+'</th><td><i class="a" style="width:'+kichi[i]/mx*72+'%"></i>'+kichi[i]+'</td><td><i class="b" style="width:'+kyo[i]/mx*72+'%"></i>'+kyo[i]+'</td></tr>'}).join('')+'</tbody></table>';
+function msel(n,l){ms=[+n,+l];$$('#m384 rect.on').forEach(function(x){x.classList.remove('on')});$('#m384 rect[data-c="'+n+'"][data-l="'+l+'"]').classList.add('on');var h=G[n],t=h.l[l-1][0];$('#mrT').innerHTML='<button type="button" class="lk" data-k="'+n+'" data-l="'+l+'">'+h.c+'の'+h.p[l-1]+'</button><span>'+t.replace(/吉/g,'<b class="kk">吉</b>').replace(/凶/g,'<b class="yy">凶</b>')+'</span>'}
+$('#m384').addEventListener('click',function(e){var r=e.target.closest('rect'),b=e.target.closest('[data-mv]');if(r)msel(r.dataset.c,r.dataset.l);else if(b)msel((ms[0]-1+ +b.dataset.mv+64)%64+1,ms[1])});
+$('#m384 svg').addEventListener('pointerover',function(e){if(e.pointerType!=='touch'&&e.target.dataset.c)msel(e.target.dataset.c,e.target.dataset.l)});
+$('#m384 svg').addEventListener('keydown',function(e){var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(e.key==='Enter'){hex(ms[0],ms[1]);return}if(!d)return;e.preventDefault();msel((ms[0]-1+d[0]+64)%64+1,Math.max(1,Math.min(6,ms[1]+d[1])))});msel(49,6);
+/* 一本ずつ歩く */
+var op=range(64).map(function(n){return '<option value="'+n+'">'+G[n].c+'('+G[n].y+')</option>'}).join('');$('#pa').innerHTML=op;$('#pb').innerHTML=op;$('#pa').value=12;$('#pb').value=11;
+function walk(){var a=G[$('#pa').value],b=G[$('#pb').value],p=[a],c=a.b,w=[-1];for(var i=0;i<6;i++)if(c[i]!==b.b[i]){c=c.slice(0,i)+b.b[i]+c.slice(i+1);p.push(BYB[c]);w.push(i)}var k=p.length-1;$('#wk').innerHTML=p.map(function(h,i){return '<li>'+th(h,i?'下から'+(w[i]+1)+'本目':'出発','',hx(h.b.split('').map(function(x,j){return j===w[i]?(+x?9:6):+x?7:8}),{plain:1}))+'</li>'}).join('');$('#wkT').innerHTML=k?'「'+a.c+'」から「'+b.c+'」まで、<b>'+k+'本</b>。どの二つの景色も、六本以内でつながります。':'同じ景色です。どちらかを、かえてみてください。'}
+$('#pa').onchange=$('#pb').onchange=walk;$('#pr').onclick=function(){$('#pa').value=1+ri(64);$('#pb').value=1+ri(64);walk()};walk();
+/* 中をのぞく */
+$('#na').innerHTML=op;$('#na').value=3;function nk(){var h=G[$('#na').value],p=[h],x=h;for(var i=0;i<2;i++){x=rel(x).go;p.push(x)}$('#nk').innerHTML=p.map(function(h,i){return '<li>'+th(h,['はじめ','中の四本','そのまた中'][i],'',hx(h.b,{plain:1}).replace('</svg>',i<2?'<rect x="-4" y="24" width="108" height="72" rx="6" class="bx"/></svg>':'</svg>'))+'</li>'}).join('')}$('#na').onchange=nk;nk();
+/* 一年の輪 */
+var S12=[24,19,11,34,43,1,44,33,12,20,23,2],o='';for(var i=0;i<60;i++){var h=G[D.KK[i]],a0=i*6-90,s=S12.indexOf(h.n)>=0,now=i===K0.i,r1=s?150:178,r2=262,p=function(r,a){a=a*Math.PI/180;return(300+r*Math.cos(a)).toFixed(1)+' '+(300+r*Math.sin(a)).toFixed(1)},am=a0+3;
+o+='<g class="wg'+(s?' s':'')+(now?' now':'')+'" data-i="'+i+'"><path d="M'+p(r1,a0+.3)+'A'+r1+' '+r1+' 0 0 1 '+p(r1,a0+5.7)+'L'+p(r2,a0+5.7)+'A'+r2+' '+r2+' 0 0 0 '+p(r2,a0+.3)+'Z" fill="'+E.COL[h.up][0]+'"/><path d="M'+p(r1,a0+.3)+'A'+r1+' '+r1+' 0 0 1 '+p(r1,a0+5.7)+'L'+p((r1+r2)/2,a0+5.7)+'A'+(r1+r2)/2+' '+(r1+r2)/2+' 0 0 0 '+p((r1+r2)/2,a0+.3)+'Z" fill="'+E.COL[h.lo][1]+'"/>'+(s?'<text transform="translate('+p(h.c.length>1?121:130,am)+')" y="8"'+(h.c.length>1?' style="font-size:20px"':'')+'>'+h.c+'</text>':'')+(now?'<path d="M'+p(266,am)+'L'+p(286,am-3)+'L'+p(286,am+3)+'Z" fill="#B3241B"/>':'')+'</g>'}
+[['冬至',-90],['春分',0],['夏至',90],['秋分',180]].forEach(function(x){var a=x[1]*Math.PI/180;o+='<text class="ss" x="'+(300+82*Math.cos(a))+'" y="'+(300+82*Math.sin(a)+7)+'">'+x[0]+'</text>'});
+$('#wh').innerHTML='<svg viewBox="8 8 584 584" role="img" aria-label="冬至から右まわりに、六十の卦がならぶ輪。きょうは'+K0.h.c+'">'+o+'</svg>';
+var wi=K0.i;function wsel(i){wi=(i+60)%60;$$('#wh .wg').forEach(function(g){g.classList.toggle('sel',+g.dataset.i===wi)});var h=G[D.KK[wi]],s=K0.a+wi*K0.w;$('#whS').innerHTML='<button type="button" class="ar" data-wv="-1" aria-label="前の卦">←</button><button type="button" class="zc" data-k="'+h.n+'">'+scn(h)+'<span><small>'+(wi===K0.i?'いまは、':'')+jd(s)+'〜'+jd(s+K0.w)+'ごろ</small><b>'+h.c+'<small>'+h.y+'</small></b>'+h.t+'</span></button><button type="button" class="ar" data-wv="1" aria-label="次の卦">→</button>'}
+$('#wa').addEventListener('click',function(e){var g=e.target.closest('.wg'),b=e.target.closest('[data-wv]');if(g)wsel(+g.dataset.i);else if(b){var v=b.dataset.wv;wsel(wi+ +v);$('#whS [data-wv="'+v+'"]').focus()}});wsel(wi);
+})();
+
+/* ================= ことば・来た道 ================= */
+(function(){
+var LN=['卦のことば','初爻','二爻','三爻','四爻','五爻','上爻','大象','解説の文'];
+function wc(w,i){var h=w[2]?G[w[2]]:null,k={5:'bun',9:'jik',10:'sek',2:'tora',3:'mei',14:'michi',15:'ran',16:'kasa',17:'kei',18:'kai',19:'tai',21:'hak',22:'kan'}[i],pc=k?E.word(k):scn(h);return '<li>'+(h?'<button type="button" class="wp" data-k="'+h.n+'"'+(w[3]>0&&w[3]<7?' data-l="'+w[3]+'"':'')+' aria-label="'+lab(h)+'をひらく">'+pc+'</button>':'<div class="wp">'+pc+'</div>')+'<div><h3>'+w[0]+'<small>'+w[1]+'</small></h3>'+(w[4]?'<p class="gen" lang="zh-Hant">'+w[4]+'</p>':'')+'<p>'+w[5]+'</p><p class="fr">'+(w[7]==='b'?'':h?'「'+h.c+'」の'+LN[w[3]]:rb('繫辞伝(けいじでん)、易経の解説のひとつ'))+'</p>'+srx(w[6])+'</div></li>'}
+$('#wA').innerHTML=D.W.map(function(w,i){return w[7]==='a'?wc(w,i):''}).join('');$('#wB').innerHTML=D.W.map(function(w,i){return w[7]==='b'?wc(w,i):''}).join('');
+$('#ge').innerHTML=D.GE.map(function(g){return '<li><b>'+g[0]+'</b><span>'+g[1]+'</span><p lang="zh-Hant">'+g[3]+'</p><small>'+(g[2]?'<button type="button" class="lk" data-k="'+g[2]+'">'+G[g[2]].c+'</button>':'')+rb(g[4])+' <a href="https://kotobank.jp/word/'+g[0]+'" class="dic" target="_blank" rel="noopener" aria-label="コトバンク「'+g[0]+'」">辞典</a></small></li>'}).join('');
+var dl=function(a){return a.map(function(x){return '<div><dt>'+x[0]+'<small>'+x[1]+'</small></dt><dd>'+x[2]+'</dd></div>'}).join('')};$('#gl').innerHTML=dl(D.G);$('#yl').innerHTML=dl(D.Y);
+
+var bars=function(b,x,y,w,hh,g){return b.split('').map(function(c,i){var Y=y+(b.length-1-i)*(hh+g);return+c?'<rect x="'+x+'" y="'+Y+'" width="'+w+'" height="'+hh+'"/>':'<rect x="'+x+'" y="'+Y+'" width="'+w*.42+'" height="'+hh+'"/><rect x="'+(x+w*.58)+'" y="'+Y+'" width="'+w*.42+'" height="'+hh+'"/>'}).join('')},
+sv0=function(w,h,b,l){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+l+'">'+b+'</svg>'},
+row=function(a,y){return a.map(function(n,i){return bars(G[n].b,8+i*36,y,26,5,3)+'<text x="'+(21+i*36)+'" y="'+(y+66)+'" text-anchor="middle" font-size="'+(G[n].c.length>1?12:15)+'">'+G[n].c+'</text>'}).join('')};
+var FG={num:function(){var g={1:'M-14 0h28',5:'M-13-12L13 12M13-12L-13 12',6:'M-13 12L0-12L13 12',7:'M-14 0h28M0-13V13',8:'M-5-12Q-5 4-14 12M5-12Q5 4 14 12'};return[sv0(300,150,'<path d="M120 4Q150-2 182 6L190 146Q150 152 112 145Z" fill="#EFE3CC"/><g fill="none" stroke="#4A2C16" stroke-width="3.4" stroke-linecap="round" transform="translate(151 18) scale(.78)">'+[8,7,8,7,8,5].map(function(n,i){return '<path transform="translate(0 '+i*29+')" d="'+g[n]+'"/>'}).join('')+'</g>','亀の甲にきざまれた、たて六つの数字'),'周の都のあと、周原で出た七号の亀の甲の例。上から八・七・八・七・八・五。昔の七は「十」、五は「×」に似た形でした。奇数を陽、偶数を陰とみると「既済」です。']},
+kan:function(){return['<div class="fgs">'+scn(G[20])+'</div>','その時の卦、「観」。']},
+ma:function(){return[sv0(300,190,'<text x="8" y="12" font-size="12">いまの本</text>'+row([1,2,3,4,5,6,7,8],20)+'<text x="8" y="106" font-size="12">馬王堆の絹の本</text>'+row([1,12,33,10,6,13,25,44],114).replace(/<rect/g,'<rect class="r"'),'いまの本と、馬王堆の絹の本の、はじめの八つの卦'),'はじめの八つ。絹の本は、上の三本が同じ卦を、まとめて並べています。']},
+sen:function(){var o='';for(var r=0;r<6;r++){var n=2<<r,w=288/n;for(var i=0;i<n;i++)o+='<rect x="'+(6+i*w)+'" y="'+(112-r*21)+'" width="'+(w-(n>16?0:.8))+'" height="20" style="fill:'+(i%2?'#F2DDAA':'#221A17')+'"/>'}return[sv0(300,140,o,'六段に、二つずつ分かれていく図'),'下から、陽(明るい色)と陰(黒)に、六回分ける。たてに読むと、左はしの坤から右はしの乾まで、六十四卦が一列に並びます。昔の図も、右が陽、左が陰です。<button type="button" class="lk" data-go="kei" data-or="nis">64枚を、この順で見る</button>']},
+coin:function(){return[sv0(300,110,[2,3,3].map(function(v,i){return '<g transform="translate('+(60+i*90)+' 55) scale(.6)">'+cface(v)+'</g>'}).join(''),'三枚の銭'),'2 + 3 + 3 = 8 なら、陰の線。']},
+bin:function(){return[sv0(300,96,['000','001','010','011','100','101','110','111'].map(function(b,i){return bars(b.split('').join(''),8+i*36,8,26,8,5)+'<text x="'+(21+i*36)+'" y="66" text-anchor="middle" font-size="14">'+b+'</text><text x="'+(21+i*36)+'" y="88" text-anchor="middle" font-size="14" font-weight="900">'+i+'</text>'}).join(''),'三本の線と、二進法の0から7'),'線を下から読み、陰を0、陽を1にすると、0から7まで並びます。']},
+kor:function(){var T=function(x,y,a,b){return '<g transform="translate('+x+' '+y+') rotate('+a+')"><g transform="translate(-24 -16)">'+bars(b,0,0,48,8,4)+'</g></g>'};return[sv0(300,200,'<rect x="1" y="1" width="298" height="198" style="fill:#fff" stroke="#DED7CF" stroke-width="2"/><g transform="translate(150 100) rotate(33.7)"><circle r="50" fill="#0F64CD"/><path d="M-50 0A50 50 0 0 1 50 0A25 25 0 0 0 0 0A25 25 0 0 1-50 0Z" fill="#E6312B"/></g>'+T(62,42,-56,'111')+T(238,42,56,'010')+T(62,158,56,'101')+T(238,158,-56,'000'),'太極旗'),'いまの形の太極旗。左上が天、右下が地、右上が水、左下が火。']}};
+FG.take=function(){var o='',i;for(i=0;i<9;i++){var x=14+i*31,h=[168,176,120,176,172,96,176,170,176][i];o+='<path d="M'+x+' 8h20V'+h+'l-7 6l-6-7l-7 5Z" fill="#C98F4B" stroke="#6B4420" stroke-width="2"/>';for(var j=0;j<Math.floor((h-20)/15);j++)o+='<path d="M'+(x+6)+' '+(20+j*15)+'h8M'+(x+10)+' '+(17+j*15)+'v8M'+(x+6)+' '+(27+j*15)+'l8-3" stroke="#221A17" stroke-width="1.6" fill="none"/>'}o+='<path d="M8 40H292M8 132H292" stroke="#8C1C14" stroke-width="3" stroke-dasharray="9 4"/>';return[sv0(300,190,o,'ひもでつないだ、竹の札。ところどころ折れている'),'竹の札にたてに書き、ひもでつないだ本。ひもが切れると、順番がばらばらになります。(想像図)']};
+FG.rya=function(){var o='';[['8','下の三本'],['8','上の三本'],['6','変わる線']].forEach(function(a,i){var x=i*102;o+='<g transform="translate('+x+' 0)">';for(var j=0;j<+a[0];j++)o+='<path d="M'+(16+j*9)+' 14v66" stroke="#C98F2E" stroke-width="5"/>';o+='<text x="48" y="104" text-anchor="middle" font-size="15">'+a[0]+'本ずつ</text><text x="48" y="128" text-anchor="middle" font-size="14">'+a[1]+'</text></g>'});return[sv0(300,136,o,'三回の手順。八本ずつ、八本ずつ、六本ずつ数える'),'のこりの数で、下、上、変わる線が決まります。']};
+FG.juk=function(){return['<ul class="jy">'+['彖伝(たんでん) 上・下','象伝(しょうでん) 上・下','繫辞伝(けいじでん) 上・下','文言伝(ぶんげんでん)','説卦伝(せっかでん)','序卦伝(じょかでん)','雑卦伝(ざっかでん)'].map(function(x){return '<li>'+rb(x)+'</li>'}).join('')+'</ul>','ぜんぶで十。だから「十翼」、十のつばさ。']};
+[['jung',50,'ユングの序文で、易そのものについて問い、はじめに出た卦「鼎」。'],['gon',52,'伝説で、止めた時に出たとされる「艮」。'],['dic',61,'物語の終わりに出る卦、「中孚」。']].forEach(function(x){FG[x[0]]=function(){return['<button type="button" class="fgs" data-k="'+x[1]+'" aria-label="'+lab(G[x[1]])+'をひらく">'+scn(G[x[1]])+'</button>',x[2]]}});
+$('#tl').innerHTML=D.T.map(function(t){var f=t[5]&&FG[t[5]]();return '<li class="c'+t[4]+'"><p class="yr">'+t[0]+'</p><div><h3>'+rb(t[1])+'</h3><p>'+rb(t[2])+'</p>'+srx(t[3])+'</div>'+(f?'<figure>'+f[0]+'<figcaption>'+f[1]+'</figcaption></figure>':'')+'</li>'}).join('');
+$('#my').innerHTML=D.M.map(function(m){return '<details><summary><span class="vd">'+m[1]+'</span><b>'+m[0]+'</b></summary><p>'+m[2]+'</p>'+srcs(m[3])+'</details>'}).join('');
+$$('[data-src]').forEach(function(e){e.outerHTML=srcs(e.dataset.src.split(' '))});
+})();
+
+/* ================= 手元で出した卦 ================= */
+var OV=[7,7,7,7,7,7];function own(){$('#own').innerHTML='<div class="or oh" aria-hidden="true"><span></span><small>陽<br>7</small><small>陰<br>8</small><small>変わる<br>陽 9</small><small>変わる<br>陰 6</small></div>'+[5,4,3,2,1,0].map(function(i){var v=OV[i];return '<div class="or"><span>'+PN[i]+'</span>'+[[7,'陽'],[8,'陰'],[9,'変わる陽'],[6,'変わる陰']].map(function(x){return '<button type="button" data-i="'+i+'" data-v="'+x[0]+'" aria-pressed="'+(x[0]===v)+'" aria-label="'+PN[i]+'爻は'+x[1]+'"><i class="'+(x[0]%2?'ya':'yi')+(x[0]===6||x[0]===9?' c':'')+'"></i></button>'}).join('')+'</div>'}).join('')}
+own();$('#own').onclick=function(e){var b=e.target.closest('button');if(!b)return;OV[+b.dataset.i]=+b.dataset.v;own();$('#own [data-i="'+b.dataset.i+'"][data-v="'+b.dataset.v+'"]').focus()};
+$('#ownB').onclick=function(){R={v:OV.slice(),q:$('#q').value.trim(),tp:topic,m:'own',d:Date.now()};show(true);hold()};
+
+/* ================= 絵にして保存 ================= */
+function image(R){var P=parts(R.v),h=P.h,ru=rule(P)[0],W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),im=new Image();
+var hd='"Kaisei Tokumin","Yu Mincho",serif',bd='"Zen Kaku Gothic New","Hiragino Sans",sans-serif';
+im.onload=function(){x.fillStyle='#B3241B';x.fillRect(0,0,W,H);x.fillStyle='#F2DDAA';for(var i=0;i<12;i++){x.save();x.translate(60+i*88,1330);x.rotate((i-5.5)*.02);x.fillRect(-5,-30,10,90);x.restore()}
+x.drawImage(im,70,60,512,640);x.fillStyle='#fff';x.textBaseline='alphabetic';for(i=0;i<6;i++){var y=320-i*46,v=R.v[i];x.fillStyle=v===6||v===9?'#FFD665':'#fff';if(v%2)x.fillRect(690,y,320,28);else{x.fillRect(690,y,140,28);x.fillRect(870,y,140,28)}}
+x.fillStyle='#fff';x.font='800 '+(h.c.length>1?120:170)+'px '+hd;x.fillText(h.c,684,520);x.font='700 34px '+bd;x.fillText(h.y+'・第'+h.n+'卦',692,580);if(P.z){x.fillText('→ '+P.z.c+'('+P.z.y+')',692,634)}
+function sg(t){if(!window.Intl||!Intl.Segmenter)return t.split('');var o=[];Array.from(new Intl.Segmenter('ja',{granularity:'word'}).segment(t)).forEach(function(q){if(o.length&&/^[ぁ-ん、。」』ー?!]{1,3}$/.test(q.segment)&&o[o.length-1].length<9&&!/[、。]$/.test(o[o.length-1]))o[o.length-1]+=q.segment;else o.push(q.segment)});return o}
+function brk(t,w){var o=[],l='';sg(t).forEach(function(ch){if(x.measureText(l+ch).width>w&&'、。」'.indexOf(ch)<0){o.push(l);l=ch}else l+=ch});o.push(l);return o}
+function wr(t,X,Y,w,lh){var o=brk(t,w),q=o;while(q.length===o.length&&q.length>1&&q[q.length-1].length<6&&w>400){o=q;w-=20;q=brk(t,w)}if(q.length===o.length)o=q;o.forEach(function(l){x.fillText(l,X,Y);Y+=lh});return Y}
+x.font='700 58px '+hd;var Y=wr(h.t,70,792,940,76)+18;x.font='700 34px '+bd;x.fillStyle='#FFD665';x.fillText(wn(ru[0],ru[1]),70,Y);x.fillStyle='#fff';x.font='400 36px '+bd;var tx=wd(ru[0],ru[1])[3].replace(/\([ぁ-ん]+\)/g,'').replace(/\//g,'');Y=wr(tx,70,Y+58,940,56)+6;var stp=ru[0].e[ru[1]+1];if(stp){x.font='700 34px '+bd;var bl=brk(stp,860),bh=bl.length*50+76;if(Y+bh<1250){x.fillStyle='#F2DDAA';x.fillRect(70,Y,940,bh);x.fillStyle='#B3241B';x.font='700 26px '+bd;x.fillText('きょうの一歩',104,Y+44);x.fillStyle='#221A17';x.font='700 34px '+bd;bl.forEach(function(l,i){x.fillText(l,104,Y+94+i*50)})}}x.fillStyle='#fff';x.font='700 28px '+bd;x.fillText('Myon ミュオン 易経  spirit.u-aim.com/apps/eki/',70,1282);
+c.toBlob(function(b){if(!b){toast('保存できませんでした');return}var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='eki-'+h.n+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast('絵を保存しました')},'image/png')};
+im.onerror=function(){toast('保存できませんでした')};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(E.svg(h.n,h.up,h.lo,{full:1}))}
+
+/* ================= タブとリンク ================= */
+var TB=['tate','kei','shiku','kotoba','michi'];
+function tab(k,quiet){TB.forEach(function(t){var b=$('#t-'+t),on=t===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#p-'+t).hidden=!on});if(!quiet){if(location.hash!=='#'+k)history[location.hash||k!=='tate'?'pushState':'replaceState'](null,'','#'+k);var y=$('#top').getBoundingClientRect().bottom;if(y<0||k!=='tate')scrollTo({top:scrollY+y+1,behavior:RM.matches||y<0?'auto':'smooth'})}}
+$('#tabs').onclick=function(e){var b=e.target.closest('[role=tab]');if(b)tab(b.id.slice(2))};
+$('#tabs').onkeydown=function(e){var i=TB.indexOf(document.activeElement.id.slice(2)),d={ArrowRight:1,ArrowLeft:-1,Home:-i||5,End:4-i||5}[e.key];if(!d||i<0)return;e.preventDefault();var n=TB[(i+d+5)%5];tab(n);$('#t-'+n).focus()};
+function dn(){setTimeout(function(){scrollTo(0,$('#top').getBoundingClientRect().bottom+scrollY+1)},30)}
+function route(){var h=location.hash.slice(1),m;if(/^[kr]-/.test(h)&&!(/^r-[6-9]{6}$/.test(h)||((m=h.match(/^k-(\d+)(-[1-7])?$/))&&G[+m[1]]))){var e=$('#res');e.innerHTML='<p class="sh">このリンクは読めませんでした。上の竹で、はじめから占えます。</p>';e.hidden=false;tab('tate',true);setTimeout(function(){toast('読めないリンクでした。はじめからどうぞ',6000)},400);return}if((m=h.match(/^k-(\d+)(?:-(\d))?$/)))hex(m[1],m[2],true);else if((m=h.match(/^r-([6-9]{6})$/))){var o=null;try{o=JSON.parse(sessionStorage.getItem('uaim_eki_now'))}catch(e){}if(o&&Array.isArray(o.v)&&o.v.join('')===m[1]){R=o;show(false)}else{R={v:m[1].split('').map(Number),q:'',tp:'',m:'link',d:Date.now()};show(false,true)}}else if(TB.indexOf(h)>=0){tab(h,true);dn()}else if({h64:1,hinfo:1}[h]){tab('kei',true);dn()}else if(h==='tris'){tab('shiku',true);$('#hakke').scrollIntoView()}}
+addEventListener('popstate',function(){if(dlg.open&&psh){psh=false;ign=Date.now()+500;dlg.close()}});addEventListener('hashchange',function(){if(Date.now()<ign){ign=0;return}if(!location.hash)tab('tate',true);else route()});
+$('#pk').innerHTML=[30,11,48].map(function(n){return scn(G[n])}).join('');
+['shiku','kotoba','michi'].forEach(function(k){var p=$('#p-'+k),n=document.createElement('nav');n.className='toc';n.setAttribute('aria-label','この中の目次');n.innerHTML=$$('section>h3,section>div>h3',p).map(function(h,i){var b=h.closest('section');if(!b.id)b.id=k+'-'+i;return '<button type="button" class="lk" data-to="'+(h.id||(h.parentNode===b?b.id:(h.id=k+'h'+i)))+'">'+h.textContent+'</button>'}).join('');n.onclick=function(e){var b=e.target.closest('button');if(b)document.getElementById(b.dataset.to).scrollIntoView({behavior:RM.matches?'auto':'smooth'})};var q=$('.sub',p)||$('h2',p);if(k==='michi')q=$('h2',p);q.after(n)});
+log();mark();grid(false);fresh('ryaku');route();
+window.EKX={rule:rule,parts:parts,G:G,BYB:BYB,rel:rel,kiki:kiki,slip:slip,solst:solst,st:function(){return S},cut:cut,rb:rb};
 })();
