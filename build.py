@@ -558,7 +558,8 @@ def load_posts():
         text = re.sub(r"<[^>]+>", "", meta["html"])
         meta["_min"] = max(1, round(len(re.sub(r"\s", "", text)) / 500))   # 1分 500字で読む目安
         meta["_toc"] = [(i, re.sub(r"<[^>]+>", "", t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', meta["html"])]
-        meta["_points"] = points_of(meta["html"])
+        meta["_points"] = ([re.sub(r"^<p>|</p>$", "", markdown.markdown(str(x))) for x in meta["points"]] if meta.get("points")      # 要点を別に書いた記事は、終わりに「まとめ」を置かない
+                           else points_of(meta["html"]))
         meta["_heads"] = [re.sub(r"<[^>]+>", "", t) for t in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", meta["html"])]
         meta["_words"] = " ".join(sorted(set(re.findall(r"お?[一-龥々]{2,}|お[一-龥]|[ァ-ヴー]{3,}", text))))      # 検索用: 本文に出てくる名詞らしい言葉
         h, nf = figs.place(meta["slug"], number_h2(dress_body(meta["html"], meta["title"])))
@@ -1892,7 +1893,7 @@ def post_page(p, prev, nxt, related):
     back = back_line(p["_parent"]) if p.get("_parent") and f'/posts/{p["_parent"]["slug"]}/' not in intro and all(q["slug"] != p["_parent"]["slug"] for q in p.get("_children") or []) else ""      # 導入ですでに案内していれば、くり返さない
     pts = ""
     if p["_points"]:
-        pts = ('<section class="pts" aria-labelledby="pts-h"><h2 class="pts-h" id="pts-h">この記事の要点</h2><ul>' + re.sub(r"([^\s<>]+)(</li>)", tail_nb, "".join(f"<li>{short_point(x, 110 if p.get('event') and i == 0 else 44)}</li>" for i, x in enumerate(p["_points"]))) + "</ul>"
+        pts = ('<section class="pts" aria-labelledby="pts-h"><h2 class="pts-h" id="pts-h">この記事の要点</h2><ul>' + re.sub(r"([^\s<>]+)(</li>)", tail_nb, "".join(f"<li>{x if p.get('points') else short_point(x, 110 if p.get('event') and i == 0 else 44)}</li>" for i, x in enumerate(p["_points"]))) + "</ul>"
                + (f'<div class="pts-nav">{table_jump(p)}{toc}</div>' if toc else "") + "</section>")
         toc = ""          # 目次は要点の箱の中へ(本文までを近くする)
     pr = ('<p class="pr-note"><span>PR</span><b>この記事には広告(アフィリエイトリンク)が含まれます。<i>紹介した商品を購入されると、Myon に紹介料が入ることがあります。</i></b></p>'
