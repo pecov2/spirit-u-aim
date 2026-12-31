@@ -12,6 +12,9 @@ from urllib.parse import quote
 
 import markdown, yaml
 
+import phrase
+import side
+
 JST = timezone(timedelta(hours=9))
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -359,6 +362,59 @@ def st_no(n):
     """駅番号のしるし(四角に「聖」と番号)。"""
     return f'<span class="tv-no" aria-label="{LINE} {n:02d}番"><b>聖</b><span>{n:02d}</span></span>'
 
+# ---------- 行事 ----------
+def events_of(meta):
+    """front matter の events を整える。d は "MM-DD"(毎年)か "YYYY-MM-DD"(その年だけ)、月しかわからないものは m。"""
+    out = []
+    for e in meta.get("events") or []:
+        e = dict(e)
+        d = str(e.get("d") or "")
+        if d and not re.fullmatch(r"(\d{4}-)?\d{2}-\d{2}", d):
+            raise SystemExit(f"travel/{meta['slug']}: events の d は MM-DD か YYYY-MM-DD にしてください({d})")
+        if not d and not e.get("m"):
+            raise SystemExit(f"travel/{meta['slug']}: events に d か m がありません({e.get('t')})")
+        e["d"], e["to"] = d, str(e.get("to") or "")
+        e["m"] = int(d[-5:-3]) if d else int(e["m"])
+        e["mto"] = int(e["to"][-5:-3]) if e["to"] else int(e.get("tom") or e["m"])
+        out.append(e)
+    return out
+
+
+def ev_months(e):
+    m, out = e["m"], [e["m"]]
+    while m != e["mto"]:
+        m = m % 12 + 1
+        out.append(m)
+    return out
+
+
+def ev_date(e, short=False):
+    """「1月7日」「11月1日〜22日」「12月」。年の決まっている行事は曜日つき。"""
+    if not e["d"]:
+        return f'{e["m"]}月' + (f'〜{e["mto"]}月' if e["mto"] != e["m"] else "")
+    p = lambda s: (int(s[-5:-3]), int(s[-2:]))
+    wd = lambda s: "(" + "月火水木金土日"[datetime.strptime(s, "%Y-%m-%d").weekday()] + ")" if len(s) == 10 and not short else ""
+    (a, b), t = p(e["d"]), e["to"]
+    nb = (lambda x: x) if short else (lambda x: f'<span class="nb">{x}</span>')
+    s = f"{a}月{b}日{wd(e['d'])}"
+    if t:
+        x, y = p(t)
+        return nb(s + "〜") + nb((f"{x}月" if x != a else "") + f"{y}日{wd(t)}")
+    return nb(s)
+
+
+def ev_next(e, today):
+    """並べる順(次に来る日)。終わった行事は None。月しかわからない行事は 1日とみなす。"""
+    t = today.strftime("%Y-%m-%d")
+    if len(e["d"]) == 10:
+        return e["d"] if (e["to"] or e["d"]) >= t else None
+    s, z = e["d"] or f'{e["m"]:02d}-01', e["to"] or e["d"] or f'{e["mto"]:02d}-28'
+    for j in (-1, 0, 1, 2):
+        a, b = f"{today.year + j}-{s}", f"{today.year + j + (z < s)}-{z}"
+        if b >= t:
+            return a
+
+
 # ---------- 記事を読む ----------
 def load(root):
     posts = []
@@ -396,18 +452,22 @@ def load(root):
                              "(TRAVEL.md の「写真」のとおり Wikimedia Commons で選ぶ。使える写真がない場所なら、別の場所を書く)")
         src = re.sub(r"(?m)^\*\*([^*\n]+)\*\*[ \t]*$", r"### \1", m.group(2))
         src = re.sub(r"(?m)^(?!\s*(?:[-*+] |\d+\. |\|))(.+)\n(?=[-*] )", r"\1\n\n", src)
-        body = markdown.markdown(src, extensions=["extra", "toc", "sane_lists"])
+        body = side.tidy(markdown.markdown(src, extensions=["extra", "toc", "sane_lists"]))
         text = re.sub(r"<[^>]+>", "", body)
         meta["_min"] = max(1, round(len(re.sub(r"\s", "", text)) / 500))
+        meta["_html0"] = re.sub(r"<p>\s*\{\{.*?\}\}\s*</p>", "", body)      # 商品を入れる前の本文(要点・検索に使う)
+        meta["_points"] = side.points_of(meta["_html0"])
+        meta["_name"] = re.sub(r"\s*\(.*?\)\s*$", "", str(meta["place"]))    # 「霊山寺(四国遍路 第1番)」→「霊山寺」
+        meta["course"] = meta.get("course") or {}
+        meta["events"] = events_of(meta)
         meta["_toc"] = [(i, re.sub(r"<[^>]+>", "", t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)]
         n = [0]
 
         def num(mm):
             n[0] += 1
-            return f'<h2 id="{mm.group(1)}"><span class="h-no">{n[0]:02d}</span><span>{mm.group(2)}</span></h2>'
+            return f'<h2 id="{mm.group(1)}"><span class="h-no">{n[0]:02d}</span><span class="h-t jp">{phrase.jp_html(mm.group(2))}</span></h2>'
         body = re.sub(r'<h2 id="([^"]+)">(.*?)</h2>', num, body)
-        body = re.sub(r"<table>", '<div class="tbl"><table>', body).replace("</table>", "</table></div>")
-        meta["_html"] = body
+        meta["_html"] = side.nb(side.calm(side.tables(side.heads(body))))
         meta["_pref"] = PREFS.index(meta["pref"]) if meta["pref"] in PREFS else 99
         posts.append(meta)
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
@@ -429,6 +489,16 @@ def product(prod, i, aff):
             f'<p class="tv-prod-btns"><a href="{esc(amazon)}" {rel}>Amazon</a><a href="{esc(rakuten)}" {rel}>楽天市場</a><a href="{esc(yahoo)}" {rel}>Yahoo!ショッピング</a></p></aside>')
 
 
+def number_products(body):
+    """持ちものの番号を、本文に出てくる順に振り直す。"""
+    n = [0]
+
+    def sub(m):
+        n[0] += 1
+        return f"旅の持ちもの {n[0]:02d}</p>"
+    return re.sub(r"旅の持ちもの \d\d</p>", sub, body)
+
+
 def place_products(p, aff):
     """本文の {{product N}} を商品の枠に置きかえる。目印のない商品は、最後の見出し(まとめ)の前に入れる。"""
     prods = p.get("products") or []
@@ -445,7 +515,7 @@ def place_products(p, aff):
     if rest:
         k = body.rfind("<h2")
         body = body[:k] + rest + body[k:] if k > 0 else body + rest
-    return body
+    return number_products(body)
 
 
 def fmt_date(d):
@@ -453,51 +523,57 @@ def fmt_date(d):
     return f"{int(y)}.{int(m):02d}.{int(dd):02d}"
 
 
-def split_title(t):
-    """「場所の名前|説明」を (大きい行, 小さい行) に分ける。"""
-    a, _, b = t.partition("|")
-    return (a, b) if b else (t, "")
-
-
-
-
 # ---------- ページの枠 ----------
-SCRIPT = """<script>
-{const D=document,de=D.documentElement;de.classList.add('js');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const els=D.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.96)e.classList.add('in')});
-if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
-const hd=D.querySelector('.tv-head'),bar=D.querySelector('.tv-bar i'),art=D.querySelector('.tv-body'),toc=[...D.querySelectorAll('.tv-toc a')],hs=[...D.querySelectorAll('.tv-body h2[id]')],par=[...D.querySelectorAll('[data-par]')];
-function sc(){const y=scrollY;hd.classList.toggle('on',y>10);
- if(bar&&art){const r=art.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.4-r.top)/r.height));bar.style.transform='scaleX('+p.toFixed(4)+')'}
- if(toc.length){let k=-1;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.3)k=i});toc.forEach((a,i)=>a.classList.toggle('cur',i===k))}
- if(!rm)par.forEach(e=>{const r=e.parentNode.getBoundingClientRect();e.style.transform='translateY('+((r.top+r.height/2-innerHeight/2)*-+e.dataset.par).toFixed(1)+'px) scale(1.08)'})}
-addEventListener('scroll',sc,{passive:true});sc();
-D.querySelectorAll('.tv-ph img').forEach(i=>{if(i.complete&&!i.naturalWidth)i.parentNode.classList.add('noimg')});
-const mb=D.querySelector('.tv-menu-btn'),nv=D.getElementById('tv-nav');if(mb){mb.onclick=()=>{const o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',o);de.classList.toggle('tv-open',o)};
- nv.addEventListener('click',e=>{if(e.target.closest('a')){mb.setAttribute('aria-expanded','false');de.classList.remove('tv-open')}});
- D.addEventListener('keydown',e=>{if(e.key==='Escape'&&de.classList.contains('tv-open')){mb.setAttribute('aria-expanded','false');de.classList.remove('tv-open');mb.focus()}})}
-}
-</script>"""
+CARDS = 7  # トップと地方ページで、写真のカードで見せる記事の数
+MAIN = "#A2351F"  # 文字に使う朱(紙の色の上でも読みやすい濃さ)
 
-COLS = 4  # 路線図の1段に並べる駅の数(パソコン幅)
+# きっぷの項目を、知りたい順(時間 → 料金 → 行き方 → かかる時間 → そのほか)に並べるための手がかり
+TK = [("time", "時間", re.compile(r"参拝時間|開門|拝観時間|開館時間|お朝事|朝拝|冬の参拝|時期$|内陣|山門|受付|大社$|祈願殿|金剛峯寺|燈籠堂|伽藍|宝物館|神宝館|神楽$|休息日|立入制限|御護摩")),
+      ("fee", "料金", re.compile(r"料$|料金|券$")),
+      ("go", "行き方", re.compile(r"駅|バス|行き方|電車|車で|アクセス|JRで|へ$|ケーブルカー|停")),
+      ("dur", "かかる時間", re.compile(r"所要|まで$|石段|区間|道のり"))]
+_MON = re.compile(r"((?:\d{1,2}(?:〜\d{1,2})?月?・?)+月)は(\d{1,2}:\d\d〜\d{1,2}:\d\d)")
+
+
+def this_month(v, m):
+    """「10〜12月は5:00〜17:00」のように月で変わる時間から、今月の分を選ぶ。戻り値は (その部分, 時間)。なければ None。"""
+    for x in _MON.finditer(v):
+        for a, b in re.findall(r"(\d{1,2})(?:〜(\d{1,2}))?", x.group(1)):
+            a, b = int(a), int(b or a)
+            if (a <= m <= b) if a <= b else (m >= a or m <= b):
+                return x.group(0), x.group(2)
+
+
+MINE = re.compile(r"参拝時間|開門|拝観時間|開館時間|通年|24時間|冬の参拝|お朝事|金剛峯寺")
 
 
 class Site:
     def __init__(self, root, site, apps, css_v, posts, photos):
         self.root, self.site, self.apps, self.css_v, self.posts, self.photos = root, site, apps, css_v, posts, photos
         self.used_areas = [k for k in AREAS if any(p["area"] == k for p in posts)]
+        self.today = datetime.now(JST)
         # 路線の順(北から南へ。都道府県の順、同じ県は名前の順)
         self.route = sorted(posts, key=lambda p: (p["_pref"], p["place"]))
         for i, p in enumerate(self.route):
             p["_no"] = i + 1
+        for p in posts:      # 本文を先に組む(行事カレンダーから、記事の行事のところへ直接つなぐため)
+            p["_body"] = self.insert(p, place_products(p, site.get("aff") or {}))
+            p["_ev"] = "#events" if 'id="events"' in p["_body"][0] else (re.search(r'href="(#[^"]+)">行事の日にち', p["_body"][1]) or [None, ""])[1]
 
-    def head_nav(self, cur=""):
-        links = "".join(f'<a href="{BASE}area/{k}/"' + (' aria-current="page"' if cur == k else "") + f'><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}</a>' for k in self.used_areas)
+    def head_nav(self, cur="", chap=""):
+        on = lambda k: ' aria-current="page"' if cur == k else ""
+        dot = lambda k: f'<a href="{BASE}area/{k}/"{on(k)}><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}</a>'
+        links = "".join(dot(k) for k in self.used_areas)
         return f"""<header class="tv-head"><div class="tv-w tv-head-in">
   <a class="tv-logo" href="{BASE}" aria-label="{NAME} トップへ">{mark(28)}<span class="tv-logo-t"><span class="tv-logo-n">旅の手帖</span><span class="tv-logo-m">Myon Travel</span></span></a>
-  <nav class="tv-nav" id="tv-nav" aria-label="Myon Travel のメニュー"><a href="{BASE}#line">路線図</a><a href="{BASE}#stories">旅の記事</a>{links}<a href="{BASE}#manner">旅の心得</a><a class="tv-nav-myon" href="/">Myon トップへ <span aria-hidden="true">↗</span></a></nav>
+  <nav class="tv-nav" id="tv-nav" aria-label="Myon Travel のメニュー"><a href="{BASE}"{on("top")} class="tv-nav-top">トップ</a><a href="{BASE}#line">路線図</a>
+    <details class="sd-drop tv-drop"><summary{' class="cur"' if cur in AREAS else ''}>地方</summary><div>{links}</div></details>
+    <a href="{BASE}events/"{on("events")}>行事カレンダー</a><a href="{BASE}list/"{on("list")}>すべての駅</a><a href="{BASE}list/?mine=saved" class="tv-nav-top sd-mylink sd-mypc">行きたい駅<small></small></a>
+    <div class="tv-nav-areas"><p>地方からえらぶ</p>{links}</div>
+    <a class="tv-nav-myon" href="/">Myon トップへ <span aria-hidden="true">↗</span></a></nav>
+  <a class="sd-go tv-go" href="{BASE}list/#q">{side.ICON}<span>さがす</span></a>
   <button type="button" class="tv-menu-btn" aria-expanded="false" aria-controls="tv-nav"><span aria-hidden="true"><i></i><i></i></span>メニュー</button>
-</div><div class="tv-bar" aria-hidden="true"><i></i></div></header>"""
+</div>{chap}<div class="tv-bar" aria-hidden="true"><i></i></div></header>"""
 
     def foot(self):
         areas = "".join(f'<li><a href="{BASE}area/{k}/"><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}</a></li>' for k in self.used_areas)
@@ -513,14 +589,14 @@ class Site:
     <div class="tv-board-col tv-board-about"><p class="tv-board-h">ごあんない</p>
       <p>{esc(TAG)}</p>
       <p class="tv-small">Myon Travel は、ふしぎの知識マガジン <a href="/">Myon ミュオン</a> の中の一角です。紹介する寺社や聖地の信仰・言い伝えは、その場所で語り継がれてきたものとして書いており、ご利益や効果を約束するものではありません。参拝時間や交通は変わることがあるので、お出かけの前に各公式サイトでお確かめください。</p></div>
-    <div class="tv-board-col"><p class="tv-board-h">のりば ・ 地方</p><ul class="tv-board-areas">{areas}</ul></div>
+    <div class="tv-board-col"><p class="tv-board-h">のりば</p><ul class="tv-board-areas">{areas}<li><a href="{BASE}events/">行事カレンダー</a></li><li><a href="{BASE}list/">すべての駅</a></li><li><a class="sd-mylink" href="{BASE}list/?mine=saved">行きたい駅<small></small></a></li></ul></div>
     <div class="tv-board-col"><p class="tv-board-h">Myon</p><ul><li><a href="/">Myon トップ</a></li><li><a href="/apps/">{len(self.apps)}の無料アプリ</a></li><li><a href="/natural/">Myon Natural</a></li><li><a href="/follow/">新着を受け取る</a></li><li><a href="{BASE}credits/">写真のクレジット</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="{BASE}feed.xml">RSS(Travel)</a></li></ul></div>
   </div>
-  <p class="tv-copy"><span class="tv-copy-tk">&copy; {datetime.now(JST).year} Myon ミュオン</span><span>{LINE} ・ 全{len(self.posts)}駅</span></p>
+  <p class="tv-copy"><span class="tv-copy-tk">&copy; {self.today.year} Myon ミュオン</span><span>{LINE} ・ 全{len(self.posts)}駅</span></p>
   </div>
 </footer>"""
 
-    def page(self, title, body, desc, path, cur="", og_type="website", ld=None, og_image=None):
+    def page(self, title, body, desc, path, cur="", og_type="website", ld=None, og_image=None, chap=""):
         full = f"{title}｜{NAME}" if title != NAME else f"{NAME}｜聖地とスピリチュアルな旅の手帖"
         url = self.site["url"] + path
         lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
@@ -550,16 +626,18 @@ class Site:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="{fonts}" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="{fonts}" rel="stylesheet"></noscript>
+{side.HEAD_JS}
+{side.css(self.root)}
 <link rel="stylesheet" href="/assets/travel.css?v={self.css_v}">
 {lds}</head>
-<body class="tv">
+<body class="tv" data-side="travel" data-base="{BASE}">
 <a class="tv-skip" href="#tv-main">本文へ移動</a>
-{self.head_nav(cur)}
+{self.head_nav(cur, chap)}
 <main id="tv-main">
 {body}
 </main>
 {self.foot()}
-{SCRIPT}
+{side.script(self.root)}
 </body>
 </html>
 """
@@ -572,25 +650,45 @@ class Site:
             return f'<span class="tv-ph noimg">{art}</span>'
         return photo(ph, sizes=sizes, eager=eager, fallback=art)
 
-    def cr(self, ph):
-        return f'<p class="tv-cr">{credit(ph)}</p>' if ph else ""
+    def cr(self, ph, link=True):
+        return f'<span class="tv-cr">{credit(ph, link)}</span>' if ph else ""
 
-    def card(self, p, big=False, i=0):
-        head, sub = split_title(p["title"])
-        ph = p.get("photo")
-        sizes = "(max-width:720px) 100vw, 60vw" if big else "(max-width:720px) 100vw, (max-width:960px) 50vw, 400px"
-        return (f'<article class="tv-card{" big" if big else ""} rv" style="--d:{(i % 3) * 0.08:.2f}s;--c:{AREAS[p["area"]][2]}">'
-                f'<figure class="tv-card-ph">{self.ph(ph, p["scene"], p["slug"], sizes, sky=p["sky"], H=420 if big else 400)}'
-                f'{seal(p["cover"], 62 if big else 48, rot=-4 - (i % 3) * 3)}{self.cr(ph)}</figure>'
-                f'<div class="tv-card-b"><p class="tv-card-meta">{st_no(p["_no"])}<span class="tv-card-st">{esc(p["place"])}<small>{esc(p["pref"])} ・ {KINDS[p["kind"]]}</small></span></p>'
-                f'<h3 class="tv-card-t"><a class="tv-stretch" href="{BASE}{esc(p["slug"])}/">{esc(head)}</a>' + (f'<small>{esc(sub)}</small>' if sub else "") + '</h3>'
-                + (f'<p class="tv-card-d">{esc(p["description"])}</p>' if big else "") +
-                f'<p class="tv-card-more"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><span>記事を読む <span aria-hidden="true">→</span></span></p></div></article>')
+    def where(self, p):
+        return f'{esc(p["pref"])}・{KINDS[p["kind"]]}'
+
+    def card(self, p, big=False, i=0, why="", info=False):
+        """記事のカード。全体がひとつのリンク(写真の撮影者は文字だけで添え、リンクは記事の中とクレジットのページに置く)。スマホでは写真を左に置いた横並び。"""
+        a, b = side.split_title(p["title"])
+        sizes = "(max-width:720px) 100vw, 60vw" if big else "(max-width:720px) 120px, (max-width:960px) 50vw, 400px"
+        return (f'<article class="tv-card{" big" if big else " sd-c2"} rv" style="--d:{(i % 3) * 0.06:.2f}s;--c:{AREAS[p["area"]][2]}" data-p="{esc(p["slug"])}"><a href="{BASE}{esc(p["slug"])}/">'
+                f'<span class="tv-card-ph">{self.ph(p.get("photo"), p["scene"], p["slug"], sizes, sky=p["sky"], H=300)}{self.cr(p.get("photo"), False)}</span>'
+                f'<span class="tv-card-b">' + (f'<span class="tv-why">{esc(why)}</span>' if why else "") +
+                f'<span class="tv-card-meta">{st_no(p["_no"])}<span class="tv-card-st"><b class="jp">{phrase.jp(p["place"])}</b><small>{self.where(p)}</small></span></span>'
+                f'<span class="tv-card-t">{side.title(p["title"])}</span>'
+                + (f'<span class="tv-card-d">{esc(p["description"])}</span>' if big else "") + (self.brief(p) if info else "") +
+                f'<span class="tv-card-more sd-m"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><span>約{p["_min"]}分</span></span></span></a></article>')
+
+    def brief(self, p):
+        """地方のページのカードに添える、時間と最寄り駅。"""
+        out = ""
+        for r, k in ((MINE, "時間"), (re.compile("最寄り駅|バス|行き方|アクセス|電車"), "行き方")):
+            x = next((x for x in p["info"] if r.search(str(x.get("k"))) and (k == "行き方" or re.search(r"\d", str(x.get("v"))))), None)
+            if x:
+                v = str(x["v"])
+                v = (self.months(v) if k == "時間" else "") or self.short(v)
+                out += f'<span><b>{k}</b><span>{side.nb(esc(v))}</span></span>'
+                if k == "時間" and self.ny(p):
+                    out += f'<span><b>正月</b><span>{side.nb(esc(re.split(r"。", self.ny(p))[0]))}</span></span>'
+            elif k == "時間" and p["kind"] in ("shrine", "temple"):      # 時間がわからない駅は、わかっている正月のことだけを出す
+                if self.ny(p):
+                    out += f'<span><b>正月</b><span>{side.nb(esc(re.split(r"。", self.ny(p))[0]))}</span></span>'
+        return f'<span class="tv-card-i">{out}</span>' if out else ""
 
     def map(self, posts):
-        """聖地線の路線図。パソコン幅は折り返す路線(1段に COLS 駅)、スマホ幅は縦の路線。"""
+        """聖地線の路線図。パソコン幅は折り返す路線(1段に COLS 駅)、スマホ幅は地方ごとにまとめた駅の一覧。"""
         st = [p for p in self.route if p in posts]
         n = len(st)
+        COLS = 6 if n > 6 else max(n, 3)      # 6駅までは、1段に広く並べる
         rows = [st[i:i + COLS] for i in range(0, n, COLS)]
         out = ""
         for r, row in enumerate(rows):
@@ -599,36 +697,117 @@ class Site:
             c0 = COLS - m + 1 if rev else 1  # 使う最初の列
             left = (c0 - .5) / COLS * 100
             right = (c0 + m - 1.5) / COLS * 100
-            turn = ""
-            if r < len(rows) - 1:
-                turn = f'<span class="tv-turn {"l" if rev else "r"}" aria-hidden="true"></span>'
+            turn = f'<li class="tv-turn {"l" if rev else "r"}" aria-hidden="true"></li>' if r < len(rows) - 1 else ""
             items = ""
             for j, p in enumerate(row):
                 k = r * COLS + j
                 col = COLS - j if rev else j + 1
-                a = AREAS[p["area"]]
                 term = "起点" if k == 0 else ("終点" if k == n - 1 and n > 1 else "")
-                items += (f'<li class="tv-st rv" style="--d:{k * 0.07:.2f}s;grid-column:{col};--c:{a[2]}"><a href="{BASE}{esc(p["slug"])}/">'
-                          f'<span class="tv-st-top">{st_no(p["_no"])}' + (f'<span class="tv-st-term">{term}</span>' if term else "") + '</span>'
+                items += (f'<li class="tv-st" style="grid-column:{col};--c:{AREAS[p["area"]][2]}"><a href="{BASE}{esc(p["slug"])}/">'
+                          f'<span class="tv-st-top">{st_no(p["_no"])}' + (f'<span class="tv-st-term">{term}</span>' if term and n == len(self.posts) else "") + '</span>'
                           f'<span class="tv-st-dot" aria-hidden="true"></span>'
-                          f'<span class="tv-st-n">{esc(p["place"])}</span>'
-                          f'<span class="tv-st-p">{icon(p["kind"], 15)}{esc(p["pref"])} ・ {KINDS[p["kind"]]}</span></a></li>')
-            out += f'<ol class="tv-row{" rev" if rev else ""}" style="--l:{left:.3f}%;--r:{right:.3f}%" start="{r * COLS + 1}">{items}{turn}</ol>'
-        # スマホ用の縦の路線
-        v = "".join(f'<li style="--c:{AREAS[p["area"]][2]}"><a href="{BASE}{esc(p["slug"])}/"><span class="tv-st-dot" aria-hidden="true"></span>{st_no(p["_no"])}'
-                    f'<span class="tv-vst"><span class="tv-st-n">{esc(p["place"])}</span><span class="tv-st-p">{icon(p["kind"], 14)}{esc(p["pref"])} ・ {KINDS[p["kind"]]}</span></span></a></li>' for p in st)
-        legend = "".join(f'<li><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}</li>' for k in self.used_areas if any(p["area"] == k for p in st))
+                          f'<span class="tv-st-n jp">{phrase.jp(p["_name"])}</span>'
+                          f'<span class="tv-st-p">{icon(p["kind"], 14)}{esc(p["pref"])}</span></a></li>')
+            out += f'<ol class="tv-row{" rev" if rev else ""}" style="--k:{COLS};--l:{left:.3f}%;--r:{right:.3f}%" start="{r * COLS + 1}">{items}{turn}</ol>'
+        v = ""
+        ks = [k for k in self.used_areas if any(p["area"] == k for p in st)]
+        for k in ks:
+            li = "".join(f'<li><a href="{BASE}{esc(p["slug"])}/">{st_no(p["_no"])}<span class="tv-vst"><b class="jp">{phrase.jp(p["_name"])}</b><small>{icon(p["kind"], 13)}{esc(p["pref"])}</small></span></a></li>' for p in st if p["area"] == k)
+            v += f'<div class="tv-vm" style="--c:{AREAS[k][2]}">' + (f'<p class="tv-vm-h"><a href="{BASE}area/{k}/">{AREAS[k][1]} <span aria-hidden="true">→</span></a></p>' if len(ks) > 1 else "") + f'<ol>{li}</ol></div>'
+        legend = "".join(f'<li><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}</li>' for k in ks) if len(ks) > 1 else ""
         kinds = "".join(f'<li>{icon(k, 16)}{KINDS[k]}</li>' for k in KINDS if any(p["kind"] == k for p in st))
         return (f'<div class="tv-map"><div class="tv-map-h"><p class="tv-map-name"><span class="tv-map-sw" aria-hidden="true"></span>{LINE}</p>'
-                f'<p class="tv-map-sub">北から南へ ・ 全{n}駅</p><svg class="tv-compass" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1"/><path d="M20 5 L24 20 L20 17 L16 20Z" fill="currentColor"/><path d="M20 35 L24 20 L20 23 L16 20Z" fill="none" stroke="currentColor"/><text x="20" y="4" text-anchor="middle" font-size="5" fill="currentColor">N</text></svg></div>'
-                f'<div class="tv-map-rows">{out}</div><ol class="tv-vmap">{v}</ol>'
-                f'<div class="tv-map-foot"><ul class="tv-legend" aria-label="地方の色">{legend}</ul><ul class="tv-legend tv-legend-k" aria-label="駅の記号">{kinds}</ul></div></div>')
+                f'<p class="tv-map-sub">北から南へ ・ {"全" if n == len(self.posts) else ""}{n}駅</p><svg class="tv-compass" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1"/><path d="M20 5 L24 20 L20 17 L16 20Z" fill="currentColor"/><path d="M20 35 L24 20 L20 23 L16 20Z" fill="none" stroke="currentColor"/><text x="20" y="4" text-anchor="middle" font-size="5" fill="currentColor">N</text></svg></div>'
+                f'<div class="tv-map-rows">{out}</div><div class="tv-vmap">{v}</div>'
+                f'<div class="tv-map-foot">' + (f'<ul class="tv-legend" aria-label="地方の色">{legend}</ul>' if legend else "") + f'<ul class="tv-legend tv-legend-k" aria-label="駅の記号">{kinds}</ul></div></div>')
 
     def line(self, posts):
         return (f'<section class="tv-sec tv-line" id="line"><div class="tv-w">'
-                f'<div class="tv-sec-h rv"><p class="tv-lab">Route map</p><h2>聖地線 路線図</h2><p>北から南へ、{len(posts)}の駅をつなぐ旅の路線です。気になる駅で降りてください。</p></div>'
+                f'<div class="tv-sec-h rv"><p class="tv-lab">Route map</p><h2>聖地線 路線図</h2><p>気になる駅で降りてください。</p></div>'
                 f'<div class="rv">{self.map(posts)}</div>'
                 f'<p class="tv-line-note">駅は、記事がふえるたびに少しずつ開業していきます。</p></div></section>')
+
+    # ---------- 行事 ----------
+    def all_events(self, posts):
+        ev = [(ev_next(e, self.today), p, e) for p in posts for e in p["events"] if e["d"]]
+        return sorted([x for x in ev if x[0]], key=lambda x: (x[0], x[1]["_no"]))
+
+    def ev_item(self, p, e, place=True):
+        d = f' data-d="{e["d"]}"' + (f' data-to="{e["to"]}"' if e["to"] else "") if e["d"] else (f' data-z="{e["z"]}"' if e.get("z") else "")
+        note = f'<small class="jp">{phrase.jp(e["n"])}</small>' if e.get("n") else ""
+        care = f'<em>{esc(e["k"])}</em>' if e.get("k") else ""
+        yr = f'<small>{e["d"][:4]}年</small>' if len(e["d"]) == 10 else ('<small>毎年</small>' if e["d"] else "<small>時期</small>")
+        t = f'<b class="jp">{phrase.jp(e["t"])}</b>'
+        if place:
+            return (f'<li{d} data-f="area:{p["area"]}"><a href="{BASE}{esc(p["slug"])}/{p.get("_ev") or ""}"><span class="tv-tt-d">{yr}{ev_date(e)}</span><span class="tv-tt-b">{care}{t}{note}<span class="tv-tt-p">{icon(p["kind"], 13)}{esc(p["_name"])}<i>{esc(p["pref"])}</i></span></span><span class="w"></span></a></li>')
+        return f'<li{d}{" class=care" if care else ""}><span class="tv-tt-d">{yr}{ev_date(e)}</span><span class="tv-tt-b">{care}{t}{note}</span><span class="w"></span></li>'
+
+    def soon(self, posts, n, h="発車案内", more=True, area=""):
+        """近づいている行事(作ったときの順で並べ、開いた日に合わせて side.js が並べ直す)。"""
+        ev = self.all_events(posts)
+        if not ev:
+            return ""
+        li = "".join(self.ev_item(p, e) for _, p, e in ev[:max(n * 6, 30)])
+        li = re.sub(r"<li", "<li hidden", li)
+        li = re.sub(r"<li hidden", "<li", li, count=n)
+        return (f'<div class="tv-dep"><p class="tv-dep-h"><span>{h}</span><span>近づいている行事</span></p><ol class="tv-tt" data-soon="{n}">{li}</ol>'
+                + (f'<p class="tv-dep-f"><a href="{BASE}events/{area}">{"この地方の" if area else ""}行事カレンダーを見る <span aria-hidden="true">→</span></a></p>' if more else "") + '</div>')
+
+    def events_page(self, posts):
+        ev = [(p, e) for p in self.route for e in p["events"]]
+        m0, y0 = self.today.month, self.today.year
+        out, nav, total = "", "", 0
+
+        def on(e, y, m):
+            """年の決まっている行事は、その年の月にだけ出す。"""
+            if len(e["d"]) != 10:
+                return m in ev_months(e)
+            return e["d"][:7] <= f"{y}-{m:02d}" <= (e["to"] or e["d"])[:7]
+        for i in range(12):
+            m, y = (m0 - 1 + i) % 12 + 1, y0 + (m0 - 1 + i) // 12
+            xs = sorted([(p, e) for p, e in ev if on(e, y, m)], key=lambda x: (2 if x[1]["m"] != m and not (x[1]["to"] and int(x[1]["to"][-5:-3]) == m and int(x[1]["to"][-2:]) <= 4 and x[1]["d"][-2:] >= "25") else (1 if x[1]["m"] == m else 0), x[1]["d"][-2:] or "99", x[0]["_no"]))
+            k = next((j for j, (p, e) in enumerate(xs) if e["m"] != m and j and (xs[j - 1][1]["m"] == m)), None)
+            total += len(xs)
+            nav += f'<a href="#m{m}">{m}月<small>{len(xs)}件</small></a>' if xs else f'<span>{m}月</span>'
+            if xs:
+                out += f'<section class="tv-mon sd-fg" id="m{m}" data-m="{m}"><h2><b>{m}</b>月<small>{y}年</small></h2><ol class="tv-tt">{"".join(('<li class="tv-cont" aria-hidden="true">前の月から続いているもの</li>' if j == k else "") + self.ev_item(p, e) for j, (p, e) in enumerate(xs))}</ol></section>'
+        ab = "".join(f'<button type="button" data-k="area" data-v="{k}" aria-pressed="false"><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}</button>' for k in self.used_areas if any(p["area"] == k for p, _ in ev))
+        body = f"""<section class="tv-sec tv-listp"><div class="tv-w tv-narrow">
+<p class="tv-crumb"><a href="{BASE}">{NAME}</a> / 行事カレンダー</p>
+<h1 class="tv-h1">行事カレンダー</h1><p class="tv-lead-s">{len(self.posts)}の駅の祭りや神事を、月ごとに並べました。えらぶと、その場所の記事が開きます。</p>
+<div class="sd-fs"><div class="sd-f"><span id="e-a">地方</span><div role="group" aria-labelledby="e-a"><button type="button" data-k="area" data-v="" aria-pressed="true">すべて</button>{ab}</div></div></div>
+<nav class="tv-mons" aria-label="月へ移動">{nav}</nav>
+<p class="tv-care">日にちは、それぞれの記事を書いたときに公式や公的な資料で確かめたものです。年によって変わることがあるので、お出かけ前に各公式サイトでご確認ください。</p>
+<p class="sd-count vh" role="status">{total}件</p>
+<div class="sd-figs" data-u="件">{out}</div>
+</div></section>"""
+        return self.page("祭りと神事の行事カレンダー", body, f"{NAME} で紹介している{len(self.posts)}か所の神社・寺・聖地の祭りや神事を、月ごとに並べた行事カレンダーです。", f"{BASE}events/", cur="events")
+
+    # ---------- さがす ----------
+    def row(self, p):
+        ms = sorted({m for e in p["events"] for m in ev_months(e)})
+        f = " ".join([f'kind:{p["kind"]}', f'area:{p["area"]}'] + [f"m:{m}" for m in ms])
+        evs = "".join(f'<span class="tv-rw-e" data-on="m:{m}" hidden>' + "".join(f'<span><b>{ev_date(e, True)}</b>{esc(e["t"])}</span>' for e in p["events"] if m in ev_months(e)) + "</span>" for m in ms)
+        return (f'<li class="sd-row tv-rw" data-p="{esc(p["slug"])}" data-f="{f}" style="--c:{AREAS[p["area"]][2]}"><a href="{BASE}{esc(p["slug"])}/"><span class="tv-rw-ph">{self.ph(p.get("photo"), p["scene"], p["slug"], "160px", sky=p["sky"], H=300)}</span>'
+                f'<span class="tv-rw-b"><span class="tv-rw-k">{st_no(p["_no"])}<b>{esc(p["_name"])}</b><small>{self.where(p)}</small></span>{side.title(p["title"])}{evs}{self.brief(p)}<span class="sd-m"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time><span>約{p["_min"]}分</span></span></span></a></li>')
+
+    def finder(self, posts):
+        kd = "".join(f'<button type="button" data-k="kind" data-v="{k}" data-n="{v}" aria-pressed="false">{icon(k, 16)}{v}<small></small></button>' for k, v in KINDS.items() if any(p["kind"] == k for p in posts))
+        ar = "".join(f'<button type="button" data-k="area" data-v="{k}" data-n="{AREAS[k][1]}" aria-pressed="false"><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}<small></small></button>' for k in self.used_areas)
+        have = {m for p in posts for e in p["events"] for m in ev_months(e)}
+        mo = "".join(f'<button type="button" data-k="m" data-v="{m}" data-n="{m}月に行事" aria-pressed="false">{m}月<small></small></button>' for m in [(self.today.month - 1 + i) % 12 + 1 for i in range(12)] if m in have)
+        grp = lambda i, t, b: f'<div class="sd-f"><span id="f-{i}">{t}</span><div{" class=g6" if i == "m" else ""} role="group" aria-labelledby="f-{i}">{b}</div></div>'
+        return (f'{side.form(BASE, "list", "例: 初詣、京都")}<p class="sd-emp" hidden>行きたい駅は、まだありません。記事の「行きたい駅に入れる」を押すと、この端末のここに並びます。</p><button type="button" class="sd-fold" hidden aria-expanded="true">しぼりこみ<small>種類・地方・行事の月・しるし</small></button>'
+                f'<div class="sd-fs">{grp("k", "種類", kd)}{grp("a", "地方", ar)}{grp("m", "行事の月", mo)}<div class="sd-f sd-mine" hidden><span id="f-me">しるし</span><div role="group" aria-labelledby="f-me"><button type="button" data-k="mine" data-v="saved" data-n="行きたい駅" aria-pressed="false" hidden>行きたい駅<small></small></button><button type="button" data-k="mine" data-v="half" data-n="読みかけ" aria-pressed="false" hidden>読みかけ<small></small></button><button type="button" data-k="mine" data-v="new" data-n="新着" aria-pressed="false" hidden>前に来てからの新着<small></small></button></div></div></div>'
+                f'<div class="sd-list" data-src="{BASE}search.json"><div class="sd-bar"><p class="sd-count" role="status">{len(posts)}本(新しい順)</p><button type="button" class="sd-clear" hidden>条件を消す</button></div>'
+                f'<div class="sd-none" hidden><p>見つかりませんでした。短い言葉でためすか、地方からえらんでみてください。</p><ul>{"".join(f'<li><a href="{BASE}list/?area={k}"><i style="background:{AREAS[k][2]}"></i>{AREAS[k][1]}</a></li>' for k in self.used_areas)}</ul><p><a class="sd-main" href="/articles/">Myon 全体の記事とアプリからさがす →</a></p></div>'
+                f'<ul class="sd-rows">{"".join(self.row(p) for p in posts)}</ul></div>')
+
+    def list_page(self, posts):
+        body = (f'<section class="tv-sec tv-listp"><div class="tv-w tv-narrow"><p class="tv-crumb"><a href="{BASE}">{NAME}</a> / すべての駅</p>'
+                f'<h1 class="tv-h1">すべての駅</h1><p class="tv-lead-s">場所や行事の名前、県、ひらがなでもさがせます。</p>{self.finder(posts)}'
+                f'<p class="tv-crline"><a href="{BASE}credits/">写真の撮影者とライセンス</a></p></div></section>')
+        return self.page("すべての駅をさがす", body, f"{NAME} で紹介している{len(posts)}か所の神社・寺・巡礼の道・自然の聖地を、言葉・種類・地方・行事の月でさがせる一覧です。", f"{BASE}list/", cur="list")
 
     def manners(self):
         items = [("壱", "ご利益を、言い切らない", "信仰や言い伝えは、その土地で大切にされてきたものとして紹介します。「願いが叶う」とは書きません。"),
@@ -654,64 +833,66 @@ class Site:
 
     def areas(self, posts):
         cards, later = "", []
-        for i, (k, v) in enumerate(AREAS.items()):
+        for k, v in AREAS.items():
             ps = [p for p in posts if p["area"] == k]
             if not ps:
                 later.append(v[1])
                 continue
             ph = self.area_photo(k, ps)
-            names = "・".join(dict.fromkeys(p["place"] for p in sorted(ps, key=lambda p: p["_no"])))
-            cards += (f'<article class="tv-ar rv" style="--d:{len(cards) and 0.1:.2f}s;--c:{v[2]}"><figure class="tv-ar-ph">{self.ph(ph, "torii", "area-" + k, "(max-width:720px) 100vw, 50vw", H=320)}</figure>{self.cr(ph)}'
-                      f'<div class="tv-ar-b"><p class="tv-ar-n"><b>{len(ps)}</b>駅</p><h3><a class="tv-stretch" href="{BASE}area/{k}/">{v[1]}</a></h3>'
-                      f'<p class="tv-ar-d">{esc(v[3])}</p><p class="tv-ar-pl">{esc(names)}</p></div></article>')
-        soon = "".join(f'<li>{esc(x)}</li>' for x in later)
+            names = "・".join(dict.fromkeys(p["_name"] for p in sorted(ps, key=lambda p: p["_no"])))
+            cards += (f'<li class="tv-ar rv" style="--c:{v[2]}"><a href="{BASE}area/{k}/"><span class="tv-ar-ph">{self.ph(ph, "torii", "area-" + k, "(max-width:720px) 50vw, 400px", H=320)}</span>{self.cr(ph, False)}'
+                      f'<span class="tv-ar-b"><b>{v[1]}</b><span class="tv-ar-n">{len(ps)}駅</span><span class="tv-ar-pl">{esc(names)}</span></span></a></li>')
+        soon = f'<p class="tv-soon">これから開業する地方: {"、".join(later)}</p>' if later else ""
         return (f'<section class="tv-sec tv-areas" id="areas"><div class="tv-w">'
-                f'<div class="tv-sec-h rv"><p class="tv-lab">Areas</p><h2>地方から探す</h2><p>写真の地方をえらぶと、その地方の駅と記事が並びます。</p></div>'
-                f'<div class="tv-ar-grid">{cards}</div>'
-                + (f'<div class="tv-soon rv"><p>これから開業する地方</p><ul>{soon}</ul></div>' if soon else "") + '</div></section>')
+                f'<div class="tv-sec-h rv"><p class="tv-lab">Areas</p><h2>地方からえらぶ</h2></div>'
+                f'<ul class="tv-ar-grid">{cards}</ul>{soon}</div></section>')
 
     # ---------- ページ ----------
     def index(self, posts):
-        first, rest = (posts[0], posts[1:]) if posts else (None, [])
+        first, rest = (posts[0], posts[1:CARDS]) if posts else (None, [])
         if first:
             latest = (f'<div class="tv-lead-story">{self.card(first, big=True)}</div>'
                       + (f'<div class="tv-grid">{"".join(self.card(p, i=i) for i, p in enumerate(rest))}</div>' if rest else ""))
         else:
             latest = '<p class="tv-empty">最初の旅の記事を準備中です。</p>'
         hero_ph = self.photos["hero"] or (first or {}).get("photo")
-        board = "".join(f'<li><span class="tv-dep-k">{"新着" if i == 0 else "各駅"}</span><a href="{BASE}{esc(p["slug"])}/">{esc(p["place"])}</a><time datetime="{p["date"]}">{fmt_date(p["date"])[5:]}</time></li>' for i, p in enumerate(posts[:3]))
+        near = [e for _, _, e in self.all_events(posts)[:1]]
+        eg = [("初詣", "q=初詣")] if self.today.month in (12, 1) else [(f"{self.today.month}月の行事", f"m={self.today.month}")]
+        eg += [("古道を歩く", "kind=trail"), ("京都", "q=京都"), ("駅から近い", "q=駅から徒歩")] if any(p["kind"] == "trail" for p in posts) else [("神社", "kind=shrine")]
+        eg = "".join(f'<a href="{BASE}list/?{"&amp;".join(k + "=" + quote(v) for k, v in [q.split("=")])}">{t}</a>' for t, q in eg)
         body = f"""<section class="tv-hero">
   <svg class="tv-hero-rail" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 470 C 220 420, 300 560, 520 500 S 860 300, 1220 360" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M-20 140 C 260 200, 420 60, 700 120 S 1040 220, 1220 90" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 7" stroke-linecap="round"/></svg>
   <div class="tv-w tv-hero-in">
     <div class="tv-hero-text">
       <p class="tv-lab tv-hero-lab"><span>聖地をめぐる旅の手帖</span>Myon Travel</p>
       <h1>{''.join(f'<span class="tv-l" style="--d:{i * 0.14:.2f}s"><span>{esc(x)}</span></span>' for i, x in enumerate(CATCH))}</h1>
-      <p class="tv-hero-p">神社やお寺、巡礼の道。祈りが続いてきた場所を、作法と事実をたよりに歩く旅の手帖です。参拝の順路やマナー、季節の行事を、公式の情報で確かめてお届けします。</p>
-      <p class="tv-hero-cta"><a class="tv-btn" href="#line">路線図をひらく <span aria-hidden="true">↓</span></a><a class="tv-link" href="#stories">旅の記事を読む</a></p>
-      {f'<div class="tv-dep"><p class="tv-dep-h"><span>発車案内</span><span>{LINE}</span></p><ol>{board}</ol></div>' if board else ''}
+      <p class="tv-hero-p">神社やお寺、巡礼の道。参拝の順路と作法、時間や行き方、季節の行事を、公式の情報で確かめて一駅ずつお届けします。</p>
+      {side.form(BASE, "top", "例: 初詣、京都")}
+      <p class="sd-eg"><span>たとえば</span>{eg}</p>
+      <section class="sd-again" aria-label="前の続き" data-ids="{' '.join(p['slug'] for p in posts)}" data-info="{esc(json.dumps({p['slug']: self.hours(p) for p in posts if self.hours(p)}, ensure_ascii=False))}" hidden><ul></ul></section>
     </div>
     <div class="tv-hero-vis">
-      <figure class="tv-hero-ph"><div class="tv-hero-ph-in">{self.ph(hero_ph, "steps", "myon-travel-hero", "(max-width:960px) 86vw, 460px", eager=True, H=520)}</div>
-        <figcaption>{esc(hero_ph["place"]) if hero_ph and hero_ph.get("place") else ""}</figcaption>{self.cr(hero_ph)}</figure>
+      <figure class="tv-hero-ph"><div class="tv-hero-ph-in">{self.ph(hero_ph, "steps", "myon-travel-hero", "(max-width:960px) 92vw, 460px", eager=True, H=300)}</div>
+        <figcaption>{esc(hero_ph["place"]) if hero_ph and hero_ph.get("place") else ""}{self.cr(hero_ph)}</figcaption></figure>
       <div class="tv-ticket tv-hero-ticket" aria-hidden="true">
         <p class="tv-tk-k">{LINE} ・ 乗車券</p>
         <p class="tv-tk-route"><span>日常</span><i>→</i><span>聖地</span></p>
         <p class="tv-tk-row"><span>経由</span>鳥居・参道・石段</p>
         <p class="tv-tk-row"><span>有効</span>心が静まるまで</p>
-        <p class="tv-tk-no">No. {len(posts):04d} ・ {datetime.now(JST).strftime('%Y.%m')}</p>
-        {seal("旅", 62, rot=8)}
+        {seal("旅", 56, rot=8)}
       </div>
     </div>
   </div>
 </section>
 
-<div class="tv-marq" aria-hidden="true"><div class="tv-marq-in"><span>鳥居 ・ 参道 ・ 手水 ・ 二拝二拍手一拝 ・ 御朱印 ・ 宿坊 ・ 巡礼 ・ 古道 ・ 杉木立 ・ 神在月 ・ 遷宮 ・ </span><span>鳥居 ・ 参道 ・ 手水 ・ 二拝二拍手一拝 ・ 御朱印 ・ 宿坊 ・ 巡礼 ・ 古道 ・ 杉木立 ・ 神在月 ・ 遷宮 ・ </span></div></div>
+<section class="tv-deps" aria-label="近づいている行事"><div class="tv-w">{self.soon(posts, 4)}</div></section>
 
 {self.line(posts)}
 
 <section class="tv-sec tv-stories" id="stories"><div class="tv-w">
-  <div class="tv-sec-h rv"><p class="tv-lab">Journeys</p><h2>旅の記事</h2><p>{len(posts)}本。新しい順に並んでいます。</p></div>
+  <div class="tv-sec-h rv"><p class="tv-lab">Journeys</p><h2>新しい旅の記事</h2></div>
   {latest}
+  <p class="tv-back"><a class="tv-btn" href="{BASE}list/">すべての駅({len(posts)})を見る <span aria-hidden="true">→</span></a></p>
 </div></section>
 
 {self.areas(posts)}
@@ -723,28 +904,29 @@ class Site:
                   {"@type": "ListItem", "position": 1, "name": self.site["name"], "item": self.site["url"] + "/"},
                   {"@type": "ListItem", "position": 2, "name": NAME, "item": self.site["url"] + BASE}]}]
         places = "、".join(dict.fromkeys(p["place"] for p in posts[:4]))
-        return self.page(NAME, body, f"聖地とスピリチュアルな旅の手帖。{places}など、神社やお寺、巡礼の道の歩き方と参拝の作法、季節の行事を、公式の情報で確かめて紹介します。", BASE, ld=ld,
+        return self.page(NAME, body, f"聖地とスピリチュアルな旅の手帖。{places}など、神社やお寺、巡礼の道の歩き方と参拝の作法、季節の行事を、公式の情報で確かめて紹介します。", BASE, cur="top", ld=ld,
                          og_image=_thumb(hero_ph, 1920 if hero_ph["w"] > 1920 else hero_ph["w"]) if hero_ph else None)
 
     def area(self, k, posts):
         v = AREAS[k]
         ps = [p for p in posts if p["area"] == k]
-        grid = (f'<div class="tv-sec-h"><p class="tv-lab">Journeys</p><h2>{v[1]}の旅</h2><p>{len(ps)}本。{"新しい順に並んでいます。" if len(ps) > 1 else "これから少しずつ増えていきます。"}</p></div>'
-                f'<div class="tv-lead-story">{self.card(ps[0], big=True)}</div>'
-                + (f'<div class="tv-grid">{"".join(self.card(p, i=i) for i, p in enumerate(ps[1:]))}</div>' if ps[1:] else ""))
+        more = f'<ul class="sd-rows tv-more">{"".join(self.row(p) for p in ps[CARDS - 1:])}</ul>' if ps[CARDS - 1:] else ""
+        grid = (f'<div class="tv-sec-h"><h2>{v[1]}の旅 {len(ps)}本</h2></div>'
+                f'<div class="tv-grid{" g2" if len(ps) in (2, 4) else ""}">{"".join(self.card(p, i=i, info=True) for i, p in enumerate(ps[:CARDS - 1]))}</div>{more}')
         others = "".join(f'<a href="{BASE}area/{kk}/"><i style="background:{AREAS[kk][2]}"></i>{AREAS[kk][1]}</a>' for kk in self.used_areas if kk != k)
         prefs = "・".join(dict.fromkeys(p["pref"] for p in sorted(ps, key=lambda p: p["_pref"])))
         ph = self.area_photo(k, ps)
+        soon = self.soon(ps, 3, h=f"{v[1]}の行事", area=f"?area={k}")
         body = f"""<section class="tv-page-h" style="--c:{v[2]}">
   <figure class="tv-page-ph">{self.ph(ph, "torii", "area-" + k, "100vw", eager=True, H=300)}{self.cr(ph)}</figure>
   <div class="tv-w tv-page-h-in">
-    <p class="tv-crumb"><a href="{BASE}">{NAME}</a> / 地方</p>
-    <p class="tv-lab">{v[0]}</p><h1>{v[1]}</h1><p class="tv-page-lead">{esc(v[3])}<br>{esc(prefs)}の{len(ps)}駅。</p>
-    {f'<p class="tv-other"><span>ほかの地方</span>{others}</p>' if others else ''}
+    <p class="tv-crumb"><a href="{BASE}">{NAME}</a> / {v[1]}</p>
+    <h1>{v[1]}</h1><p class="tv-page-lead">{esc(v[3])}<br>{esc(prefs)}の{len(ps)}駅。</p>
   </div>
 </section>
-<section class="tv-sec tv-sec-map"><div class="tv-w">{self.map(ps)}</div></section>
-<section class="tv-sec tv-stories"><div class="tv-w">{grid}</div></section>"""
+<div class="tv-w tv-otherb"><p class="tv-other"><span>ほかの地方</span>{others}</p></div>
+<section class="tv-sec tv-sec-map"><div class="tv-w">{self.map(ps)}{soon}</div></section>
+<section class="tv-sec tv-areap"><div class="tv-w">{grid}<p class="tv-back"><a class="tv-btn" href="{BASE}#line">路線図にもどる</a></p></div></section>"""
         ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": self.site["name"], "item": self.site["url"] + "/"},
             {"@type": "ListItem", "position": 2, "name": NAME, "item": self.site["url"] + BASE},
@@ -752,57 +934,281 @@ class Site:
         return self.page(f"{v[1]}の聖地と旅", body, f"{NAME}の「{v[1]}」の記事一覧。{prefs}の神社やお寺、巡礼の道の歩き方と参拝の作法を紹介します。", f"{BASE}area/{k}/", cur=k, ld=ld,
                          og_image=_thumb(ph, 1920 if ph["w"] > 1920 else ph["w"]) if ph else None)
 
+    # ---------- 記事 ----------
     def ekimei(self, p):
         """駅名標: 前の駅 ← この駅 → 次の駅。"""
         i = p["_no"] - 1
         prev = self.route[i - 1] if i > 0 else None
         nxt = self.route[i + 1] if i + 1 < len(self.route) else None
-        side = lambda q, d: (f'<a class="tv-ek-{d}" href="{BASE}{esc(q["slug"])}/"><span class="tv-ek-arw" aria-hidden="true">{"←" if d == "p" else "→"}</span><span>{esc(q["place"])}</span></a>' if q
-                             else f'<span class="tv-ek-{d} off">{"起点" if d == "p" else "終点"}</span>')
-        return (f'<div class="tv-ekimei" style="--c:{AREAS[p["area"]][2]}"><div class="tv-ek-main">{st_no(p["_no"])}<p class="tv-ek-name">{esc(p["place"])}</p>'
+        one = lambda q, d: (f'<a class="tv-ek-{d}" href="{BASE}{esc(q["slug"])}/"><span class="tv-ek-arw" aria-hidden="true">{"←" if d == "p" else "→"}</span><span><small>{"前の駅" if d == "p" else "次の駅"}</small>{esc(q["_name"])}</span></a>' if q
+                            else f'<span class="tv-ek-{d} off">{"起点の駅" if d == "p" else "終点の駅"}</span>')
+        return (f'<nav class="tv-ekimei" aria-label="となりの駅" style="--c:{AREAS[p["area"]][2]}"><div class="tv-ek-main">{st_no(p["_no"])}<p class="tv-ek-name">{esc(p["_name"])}</p>'
                 f'<p class="tv-ek-sub">{icon(p["kind"], 15)}{esc(p["pref"])} ・ {KINDS[p["kind"]]} ・ {LINE}</p></div>'
-                f'<div class="tv-ek-bar">{side(prev, "p")}{side(nxt, "n")}</div></div>')
+                f'<div class="tv-ek-bar">{one(prev, "p")}{one(nxt, "n")}</div></nav>')
+
+    def months(self, v):
+        """月で変わる時間を、今月の分だけにする(20日を過ぎたら来月の分も)。月で変わらないときは空。"""
+        m = self.today.month
+        a, b = this_month(v, m), this_month(v, m % 12 + 1)
+        return (f"{m}月は{a[1]}" + (f"、{m % 12 + 1}月は{b[1]}" if self.today.day >= 20 and b and b[1] != a[1] else "")) if a else ""
+
+    @staticmethod
+    def short(v):
+        """1文目だけ。短すぎるときは2文目まで、長いときは「〜分」までで切る。"""
+        a = [x for x in re.split(r"(?<=。)", v) if x]
+        s = a[0] if len(a[0]) > 7 or len(a) < 2 else a[0] + a[1]
+        m = re.match(r"^.{8,}?分(?=、)", s) if len(s) > 45 else None
+        return (m.group(0) if m else s).rstrip("。")
+
+    def ny(self, p):
+        """お正月の時間や混み具合。12月と1月だけ出す(front matter の newyear、または「正月の開門」の行)。"""
+        if self.today.month not in (12, 1):
+            return ""
+        return str(p.get("newyear") or next((x["v"] for x in p["info"] if re.search("正月", str(x.get("k")))), ""))
+
+    def hours(self, p):
+        """トップの「行きたい駅」に添える、時間の1行。"""
+        x = next((x for x in p["info"] if x.get("k") and MINE.search(str(x["k"])) and re.search(r"\d", str(x.get("v", "")))), None)
+        if not x:
+            return ("お正月: " + re.split("。", self.ny(p))[0]) if self.ny(p) else ""
+        v = str(x["v"])
+        s = f'{x["k"]}: ' + (self.months(v) or re.split(r"。", v)[0])
+        n = re.search(r"正月[^)）、。]*変更[^)）、。]*", v)
+        return s + ((" / お正月: " + re.split("。", self.ny(p))[0]) if self.ny(p) else (f"({n.group(0)})" if n and self.today.month in (12, 1) else ""))
+
+    def official(self, p):
+        """公式の案内のページ(参考にした資料の中から選ぶ)。なければ、観光協会や県のページ。それもなければ None。"""
+        ok = [s for s in p["sources"] if s.get("url") and not str(s["url"]).lower().endswith(".pdf")
+              and ("公式" in s["name"] or str(s["name"]).startswith(p["_name"])) and not re.match(r"観光庁|日本政府|文化庁", s["name"])]
+        ok.sort(key=lambda s: "英語" in s["name"] or bool(re.search(r"/en(glish)?/", s["url"])))
+        if not ok:
+            s = next((s for s in p["sources"] if s.get("url") and re.search(r"観光協会|観光連盟|観光推進機構|市|町|県", s["name"]) and not re.match(r"観光庁|日本政府|文化", s["name"])), None)
+            return (s["url"], re.split(r"[「(（]", s["name"])[0].strip(), "", "現地の案内") if s else None
+        s = ok[0]
+        nm = re.split(r"[「(（]", s["name"])[0].strip()
+        nm = re.sub(r"\s*公式(?:サイト|ホームページ)?.*$", "", nm).strip() or p["_name"]
+        return s["url"], nm, "(英語)" if "英語" in s["name"] or re.search(r"/en(glish)?/", s["url"]) else "", "公式サイト"
+
+    def ticket(self, p):
+        """旅のきっぷ: 時間 → 料金 → 行き方 → かかる時間 → そのほか、の順に並べる。"""
+        rows = [x for x in p["info"] if x.get("k")]
+        if not rows:
+            return ""
+
+        def key(x):
+            k = str(x["k"])
+            if x.get("ny") or "正月" in k:
+                return 0
+            if k == "所在地":
+                return 5
+            for i, (_, _, r) in enumerate(TK):
+                if (i != 1 or True) and r.search(k):
+                    return i
+            return 4
+        rows = sorted(rows, key=key)
+        of = self.official(p)
+        if p["kind"] in ("shrine", "temple") and not any(MINE.search(str(x["k"])) for x in rows):
+            rows.insert(0, {"k": "参拝時間", "v": "", "h": (f'<a href="{esc(of[0])}" target="_blank" rel="noopener">{of[3]}で確かめる</a>' if of else "お出かけ前に現地の案内でご確認ください")})
+        if p.get("newyear") and self.ny(p):      # お正月のことは、時間のすぐ下に(12月と1月だけ)
+            rows.insert(next((i + 1 for i, x in enumerate(rows) if MINE.search(str(x["k"]))), 0), {"k": "お正月", "v": p["newyear"], "ny": 1})
+
+        def val(x):
+            v = side.nb(esc(x.get("v", "")))
+            t = this_month(str(x.get("v", "")), self.today.month) if MINE.search(str(x["k"])) else None
+            return side.nb(esc(x["v"]).replace(esc(t[0]), f'<b class="tv-tk-now">{esc(t[0])}</b>', 1)) if t else v
+        one = lambda xs: "".join(f'<div class="tv-tk-r{" ny" if x.get("ny") else ""}"><dt class="jp">{phrase.jp(x["k"])}</dt><dd>{x.get("h") or val(x)}{f'<a class="tv-tk-u" href="{esc(x["url"])}" target="_blank" rel="noopener">公式サイト</a>' if x.get("url") else ""}</dd></div>' for x in xs)
+        sub = [x for x in rows if key(x) >= 4]      # 時間・料金・行き方でないものは、たたんでおく
+        if len(rows) < 5 or len(rows) - len(sub) < 2:
+            sub = []
+        dl = f'<dl>{one([x for x in rows if x not in sub])}</dl>' + (f'<details class="tv-tk-m"><summary>{esc("・".join(str(x["k"]) for x in sub))}</summary><dl>{one(sub)}</dl></details>' if sub else "")
+        q = str(p.get("map") or p["_name"])
+        btn = (f'<a class="tv-tk-b on" href="{esc(of[0])}" target="_blank" rel="noopener">{of[3]}{of[2]}' + (f'<small>{esc(of[1])}</small>' if p["_name"] not in of[1] else "") + '</a>' if of else "")
+        btn += (f'<a class="tv-tk-b" href="https://www.google.com/maps/search/?api=1&amp;query={quote(q + " " + p["pref"])}" target="_blank" rel="noopener">地図をひらく' + (f'<small>{esc(q)}</small>' if q != p["_name"] else "") + '</a>')
+        return (f'<aside class="tv-ticket tv-post-ticket" id="ticket" aria-label="旅のきっぷ(基本の情報)"><p class="tv-tk-k">旅のきっぷ<b>{esc(p["_name"])}</b></p>'
+                f'{dl}<p class="tv-tk-bs">{btn}</p><p class="tv-tk-note">{fmt_date(p["date"])}に確かめた内容です。お出かけ前にもう一度ご確認ください。</p>{seal(p["cover"], 54, rot=9)}</aside>')
+
+    def put_h3(self, body, c, n):
+        """`at` が小見出し(h3)の名前なら、そのすぐ下にめぐり順を置く。"""
+        m = next((m for m in re.finditer(r"<h3[^>]*>(.*?)</h3>", body, re.S) if side.strip(m.group(1)).strip() == str(c.get("at"))), None)
+        return body[:m.end()] + self.course(p=None, c=c, n=n) + body[m.end():] if m else None
+
+    def course(self, p, c=None, n=""):
+        """めぐり順(駅のようにつないだ図)。"""
+        c = c or p["course"]
+        if not c.get("s"):
+            return ""
+        li = ""
+        for i, x in enumerate(c["s"]):
+            a, _, b = str(x).partition("|")
+            li += f'<li><span class="tv-co-d" aria-hidden="true">{i + 1}</span><span class="tv-co-n"><b class="jp">{phrase.jp(a)}</b>' + (f'<small class="jp">{phrase.jp(b)}</small>' if b else "") + '</span></li>'
+        return f'<div class="tv-course" id="course{n}" style="--n:{len(c["s"])}"><p class="tv-course-h"><span>めぐり順</span>{side.jp(c.get("t") or (p or {}).get("_name", ""))}</p><ol>{li}</ol></div>'
+
+    def mark_events(self, p, h):
+        """章の箇条書きが行事の日にちの一覧になっているとき、同じ一覧をくり返さず、各行に「あと○日」の札を付ける。"""
+        ev = [e for e in p["events"] if e["d"]]
+        used = []
+
+        def li(m):
+            head = side.strip(m.group(1))[:44]
+            for e in ev:
+                a, b = int(e["d"][-5:-3]), int(e["d"][-2:])
+                if e not in used and re.search(rf"(?<!\d){a}月{b}(?:日|〜)", head):
+                    used.append(e)
+                    return f'<li data-d="{e["d"]}"' + (f' data-to="{e["to"]}"' if e["to"] else "") + f'>{m.group(1)}<span class="w"></span></li>'
+            return m.group(0)
+        out = re.sub(r"<li>(.*?)</li>", li, h, flags=re.S)
+        if len(ev) < 2 or len(used) < 2 or len(used) < len(ev) * .6:
+            return None
+        k = out.index("<li data-d")
+        k = out.rindex("<ul>", 0, k)
+        z = out.index("</ul>", k)
+        box = self.timetable(out[k + 4:z])
+        if box:
+            return out[:k] + f'<div class="tv-evs" id="events"><p class="tv-evs-h"><span>行事の時刻表</span></p><ol class="tv-tt">{box}</ol></div>' + out[z + 5:]
+        return out[:k] + '<ul class="tv-evl" id="events">' + out[k + 4:]
+
+    @staticmethod
+    def timetable(ul):
+        """「**歳旦祭(1月1日)** 説明」「**1月1日 歳旦祭**: 説明」の箇条書き → 日にち・名前・説明の3つに分けた行。読めない形があれば None。"""
+        rows = ""
+        for at, x in re.findall(r"<li([^>]*)>(.*?)</li>", ul, re.S):
+            m = re.match(r"\s*<strong[^>]*>(.*?)</strong>(?:&#8194;|[:：\s])*(.*?)(?:<span class=\"w\"></span>)?\s*$", x, re.S)
+            if not m:
+                return None
+            s, rest = side.strip(m.group(1)).strip(), m.group(2).strip()
+            a, b = re.fullmatch(r"(.+?)[(（](.*\d月.*)[)）]", s), re.fullmatch(r"(\d{1,2}月\d{1,2}日(?:\([^)]\))?(?:〜[\d月日]+)?)\s*(.*)", s)
+            if a:
+                nm, wh = a.group(1), a.group(2)
+            elif b:
+                t = bool(re.match(r"午前|午後|\d|夜|朝|夕|の", b.group(2)))
+                nm, wh = ("", s) if t or not b.group(2) else (b.group(2), b.group(1))
+            else:
+                return None
+            if not nm:
+                nm, _, rest = rest.partition("。")
+            rows += (f'<li{at}><span class="tv-tt-d">{side.nb(esc(wh))}</span><span class="tv-tt-b"><b class="jp">{phrase.jp_html(nm)}</b>' + (f"<small>{rest}</small>" if rest else "") + '</span><span class="w"></span></li>')
+        return rows
+
+    def insert(self, p, body):
+        """めぐり順の図と行事の時刻表を、合う章のはじめに入れる。戻り値は (本文, 「すぐ見る」のリンク)。"""
+        co3 = [c for c in (p["course"].get("also") or []) + [p["course"]] if c.get("at") and c.get("s")]
+        got3 = 0
+        for c in co3:
+            b = self.put_h3(body, c, str(got3 + 1) if got3 else "")
+            if b:
+                body, got3 = b, got3 + 1
+        parts = re.split(r'(?=<h2 id=")', body)
+        head = lambda i: side.strip(re.match(r"<h2[^>]*>(.*?)</h2>", parts[i]).group(1)) if parts[i].startswith("<h2") else ""
+        put = lambda i, x: parts.__setitem__(i, re.sub(r"(<h2[^>]*>.*?</h2>)", lambda m: m.group(1) + x, parts[i], count=1))
+
+        def find(pats, skip=r"まとめ|準備|アクセス|作法|マナー"):
+            for r in pats:
+                for i in range(len(parts)):
+                    if head(i) and re.search(r, head(i)) and not re.search(skip, head(i)):
+                        return i
+        jumps = ""
+        co = self.course(p)
+        if got3:
+            jumps += '<a href="#course">めぐり順</a>'
+        elif "tb-order" in body:
+            for i in range(len(parts)):
+                if "tb-order" in parts[i] and 'id="course"' not in "".join(parts):
+                    parts[i] = re.sub(r'<div class="tbl tb-order.*?</table></div>', lambda m: f'<div class="tv-course tv-course-tb" id="course"><p class="tv-course-h"><span>めぐり順</span>{side.jp(p["course"].get("t") or p["_name"])}</p>{m.group(0)}</div>', parts[i], count=1, flags=re.S)
+            jumps += '<a href="#course">めぐり順</a>'
+        elif co:
+            at = p["course"].get("at")
+            i = find([re.escape(str(at))] if at else [r"順番|めぐる順", r"歩き方|めぐり方", r"めぐる|歩く|境内|参道"], skip="まとめ" if at else r"まとめ|準備|アクセス|作法|マナー")
+            if i is not None:
+                put(i, co)
+                jumps += f'<a href="#{re.match(r"<h2 id=.([^>]*?).>", parts[i]).group(1)}">めぐり順</a>'
+        if p["events"]:
+            i = find([r"行事|神事", r"祭り|祭$|祭[とのをに、]|正月|初詣|御開帳|神楽", r"季節|冬|春|夏|秋"], skip=r"まとめ|作法|マナー|歩き方")
+            if i is not None:
+                got = self.mark_events(p, parts[i])
+                if got:
+                    parts[i] = got
+                    jumps += '<a href="#events">行事の日にち</a>'
+                elif "<table" not in parts[i]:
+                    put(i, f'<div class="tv-evs" id="events"><p class="tv-evs-h"><span>行事の時刻表</span></p><ol class="tv-tt">{"".join(self.ev_item(p, e, False) for e in p["events"])}</ol></div>')
+                    jumps += '<a href="#events">行事の日にち</a>'
+                else:
+                    jumps += f'<a href="#{re.match(r"<h2 id=.([^>]*?).>", parts[i]).group(1)}">行事の日にち</a>'
+        i = find([r"アクセス|行き方", r"準備"], skip="まとめ")
+        if i is not None:
+            to = re.match(r"<h2 id=.([^>]*?).>", parts[i]).group(1)
+            if re.search(r"アクセス|行き方|駅|バス停|バスで", side.strip(parts[i])):
+                jumps += f'<a href="#{to}">行き方と準備</a>'
+            else:      # 行き方がその章に無い記事は、きっぷへ
+                jumps += f'<a href="#ticket" class="up">行き方</a><a href="#{to}">旅の準備</a>'
+        return "".join(self.vignettes(p, parts)), jumps
+
+    VIG = [("falls", r"滝"), ("steps", r"石段|石畳"), ("bridge", r"橋"), ("pagoda", r"三重塔|五重塔|多宝塔"), ("lanterns", r"燈籠|灯籠"), ("shimenawa", r"しめ縄|注連縄"), ("fuji", r"富士山"), ("cedar", r"杉|森|杜"), ("seatorii", r"海の(?:上|中)|大鳥居"), ("sanmon", r"山門|仁王門|楼門|随身門"), ("torii", r"鳥居")]
+
+    def vignettes(self, p, parts):
+        """図も表もない章が続くところに、その章に出てくるもの(滝・石段・橋など)の版画を1枚ずつ、2枚まで置く。飾りなので読み上げない。"""
+        free = lambda x: x.startswith("<h2") and not re.search(r'class="(?:tv-course|tv-evs|tv-evl|tbl)|まとめ', x) and len(side.strip(x)) > 380
+        used, last = {p["scene"]}, -9
+        for i, x in enumerate(parts):
+            if len(used) > 2 or not free(x) or i - last < 2 or re.search(r"準備|アクセス|作法|マナー|心得", side.strip(x)[:24]):
+                continue
+            t = side.strip(x)
+            k = max(((len(re.findall(r, t)), -j, s) for j, (s, r) in enumerate(self.VIG) if s not in used), default=(0, 0, ""))
+            if k[0] < 1:
+                continue
+            used.add(k[2])
+            last = i
+            art = scene(k[2], p["slug"] + str(i), H=300, sky=["dawn", "day", "dusk"][i % 3], fit="xMidYMid slice")
+            parts[i] = re.sub(r"(<h2[^>]*>.*?</h2>)", lambda m: m.group(1) + f'<div class="tv-vig" aria-hidden="true">{art}</div>', x, count=1)
+        return parts
 
     def post(self, p, posts):
         a = AREAS[p["area"]]
-        head, sub = split_title(p["title"])
-        toc = "".join(f'<li><a href="#{esc(i)}"><span>{n + 1:02d}</span>{esc(t)}</a></li>' for n, (i, t) in enumerate(p["_toc"]))
         srcs = "".join(f'<li><a href="{esc(s["url"])}" rel="noopener" target="_blank">{esc(s["name"])}</a></li>' for s in p["sources"] if s.get("url"))
-        info = "".join(f'<div class="tv-tk-r"><dt>{esc(x.get("k", ""))}</dt><dd>{esc(x.get("v", ""))}</dd></div>' for x in p["info"] if x.get("k"))
+        sl = re.findall(r"<li>.*?</li>", srcs)
+        more_src = f'<details class="tv-src-m"><summary>ほかの資料 {len(sl) - 6}件</summary><ul>{"".join(sl[6:])}</ul></details>' if len(sl) > 8 else ""
+        srcs = "".join(sl[:6]) if more_src else srcs
+        # 次の駅へ: となりの駅は駅名標にあるので、同じ地方 → 同じ種類 → 新しい記事の順。なぜ出しているかを添える
         i = p["_no"] - 1
-        near = [q for q in (self.route[i + 1:i + 2] + self.route[max(0, i - 1):i]) if q is not p]
-        same = [q for q in posts if q is not p and q["area"] == p["area"] and q not in near]
-        rel = (near + same + [q for q in posts if q is not p and q not in same and q not in near])[:3]
-        rel_html = f'<div class="tv-grid">{"".join(self.card(q, i=j) for j, q in enumerate(rel))}</div>' if rel else ""
+        by = sorted((q for q in posts if q is not p), key=lambda q: abs(q["_no"] - 1 - i))
+        rel, seen = [], {p["slug"]}
+        for q, w in ([(q, f"同じ{q['pref']}") for q in by if q["pref"] == p["pref"]] + [(q, f"同じ{a[1]}") for q in by if q["area"] == p["area"]]
+                     + [(q, f"同じ{KINDS[p['kind']]}") for q in posts if q["kind"] == p["kind"]] + [(q, "新しい記事") for q in posts]):
+            if q["slug"] not in seen:
+                seen.add(q["slug"])
+                rel.append((q, w))
+        rel_html = f'<div class="tv-grid">{"".join(self.card(q, i=j, why=w) for j, (q, w) in enumerate(rel[:3]))}</div>' if rel else ""
         path = f"{BASE}{p['slug']}/"
-        body_html = place_products(p, self.site.get("aff") or {})
-        pr_note = '<div class="tv-prnote">この記事には、商品の紹介(PR・アフィリエイト広告)が含まれます。</div>' if p.get("products") else ""
-        ticket = (f'<aside class="tv-ticket tv-post-ticket" aria-label="旅のきっぷ(基本の情報)"><p class="tv-tk-k">旅のきっぷ ・ {esc(p["place"])}</p>'
-                  f'<dl>{info}</dl><p class="tv-tk-note">記事の公開時に公式の情報で確かめた内容です。変わることがあるので、お出かけ前に公式サイトでご確認ください。</p>{seal(p["cover"], 58, rot=9)}</aside>') if info else ""
+        body_html, jumps = p["_body"]
+        tk = '<a class="sd-top" href="#ticket"><span class="sd-n">◉</span>旅のきっぷ(時間・行き方)</a>' if p["info"] else ""
+        pr = '<p class="tv-prnote">この記事には、商品の紹介(PR・アフィリエイト広告)が含まれます。</p>' if p.get("products") else ""
         ph = p.get("photo")
-        body = f"""<article class="tv-post">
-<header class="tv-post-h" style="--c:{a[2]}">
- <div class="tv-w tv-post-h-in">
-  <p class="tv-crumb"><a href="{BASE}">{NAME}</a> / <a href="{BASE}area/{p['area']}/">{a[1]}</a> / {esc(p['pref'])}</p>
-  {self.ekimei(p)}
-  <h1><span class="tv-h1-main">{esc(head)}</span>{f'<span class="tv-h1-sub">{esc(sub)}</span>' if sub else ''}</h1>
-  {f'<p class="tv-post-lead">{esc(p["lead"])}</p>' if p.get("lead") else ''}
-  <p class="tv-post-meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time><span>約{p['_min']}分で読めます</span><span>{esc(self.site['author'])}</span></p>
- </div>
- <figure class="tv-post-ph"><div class="tv-post-ph-in">{self.ph(ph, p['scene'], p['slug'], "(max-width:1240px) 100vw, 1200px", eager=True, sky=p['sky'], H=300)}{seal(p['cover'], 78, rot=-7)}</div>{self.cr(ph)}</figure>
-</header>
+        body = f"""<article class="tv-post" data-slug="{esc(p['slug'])}" data-name="{esc(p['_name'])}">
+<header class="tv-post-h" style="--c:{a[2]}"><div class="tv-w tv-post-h-in">
+  <div class="tv-post-h-t">
+   <p class="tv-crumb"><a href="{BASE}">{NAME}</a> / <a href="{BASE}area/{p['area']}/">{a[1]}</a></p>
+   <p class="tv-strip">{st_no(p["_no"])}{icon(p["kind"], 15)}<span>{self.where(p)}</span></p>
+   <h1>{side.title(p['title'])}</h1>
+   <div class="sd-resume" hidden></div>
+  </div>
+  <figure class="tv-post-ph"><div class="tv-post-ph-in">{self.ph(ph, p['scene'], p['slug'], "(max-width:960px) 100vw, 720px", eager=True, sky=p['sky'], H=300)}{seal(p['cover'], 72, rot=-7)}</div>{self.cr(ph)}</figure>
+  {self.ticket(p)}
+  <div class="tv-post-f">{f'<p class="tv-post-lead">{esc(p["lead"])}</p>' if p.get("lead") else ''}
+   <p class="tv-post-meta"><time datetime="{p['date']}">{fmt_date(p['date'])}</time><span>約{p['_min']}分で読めます</span><span>{esc(self.site['author'])}</span></p>{side.tools(p['slug'], p['_name'], "行きたい駅に入れる")}</div>
+</div></header>
 <div class="tv-w tv-post-grid">
-  <aside class="tv-side"><nav class="tv-toc" aria-label="この記事の目次"><p class="tv-side-h">目次</p><ol>{toc}</ol></nav></aside>
+  <aside class="tv-side"><nav class="tv-toc" aria-label="この記事の目次"><p class="tv-side-h">目次</p>{tk}<ol>{side.toc_list(p)}</ol></nav></aside>
   <div class="tv-body">
-{pr_note}
-{ticket}
+{side.points(p, jumps, pr)}
+{pr if not p["_points"] else ""}
+{side.toc_box(p)}
 {body_html}
+    {side.save_end(p["slug"])}
     <aside class="tv-note"><p class="tv-note-h">ご案内</p><p>寺社の信仰や言い伝えは、その場所で語り継がれてきたものとして紹介しています。ご利益や効果を約束するものではありません。参拝時間・料金・交通・行事の日程は変わることがあるため、お出かけの前に各公式サイトでご確認ください。</p></aside>
-    {f'<section class="tv-src"><h2 class="tv-src-h">この記事で確かめた資料</h2><ul>{srcs}</ul></section>' if srcs else ''}
+    {f'<section class="tv-src"><h2 class="tv-src-h" id="src-h">この記事で確かめた資料</h2><ul>{srcs}</ul>{more_src}</section>' if srcs else ''}
   </div>
 </div>
 </article>
-<section class="tv-sec tv-rel"><div class="tv-w"><div class="tv-sec-h"><p class="tv-lab">Next stop</p><h2>次の駅へ</h2><p>路線のとなりの駅と、同じ地方の旅。</p></div>{rel_html}<p class="tv-back"><a class="tv-btn" href="{BASE}#line">路線図にもどる</a></p></div></section>
+<section class="tv-sec tv-rel"><div class="tv-w">{self.ekimei(p)}<div class="tv-sec-h"><h2>あわせて訪ねたい駅</h2></div>{rel_html}<p class="tv-back"><a class="tv-btn" href="{BASE}#line">路線図にもどる</a></p></div></section>
 {self.near_apps()}"""
         ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
                "datePublished": p["date"], "dateModified": str(p.get("updated") or p["date"]), "inLanguage": "ja",
@@ -818,7 +1224,14 @@ class Site:
         if ph:
             ld[0]["image"] = _thumb(ph, 1920 if ph["w"] > 1920 else ph["w"])
         return self.page(p["title"], body, p["description"], path, cur=p["area"], og_type="article", ld=ld,
-                         og_image=ld[0].get("image"))
+                         og_image=ld[0].get("image"), chap=side.chap_bar(p, top=tk))
+
+    def keywords(self, p):
+        """検索で当てたい言葉: 場所・県・地方・種類・行事の名前と月。"""
+        ev = [f'{e["t"]} ' + " ".join(f"{m}月の行事" for m in ev_months(e)) for e in p["events"]]
+        ny = ["初詣 正月"] if re.search("初詣|正月|元日|元旦|三が日", p["_html0"]) else []
+        syn = {"shrine": "神社", "temple": "寺 お寺 寺院", "trail": "巡礼の道 古道 遍路", "nature": "自然の聖地"}[p["kind"]]
+        return " ".join([str(p["place"]), str(p["cover"]), p["pref"], AREAS[p["area"]][1], syn] + ev + ny)
 
     def credits(self, posts):
         rows = []
@@ -841,6 +1254,7 @@ class Site:
         return self.page("写真のクレジット", body, f"{NAME}で使っている写真の撮影者・ライセンス・出典の一覧です。", f"{BASE}credits/")
 
 
+@side.loose
 def build(root, site, apps, css_v=None):
     """/travel/ を作る。戻り値は sitemap に入れる URL の一覧と記事。"""
     posts = load(root)
@@ -857,6 +1271,9 @@ def build(root, site, apps, css_v=None):
         open(full, "w", encoding="utf-8").write(text)
 
     write(BASE, s.index(posts))
+    write(f"{BASE}list/", s.list_page(posts))
+    write(f"{BASE}events/", s.events_page(posts))
+    side.dump(root, "travel/search.json", [side.rec(p, BASE, s.keywords(p), more=" ".join(f'{x.get("k")} {x.get("v")}。' for x in p["info"]) + str(p.get("newyear") or "")) for p in posts])
     for k in s.used_areas:
         write(f"{BASE}area/{k}/", s.area(k, posts))
     for p in posts:
@@ -875,5 +1292,5 @@ def build(root, site, apps, css_v=None):
         f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{NAME}</title>'
         f'<atom:link href="{site["url"]}{BASE}feed.xml" rel="self" type="application/rss+xml"/><link>{site["url"]}{BASE}</link><description>{esc(TAG)}</description>'
         f'<language>ja</language><lastBuildDate>{now}</lastBuildDate>{items}</channel></rss>\n')
-    urls = [f"{site['url']}{BASE}"] + [f"{site['url']}{BASE}area/{k}/" for k in s.used_areas] + [f"{site['url']}{BASE}{p['slug']}/" for p in posts]
+    urls = [f"{site['url']}{BASE}", f"{site['url']}{BASE}list/", f"{site['url']}{BASE}events/"] + [f"{site['url']}{BASE}area/{k}/" for k in s.used_areas] + [f"{site['url']}{BASE}{p['slug']}/" for p in posts]
     return urls, posts

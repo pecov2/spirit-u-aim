@@ -22,16 +22,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Old+Mincho:wght@500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/travel.css?v=9e42c4e8">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/side.css?v=1495d07c">
+<link rel="stylesheet" href="/assets/travel.css?v=714574fa">
 <link rel="stylesheet" href="/assets/flow.css?v=b5a5e8fe">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8050823753741478" crossorigin="anonymous"></script>
 <style>ins.adsbygoogle{contain:inline-size;max-width:100%!important}</style>
 </head>
-<body class="tv">
+<body class="tv" data-side="travel" data-base="/travel/">
 <a class="tv-skip" href="#tv-main">本文へ移動</a>
 <header class="tv-head"><div class="tv-w tv-head-in">
   <a class="tv-logo" href="/travel/" aria-label="Myon Travel トップへ"><svg class="tv-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#B8412A"/><path d="M6 10.5 Q16 9 26 10.5 L26.6 8 Q16 6.6 5.4 8Z" fill="#EEE6D3"/><rect x="8" y="13" width="16" height="2" fill="#EEE6D3"/><path d="M10.4 10 L9.6 25 H11.8 L12.4 10Z M21.6 10 L22.4 25 H20.2 L19.6 10Z" fill="#EEE6D3"/></svg><span class="tv-logo-t"><span class="tv-logo-n">旅の手帖</span><span class="tv-logo-m">Myon Travel</span></span></a>
-  <nav class="tv-nav" id="tv-nav" aria-label="Myon Travel のメニュー"><a href="/travel/#line">路線図</a><a href="/travel/#stories">旅の記事</a><a href="/travel/area/hokkaido-tohoku/"><i style="background:#5F7F95"></i>北海道・東北</a><a href="/travel/area/kanto/"><i style="background:#7B6A9B"></i>関東</a><a href="/travel/area/chubu/"><i style="background:#4F7A62"></i>中部・北陸</a><a href="/travel/area/kinki/"><i style="background:#B8412A"></i>近畿</a><a href="/travel/area/chugoku-shikoku/"><i style="background:#B48A3C"></i>中国・四国</a><a href="/travel/area/kyushu-okinawa/"><i style="background:#2F7F8A"></i>九州・沖縄</a><a href="/travel/#manner">旅の心得</a><a class="tv-nav-myon" href="/">Myon トップへ <span aria-hidden="true">↗</span></a></nav>
+  <nav class="tv-nav" id="tv-nav" aria-label="Myon Travel のメニュー"><a href="/travel/" class="tv-nav-top">トップ</a><a href="/travel/#line">路線図</a>
+    <details class="sd-drop tv-drop"><summary>地方</summary><div><a href="/travel/area/hokkaido-tohoku/"><i style="background:#5F7F95"></i>北海道・東北</a><a href="/travel/area/kanto/"><i style="background:#7B6A9B"></i>関東</a><a href="/travel/area/chubu/"><i style="background:#4F7A62"></i>中部・北陸</a><a href="/travel/area/kinki/"><i style="background:#B8412A"></i>近畿</a><a href="/travel/area/chugoku-shikoku/"><i style="background:#B48A3C"></i>中国・四国</a><a href="/travel/area/kyushu-okinawa/"><i style="background:#2F7F8A"></i>九州・沖縄</a></div></details>
+    <a href="/travel/events/">行事カレンダー</a><a href="/travel/list/">すべての駅</a><a href="/travel/list/?mine=saved" class="tv-nav-top sd-mylink sd-mypc">行きたい駅<small></small></a>
+    <div class="tv-nav-areas"><p>地方からえらぶ</p><a href="/travel/area/hokkaido-tohoku/"><i style="background:#5F7F95"></i>北海道・東北</a><a href="/travel/area/kanto/"><i style="background:#7B6A9B"></i>関東</a><a href="/travel/area/chubu/"><i style="background:#4F7A62"></i>中部・北陸</a><a href="/travel/area/kinki/"><i style="background:#B8412A"></i>近畿</a><a href="/travel/area/chugoku-shikoku/"><i style="background:#B48A3C"></i>中国・四国</a><a href="/travel/area/kyushu-okinawa/"><i style="background:#2F7F8A"></i>九州・沖縄</a></div>
+    <a class="tv-nav-myon" href="/">Myon トップへ <span aria-hidden="true">↗</span></a></nav>
+  <a class="sd-go tv-go" href="/travel/list/#q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.8 12.8 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>さがす</span></a>
   <button type="button" class="tv-menu-btn" aria-expanded="false" aria-controls="tv-nav"><span aria-hidden="true"><i></i><i></i></span>メニュー</button>
 </div><div class="tv-bar" aria-hidden="true"><i></i></div></header>
 <main id="tv-main">
@@ -54,28 +61,13 @@
     <div class="tv-board-col tv-board-about"><p class="tv-board-h">ごあんない</p>
       <p>聖地と祈りの場所を、作法と事実をたよりに、ゆっくり歩く旅の手帖。</p>
       <p class="tv-small">Myon Travel は、ふしぎの知識マガジン <a href="/">Myon ミュオン</a> の中の一角です。紹介する寺社や聖地の信仰・言い伝えは、その場所で語り継がれてきたものとして書いており、ご利益や効果を約束するものではありません。参拝時間や交通は変わることがあるので、お出かけの前に各公式サイトでお確かめください。</p></div>
-    <div class="tv-board-col"><p class="tv-board-h">のりば ・ 地方</p><ul class="tv-board-areas"><li><a href="/travel/area/hokkaido-tohoku/"><i style="background:#5F7F95"></i>北海道・東北</a></li><li><a href="/travel/area/kanto/"><i style="background:#7B6A9B"></i>関東</a></li><li><a href="/travel/area/chubu/"><i style="background:#4F7A62"></i>中部・北陸</a></li><li><a href="/travel/area/kinki/"><i style="background:#B8412A"></i>近畿</a></li><li><a href="/travel/area/chugoku-shikoku/"><i style="background:#B48A3C"></i>中国・四国</a></li><li><a href="/travel/area/kyushu-okinawa/"><i style="background:#2F7F8A"></i>九州・沖縄</a></li></ul></div>
+    <div class="tv-board-col"><p class="tv-board-h">のりば</p><ul class="tv-board-areas"><li><a href="/travel/area/hokkaido-tohoku/"><i style="background:#5F7F95"></i>北海道・東北</a></li><li><a href="/travel/area/kanto/"><i style="background:#7B6A9B"></i>関東</a></li><li><a href="/travel/area/chubu/"><i style="background:#4F7A62"></i>中部・北陸</a></li><li><a href="/travel/area/kinki/"><i style="background:#B8412A"></i>近畿</a></li><li><a href="/travel/area/chugoku-shikoku/"><i style="background:#B48A3C"></i>中国・四国</a></li><li><a href="/travel/area/kyushu-okinawa/"><i style="background:#2F7F8A"></i>九州・沖縄</a></li><li><a href="/travel/events/">行事カレンダー</a></li><li><a href="/travel/list/">すべての駅</a></li><li><a class="sd-mylink" href="/travel/list/?mine=saved">行きたい駅<small></small></a></li></ul></div>
     <div class="tv-board-col"><p class="tv-board-h">Myon</p><ul><li><a href="/">Myon トップ</a></li><li><a href="/apps/">135の無料アプリ</a></li><li><a href="/natural/">Myon Natural</a></li><li><a href="/follow/">新着を受け取る</a></li><li><a href="/travel/credits/">写真のクレジット</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/travel/feed.xml">RSS(Travel)</a></li></ul></div>
   </div>
   <p class="tv-copy"><span class="tv-copy-tk">&copy; 2026 Myon ミュオン</span><span>聖地線 ・ 全21駅</span></p>
   </div>
 </footer>
-<script>
-{const D=document,de=D.documentElement;de.classList.add('js');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const els=D.querySelectorAll('.rv');els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.96)e.classList.add('in')});
-if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
-const hd=D.querySelector('.tv-head'),bar=D.querySelector('.tv-bar i'),art=D.querySelector('.tv-body'),toc=[...D.querySelectorAll('.tv-toc a')],hs=[...D.querySelectorAll('.tv-body h2[id]')],par=[...D.querySelectorAll('[data-par]')];
-function sc(){const y=scrollY;hd.classList.toggle('on',y>10);
- if(bar&&art){const r=art.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.4-r.top)/r.height));bar.style.transform='scaleX('+p.toFixed(4)+')'}
- if(toc.length){let k=-1;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.3)k=i});toc.forEach((a,i)=>a.classList.toggle('cur',i===k))}
- if(!rm)par.forEach(e=>{const r=e.parentNode.getBoundingClientRect();e.style.transform='translateY('+((r.top+r.height/2-innerHeight/2)*-+e.dataset.par).toFixed(1)+'px) scale(1.08)'})}
-addEventListener('scroll',sc,{passive:true});sc();
-D.querySelectorAll('.tv-ph img').forEach(i=>{if(i.complete&&!i.naturalWidth)i.parentNode.classList.add('noimg')});
-const mb=D.querySelector('.tv-menu-btn'),nv=D.getElementById('tv-nav');if(mb){mb.onclick=()=>{const o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',o);de.classList.toggle('tv-open',o)};
- nv.addEventListener('click',e=>{if(e.target.closest('a')){mb.setAttribute('aria-expanded','false');de.classList.remove('tv-open')}});
- D.addEventListener('keydown',e=>{if(e.key==='Escape'&&de.classList.contains('tv-open')){mb.setAttribute('aria-expanded','false');de.classList.remove('tv-open');mb.focus()}})}
-}
-</script>
+<script src="/assets/side.js?v=81b19328" defer></script>
 <script src="/assets/flow.js?v=b5a5e8fe"></script>
 </body>
 </html>
