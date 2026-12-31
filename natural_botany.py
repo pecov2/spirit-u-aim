@@ -1,10 +1,10 @@
-"""Myon Natural の植物画(古い植物学の本の図版ふう)。すべて自前の SVG で描く。
+"""Myon Natural の図版(古い植物学の本ふう)のうち、植物と、図版の台紙。暮らしの品の絵は natural_things.py。すべて自前の SVG で描く。
 
 - PLANTS: 植物のキー → (和名, 学名, 描く関数, 向いているテーマ)
 - plate(): 1枚の図版(紙の地、枠、図版番号、学名、和名)
 - 外部の画像や他サイトの絵は使わない。形は数式と乱数(記事の slug から決まる)で描く。
 """
-import hashlib, math, random
+import hashlib, math, random, re
 
 INK = "#2A2E25"
 PAPER, PAPER2 = "#F4EFE3", "#EAE2CF"
@@ -682,7 +682,7 @@ OLD = {"sprout": "soy", "jar": "sesame", "bottle": "chamomile", "lemon": "lemon"
 
 def roman(n):
     out = ""
-    for v, s in [(50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]:
+    for v, s in [(100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]:
         while n >= v:
             out += s
             n -= v
@@ -693,8 +693,33 @@ def key(name):
     return name if name in PLANTS else OLD.get(name, "wheat")
 
 
+NUMS = {}       # 記事の slug → 記事の番号(図版の番号 PL. に使う)
+WORDS = {}      # 記事の slug → cover の言葉(入れものの絵の札に書く)
+# 絵のキー → 題名にこの言葉があれば選ぶ(暮らしの品のぶんは add() で足す)
+WANT = {k: re.compile(v) for k, v in {
+    "tea": "緑茶|日本茶|お茶|紅茶|麦茶|煎茶", "cotton": "コットン|綿の|木綿", "rice": "お米|玄米|新米|米の", "wheat": "小麦|うどん|パスタ", "ginger": "しょうが|生姜|ショウガ",
+    "daikon": "大根|だいこん", "carrot": "にんじん|ニンジン", "tomato": "トマト", "sesame": "ごま", "yuzu": "ゆず|柚子", "lavender": "ラベンダー", "camellia": "椿|つばき",
+    "rose": "ばら|バラ|ローズ", "blueberry": "ブルーベリー|ベリー", "olive": "オリーブ", "mint": "ミント|ハッカ|ハーブ", "soy": "大豆|きなこ", "loofah": "へちま|ヘチマ",
+    "shiso": "しそ|シソ|大葉", "yomogi": "よもぎ|ヨモギ", "lemon": "レモン"}.items()}
+
+
+def add(things, plain=()):
+    """暮らしの品(natural_things.THINGS)を、植物と同じ台帳に足す。"""
+    for k, (ja, la, fn, theme, focus, want) in things.items():
+        PLANTS[k] = (ja, la, fn, theme)
+        FOCUS[k] = focus
+        ORDER.append(k)
+        if want:
+            WANT[k] = re.compile(want)
+    PLAIN.extend(plain)
+
+
+PLAIN = []
+
+
 def drawing(plant, seed):
     P = Pen(f"{plant}:{seed}")
+    P.word = WORDS.get(seed, "")
     PLANTS[key(plant)][2](P)
     return P.svg()
 
@@ -719,7 +744,7 @@ def plate(plant, seed, w=400, h=300, word="", uid="a", caption=True, frame=True,
     ja, la = PLANTS[k][0], PLANTS[k][1]
     r = random.Random("bg:" + seed)
     gid = f"b{uid}{hashlib.md5((k + seed).encode()).hexdigest()[:5]}"
-    num = number if number is not None else ORDER.index(k) + 1
+    num = number or NUMS.get(seed) or ORDER.index(k) + 1
     stains = "".join(f'<circle cx="{r.uniform(20, 380):.0f}" cy="{r.uniform(20, 280):.0f}" r="{r.uniform(30, 90):.0f}" fill="#C9AE7E" opacity="{r.uniform(.05, .1):.3f}" filter="url(#{gid}s)"/>' for _ in range(3))
     defs = (f'<filter id="{gid}n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="{r.randint(1, 90)}"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .12 0 0 0 .08 0"/></filter>'
             f'<filter id="{gid}s"><feGaussianBlur stdDeviation="16"/></filter>'
@@ -754,16 +779,23 @@ def plate(plant, seed, w=400, h=300, word="", uid="a", caption=True, frame=True,
                f'<use href="#{did}" transform="translate({cx - fx * z:.1f} {cy - fy * z:.1f}) scale({z})"/></g>'
                f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{INK}" stroke-width="1"/><circle cx="{cx}" cy="{cy}" r="{rr + 3}" fill="none" stroke="{INK}" stroke-width=".4"/>'
                f'<text x="{cx}" y="{cy + rr + 16}" text-anchor="middle" font-family="\'Cormorant Garamond\',serif" font-style="italic" font-size="11" fill="{INK}" opacity=".75">fig. a — 拡大</text></g>')
-    return (f'<svg viewBox="0 0 400 300" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{ja}({la})の植物画" preserveAspectRatio="xMidYMid slice">'
+    return (f'<svg viewBox="0 0 400 300" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="図版: {ja}" preserveAspectRatio="xMidYMid slice">'
             f'<defs>{defs}</defs><rect width="400" height="300" fill="{PAPER}"/>{stains}{body}'
             + (f'<rect width="400" height="300" fill="url(#{gid}l)"/>' if light else "")
             + f'<rect width="400" height="300" filter="url(#{gid}n)"/>{fr}{cap}{ins}{label}</svg>')
 
 
-def pick(theme, seed, recent):
-    """plant の指定がない記事に、テーマに合う植物を選ぶ。最近の記事と同じ絵は避ける。"""
-    pool = [k for k, v in PLANTS.items() if v[3] == theme] or ORDER
-    free = [k for k in pool if k not in recent] or pool
+def pick(theme, seed, recent, text=""):
+    """plant の指定がない記事に、題名(text)の話題に合う絵を選ぶ。いちばん前に出てくる言葉の絵を先にし、最近の記事と同じ絵は避ける。
+    合う絵がなければ、入れものの絵(札に cover の言葉が入る)にする。"""
+    hits = sorted((m.start(), ORDER.index(k), k) for k, r in WANT.items() for m in [r.search(text)] if m)
+    for _, _, k in hits:
+        if k not in recent:
+            return k
+    pool = [k for k in PLAIN if PLANTS[k][3] == theme] or PLAIN or [k for k, v in PLANTS.items() if v[3] == theme]
+    last = {k: i for i, k in enumerate(recent)}
+    old = min(last.get(k, -1) for k in pool)
+    free = [k for k in pool if last.get(k, -1) == old]
     h = int(hashlib.md5(seed.encode()).hexdigest(), 16)
     return free[h % len(free)]
 

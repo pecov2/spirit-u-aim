@@ -5,7 +5,7 @@ build.py の build() から natural.build(...) を呼ぶ。
 - 出力: natural/index.html, natural/<slug>/, natural/theme/<key>/, natural/list/(さがす), natural/figures/(図解と比較表の一覧), natural/search.json, natural/feed.xml
 - 見た目は「ボタニカル・マガジン」(古い植物学の本の図版、図鑑、手書きの書きこみ)に、
   ナチュラル・ミニマル(生成り、深緑、木、自然光)を混ぜたもの。
-- 植物画は natural_botany.py、図解と比較表は natural_fig.py。どちらも自前の SVG / HTML。
+- 記事ごとの図版は natural_botany.py(植物)と natural_things.py(暮らしの品)、図解と比較表は natural_fig.py。どちらも自前の SVG / HTML。
 - 要点・目次・検索・表の組み替えなど、Myon Travel と共通の部品は side.py(動き assets/side.js、骨組み assets/side.css)。
 - CSS は assets/side.css と assets/natural.css だけを読み、Myon の style.css は読まない(クラス名の衝突を避けるため)。
 - 方針: 暮らしの工夫と選び方が中心。食品・化粧品などで「体に効く」「治る」と言い切らない(薬機法・景品表示法)。事実は公的な資料で確かめる。
@@ -17,6 +17,8 @@ from urllib.parse import quote
 import markdown, yaml
 
 import natural_botany as NB
+import natural_things as NT
+NB.add(NT.THINGS, NT.PLAIN)
 import natural_fig as NF
 import phrase
 import side
@@ -110,12 +112,15 @@ def load(root):
             raise SystemExit(f"natural/{fn}: theme は {', '.join(THEMES)} のどれかにしてください")
         meta["slug"] = meta.get("slug") or fn[11:-3]
         meta["date"] = str(meta["date"])
-        # 植物画: plant があればそれ、なければテーマに合う植物を、最近の記事と重ならないように選ぶ
+        # 図版: plant があればそれ、なければ題名の話題に合う絵を、最近の記事と重ならないように選ぶ(合う絵がなければ、札に cover の言葉が入る入れものの絵)
+        NB.WORDS[meta["slug"]] = str(meta.get("cover") or "")[:8]
         pl = meta.get("plant")
         if pl and pl not in PLANTS:
             raise SystemExit(f"natural/{fn}: plant は {', '.join(PLANTS)} のどれかにしてください(いまは {pl})")
         if not pl:
-            pl = NB.pick(meta["theme"], meta["slug"], recent[-6:])
+            pl = NB.pick(meta["theme"], meta["slug"], recent[-24:], f'{meta.get("cover") or ""} {meta["title"]}')
+        elif pl in recent[-24:]:
+            print(f"natural/{fn}: 注意: 図版 {pl} は、最近の記事と同じです。NATURAL.md の一覧から別の絵を選ぶか、plant の行を消してください")
         meta["plant"] = meta["motif"] = pl
         recent.append(pl)
         meta["sources"] = meta.get("sources") or []
@@ -124,7 +129,7 @@ def load(root):
         meta["_html0"] = re.sub(r"<p>\s*\{\{.*?\}\}\s*</p>", "", body)      # 図や商品を入れる前の本文(要点・検索に使う)
         meta["_points"] = side.points_of(meta["_html0"])
         meta["_topics"] = topics_of(meta)
-        body = side.calm(side.tables(side.heads(body)))
+        body = side.tail(side.calm(side.tables(side.heads(body))))
         if not meta["figures"] and "<table" not in body:
             raise SystemExit(f"natural/{fn}: 図解か比較表(figures)を1つ以上入れてください(NATURAL.md の「図解と比較表」)")
         body = NF.place(body, meta["figures"], fn)
@@ -155,7 +160,7 @@ def load(root):
         meta["_nfig"] = len(meta["figures"]) + body.count('<div class="tbl ')
         posts.append(meta)
     for i, p in enumerate(sorted(posts, key=lambda p: (p["date"], p["slug"]))):
-        p["_no"] = i + 1
+        p["_no"] = NB.NUMS[p["slug"]] = i + 1
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts
 
@@ -188,9 +193,9 @@ def place_products(p, aff):
         if n >= len(prods):
             return ""
         used.add(n)
-        return product(prods[n], n, aff)
+        return product(prods[n], len(used) - 1, aff)      # 番号は、出てくる順
     body = re.sub(r"<p>\s*\{\{\s*product\s+(\d+)\s*\}\}\s*</p>", sub, body)
-    rest = "".join(product(prods[n], n, aff) for n in range(len(prods)) if n not in used)
+    rest = "".join(product(prods[n], len(used) + i, aff) for i, n in enumerate(n for n in range(len(prods)) if n not in used))
     if rest:
         k = body.rfind("<h2")
         body = body[:k] + rest + body[k:] if k > 0 else body + rest
@@ -236,7 +241,7 @@ class Site:
         links = "".join(f'<a href="{BASE}theme/{k}/"{on(k)}><i style="background:{v[3]}"></i>{v[1]}</a>' for k, v in THEMES.items())
         now = datetime.now(JST)
         ja, en = season_label(now)
-        return f"""<div class="nt-mast" aria-hidden="true"><div class="nt-w"><span>{en} {now.year}</span><span class="nt-mast-c">暮らしの植物図譜 <em>— a botanical magazine</em></span><span>Myon Natural</span></div></div>
+        return f"""<div class="nt-mast" aria-hidden="true"><div class="nt-w"><span>{en} {now.year}</span><span class="nt-mast-c">暮らしの図譜 <em>— a botanical magazine</em></span><span>Myon Natural</span></div></div>
 <header class="nt-head"><div class="nt-w nt-head-in">
   <a class="nt-logo" href="{BASE}" aria-label="{NAME} トップへ">{leaf_mark(26)}<span class="nt-logo-m">Myon</span><span class="nt-logo-n">Natural</span></a>
   <nav class="nt-nav" id="nt-nav" aria-label="Myon Natural のメニュー"><a href="{BASE}"{on("top")} class="nt-nav-top">トップ</a>{links}<a href="{BASE}figures/"{on("figures")}>図解と比較表</a><a href="{BASE}list/"{on("list")}>すべての記事</a><a href="{BASE}list/?mine=saved" class="nt-nav-top sd-mylink sd-mypc">とっておいた記事<small></small></a><a class="nt-nav-myon" href="/">Myon トップへ <span aria-hidden="true">↗</span></a></nav>
@@ -253,9 +258,9 @@ class Site:
     <div class="nt-foot-about">
       <a class="nt-logo" href="{BASE}">{leaf_mark(28)}<span class="nt-logo-m">Myon</span><span class="nt-logo-n">Natural</span></a>
       <p>{esc(TAG)}</p>
-      <p class="nt-small">Myon Natural は、ふしぎの知識マガジン <a href="/">Myon ミュオン</a> の中の一角です。記事は暮らしの工夫や選び方の紹介で、食品や化粧品の効き目を約束するものではありません。体や肌の不安は、医師や薬剤師などの専門家にご相談ください。植物画と図はすべて Myon Natural が描いたものです。</p>
+      <p class="nt-small">Myon Natural は、ふしぎの知識マガジン <a href="/">Myon ミュオン</a> の中の一角です。記事は暮らしの工夫や選び方の紹介で、食品や化粧品の効き目を約束するものではありません。体や肌の不安は、医師や薬剤師などの専門家にご相談ください。絵と図はすべて Myon Natural が描いたものです。</p>
     </div>
-    <div><p class="nt-foot-h">さがす</p><ul>{themes}<li><a href="{BASE}list/">すべての記事</a></li><li><a class="sd-mylink" href="{BASE}list/?mine=saved">とっておいた記事<small></small></a></li><li><a href="{BASE}figures/">図解と比較表</a></li><li><a href="{BASE}#herbarium">植物図譜</a></li><li><a href="{BASE}#policy">編集の約束</a></li></ul></div>
+    <div><p class="nt-foot-h">さがす</p><ul>{themes}<li><a href="{BASE}list/">すべての記事</a></li><li><a class="sd-mylink" href="{BASE}list/?mine=saved">とっておいた記事<small></small></a></li><li><a href="{BASE}figures/">図解と比較表</a></li><li><a href="{BASE}#herbarium">暮らしの図譜</a></li><li><a href="{BASE}#policy">編集の約束</a></li></ul></div>
     <div><p class="nt-foot-h">Myon</p><ul><li><a href="/">Myon トップ</a></li><li><a href="/apps/">{len(self.apps)}の無料アプリ</a></li><li><a href="/travel/">Myon Travel</a></li><li><a href="/follow/">新着を受け取る</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="{BASE}feed.xml">RSS(Natural)</a></li></ul></div>
   </div>
   <p class="nt-foot-word" aria-hidden="true">Natural</p>
@@ -324,12 +329,20 @@ class Site:
                 + self.meta_line(p)
                 + f'<span class="nt-card-plant"><span class="nt-hand">図版 {pl[0]}</span><em>{esc(pl[1])}</em></span></span></a></article>')
 
+    def pic(self, p):
+        """一覧に出す小さな図版を、別のファイル(/natural/plates/<slug>.svg)に書き出す。返すのは版の番号。"""
+        svg = art(p["plant"], p["slug"], uid="r", caption=False, frame=False)
+        d = os.path.join(self.root, "natural", "plates")
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, p["slug"] + ".svg"), "w", encoding="utf-8").write(svg)
+        return hashlib.md5(svg.encode()).hexdigest()[:6]
+
     def row(self, p):
         """一覧の1行(絵なし)。左に標本ラベルのような札。"""
         f = " ".join([f'theme:{p["theme"]}'] + [f"topic:{t}" for t in p["_topics"]])
         kinds = [x[3] for x in p["_figs"]]
-        fig = f'<span>図・表 {len(kinds)}点</span>' if kinds else ""
-        return (f'<li class="sd-row nt-row" data-p="{esc(p["slug"])}" data-f="{f}"><a href="{BASE}{esc(p["slug"])}/"><span class="nt-lab jp">{phrase.jp(p.get("cover") or THEMES[p["theme"]][1])}</span>'
+        fig = f'<span>図表 {len(kinds)}</span>' if kinds else ""
+        return (f'<li class="sd-row nt-row" data-p="{esc(p["slug"])}" data-f="{f}"><a href="{BASE}{esc(p["slug"])}/"><img class="nt-row-pic" src="{BASE}plates/{esc(p["slug"])}.svg?v={self.pic(p)}" alt="" width="104" height="78" loading="lazy" decoding="async"><span class="nt-lab jp">{phrase.jp(p.get("cover") or THEMES[p["theme"]][1])}</span>'
                 f'<span class="nt-row-b">{side.title(p["title"])}{self.meta_line(p)[:-7]}{fig}</span></span></a></li>')
 
     def promises(self):
@@ -363,13 +376,13 @@ class Site:
                       f'<span class="nt-sp-art">{art(p["plant"], p["slug"], uid="s" + str(i), caption=False, frame=False, ref=ref)}</span>'
                       f'<span class="nt-sp-lab"><span class="nt-sp-no">No. {p["_no"]:02d}</span><b class="nt-hand">{pl[0]}</b><em>{esc(pl[1])}</em><span class="nt-sp-t">{esc(p.get("cover") or side.split_title(p["title"])[0])}</span></span></a></li>')
         return (f'<section class="nt-sec nt-herb" id="herbarium"><div class="nt-w">'
-                f'<div class="nt-sec-h rv"><p class="nt-k">Index Plantarum</p><h2>植物図譜</h2><p>記事ごとに、1枚ずつ植物画を描いています。ラベルのいちばん下が、その記事の話題です。</p></div>'
+                f'<div class="nt-sec-h rv"><p class="nt-k">Index Rerum</p><h2>暮らしの図譜</h2><p>記事ごとに、その話題の品や植物を1枚ずつ描いています。押すと記事が開きます。</p></div>'
                 f'<ul class="nt-sp-grid">{cells}</ul></div></section>')
 
     def fig_item(self, p, f):
         n, kind, t, k = f
         w = esc(" ".join([p["title"]] + [TOPICS[x][0] for x in p["_topics"]] + ([p["_ftx"].get(n, "")] if k != "tbl" else [])))
-        return (f'<li data-f="kind:{"cmp" if k in ("compare", "tbl") else "read" if k in ("label", "order") else "how"} theme:{p["theme"]}" data-w="{w}"><a href="{BASE}{esc(p["slug"])}/#{n if k == "tbl" else f"fig-{n}"}"><span class="nt-fg-ic" aria-hidden="true">{FIG_IC[k]}</span>'
+        return (f'<li data-f="kind:{"cmp" if k in ("compare", "tbl") else "read" if k in ("label", "order") else "how"} theme:{p["theme"]}" data-w="{w}"><a href="{BASE}{esc(p["slug"])}/#{n if k == "tbl" else f"fig-{n}"}"><span class="nt-fg-ph" aria-hidden="true"><img class="nt-fg-pic" src="{BASE}plates/{esc(p["slug"])}.svg?v={self.pic(p)}" alt="" width="72" height="54" loading="lazy" decoding="async"><i>{FIG_IC[k]}</i></span>'
                 f'<span class="nt-fg-b"><span class="nt-fg-k">{FIG_JA[k]}</span><b class="jp">{phrase.jp(t)}</b><span class="nt-fg-p">{esc(p.get("cover") or "")}</span></span></a></li>')
 
     def topic_list(self, posts, k):
@@ -447,9 +460,10 @@ class Site:
   <div class="nt-hero-text">
     <p class="nt-hero-k"><span class="nt-no">No. {len(posts):02d}</span>{en} {now.year} — {ja}の号</p>
     <h1>{''.join(f'<span class="nt-l" style="--d:{i * 0.12:.2f}s">{esc(x)}</span>' for i, x in enumerate(CATCH))}</h1>
-    <p class="nt-hero-p">「無添加」「天然由来」「純石けん」。やさしそうな言葉の裏の決まりを、植物画と図解で読みときます。食卓、住まい、素肌のまわりの「選ぶ」を手伝う読みものです。</p>
+    <p class="nt-hero-p">「無添加」「天然由来」「純石けん」。やさしそうな言葉の裏の決まりを、絵と図解で読みときます。食卓、住まい、素肌のまわりの「選ぶ」を手伝う読みものです。</p>
     {side.form(BASE, "top", "例: 石けん、電気毛布")}
     {new}
+    <p class="sd-eg nt-quick"><span>場所から</span>{"".join(f'<a href="{BASE}theme/{k}/"><i style="background:{v[3]}"></i>{v[1]}</a>' for k, v in THEMES.items())}</p>
     <p class="sd-eg"><span>最近の話題</span>{eg}</p>
     <section class="sd-again" aria-label="前の続き" data-ids="{' '.join(p['slug'] for p in posts)}" hidden><ul></ul></section>
   </div>
@@ -516,7 +530,10 @@ class Site:
         th = THEMES[p["theme"]]
         pl = PLANTS[p["plant"]]
         body_html = place_products(p, self.site["aff"])
-        srcs = "".join(f'<li><a href="{esc(s["url"])}" rel="noopener" target="_blank">{esc(s["name"])}</a></li>' for s in p["sources"] if s.get("url"))
+        sl = [f'<li><a href="{esc(s["url"])}" rel="noopener" target="_blank">{esc(s["name"])}</a></li>' for s in p["sources"] if s.get("url")]
+        srcs, more_src = "".join(sl[:3] if len(sl) > 4 else sl), (f'<details class="nt-src-m"><summary>ほかの資料 {len(sl) - 3}件</summary><ul>{"".join(sl[3:])}</ul></details>' if len(sl) > 4 else "")
+        first = side.strip(re.sub(r"<h2.*", "", body_html, flags=re.S))[:400]      # 導入が本文の書き出しとほとんど同じときは、スマホでは本文だけにする
+        same = bool(p.get("lead")) and re.sub(r"\W", "", str(p["lead"]))[:9] == re.sub(r"\W", "", first)[:9]
         # あわせて読みたい: 同じ話題 → 同じ章 → 新しい記事。なぜ出しているかを添える
         rel, seen = [], {p["slug"]}
         for t in p["_topics"]:
@@ -524,12 +541,12 @@ class Site:
         rel += [(q, f"{th[1]}の新しい記事") for q in posts if q["theme"] == p["theme"]] + [(q, "新しい記事") for q in posts]
         rel = [(q, w) for q, w in rel if not (q["slug"] in seen or seen.add(q["slug"]))]
         pick, pls = [], {p["plant"]}      # 同じ植物の絵が並ばないように選ぶ(同じ話題が先)
-        for q, w in rel[:9]:
-            if len(pick) < 3 and q["plant"] not in pls:
+        for q, w in rel[:12]:
+            if len(pick) < 6 and q["plant"] not in pls:
                 pls.add(q["plant"])
                 pick.append((q, w))
-        rel = (pick + [x for x in rel if x not in pick])[:3]
-        rel_html = f'<div class="nt-grid">{"".join(self.card(q, i=i, why=w) for i, (q, w) in enumerate(rel))}</div>' if rel else ""
+        rel = (pick + [x for x in rel if x not in pick])[:6]
+        rel_html = f'<div class="nt-grid sd-next">{"".join(self.card(q, i=i, why=w) for i, (q, w) in enumerate(rel))}</div>' if rel else ""
         path = f"{BASE}{p['slug']}/"
         figl = "".join(f'<li><a href="#fig-{n}"><span class="sd-n">{n}</span><span class="jp">{phrase.jp(t)}</span></a></li>' for n, kind, t, k in p["_figs"])
         figbox = f'<div class="sd-figl"><p class="sd-figl-h">図と比較表</p><ol>{figl}</ol></div>' if figl else ""
@@ -543,7 +560,7 @@ class Site:
     <p class="nt-crumb"><a href="{BASE}">{NAME}</a> / <a href="{BASE}theme/{p['theme']}/">{th[1]}</a>{f' / <a href="{BASE}list/?topic={p["_topics"][0]}">{TOPICS[p["_topics"][0]][0]}</a>' if p["_topics"] else ''}</p>
     <h1>{side.title(p['title'])}</h1>
     <div class="sd-resume" hidden></div>
-    {f'<p class="nt-post-lead">{esc(p["lead"])}</p>' if p.get("lead") else ''}
+    {f'<p class="nt-post-lead{" same" if same else ""}">{esc(p["lead"])}</p>' if p.get("lead") else ''}
   </div>
   <figure class="nt-post-art"><span class="nt-post-plate" aria-hidden="true">{art(p['plant'], p['slug'], uid='p', inset=True)}</span><figcaption><span class="nt-hand">図版 {pl[0]}</span><em>{esc(pl[1])}</em></figcaption></figure>
   <div class="nt-post-f"><p class="nt-post-meta"><span class="nt-card-no">No. {p['_no']:02d}</span><time datetime="{p['date']}">{fmt_date(p['date'])}</time><span>約{p['_min']}分で読めます</span><span>{esc(self.site['author'])}</span></p>{side.tools(p['slug'], a)}</div>
@@ -557,7 +574,7 @@ class Site:
 {body_html}
     {side.save_end(p["slug"])}
     <aside class="nt-note"><p>この記事は、暮らしの工夫や選び方を紹介するもので、食品や化粧品の効き目を約束するものではありません。体調や肌のことで気になることがあるときは、医師や薬剤師など専門家にご相談ください。</p></aside>
-    {f'<section class="nt-src"><h2 class="nt-src-h" id="src-h">この記事で確かめた資料</h2><ul>{srcs}</ul><p class="nt-small">制度や表示の決まりは変わることがあります。最新の内容は各機関の情報をご確認ください。</p></section>' if srcs else ''}
+    {f'<section class="nt-src"><h2 class="nt-src-h" id="src-h">この記事で確かめた資料</h2><ul>{srcs}</ul>{more_src}<p class="nt-small">制度や表示の決まりは変わることがあります。最新の内容は各機関の情報をご確認ください。</p></section>' if srcs else ''}
   </div>
 </div>
 </article>

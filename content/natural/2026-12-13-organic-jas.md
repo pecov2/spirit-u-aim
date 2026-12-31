@@ -15,7 +15,7 @@ products:
   - name: 有機野菜の宅配お試しセット
     keyword: 有機野菜 お試しセット
     note: 有機JASマークの付いた野菜をまとめて見くらべたいときに。
-plant: soy
+plant: basket
 figures:
   - type: steps
     title: 有機農産物が、マークを付けて店に並ぶまで

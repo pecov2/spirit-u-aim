@@ -1,6 +1,6 @@
 # Myon Natural (/natural/) の記事の足し方
 
-spirit.u-aim.com/natural/ は、Myon の中にある、ナチュラル・オーガニック専門の一角です。見た目は Myon 本体と別(assets/natural.css、生成は natural.py)。見た目の芯は「古い植物学の本(植物画・図鑑・手書きの書きこみ)」に「生成り・深緑・木・自然光」を混ぜたもの。植物画は natural_botany.py、図解と比較表は natural_fig.py で、どちらも自前の SVG / HTML(よその画像は使わない)。
+spirit.u-aim.com/natural/ は、Myon の中にある、ナチュラル・オーガニック専門の一角です。見た目は Myon 本体と別(assets/natural.css、生成は natural.py)。見た目の芯は「古い植物学の本(植物画・図鑑・手書きの書きこみ)」に「生成り・深緑・木・自然光」を混ぜたもの。記事ごとの図版は natural_things.py(暮らしの品)と natural_botany.py(植物)、図解と比較表は natural_fig.py で、どちらも自前の SVG / HTML(よその画像は使わない)。
 
 ## ファイル
 
@@ -12,8 +12,8 @@ title: 32〜45字。検索される言葉を前半に
 date: 2026-12-13
 description: 80〜120字の要約
 theme: table   # table(食卓) / home(住まい) / skin(素肌)
-plant: soy     # 記事の植物画(下の一覧から1つ)。省略すると、テーマに合う植物を最近の記事と重ならないように選ぶ
-cover: 有機JAS # 植物画に貼る2〜8文字
+plant: basket  # 省略してよい。省略すると、題名の話題に合う絵が自動で選ばれる(下の「図版」)
+cover: 有機JAS # 話題の名前を2〜6文字。カードの見出しと、入れものの絵の札に入る
 lead: 記事の冒頭に大きく出す1〜2文
 sources:       # 確かめた資料(省庁・自治体・認証団体など)。記事の最後に出る
   - name: 農林水産省「有機食品の検査認証制度」
@@ -40,13 +40,25 @@ topics: [掃除と洗剤]   # 省略可。書かなければ、題名と本文�
 - **検索**(/natural/list/): 題名・話題・見出し・図の題・本文を見る。読みがまちがう言葉は side.py の YOMI、言いかえは assets/side.js の SYN に足す。
 - **太字**: 色の線が付くのは1つの章に2つまで。箇条書きの頭の太字は、見出しの役として線なしでそろう。
 
-## 植物画(plant)
+## 図版(plant)— 記事の話題そのものの絵
 
-食卓 table: wheat コムギ / rice イネ / soy ダイズ / tomato トマト / carrot ニンジン / daikon ダイコン / sesame ゴマ / tea チャノキ / ginger ショウガ / blueberry ブルーベリー / shiso シソ / olive オリーブ
-住まい home: lemon レモン / yuzu ユズ / mint ハッカ / rosemary ローズマリー / lavender ラベンダー / loofah ヘチマ / fern シダ / ginkgo イチョウ
-素肌 skin: chamomile カミツレ / camellia ツバキ / cotton ワタ / rose バラ / dokudami ドクダミ / yomogi ヨモギ / dandelion タンポポ
+記事の頭とカードと一覧に出る絵。**絵を見ただけで何の記事かわかる**ことがいちばん大事なので、話題の品か、話題の植物を選ぶ。雰囲気だけで植物を選ばない(電気毛布にラベンダー、かつお節にダイコン、のような組み合わせにしない)。
 
-テーマの外の植物を選んでもよい(例: 住まいの記事で、話に出てくる植物)。直前の記事と同じ植物は避ける。前の `motif:` の名前(sprout など)も読めるが、新しい記事は `plant:` で書く。
+- **ふだんは `plant:` を書かない。** 題名と cover の言葉から、話題に合う絵が自動で選ばれる(言葉は natural_things.py の THINGS のいちばん右)。最近の24本と同じ絵にはならない。
+- 自動で合う絵が見つからないときは、びん・袋・箱などの入れものの絵になり、その札に cover の言葉が大きく入る。だから **cover は話題の品の名前**(2〜6字。「カイロ」「はちみつ」)にする。
+- 下の一覧にもっと合う絵があれば `plant: kairo` のように指定する。最近の記事と同じ絵を指定すると、ビルドのときに注意が出る(止まりはしない)。
+- 合う絵がなく、描き足したいときは natural_things.py に関数を1つと、THINGS に1行を足す(部品と決まりはファイルの頭に書いてある)。実在の商品名・ロゴ・認証マークは描かない。
+
+暮らしの品(natural_things.py)
+- 食卓 table: label びんのラベルと虫めがね / basket かごの野菜 / soba 年越しそばとソバの花 / miso みそと木桶 / mirin 本みりんと稲穂 / amazake 甘酒とショウガ / kamaboko 板かまぼこ / mikan ウンシュウミカン / mochi 焼き網の上の切り餅 / kuromame 黒大豆と煮豆 / honey はちみつとミツバチ / sake 日本酒と徳利 / katsuo かつお節と削り箱 / egg たまご / milk 牛乳 / bread 食パンと小麦 / tofu 豆腐と大豆 / shoyu しょうゆと大豆 / oil 油とオリーブ / salt 塩 / seaweed 海藻 / fish さかな / apple リンゴ / strawberry イチゴ / imo サツマイモ / coffee コーヒー / choco チョコレート
+- 住まい home: cleaning 重曹・クエン酸と霧吹き / soap 石けんと泡 / sweater ニットと洗濯表示 / jubako 重箱とお椀 / bleach まぜてはいけない2つの洗浄剤 / humidifier 加湿器 / yutanpo 湯たんぽ / window 結露した窓 / battery 乾電池 / wrap 食品用ラップ / kairo 使い捨てカイロ / faucet つららの下がった蛇口 / kerosene 灯油のポリタンクとポンプ / blanket 電気毛布とコントローラー / nabe 土鍋 / pan フライパン / sponge スポンジと泡 / bottle 水筒 / bento お弁当 / candle ろうそくとラベンダー / futon 布団と枕 / broom ほうきとちりとり / cedar スギの花粉 / detergent 洗たく用の液体洗剤 / polybag ポリ袋
+- 素肌 skin: cosme 化粧水びんとカモミール / cream 薬用クリーム / feather 羽根と綿毛 / sheep ヒツジ / yarn 毛糸玉 / makeup 化粧品と使用期限 / towel タオルと綿 / static 静電気 / gloves ゴム手袋 / mask 不織布マスク / shampoo シャンプーとリンス / tooth 歯ブラシと歯みがき / sun 日やけ止め / bath ゆず湯 / silk カイコの繭とクワ / linen アマと麻の布
+- 入れもの(札に cover が入る): jar びん / bowl うつわ / bag 紙の袋 / can 缶 / box 箱 / sheet 説明の紙 / tube チューブ / cloth たたんだ布
+
+植物(natural_botany.py。その植物が話題の記事だけに使う)
+- 食卓 table: wheat コムギ / rice イネ / soy ダイズ / tomato トマト / carrot ニンジン / daikon ダイコン / sesame ゴマ / tea チャノキ / ginger ショウガ / blueberry ブルーベリー / shiso シソ / olive オリーブ
+- 住まい home: lemon レモン / yuzu ユズ / mint スペアミント / rosemary ローズマリー / lavender ラベンダー / loofah ヘチマ / fern ベニシダ / ginkgo イチョウ
+- 素肌 skin: chamomile カモミール / camellia ヤブツバキ / cotton ワタ / rose ノイバラ / dokudami ドクダミ / yomogi ヨモギ / dandelion セイヨウタンポポ
 
 ## 図解と比較表(figures)— 毎回1つ以上
 

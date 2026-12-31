@@ -24,6 +24,10 @@ $$('.nf-cmp.stack').forEach(function (t) {
   t.parentNode.insertBefore(seg, t); pickc(-1);
 });
 
+/* ---- 旅のきっぷ(スマホ): 残りの行を開く ---- */
+$$('a[href="#ticket"]').forEach(function (a) { a.addEventListener('click', function () { var b = $('.tv-tk-all'); if (b && !b.closest('.open')) { b.quiet = 1; b.click(); } }); });
+$$('.tv-tk-all').forEach(function (b) { b.addEventListener('click', function () { var t = b.closest('.tv-ticket'); t.classList.add('open'); $$('details', t).forEach(function (d) { d.open = true; }); var f = $('.x dt', t); if (f && !b.quiet) { f.tabIndex = -1; f.focus({ preventScroll: true }); } }); });
+
 /* ---- 出現 ---- */
 var rv = $$('.rv'); rv.forEach(function (e) { if (e.getBoundingClientRect().top < innerHeight * .96) e.classList.add('in'); });
 if ('IntersectionObserver' in W && !rm) {
@@ -149,16 +153,19 @@ if (ag) {
   if (nw.length && nw.length < ids.length) add('新着', BASE + 'list/?mine=new', '前に来てから、' + nw.length + '本ふえました' + (function () { var t = nw.slice(0, 3).map(function (s) { var e = $('[data-p="' + s + '"] .tv-card-st b, [data-p="' + s + '"] .nt-card-k'); return e ? e.textContent : ''; }).filter(Boolean); return t.length ? '(' + t.join('、') + (nw.length > t.length ? 'など' : '') + ')' : ''; })());
   half.forEach(function (s) { var r = M.r[s]; add('読みかけ', BASE + s + '/#resume', r.n, Math.round(r.p * 100) + '%まで' + (r.s ? '。次は「' + r.s.replace(/[「」]/g, '') + '」のあたりから' : '')); });
   var sv = M.s.filter(function (x) { return ids.indexOf(x.s) >= 0; });
+  var svN = sv.length; sv = sv.filter(function (x) { return half.indexOf(x.s) < 0; });
   if (sv.length) {      // とっておいた記事は、1枚にまとめる(旅は時間も添えて、出発前にここで見返せるように)
-    var li = el('li', 'sv'), h = el('p', 'k', (SITE === 'travel' ? '行きたい駅' : 'とっておき') + ' ' + sv.length); li.appendChild(h);
+    var li = el('li', 'sv'), h = el('p', 'k', (SITE === 'travel' ? '行きたい駅' : 'とっておき') + ' ' + svN); li.appendChild(h);
     sv.slice(0, 4).forEach(function (x) { var a = el('a'); a.href = BASE + x.s + '/'; a.appendChild(el('b', '', x.n)); if (INFO[x.s]) a.appendChild(el('span', 's', INFO[x.s])); li.appendChild(a); });
-    if (sv.length > 4) { var m = el('a', 'all', 'ほか' + (sv.length - 4) + '本もまとめて見る →'); m.href = BASE + 'list/?mine=saved'; li.appendChild(m); }
+    if (sv.length > 4 || svN > sv.length) { var m = el('a', 'all', svN + '本をまとめて見る →'); m.href = BASE + 'list/?mine=saved'; li.appendChild(m); }
     box.appendChild(li);
   }
   ag.hidden = !box.children.length;
   M.h = { t: M.h.keep && now - M.h.t < 3 * 36e5 ? M.h.t : +now, ids: ids, keep: nw }; keep();
 }
 mark(D);
+/* つぎに読む: まだ読んでいない記事を先に出す */
+var nx = $$('.sd-next > *'); if (nx.length > 3) { nx.sort(function (a, b) { var f = function (e) { var r = M.r[(e.dataset.p || ($('[data-p]', e) || { dataset: {} }).dataset.p)]; return r && r.d ? 1 : 0; }; return f(a) - f(b) || nx.indexOf(a) - nx.indexOf(b); }).forEach(function (e, i) { e.hidden = i > 2; e.parentNode.appendChild(e); }); }
 
 /* ---- 行事(旅): きょうを過ぎた日をしまい、近い順にする ---- */
 function nextOf(e) {      // 行事 → 次に来る日(始まり, 終わり)。年の決まっている行事は、その年だけ
@@ -183,11 +190,11 @@ $$('[data-soon]').forEach(function (box) {
 
 /* ---- さがす ---- */
 /* 言いかえ: 左の言葉でさがしたときは、右の言葉でも当てる */
-var SYN = { '行き方': '最寄り駅|アクセス', '行きかた': '最寄り駅|アクセス', 'アクセス': '最寄り駅|行き方', '電車': '最寄り駅', '開門時間': '参拝時間|拝観時間|開門', '何時': '参拝時間|拝観時間|開門', '時間': '参拝時間|拝観時間', '何時から': '参拝時間|拝観時間|開門|開館時間', '営業時間': '参拝時間|拝観時間|開館時間', '拝観時間': '参拝時間', '参拝時間': '拝観時間|開門', '料金': '拝観料|参拝料|入館料|昇殿料', '値段': '拝観料|参拝料|入館料', '関西': '近畿', '関西地方': '近畿', '東海': '中部', '山陰': '島根', '瀬戸内': '広島',
+var SYN = { '赤ちゃん': '子ども|乳児', 'えんむすび': '縁結び', 'とりい': '鳥居', 'おまもり': 'お守り', 'たき': '滝', 'しゅくぼう': '宿坊', 'おへんろ': '遍路', 'へんろ': '遍路', 'せかいいさん': '世界遺産', 'いしだん': '石段', 'ちゅうしゃじょう': '駐車場', 'はいかんりょう': '拝観料', 'さんぱい': '参拝', 'まつり': '祭り', '初詣': '元日|歳旦祭', '元旦': '元日|歳旦祭', '元日': '元旦|歳旦祭', 'お正月': '正月|元日|歳旦祭', 'さくら': '桜', '花見': '桜', 'お花見': '桜', '桜': 'さくら', 'ご朱印': '朱印', '車いす': '車椅子', 'こうよう': '紅葉', '行き方': '最寄り駅|アクセス', '行きかた': '最寄り駅|アクセス', 'アクセス': '最寄り駅|行き方', '電車': '最寄り駅', '開門時間': '参拝時間|拝観時間|開門', '何時': '参拝時間|拝観時間|開門', '時間': '参拝時間|拝観時間', '何時から': '参拝時間|拝観時間|開門|開館時間', '営業時間': '参拝時間|拝観時間|開館時間', '拝観時間': '参拝時間', '参拝時間': '拝観時間|開門', '料金': '拝観料|参拝料|入館料|昇殿料', '値段': '拝観料|参拝料|入館料', '関西': '近畿', '関西地方': '近畿', '東海': '中部', '山陰': '島根', '瀬戸内': '広島',
   'サランラップ': 'ラップ', 'のし餅': '切り餅|もち', 'のしもち': '切り餅|もち', '防寒': 'カイロ|毛布|ニット|手袋', 'あったかい': 'カイロ|毛布', '暖かい': 'カイロ|毛布', 'ごしゅいん': '朱印', 'しゅげん': '修験', 'しゅくぼう': '宿坊', 'もみじ': '紅葉', 'ソープ': '石けん', 'そーぷ': '石けん', 'せんざい': '洗剤', '洗ざい': '洗剤', 'あかちゃん': '赤ちゃん', 'こども': '赤ちゃん|子ども', 'おふろ': '風呂', '御朱印': '朱印', '無料': '0円',
   '大晦日': '大みそか|12月31日|除夜', '大みそか': '大晦日|12月31日|除夜', 'おおみそか': '大晦日|大みそか|除夜', '年越し': '大晦日|大みそか|年越', '除夜の鐘': '除夜|大晦日|大みそか', '醤油': 'しょうゆ', '味噌': 'みそ', 'ふろ': '風呂', '服': '衣類|洗濯表示|ニット', '洗い方': '洗濯表示|手洗い', '洗いかた': '洗濯表示|手洗い', 'セーター': 'ニット', '洗剤': '洗浄剤|石けん', 'お茶': '緑茶', 'お酒': '日本酒', '豆': '黒豆',
   '初もうで': '初詣', 'はつもうで': '初詣', '混ぜる': 'まぜる', 'ごみ': '捨て方|捨てる', '洗濯マーク': '洗濯表示', '洗濯記号': '洗濯表示', 'ふとん': '布団', 'ホッカイロ': 'カイロ', '蜂蜜': 'はちみつ', '液漏れ': '液もれ', 'カシミア': 'カシミヤ', '石鹸': '石けん', 'せっけん': '石けん', 'ストーブ': '灯油', 'ダウン': 'ダウンジャケット', '電池': '乾電池', '餅': 'もち', 'おもち': 'もち', '子供': '赤ちゃん|子ども', '子ども': '赤ちゃん', '車椅子': '車いす', 'バリアフリー': '車いす', '御朱印帳': '御朱印', '階段': '石段', 'お寺': '寺' };
-function norm(s) { s = String(s || ''); if (s.normalize) s = s.normalize('NFKC'); return s.toLowerCase().replace(/東京都/g, '東京').replace(/とうきょうと/g, 'とうきょう').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); }).replace(/[・\-ー〜~'’]/g, ''); }
+function norm(s) { s = String(s || ''); if (s.normalize) s = s.normalize('NFKC'); return s.toLowerCase().replace(/東京都/g, '東京').replace(/とうきょうと/g, 'とうきょう').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); }).replace(/[・\-〜~'’]/g, '').replace(/づ/g, 'ず').replace(/ぢ/g, 'じ'); }
 var STOP = /^(から|意味|理由|方法|とは|について|やり方|仕方|しかた|なに|何|なぜ|どう|どこ|どれ|いつ|知りたい|教えて|する|した|こと|もの|選び方|えらびかた|記事|の|を|に|は|が|で|と|や|も|から|まで|には|では|って|違い|ちがい|行ける|行きたい|見たい|おすすめ|ある|いい|よい)$/;
 function terms(s) {
   s = String(s || ''); if (s.normalize) s = s.normalize('NFKC'); var o = [], sp = /[\s　、,]/.test(s.trim());
@@ -198,19 +205,39 @@ function terms(s) {
     if (!STOP.test(t)) o.push(norm(t)); }); });
   return o.filter(function (x, i) { return o.indexOf(x) === i; });
 }
-function yomiHit(y, w) { if (!/^[ぁ-ん]+$/.test(w)) return 0; var i = y.replace(/\|/g, '').indexOf(w); if (i < 0) return 0; return y.split('|').some(function (p) { return p.indexOf(w) === 0; }) ? 8 : w.length > 2 ? 4 : 0; }
+function yomiHit(y, w) { if (w.length < 3) return /^[ぁ-ん]+$/.test(w) ? (y.split('|').indexOf(w) >= 0 ? 8 : ('|' + y).indexOf('|' + w) >= 0 ? 2 : 0) : 0; if (!/^[ぁ-ん]+$/.test(w)) return 0; var i = y.replace(/\|/g, '').indexOf(w); if (i < 0) return 0; return y.split('|').some(function (p) { return p.indexOf(w) === 0; }) ? 8 : w.length > 2 ? 4 : 0; }
 /* 数字で始まる言葉(「1月」)は、「11月」に当てない */
 function at(s, w) { var i = s.indexOf(w); if (/^\d/.test(w)) while (i > 0 && /\d/.test(s[i - 1])) i = s.indexOf(w, i + 1); return i; }
-function one(x, w) { var i = at(x._t, w), s = (i === 0 ? 14 : i > 0 ? 10 : 0) + (at(x._k, w) >= 0 ? 7 : 0) + (at(x._h, w) >= 0 ? 4 : 0) + (at(x._d, w) >= 0 ? 3 : 0); if (!s && x.r && w.length > 1 && x.r.indexOf(w) >= 0) s = 9; return s || yomiHit(x.y, w) || (yomiHit(x.z || '', w) ? 3 : 0) || ((w.length > 1 || /[一-龥]/.test(w)) && at(x._b, w) >= 0 ? 1 : 0); }
+function one(x, w) { var i = at(x._t, w), s = (i === 0 ? 14 : i > 0 ? 10 : 0) + (at(x._k, w) >= 0 ? 7 : 0) + (/^[ぁ-ん]{1,2}$/.test(w) ? 0 : (at(x._h, w) >= 0 ? 4 : 0) + (at(x._d, w) >= 0 ? 3 : 0)); if (!s && x.r && w.length > 1 && x.r.indexOf(w) >= 0) s = 9; return s || yomiHit(x.y, w) || (yomiHit(x.z || '', w) > (w.length < 3 ? 7 : 0) ? 3 : 0) || (x._a && x._a.indexOf(w) >= 0 ? 2.5 : 0) || ((w.length > 1 || /[一-龥]/.test(w)) && !/^[ぁ-ん]{1,2}$/.test(w) && at(x._b, w) >= 0 ? 1 : 0); }
 /* ほかの言葉といっしょのときは、無くてもよい言葉(「伊勢 行き方」の「行き方」など) */
 var nSYN = {}, nOPT = {}; '行き方 行きかた アクセス 電車 開門時間 何時 時間 営業時間 拝観時間 参拝時間 料金 値段 表示 ラベル 読み方 見方 使い方 歩き方 参拝 注意 神社 寺 お寺'.split(' ').forEach(function (w) { nOPT[norm(w)] = 1; });
+/* ひらがな・カタカナのちがいを越えて、もとの文の中の位置をさがす */
+function nfind(b, a) { var t = '', m = [], i; for (i = 0; i < b.length; i++) { var c = norm(b[i]); for (var j = 0; j < c.length; j++) m.push(i); t += c; } i = t.indexOf(a); return i < 0 ? null : [m[i], m[i + a.length - 1] + 1]; }
 function snip(x, w) {      // 本文の中の、言葉のまわり
-  var b = String(x.b).split('‖')[0], i = -1, k = ''; [w].concat(nSYN[w] || []).some(function (a) { i = b.toLowerCase().indexOf(a); if (i < 0) return false; k = b.substr(i, a.length); return true; });
+  var b = String(x.b).split('‖')[0], i = -1, k = ''; [w].concat(nSYN[w] || []).some(function (a) { if (/^[ぁ-ん]{1,2}$/.test(a)) return false; var f = nfind(b, a); if (!f) return false; i = f[0]; k = b.slice(f[0], f[1]); return true; });
   if (i < 0) return null; var h = b.slice(Math.max(0, i - 16), i), m = h.match(/^.*[。 」)](?=[^。 」)])/); h = m && m[0].length < h.length ? h.slice(m[0].length) : (i > 16 ? '…' : '') + h;
   return [h, k, b.slice(i + k.length, i + k.length + 20) + '…'];
 }
-function hit(x, w) { var s = one(x, w); (nSYN[w] || []).forEach(function (a) { var t = one(x, a); if (t > s) s = t > 6 ? t - 1 : t; }); if (!s && w.length > 2) { var w2 = w.replace(/^お/, ''); if (w2 !== w) s = one(x, w2); } return s; }
+function hit(x, w) { var s = one(x, w); (nSYN[w] || []).forEach(function (a) { var t = one(x, a); t = t > 6 ? Math.round(t * .6) : t; if (t > s) s = t; }); if (!s && w.length > 2) { var w2 = w.replace(/^お/, ''); if (w2 !== w) s = one(x, w2); } return s; }
 Object.keys(SYN).forEach(function (k) { nSYN[norm(k)] = SYN[k].split('|').map(norm); });
+function prep(j) { j.forEach(function (x) { var ar = /北海道・東北|中部・北陸|中国・四国|九州・沖縄/.exec(x.k); if (ar) { x.a = ar[0]; x._a = norm(ar[0]); x.k = x.k.replace(ar[0], ''); } x._t = norm(x.t); x._k = norm(x.k); x._h = norm(x.h); x._d = norm(x.d); x._b = norm(x.b); x.y = norm(x.y); x.z = norm(x.z); }); return j; }
+/* 打っているあいだに出す候補(トップの検索) */
+$$('.sd-find-top').forEach(function (f) {
+  var q = $('input', f), box = el('div', 'sd-sug'), J = null, busy = false, tm = 0; box.hidden = true; f.appendChild(box);
+  var sec = f.closest('section,header'), mo2 = new MutationObserver(function () { if (sec) sec.classList.toggle('sug-on', !box.hidden); }); mo2.observe(box, { attributes: true, attributeFilter: ['hidden'] });
+  var draw = function () {
+    var v = q.value.trim(), ws = terms(v); if (!v || !J) { box.hidden = true; return; } if (!ws.length) ws = [norm(v)];
+    var R = J.map(function (x) { var t = 0, ok = ws.every(function (w) { var s = hit(x, w); t += s; return s > 1 || nOPT[w]; }); return [ok && t ? t : 0, x]; }).filter(function (a) { return a[0]; }).sort(function (a, b) { return b[0] - a[0]; }); R = R.filter(function (a) { return a[0] >= R[0][0] * .25; }).slice(0, 5);
+    box.textContent = '';
+    R.forEach(function (a) { var x = a[1], l = el('a'), p = /^(.{6,}?)[|｜。](?!」)(.+)$/.exec(String(x.t).replace(/([?？])(?!」)/, '$1|')); p = p ? [p[1], p[2]] : [x.t]; l.href = x.u; if (SITE === 'natural') { var im = el('img'); im.src = BASE + 'plates/' + x.s + '.svg'; im.alt = ''; l.appendChild(im); } var t = el('span'); t.appendChild(el('b', '', p[0])); if (p[1]) t.appendChild(el('small', '', p[1])); l.appendChild(t); box.appendChild(l); });
+    var all = el('a', 'all', '「' + v + '」で' + (R.length ? 'ぜんぶ' : '本文まで') + 'さがす →'); all.href = BASE + 'list/?q=' + encodeURIComponent(v); box.appendChild(all); box.hidden = false;
+  };
+  var go = function () { if (J) return draw(); if (busy) return; busy = true; fetch(BASE + 'search.json').then(function (r) { return r.json(); }).then(function (j) { J = prep(j); draw(); }).catch(function () { busy = false; }); };
+  q.addEventListener('focus', go); q.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(go, 120); }); q.addEventListener('compositionend', go);
+  f.addEventListener('keydown', function (e) { var L = $$('a', box), i = L.indexOf(D.activeElement); if (box.hidden) return; if (e.key === 'ArrowDown' && L[i + 1]) { e.preventDefault(); L[i + 1].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? L[i - 1] : q).focus(); } else if (e.key === 'Escape') { q.focus(); box.hidden = true; } });
+  D.addEventListener('click', function (e) { if (!f.contains(e.target)) box.hidden = true; });
+  f.addEventListener('focusout', function (e) { if (e.relatedTarget && !f.contains(e.relatedTarget)) box.hidden = true; });
+});
 var list = $('.sd-list');
 if (list) {
   if (location.hash === '#q') { var q0 = $('#q-list'); if (q0) q0.focus({ preventScroll: true }); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
@@ -224,23 +251,32 @@ if (list) {
   var url = function () { var u = new URLSearchParams(), v = q.value.trim(); if (v) u.set('q', v); Object.keys(sel).forEach(function (k) { if (sel[k]) u.set(k, sel[k]); }); var s = u.toString(); try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) {} };
   var fits = function (r, skip) { return Object.keys(sel).every(function (k) { return k === skip || !sel[k] || (' ' + r.dataset.f + ' ').indexOf(' ' + k + ':' + sel[k] + ' ') >= 0; }); };
   var run = function () {
-    var ws = terms(q.value), v = q.value.trim(), S = new Map(), soft = false, low = {}; url();
+    var ws = terms(q.value), v = q.value.trim(), S = new Map(), soft = false, low = {}, why = {}; url();
     if (v && idx) {
       if (!ws.length) ws = [norm(v)];
       var need = ws.filter(function (w) { return !nOPT[w]; }); if (!need.length) need = ws;
-      idx.forEach(function (x) { var t = 0, n = 0, lo = ''; ws.forEach(function (w) { var s = hit(x, w); if (s) { if (need.indexOf(w) >= 0) { n++; if (s < 2 && !lo) lo = w; } t += s; } }); if (n === need.length) { S.set(x.s, t); if (lo) low[x.s] = snip(x, lo); } });
+      idx.forEach(function (x) { var t = 0, n = 0, lo = ''; ws.forEach(function (w) { var s = hit(x, w); if (s) { if (need.indexOf(w) >= 0) { n++; if (s < 2 && !lo) lo = w; } t += s; } }); if (n === need.length) { S.set(x.s, t); if (lo) low[x.s] = snip(x, lo) || ['近い言葉が本文に出てきます', '', '']; } });
       if (need.length > 1) idx.forEach(function (x) { if (!S.has(x.s) && need.some(function (w) { return one(x, w) >= 8 && idx.filter(function (z) { return one(z, w) >= 8; }).length < 3; })) S.set(x.s, 9); });      // 名前が当たった記事は落とさない
-      if (!S.size && ws.length > 1) { soft = true; idx.forEach(function (x) { var t = 0; ws.forEach(function (w) { t += hit(x, w); }); if (t > 2) S.set(x.s, t); }); }
-      if (!S.size) { soft = true; idx.forEach(function (x) { var t = 0; ws.forEach(function (w) { for (var i = 0; i + 2 <= w.length; i++) { var g = w.substr(i, 2); if (/^[ぁ-ん]+$/.test(g) ? false : x._t.indexOf(g) >= 0) t += 3; } }); if (t) S.set(x.s, t); }); }
+      if (!S.size && ws.length > 1) { soft = true; idx.forEach(function (x) { var t = 0; ws.forEach(function (w) { t += hit(x, w); }); if (t > (/^[ぁ-んー]+$/.test(norm(v)) ? 7 : 3)) S.set(x.s, t); }); }
+      if (!S.size) { soft = true; idx.forEach(function (x) { var t = 0, m = 0; ws.forEach(function (w) { for (var i = 0; i + 2 <= w.length; i++) { var g = w.substr(i, 2); if (/^[ぁ-んー]+$/.test(g)) continue; m++; if (x._t.indexOf(g) >= 0) t++; } }); if (t && t >= m * .5) S.set(x.s, t * 3); }); /* 言葉の半分以上が題に重なるものだけ */ }
+      /* 「関東 寺」のような種類の言葉は、しぼりこみとして扱う */
+      if (SITE === 'travel' && ws.length > 1) ws.forEach(function (w) {
+        var kd = { '寺': 'temple', 'お寺': 'temple', '神社': 'shrine' }[w]; if (!kd) return;
+        var ok = rows.filter(function (r) { return (' ' + r.dataset.f + ' ').indexOf(' kind:' + kd + ' ') >= 0; }).map(function (r) { return r.dataset.p; }), T = new Map();
+        S.forEach(function (n, k) { if (ok.indexOf(k) >= 0) T.set(k, n); }); if (T.size) S = T;
+      });
+      /* 題や説明に言葉が見えない記事には、本文のどこで当たったかを添える */
+      if (!soft) idx.forEach(function (x) { if (!S.has(x.s) || low[x.s]) return; var r = rows.filter(function (y) { return y.dataset.p === x.s; })[0], t = r ? norm(r.textContent) : ''; if (!r || ws.some(function (w) { return t.indexOf(w) >= 0; })) return; ws.some(function (w) { var sn = x._a && x._a.indexOf(w) >= 0 ? ['', x.a, '地方の駅です'] : snip(x, w); if (sn) why[x.s] = sn; return sn; }); });
+      var tp = Math.max.apply(null, [0].concat(Array.from(S.values()))); if (tp >= 7) Array.from(S.keys()).forEach(function (k) { if (S.get(k) === 2 && !low[k]) S.delete(k); });      // 読みの頭だけが似ている記事は、ほかに当たりがあれば出さない
       var top = Math.max.apply(null, [0].concat(Array.from(S.values()))); if (!soft && Array.from(S.keys()).some(function (k) { return !(k in low); })) Object.keys(low).forEach(function (k) { S.set(k, .5); });
     }
-    var n = 0, order = v && idx ? rows.slice().sort(function (a, b) { return (S.get(b.dataset.p) || 0) - (S.get(a.dataset.p) || 0) || orig.indexOf(a) - orig.indexOf(b); }) : orig, weak = false;
+    var n = 0, order = v && idx ? rows.slice().sort(function (a, b) { return (S.get(b.dataset.p) || 0) - (S.get(a.dataset.p) || 0) || orig.indexOf(a) - orig.indexOf(b); }) : sel.near ? rows.slice().sort(function (a, b) { return (+a.dataset.w || 99) - (+b.dataset.w || 99); }) : orig, weak = false;
     $$('.sd-weak', ul).forEach(function (e) { e.remove(); });
     $$('.sd-hit', ul).forEach(function (e) { e.remove(); });
-    order.forEach(function (r) { var ok = fits(r) && (!v || !idx || S.has(r.dataset.p)); r.hidden = !ok; if (ok) { n++; var sn = v && idx && low[r.dataset.p]; if (sn) { var h = el('span', 'sd-hit', sn[0]); h.appendChild(el('mark', '', sn[1])); h.appendChild(D.createTextNode(sn[2])); var sm = $('.sd-m', r); sm.parentNode.insertBefore(h, sm); } if (v && idx && S.get(r.dataset.p) === .5 && !weak) { weak = true; if (n > 1) ul.appendChild(el('li', 'sd-weak', '本文に言葉が出てくる記事')); } } ul.appendChild(r); });
+    order.forEach(function (r) { var ok = fits(r) && (!v || !idx || S.has(r.dataset.p)); r.hidden = !ok; if (ok) { n++; var sn = v && idx && (low[r.dataset.p] || why[r.dataset.p]); if (sn) { var h = el('span', 'sd-hit', sn[0]); h.appendChild(el('mark', '', sn[1])); h.appendChild(D.createTextNode(sn[2])); var sm = $('.sd-m', r); sm.parentNode.insertBefore(h, sm); } if (v && idx && S.get(r.dataset.p) === .5 && !weak) { weak = true; if (n > 1) ul.appendChild(el('li', 'sd-weak', '本文に、この言葉か近い言葉が出てくる記事')); } } ul.appendChild(r); });
     var f = Object.keys(sel).filter(function (k) { return sel[k]; }).map(function (k) { var b = $('.sd-f button[data-k="' + k + '"][data-v="' + sel[k] + '"]'); return b ? b.dataset.n || b.textContent : ''; });
     var main = 0; order.forEach(function (r) { if (!r.hidden && !(v && idx && S.get(r.dataset.p) === .5)) main++; });
-    cnt.textContent = (v ? '「' + v + '」' + (soft && n ? 'に近い記事 ' : ' ') : '') + (f.length ? f.join('・') + ' ' : '') + (weak && main ? main + '本と、本文に出てくる' + (n - main) + '本' : n && v && idx && !soft && order.every(function (r) { return r.hidden || low[r.dataset.p]; }) ? '本文に出てくる ' + n + '本' : n + '本' + (!v && !f.length ? '(新しい順)' : ''));
+    cnt.textContent = (v ? '「' + v + '」' + (soft && n ? 'に近い記事 ' : ' ') : '') + (f.length ? f.join('・') + ' ' : '') + (weak && main ? main + '本と、本文に出てくる' + (n - main) + '本' : n && v && idx && !soft && order.every(function (r) { return r.hidden || low[r.dataset.p]; }) ? '本文に出てくる ' + n + '本' : n + '本' + (!v && !f.length ? '(新しい順)' : sel.near && !v ? '(歩く時間の短い順)' : ''));
     var tf = $('.sd-tofig'); if (SITE === 'natural') { if (!tf) { tf = el('a', 'sd-tofig', '図と表でもさがす →'); cnt.parentNode.appendChild(tf); } tf.hidden = !v; tf.href = BASE + 'figures/?q=' + encodeURIComponent(v); }
     none.hidden = n > 0; if (!n) { var a = $('.sd-main', none); if (a) { a.href = '/articles/?q=' + encodeURIComponent(v); a.hidden = !v; } }
     clr.hidden = !v && !f.length; $$('[data-on]', ul).forEach(function (e) { var p = e.dataset.on.split(':'); e.hidden = sel[p[0]] !== p[1]; });
@@ -253,7 +289,7 @@ if (list) {
   };
   var start = function () {
     if (idx || !q.value.trim()) { run(); return; }
-    fetch(list.dataset.src).then(function (r) { return r.json(); }).then(function (j) { j.forEach(function (x) { x._t = norm(x.t); x._k = norm(x.k); x._h = norm(x.h); x._d = norm(x.d); x._b = norm(x.b); x.y = x.y.replace(/とうきょうと/g, 'とうきょう'); }); idx = j; run(); })
+    fetch(list.dataset.src).then(function (r) { return r.json(); }).then(function (j) { idx = prep(j); run(); })
       .catch(function () { cnt.textContent = '検索の準備ができませんでした。通信を確かめて、もう一度お試しください。'; });
   };
   fb.forEach(function (b) { b.addEventListener('click', function () { var k = b.dataset.k; sel[k] = sel[k] === b.dataset.v ? '' : b.dataset.v; run(); }); });
@@ -289,12 +325,13 @@ if (fg) {
     var u = new URLSearchParams(); Object.keys(pick).forEach(function (k) { if (pick[k]) u.set(k, pick[k]); }); var qv = $('.sd-figq input'); if (qv && qv.value.trim()) u.set('q', qv.value.trim()); u = u.toString(); try { history.replaceState(history.state, '', location.pathname + (u ? '?' + u : '') + location.hash); } catch (e) {}
   };
   var fq = $('.sd-figq input'), txt = fs.map(function (l) { return norm(l.textContent + ' ' + (l.dataset.w || '')).replace(/\s+/g, ''); }), ttl = fs.map(function (l) { return norm(($('b', l) || l).textContent).replace(/\s+/g, ''); }), show0 = show;
-  if (fq) { show = function () { show0(); var ws = terms(fq.value), v = fq.value.trim(), n = 0; if (v && !ws.length) ws = [norm(v)]; fs.forEach(function (l, i) { if (!l.hidden && !ws.every(function (w) { return txt[i].indexOf(w) >= 0 || (nSYN[w] || []).some(function (a) { return txt[i].indexOf(a) >= 0; }) || (w.length > 2 && txt[i].indexOf(w.replace(/^お/, '')) >= 0); })) l.hidden = true; if (!l.hidden) n++; l.style.order = v && !ws.every(function (w) { return ttl[i].indexOf(w) >= 0; }) ? 1 : ''; }); fg.classList.toggle('q', !!v); $$('.sd-fg', fg).forEach(function (g) { g.style.order = v && !$$('li[data-f]:not([hidden])', g).some(function (l) { return !l.style.order; }) ? 1 : ''; }); var jp = $('.nt-jmp'); if (jp) jp.hidden = !!v; $$('.sd-fg', fg).forEach(function (g) { g.hidden = !$('li[data-f]:not([hidden])', g); }); $$('.sd-fg[id]', fg).forEach(function (g) { var a = $('a[href="#' + g.id + '"]'); if (a) { var k = $$('li[data-f]:not([hidden])', g).length; $('small', a).textContent = k + unit; a.hidden = !k; } });
+  if (fq) { show = function () { show0(); var ws = terms(fq.value), v = fq.value.trim(), n = 0; if (v && !ws.length) ws = [norm(v)]; fs.forEach(function (l, i) { if (!l.hidden && !ws.every(function (w) { return txt[i].indexOf(w) >= 0 || (nSYN[w] || []).some(function (a) { return txt[i].indexOf(a) >= 0; }) || (w.length > 2 && txt[i].indexOf(w.replace(/^お/, '')) >= 0); })) l.hidden = true; if (!l.hidden) n++; l.style.order = v && !ws.every(function (w) { return ttl[i].indexOf(w) >= 0; }) ? 1 : ''; }); fg.classList.toggle('q', !!v); var fsx = $('.sd-fs'); if (fsx) fsx.classList.toggle('qh', !!v); $$('.sd-fg', fg).forEach(function (g) { g.style.order = v && !$$('li[data-f]:not([hidden])', g).some(function (l) { return !l.style.order; }) ? 1 : ''; }); var srt = function (box, L) { L.forEach(function (e, i) { if (e._i === undefined) e._i = i; }); L.sort(function (a, b) { return (+a.style.order || 0) - (+b.style.order || 0) || a._i - b._i; }).forEach(function (e) { box.appendChild(e); }); }; if (SITE === 'natural') { $$('.sd-fg ul', fg).forEach(function (u) { srt(u, $$('li[data-f]', u)); }); srt(fg, $$('.sd-fg', fg)); } var jp = $('.nt-jmp'); if (jp) jp.hidden = !!v; $$('.sd-fg', fg).forEach(function (g) { g.hidden = !$('li[data-f]:not([hidden])', g); }); $$('.sd-fg[id]', fg).forEach(function (g) { var a = $('a[href="#' + g.id + '"]'); if (a) { var k = $$('li[data-f]:not([hidden])', g).length; $('small', a).textContent = k + unit; a.hidden = !k; } });
     var pk = Object.keys(pick).some(function (k) { return pick[k]; }), nn = $('.sd-none'), c2 = $('.sd-clear'); fc.textContent = (v ? '「' + v + '」 ' : '') + n + unit; if (c2) c2.hidden = !v && !pk; if (nn) { nn.hidden = n > 0; var il = $('.sd-inlist', nn); il.hidden = !v; il.href = BASE + 'list/?q=' + encodeURIComponent(v); } };
     if (uq.get('q')) fq.value = uq.get('q'); var cl = $('.sd-clear'); if (cl) cl.addEventListener('click', function () { fq.value = ''; pick = {}; show(); fq.focus(); }); fq.addEventListener('input', function () { show(); }); fq.form.addEventListener('submit', function (e) { e.preventDefault(); fq.blur(); }); }
   bs.forEach(function (b) { if (b.dataset.v && uq.get(b.dataset.k) === b.dataset.v) pick[b.dataset.k] = b.dataset.v; b.addEventListener('click', function () { pick[b.dataset.k] = b.dataset.v; show(); }); });
   var show1 = show; show = function () { show1(); mgroup(); more(); };
-  function mgroup() { $$('.tv-mon .tv-tt', fg).forEach(function (o) { var L = $$('li[data-f]:not([hidden])', o), past = L.filter(function (l) { return l.classList.contains('past'); }), c = $('.tv-cont:not(.end)', o), e = $('.tv-cont.end', o); if (c) { var x = c.nextElementSibling, k = 0; while (x) { if (x.dataset.f && !x.hidden && !x.classList.contains('past')) k++; x = x.nextElementSibling; } c.hidden = !k; } if (past.length && !e) { e = el('li', 'tv-cont end', '終わった行事'); o.appendChild(e); } if (e) e.hidden = !past.length; }); }
+  function sameDay() { $$('.tv-mon .tv-tt', fg).forEach(function (o) { var last = ''; $$('li', o).forEach(function (l) { if (l.hidden) return; var k = l.dataset.d && !l.classList.contains('past') ? l.dataset.d.slice(-5) + '/' + (l.dataset.to || '') : ''; l.classList.toggle('same', !!k && k === last); last = k; }); }); }
+  function mgroup() { $$('.tv-mon .tv-tt', fg).forEach(function (o) { var L = $$('li[data-f]:not([hidden])', o), past = L.filter(function (l) { return l.classList.contains('past'); }), c = $('.tv-cont:not(.end)', o), e = $('.tv-cont.end', o); if (c) { var x = c.nextElementSibling, k = 0; while (x) { if (x.dataset.f && !x.hidden && !x.classList.contains('past')) k++; x = x.nextElementSibling; } c.hidden = !k; } if (past.length && !e) { e = el('li', 'tv-cont end', '終わった行事'); o.appendChild(e); } if (e) e.hidden = !past.length; }); sameDay(); }
   /* 図の一覧は、スマホでは話題ごとに4点まで見せて、残りはたたむ */
   function more() { if (SITE !== 'natural') return; var small = matchMedia('(max-width:45em)').matches && !Object.keys(pick).some(function (k) { return pick[k]; }) && !(fq && fq.value.trim()); $$('.sd-fg', fg).forEach(function (g) { var L = $$('li[data-f]', g), b = $('.sd-more', g), cut = small && L.length > 5 && !g.dataset.open; L.forEach(function (l, i) { l.classList.toggle('sd-cut', cut && i > 3); }); if (cut && !b) { b = el('button', 'sd-more', '残り' + (L.length - 4) + '点を見る'); b.type = 'button'; b.onclick = function () { g.dataset.open = 1; more(); var n = $$('li[data-f] a', g)[4]; if (n) n.focus({ preventScroll: true }); }; g.appendChild(b); } if (b) b.hidden = !cut; }); }
   mgroup(); more();

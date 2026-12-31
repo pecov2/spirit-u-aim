@@ -11,7 +11,7 @@ sources:
     url: https://www.fashionsnap.com/article/natural-organic-certification/
   - name: 岡山県「化粧品の全成分表示の記載方法」(厚生労働省通知の取扱い)
     url: https://www.pref.okayama.lg.jp/uploaded/attachment/12877.pdf
-plant: chamomile
+plant: cosme
 figures:
   - type: order
     title: 全成分表示の並び方

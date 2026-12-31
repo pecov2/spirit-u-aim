@@ -130,6 +130,11 @@ def calm(h):
     return "".join(sec(x) for x in re.split(r"(?=<h2 )", h))
 
 
+def tail(h):
+    """段落や行の最後の3字だけを、ひとかたまりにする(最後の行が「す。」だけにならず、前の行も大きく空かない)。"""
+    return re.sub(r"([^<>&;]{10,}?)([^<>&;\s]{3})(\s*</(?:p|li)>)", r'\1<span class="nb tl">\2</span>\3', h)
+
+
 def save_end(slug):
     """読みおわりの「とっておく」。"""
     return f'<div class="sd-tools sd-end" hidden><button type="button" class="sd-save" data-save="{esc(slug)}" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h10v15l-5-3.6-5 3.6z"/></svg><span>とっておく</span></button></div>'
@@ -145,7 +150,7 @@ def points(p, jumps="", note=""):
         care = [s for s in sentences(x[len(y):]) if WARN.search(strip(s)) and s.count("<strong") == s.count("</strong")]
         (top if WARN.search(strip(y)) else rest).append(("<em>注意</em>" if WARN.search(strip(y)) else "") + y)
         top += ["<em>注意</em>" + s for s in care]
-    li = "".join(f"<li>{x}</li>" for x in (top + rest)[:max(4, len(top) + 2)])
+    li = tail("".join(f"<li>{x}</li>" for x in (top + rest)[:max(4, len(top) + 2)]))
     return (f'<section class="sd-pts" aria-labelledby="pts-h"><h2 class="sd-pts-h" id="pts-h">この記事の要点</h2><ul>{li}</ul>'
             + (f'<div class="sd-jump"><span class="sd-jump-k">すぐ見る</span>{jumps}</div>' if jumps else "") + note + "</section>")
 
@@ -221,12 +226,12 @@ def form(base, where, ph):
 
 # 言いかえ・表記ゆれ(右の言葉が記事にあるとき、左の言葉でも見つかるようにする)
 ALIAS = {"関西": "近畿", "初もうで はつもうで": "初詣", "蜂蜜": "はちみつ", "液漏れ": "液もれ", "カシミア": "カシミヤ", "子ども 子供": "赤ちゃん", "赤ちゃん 子供": "子ども", "バリアフリー": "車いす", "車椅子": "車いす",
-         "西国": "近畿", "ペット": "犬", "石鹸": "石けん", "ジッパー袋 ジップロック": "ポリ袋", "電気代": "消費電力", "お正月 元日": "正月", "おもち 餅": "もち", "レンジ": "電子レンジ", "トイレ": "お手洗い", "ハイキング 山歩き": "登山", "パワースポット": "聖地"}
+         "西国": "近畿", "ペット": "犬", "石鹸": "石けん", "ジッパー袋 ジップロック": "ポリ袋", "電気代": "消費電力", "お正月 元日": "正月", "おもち もち": "餅", "レンジ": "電子レンジ", "トイレ": "お手洗い", "ハイキング 山歩き": "登山", "パワースポット": "聖地"}
 
 
 def words(body):
     """本文(検索用)。言いかえの言葉も足す。"""
-    t = re.sub(r"\s+", " ", strip(body))
+    t = re.sub(r"\s+", " ", html.unescape(html.unescape(strip(body))))
     return t + " ‖ " + " ".join(k for k, v in ALIAS.items() if v in t)
 
 
@@ -258,7 +263,7 @@ def css(root):
 
 
 # ---------- 数字と単位を、行の終わりで分けない ----------
-_NB = re.compile(r"(?:約|およそ)?\d[\d,.]*(?:〜約?\d[\d,.]*)?(?:km|cm|mm|kg|mg|mL|ml|m|g|L|℃|%|分|時間|時|円|段|年|台|本|回|日|月|人|番|体|社|つ|か所|ヶ所|歳)(?:\d{1,2}(?:分|日|月))?|(?<![ァ-ヴー])[ァ-ヴー]{5,6}(?![ァ-ヴー])")
+_NB = re.compile(r"(?:徒歩)?(?:約|およそ)?\d[\d,.]*(?:〜約?\d[\d,.]*)?(?:km|cm|mm|kg|mg|mL|ml|m|g|L|℃|%|分|時間|時|円|段|年|台|本|回|日|月|人|番|体|社|つ|か所|ヶ所|歳)(?:\d{1,2}(?:分|日|月))?|(?<![ァ-ヴー])[ァ-ヴー]{5,6}(?![ァ-ヴー])")
 
 
 def nb(h):

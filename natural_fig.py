@@ -43,7 +43,16 @@ def fig_label(f):
                 if ea in body:
                     body = body.replace(ea, f'<i class="nf-pin" aria-hidden="true">{CIRC[i]}</i>{ea}', 1) if at != "/" else body.replace(ea, f'<i class="nf-pin nf-pin-s" aria-hidden="true">{CIRC[i]}</i>{ea}', 1)
                     used.add(i)
-        rows += f"<tr><th scope=\"row\">{esc(k)}</th><td>{body}</td></tr>"
+        kh = esc(k)
+        for i, m in enumerate(marks):      # 値に見つからない番号は、項目の名前に付ける
+            at = m.get("at") if isinstance(m, dict) else None
+            if at and i not in used and at == k:
+                kh = f'<i class="nf-pin" aria-hidden="true">{CIRC[i]}</i>{kh}'
+                used.add(i)
+        rows += f"<tr><th scope=\"row\">{kh}</th><td>{body}</td></tr>"
+    for i, m in enumerate(marks):
+        if isinstance(m, dict) and m.get("at") and i not in used:
+            print(f"注意: natural の図「{f.get('title')}」の番号{CIRC[i]}(at: {m['at']})が、表示の例の中に見つかりません")
     notes = "".join(f'<li><i aria-hidden="true">{CIRC[i]}</i><span>{inline(m["text"] if isinstance(m, dict) else m)}</span></li>' for i, m in enumerate(marks))
     return (f'<div class="nf-label-wrap"><div class="nf-pack"><p class="nf-pack-k">{esc(f.get("example") or "表示の例")}</p><table class="nf-ltbl">{rows}</table></div>'
             + (f'<ol class="nf-notes">{notes}</ol>' if notes else "") + "</div>")
@@ -121,7 +130,10 @@ def fig_compare(f):
         if gone:
             tds += f'<td class="nf-rest" aria-hidden="true">{"・".join(gone)} は —</td>'
         trs += f'<tr><th scope="row"><span class="jp">{phrase.jp(r[0])}</span></th>{tds}</tr>'
-    return f'<table class="nf-cmp{" side" if side else " stack"}" style="--n:{n}"><thead><tr><td class="nf-c-z"></td>{ths}</tr></thead><tbody>{trs}</tbody></table>'
+    wide = max((max([len(x) for x in phrase.split(str(c))] or [0]) for c in cols), default=0) >= 7
+    pre = ('<ul class="nf-subs" aria-hidden="true">' + "".join(f'<li><i>{chr(65 + i)}</i><b>{esc(c)}</b><span>{esc(subs[i])}</span></li>' for i, c in enumerate(cols) if i < len(subs) and subs[i]) + "</ul>") if any(subs) else ""      # スマホでは、列の名前の補足をはじめに1回だけ出す
+    post = '<p class="nf-dash">「—」は、この記事で取り上げていないところです。</p>' if 'class="nf-rest"' in trs else ""
+    return pre + f'<table class="nf-cmp{" side" if side else " stack"}{" wide" if wide else ""}" style="--n:{n}"><thead><tr><td class="nf-c-z"></td>{ths}</tr></thead><tbody>{trs}</tbody></table>' + post
 
 
 def fig_steps(f):

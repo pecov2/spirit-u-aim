@@ -15,7 +15,7 @@ products:
   - name: 食品表示の読み方がわかる本
     keyword: 食品表示 読み方 本
     note: 原材料名の欄を自分で読めるようになりたいときの手引きに。
-plant: sesame
+plant: label
 figures:
   - type: label
     title: 原材料名の欄は、こう読む

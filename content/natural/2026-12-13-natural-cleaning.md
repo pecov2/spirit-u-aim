@@ -19,7 +19,7 @@ products:
   - name: クエン酸
     keyword: クエン酸 掃除用
     note: 電気ケトルや蛇口まわりの水あか落としに。
-plant: lemon
+plant: cleaning
 figures:
   - type: scale
     title: 汚れと、それを落とすものの性質(pH)

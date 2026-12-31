@@ -195,3 +195,17 @@ html:not(.js) .sd-f,html:not(.js) .sd-find,html:not(.js) .sd-clear{display:none}
 .sd-cut{display:none!important}
 .sd-more{display:block;width:100%;min-height:46px;margin:12px 0 0;font:inherit;font-size:.92rem;font-weight:700;color:var(--sd-key);background:none;border:1px solid var(--sd-key);cursor:pointer}
 @media(max-width:45em){.js .sd-list .sd-row>a{padding-right:0!important}.sd-list .sd-row .tv-rw-k{padding-right:46px}.sd-list .nt-row .nt-lab{max-width:calc(100% - 50px)}.sd-bm{top:5px}}
+@media(max-width:45em){.sd-pts{margin-bottom:14px}.sd-toc{margin-bottom:18px}.sd-jump{margin-top:12px;padding-top:12px;gap:6px}.sd-jump a{padding:4px 11px}}
+@media(max-width:45em){.sd-jump-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sd-jump a{padding:4px 9px;font-size:.84rem}.sd-jump a::before{margin-right:4px}}
+.sd-find-top{position:relative}
+.sd-sug{position:absolute;left:-1.5px;right:-1.5px;top:calc(100% + 5px);z-index:40;background:var(--sd-paper);border:1.5px solid var(--sd-key);box-shadow:0 14px 30px rgba(30,34,26,.18);text-align:left}
+.sd-sug[hidden]{display:none}.sd-sug a{display:flex;align-items:center;gap:12px;min-height:50px;padding:7px 14px;border-bottom:1px solid var(--sd-line);text-decoration:none;color:var(--sd-ink)}
+.sd-sug a:hover,.sd-sug a:focus{background:var(--sd-panel);outline:2px solid var(--sd-acc);outline-offset:-3px}
+.sd-sug img{width:46px;height:36px;object-fit:cover;flex:none;background:#F4EFE3}.sd-sug span{min-width:0}.sd-sug b{display:block;font-family:var(--sd-head);font-size:.98rem;line-height:1.5}.sd-sug small{display:block;font-size:.8rem;line-height:1.5;color:var(--sd-ink2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sd-sug .all{border:0;font-weight:700;font-size:.9rem;color:var(--sd-key);min-height:46px}
+@media(max-width:45em){.sd-fs.qh{display:none!important}}
+@media(max-width:17em){.nb{white-space:normal!important}}
+@media(max-width:45em){.sd-f .g6{grid-template-columns:repeat(4,1fr)!important}.sd-f .g6 button{white-space:nowrap}}
+.sd-find input:focus-visible{outline:0!important}
+.sd-fold{white-space:nowrap}.sd-fold small{overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:40em){.tbl.tb-card{background:none!important}}
