@@ -58,7 +58,7 @@ function lines(h){const o=[];const M=h.heart==='M';o.push([M?'mas':'heart',pts(h
  if(h.nj){const Q=cr(pts(h,'heart'));o.push([M?'mas':'heart',[.12,.36,.6,.82].map(t=>{const p=at(Q,t);return[p[0],p[1]-17]}),.6])}if(h.fta&&!M){const Q=cr(pts(h,'heart')),a=at(Q,.74),e=Q[Q.length-1];o.push(['heart',[a,[(a[0]+e[0])/2-6,(a[1]+e[1])/2+15],[e[0]-14,e[1]+(h.heart==='F'||h.heart==='S'?26:40)]],.75])}
  const FT=pts(h,'fate');if(FT){if(h.fcu){const Q=cr(FT);o.push(['fate',[0,.2,.36,.52].map(t=>at(Q,t)),.75],['fate',[.44,.62,.8,1].map(t=>{const p=at(Q,t);return[p[0]+15*(1-(t-.44)/.56),p[1]]}),.75])}else o.push(['fate',FT,.75,off0(h,'fate')]);if(h.f2){const Q=cr(FT);o.push(['fate',[.2,.45,.7,.95].map(t=>{const p=at(Q,t);return[p[0]+17,p[1]]}),.55])}}extra(h).forEach(x=>o.push(x));small(h).forEach(x=>o.push([x[0],x[1],.55]));return o}
 // ---- 絵を読みこむ ----
-let IM={},ready=null;const VER='?v=1798728352';
+let IM={},ready=null;const VER='?v=1798729693';
 const load=()=>ready||(ready=Promise.all(['print','tips'].map(n=>new Promise((ok,ng)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k+3]=255-a[k];a[k]=22;a[k+1]=17;a[k+2]=14}x.putImageData(d,0,0);IM[n]=c;ok()};i.onerror=ng;i.src=(TE.base||'')+'img/'+n+'.webp'+VER}))));
 const rnd=s=>()=>{s=Math.imul(s^s>>>15,2246822519)+0x9E3779B9|0;return((s^s>>>13)>>>0)/4294967296};
 // 白いしわ: 太さのゆらぐ帯
