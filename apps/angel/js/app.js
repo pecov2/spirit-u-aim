@@ -1,164 +1,214 @@
-(function () {
-  'use strict';
-  var $ = function (s) { return document.querySelector(s); };
-  var KEY = 'uaim_angel_v1';
-  var BLOBS = ['#DCCFF6', '#F8E27F', '#F5C2D6', '#C9DCB4', '#F8C4A8'];
+(function(){
+'use strict';
+var D=window.AD,C=window.CITY,$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');function still(){return RM&&RM.matches}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var HN={'euroweeklynews.com':'Euro Weekly','spiritlibrary.com':'Spirit Library','yahoo.com':'Yahoo','aol.com':'AOL','bustle.com':'Bustle','tarot.lunafactory.co.jp':'うさとこWHITE','urachan.life':'うらちゃん','uranai-compass.com':'占いコンパス','sacredscribesangelnumbers.blogspot.com':'Sacred Scribes','penguin.com.au':'出版社の見本','balance.media':'balance','wikipedia.org':'Wikipedia','archive.org':'原書(1908年)','discovery.ucl.ac.uk':'ロンドン大学の論文','killscreen.com':'フロイトの本文','whitecrowbooks.com':'White Crow Books','skeptic.org.uk':'The Skeptic','ynetnews.com':'Ynet','bookshare.org':'Bookshare','diamond.co.jp':'ダイヤモンド社','languagelog.ldc.upenn.edu':'Language Log','wildhunt.org':'The Wild Hunt','christianpost.com':'Christian Post','paranormalhub.com':'Paranormal Hub','hercampus.com':'Her Campus','kuruma-news.jp':'くるまのニュース','nli-research.co.jp':'ニッセイ基礎研究所','koreajoongangdaily.com':'中央日報(英語版)','chinaculture.org':'中国文化網','media.light-works.jp':'バーチューのブログ','studycli.org':'CLI','toyokeizai.net':'東洋経済','thairath.co.th':'タイラット','vnexpress.net':'VnExpress','gallup.com':'ギャラップ','thelocal.it':'The Local','highways.dot.gov':'米国の道路局','theworldofchinese.com':'The World of Chinese','mojan.com':'Mojan','zoella.co.uk':'Zoella','christianity.com':'Christianity.com','folklore.usc.edu':'南カリフォルニア大学','kokoro.ncnp.go.jp':'こころの情報サイト','bestselfmedia.com':'Best Self','uranai.callat.jp':'カラット'};
+function hn(u){var h=u.replace(/^https?:\/\//,'').split('/')[0];for(var k in HN)if(h===k||h.slice(-k.length-1)==='.'+k)return HN[k];return '出典'}
+function lnk(u,t){if(!t||t==='出典')t=u?hn(u):'';return u?'<a class="sr" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'<span class="vh">(新しいタブ)</span></a>':''}
+function ph(t){return esc(t).replace(/[^、。・|]+[、。・]?\|?/g,function(x){return '<span class="ib">'+x.replace('|','')+'</span>'})}
+function go(el,focus){if(!el)return;el.scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});if(focus){el.tabIndex=-1;el.focus({preventScroll:true})}}
+var tt;function toast(s){var t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+var LK='uaim_angel_log_v1',EK='uaim_angel_exp_v1',log=load(LK,[]);if(!Array.isArray(log))log=[];log=log.filter(function(x){return x&&/^\d{1,9}$/.test(x.n)});
+var K=D.dig.map(function(d){return d.k});
 
-  /* ---------- 1けたの意味 ---------- */
-  var DIG = {
-    0: ['始まりと無限', 'すべての可能性がひらいている状態。ゼロからのスタートや、大きな流れとのつながり。'],
-    1: ['新しい始まり', '考えていることが形になりやすい時期。前向きな思いが、次の現実をつくる。'],
-    2: ['調和と信頼', '人との協力やバランス。焦らず、信じて待つことで物事がととのう。'],
-    3: ['表現と応援', '自分らしさを表に出すとき。見えないところから応援されているサイン。'],
-    4: ['守られている安心', 'そばで見守られているという合図。足元を固め、着実に進むとよい。'],
-    5: ['変化と自由', '大きな変化の流れ。手放すものと、新しく受けとるものが入れかわる。'],
-    6: ['愛と思いやり', '家族や身近な人、自分自身をいたわること。心とお金のバランス。'],
-    7: ['直感と学び', '選んだ道が合っているというしるし。学びや内省が実を結ぶ。'],
-    8: ['豊かさと循環', 'お金や成果が流れこむ時期。受けとったものを、また誰かへめぐらせる。'],
-    9: ['完了と手放し', 'ひとつのサイクルの終わり。役目を終えたものに感謝して、次へ進む。']
-  };
+/* ---------- 数字を読む ---------- */
+function norm(v){var s=String(v||'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[：]/g,':'),d=s.replace(/[^0-9]/g,''),clean=/^\s*(\d+|\d{1,2}\s*:\s*\d{2}|\d{1,2}\s*時\s*\d{1,2}\s*分?|\d{1,2}-\d{2})\s*$/.test(s),t=s.match(/(\d{1,2})\s*時\s*(\d{1,2})/);if(t)d=t[1]+C.pad(+t[2]);var dt=s.match(/^\s*(?:\d{4}\s*[年\/.\-]\s*)?(\d{1,2})\s*[月\/]\s*(\d{1,2})\s*日?\s*$/),mn=s.match(/^\s*(\d{1,5})\s*万\s*円?\s*$/);if(dt&&+dt[1]>0&&+dt[1]<13&&+dt[2]>0&&+dt[2]<32)return {n:String(+dt[1])+C.pad(+dt[2]),clean:true,m:+dt[1]+'月'+ +dt[2]+'日を、'+(+dt[1])+C.pad(+dt[2])+'として読みました。'};if(mn)return {n:mn[1]+'0000',clean:true};var z=s.match(/^\s*0?(\d{1,2})\s*[:時]\s*(\d{1,2})\s*分?\s*$/),z0='';if(z&&+z[1]<24&&+z[2]<60){d=tnum(+z[1]*60+ +z[2]);if(/^\s*0\d/.test(s)&&d.length===3)z0='0'+d}return {n:d,clean:clean,z0:z0}}
+function runs(n){var r=[];n.split('').forEach(function(c){var l=r[r.length-1];if(l&&l[0]===c)l[1]++;else r.push([c,1])});return r}
+function tnum(m){return m===0?'0000':C.hm(m).replace(':','')}
+function shape(n){var L=n.length,d=n.split('').map(Number),r=runs(n);if(L===1)return 'one';if(r.length===1)return 'zoro';var up=d.every(function(x,i){return !i||x===d[i-1]+1}),dn=d.every(function(x,i){return !i||x===d[i-1]-1});if(L>2&&up)return 'up';if(L>2&&dn)return 'down';if(L===4&&n.slice(0,2)===n.slice(2))return 'abab';if(L>2&&n===n.split('').reverse().join(''))return L===3?'aba':'mir';if(r.length===2)return 'two';return 'mix'}
+var SH={one:'ひとけた',zoro:'ゾロ目',up:'のぼり階段',down:'くだり階段',abab:'くり返し',aba:'はさむ形',mir:'左右対称',two:'ふたつの数字',mix:'ばらばらの並び'};
+function comp(n){
+var h=D.dict[n],L=n.length,d=n.split(''),r=runs(n),s=shape(n),a=d[0],b=d[L-1],cnt={},note='';
+d.forEach(function(c){cnt[c]=(cnt[c]||0)+1});var mx=Math.max.apply(null,Object.keys(cnt).map(function(c){return cnt[c]})),top=Object.keys(cnt).filter(function(c){return cnt[c]===mx});
+if(h)return {t:h[0],r:h[1],q:h[2],hand:true};
+var t,x;
+if(s==='zoro'){t=K[a]+'が、'+L+'つ続く';x='「'+K[a]+'」の数字が、'+L+'つ。長く続くほど特別、という決まりはありません。'+D.dig[a].w}
+else{
+if(s==='up'||s==='down')t=s==='up'?a+'から'+b+'まで、のぼる':a+'から'+b+'まで、おりる';
+else if(s==='abab')t=D.te[a][0]+'、'+D.te[b][0]+'、もういちど';
+else if(s==='mir'||s==='aba')t=D.te[a][0]+'、'+(L>4?'いろいろあって':D.te[d[1]][0])+'、はじめにもどる';
+else t=D.arc[a][b];
+var dy=function(c,e){return D.day[c][e]};
+if(s==='abab')x=dy(a,1)+'ことと、'+dy(b,1)+'ことを、かわりばんこに。二回くり返すので、一度でうまくいかなくても大丈夫な並びです。';
+else if(s==='mir'||s==='aba')x='はじめと終わりに、'+dy(a,0)+'、あいだに、'+dy(L>4?d[Math.floor(L/2)]:d[1],1)+'。逆から読んでも同じで、行って帰ってくる形に見えます。';
+else if(s==='up'||s==='down')x='下の段から順に、'.replace('下',s==='up'?'下':'上')+[a,d[Math.floor(L/2)],b].map(function(c,i){return dy(c,i===2?1:0)}).join('、')+'。'+(s==='up'?'飛ばさずに、ひとつずつ進む形です。':'荷物をひとつずつおろして、身軽になる形です。');
+else if(L===2)x=a+'の「'+K[a]+'」が、'+b+'の「'+K[b]+'」に出会う場面です。';
+else{var v3=d.reduce(function(u,v){return u+ +v},0)%3,q1=function(i,j){return '「'+D.arc[d[i]][d[j]]+'」'},ft=a===b?a+'の「'+K[a]+'」に始まって、また'+K[a]+'にもどる並びです。':a+'の「'+K[a]+'」から、'+b+'の「'+K[b]+'」へ向かう並びです。';
+if(L===3)x=[ft+a+'から'+d[1]+'は'+q1(0,1)+'、'+d[1]+'から'+b+'は'+q1(1,2)+'。',q1(0,1)+'のあとに、'+q1(1,2)+'。ふたつの場面がつながって、'+ft,ft+'あいだに'+D.mid2[d[1]]+'がはさまるので、'+q1(0,1)+'から'+q1(1,2)+'へと、場面が変わります。'][v3];
+else if(L===4)x=[ft+'途中の'+d[1]+'と'+d[2]+'は、'+q1(1,2)+'という場面です。','真ん中の'+d[1]+'と'+d[2]+'で、まず'+q1(1,2)+'。そのうえで、'+ft,q1(1,2)+'。真ん中の'+d[1]+'と'+d[2]+'からは、そんな場面も見えます。'+ft][v3];
+else x=ft+'はじめの場面は'+q1(0,1)+'、おわりの場面は'+q1(L-2,L-1)+'。'+L+'けたと長いので、両はしだけで読みました。'}
+if(L!==4&&L!==3&&mx>1&&top.length===1&&s!=='abab'&&s!=='mir'&&s!=='aba')x+=top[0]+'がいちばん多いので、「'+K[top[0]]+'」の色が濃くなります。'}
+var c=top.length===1?top[0]:d[Math.floor((L-1)/2)],Q=[D.dict[c][2]].concat(D.scn[c][1])[d.reduce(function(u,v){return u+ +v},L)%4];return {t:t,r:x,q:Q,hand:false}}
+function ways(n){var L=n.length,d=n.split(''),o=[],g=[];
+if(L>1){var c;if(L===2)c='真ん中がない数字。<b>'+K[d[0]]+'</b>と<b>'+K[d[1]]+'</b>を並べて見ます。';else{var a=n.slice(0,3),z=n.slice(3);c=(L>3?'<span class="nn">'+a+'</span>と<span class="nn">'+z+'</span>に分け、はじめの三けたの':'')+'真ん中の<span class="nn">'+a[1]+'</span>が中心。<b>'+K[a[1]]+'</b>の数字になります。'}if(L===5)c='はじめの三けた<span class="nn">'+a+'</span>と、残りの<span class="nn">'+z+'</span>に分けて読みます。三けたの中心は、真ん中の'+a[1]+'。<b>'+K[a[1]]+'</b>の数字です。';if(L===6)c='<span class="nn">'+a+'</span>と<span class="nn">'+z+'</span>に分けて、つなげます。中心は、'+a[1]+'の<b>'+K[a[1]]+'</b>と、'+z[1]+'の<b>'+K[z[1]]+'</b>です。';if(L>6)c='七けたより長い数の決まりは、読めた範囲では見つかりませんでした。';o.push(['真ん中を見る','バーチュー(2005年の本)',c]);if(n==='11'||n==='22'||n==='33'){o.push(['足さずに、そのまま','数秘術の本の多く',n+'は、一けたに直さない特別な数とされます。足せば'+(+n[0]*2)+'ですが、ここで止めて読む人が多い数です。']);return o}
+var s=[],v=n;while(v.length>1){var q=v.split(''),m=q.reduce(function(x,y){return x+ +y},0);s.push(q.join('+')+'='+m);if(m===11||m===22||m===33){g=m}v=String(m)}o.push(['足して、一けたに','バーチュー(1999年の本)、ウォルムズリー、数秘術','<span class="nn">'+s.join('、')+'</span>。<b>'+K[v]+'</b>の数字になります。'+(typeof g==='number'?'途中の'+g+'で止める人もいます。':'')])}
+return o}
+function pat(n){return {zoro:'同じ数字がそろう',up:'1ずつ大きくなる',down:'1ずつ小さくなる',abab:'ふたつの数字をくり返す',aba:'同じ数字ではさむ',mir:'逆から読んでも同じ'}[shape(n)]}
+function times(n){if(n.length<3||n.length>4)return null;var h=+n.slice(0,n.length-2),m=+n.slice(-2);if(h>23||m>59)return {bad:m>59?'分が59までなので':'時が23までなので'};return {h:h,m:m,t:h*60+m}}
+function meet(n){var o=[],t=times(n),L=n.length,x;
+if(t&&t.bad)o.push(['時計',t.bad+'、時計には<b>出ない数字</b>です。'+(n==='666'||n==='777'||n==='888'||n==='999'?'見かけるのは、レシートや番号札、車のナンバーです。':'')]);
+else if(t){var day=t.t>=420&&t.t<1380,half=t.h>0&&t.h<13,pm=half&&(t.t+720)%1440>=420&&(t.t+720)%1440<1380;var two=day&&pm;x=day||pm?'<b class="bg">30日で、92%ほど</b><span class="nb">一日に80回、時計を見る人が、一度は出会う見こみです。一日だけなら8%。'+(two?'12時間表示なら昼と夜に来るので、一日に15%ほど。':!day?'12時間表示の時計での計算です。':t.h>12?'24時間表示の時計での計算です。':half?'24時間表示での計算で、12時間表示でも、もう一回は寝ている時間です。':'')+'</span>':'寝ている人の多い時間です。'+(t.h>12?'24時間表示の時計だけに、':'')+'一日に1分だけ来ます。';if(day||pm)x+='<span class="nb">じつは、起きているあいだの時刻なら、どれも同じ見こみ。1111も、1047も、窓はひとつずつです。</span> <button type="button" class="ik" data-tab="naze" data-to="#calc">計算のしかた</button>';o.push(['時計',x])}
+if(L<=4&&n[0]!=='0'){if(/42$|49$/.test(n)&&L>1)x='下二けたが'+n.slice(-2)+'の番号は、順番に配られるときには出てきません。だれかが希望してつけたときだけ、走っています。';else x='番号がかたよりなく走っているなら、<b>約1万台に1台</b>。';if(D.lot.indexOf(n)>=0)x+='ただし、希望する人が多く、全国で抽選になる番号です。実際は、もっとよく見かけるはずです。';o.push(['車のナンバー',x])}
+return o}
+function scenes(n){var L=n.length,d=n.split('').map(Number),z=shape(n)==='zoro'||L===1,v=z?({1:0,2:2,3:0,4:1}[L]||0):(d.reduce(function(a,b){return a+b},0)+L)%3,m=d[Math.floor((L-1)/2)],q=comp(n).q,f=function(o){return o[v]===q?o[(v+1)%3]:o[v]};return [['恋愛や、人との間で',f(D.scn[d[0]][0])],['仕事や、学ぶことで',f(D.scn[z?d[0]:m][1])],['お金と、持ちもので',f(D.scn[d[L-1]][2])]]}
+function near(n){var o=[],L=n.length,seen={};seen[n]=1;function p(x,w){if(!x||seen[x]||x.length>9||!/^\d+$/.test(x))return;seen[x]=1;o.push([x,w])}
+var s=shape(n);if(s==='zoro'||s==='one'){if(L<4)p(n+n[0],'もうひとつ増やす');if(L>1)p(n.slice(1),'ひとつ減らす');var a=(+n[0]+1)%10,b=(+n[0]+9)%10;p(String(a).repeat(L),'次の数字で');p(String(b).repeat(L),'前の数字で')}else{p(n.split('').reverse().join(''),'逆から読む');var f=n.split(''),m=f[Math.floor((L-1)/2)];p(f[0].repeat(L>4?4:L),'はじめの数字のゾロ目');p(f[L-1].repeat(L>4?4:L),'終わりの数字のゾロ目');if(L===4&&n[0]==='0'&&n[1]!=='0')o.unshift([n.slice(1),'0をとって読む']);var t=times(n);if(t&&!t.bad){var nx=C.sp.filter(function(q){return q>t.t})[0];if(nx==null)nx=C.sp[0];p(tnum(nx),'次に光る窓');}}
+return o.slice(0,4)}
+var cur=null,back=null;
+function bt(v){var m=String(v).match(/^\s*(\d{1,2})\s*[:：時]\s*(\d{1,2})/);return m&&(+m[1]>23||+m[2]>59)?m[1]+':'+C.pad(+m[2]):null}
+function voices(n){var v=D.nar[n];if(v)return {rows:v.v.map(function(r){var w=D.who[r[0]];return {w:w?w[0]:r[0],k:r[3]||(w?w[1]:''),t:r[1],u:r[2]||D.src[r[0]]}}),d:v.d,one:false};if(n.length===1){var q=D.d10[+n];var o4=[{w:'ドリーン・バーチュー',k:'広めた人',t:q[0],u:DU[0](+n)},{w:'カイル・グレイ',k:'英・著者',t:q[1],u:DU[1]},{w:'ジョアン・ウォルムズリー',k:'豪・ブログ',t:q[2],u:DU[2]},{w:'L. ダウ・バリエット',k:'1908年の本',t:q[3],u:DU[3]}];if(n==='0')o4.pop();return {rows:o4,d:'',one:true}}return null}
+var DU=[function(n){return 'https://www.media.light-works.jp/from-doreen/2017/01/'+(n<4?'13/meaning-0-1-2-and-3/':n<7?'20/meaning-4-5-and-6/':'27/meaning-7-8-and-9/')},'https://bestselfmedia.com/angel-numbers/','http://sacredscribesangelnumbers.blogspot.com/p/vibrations-of-numbers-0-to-10.html','https://archive.org/details/philosophyofnumb00ball'];
+var CUR=['#E87950','#5E8AC0','#78966B','#D985A5','#C79A2B'];
+function vbox(r,i){return '<li class="vw" style="--c:'+CUR[i%5]+'"><i aria-hidden="true"></i><div class="vt"><p>'+esc(r.t)+'</p></div><p class="vn"><b>'+ph(r.w)+'</b><span>'+esc(r.k||'')+'</span>'+lnk(r.u,'もとの記事')+'</p></li>'}
+function wn(x){return x.replace(/^はな（占いコンパス）$/,'占いコンパス').replace(/（.*$/,'')}
+function lw(n){var l=D.love[n],w=D.work[n]||[],o=[['恋愛',l],['仕事',w[0]],['お金',w[1]]].filter(function(x){return x[1]});return o.length?'<div class="lw"><h4>'+o.map(function(x){return x[0]}).join('、')+'では、こう書く人がいます</h4><p class="small">2026年12月に読んだ内容です。記事は、あとで書きかわることがあります。</p><dl>'+o.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1][1])+'。<span class="small">'+esc(x[1][0])+'</span> '+lnk(x[1][2],'もとの記事')+'</dd></div>'}).join('')+'</dl>'+(o.length<3?'<p class="small">'+['恋愛','仕事','お金'].filter(function(k){return !o.some(function(x){return x[0]===k})}).join('と')+'について書いた語り手は、まだ見つけられていません。</p>':'')+'</div>':''}
+function render(n,t,msg){cur=n;var c=comp(n),v=voices(n),f=D.fact[n],w=ways(n),mt=meet(n),s=shape(n),d=n.split(''),h='',cm=D.nar[n]?D.nar[n].s:n.length===1?D.d1s[+n]:'';
+h+='<div class="rh"><div class="rn">'+C.num(n)+'</div><div class="rt"><p class="ks"><b>'+(t||n)+'</b><span>'+SH[s]+'</span></p>'+(cm?'<p class="cm"><span class="tag cn">'+(v&&v.rows.length<2?'語り手の読み':'語り手に多い読み')+'</span><b>'+cm+'</b></p>':'')+'<p class="tag cy">Myonの読み</p><h2>'+ph(c.t)+'</h2><p class="rr">'+esc(c.r)+'</p>'+(!f&&n.length>1&&D.faces(n).length?'<dl class="fc"><dt class="tag cr">数えてみると</dt>'+D.faces(n).slice(0,3).map(function(x){return '<dd><b>'+x[0]+'</b>'+x[1]+'</dd>'}).join('')+'</dl>':'')+(msg?'<p class="small">'+esc(msg)+'</p>':'')+'<div class="act"><button type="button" class="btn btn-s" id="rLog" aria-expanded="false" aria-controls="qlog">この数字を見た</button><button type="button" class="btn btn-s btn-g" id="rImg">画像にする</button><button type="button" class="btn btn-s btn-g" id="rShare">リンクを送る</button></div><div id="qlog" hidden></div></div></div>';
+if(v)h+='<div class="voi"><p class="tag cn">語り手の読み</p><h3>'+(v.one?'一けたの'+n+'を、'+(n==='0'?'三人':'四人')+'はこう読む':(t||n)+'の窓から、聞こえる声')+'</h3><ul class="vg">'+v.rows.map(vbox).join('')+'</ul>'+(v.d?'<p class="dv"><b>分かれるところ</b>'+esc(v.d)+'</p>':'')+'<p class="wh"><button type="button" class="ik" data-tab="michi" data-to="#shelf">この人たちは、だれ?</button></p>'+lw(n)+'</div>';
+else h+='<div class="voi"><p class="tag cn">語り手の読み</p><h3>数字ひとつずつなら、こう読まれている</h3><ul class="dg4">'+d.filter(function(x,i){return d.indexOf(x)===i}).map(function(x){return '<li><button type="button" class="dn" data-n="'+x+'" aria-label="'+x+'の読みをひらく">'+x+'</button><p><b>'+K[x]+'</b>'+'<span class="wl">バーチュー</span>'+esc(D.d10[+x][0])+'<br><span class="wl">ウォルムズリー</span>'+esc(D.d10[+x][2])+'</p></li>'}).join('')+'</ul><p class="small">語り手の読みが入っている並びは、いま'+Object.keys(D.nar).length+'。この数字は、まだ入っていません。</p></div>';
+h+='<div class="ask"><p class="tag cy">数字からの問い</p><p class="aq">'+esc(c.q)+'</p><ul>'+scenes(n).map(function(x){return '<li><b>'+x[0]+'</b>'+esc(x[1])+'</li>'}).join('')+'</ul><p class="small">数字は、答えを決めてくれません。体、お金、人との大事なことは、数字ではなく、事実と相談で決めてください。</p></div>';
+var wy='<dl class="wy">'+w.map(function(x){return '<div><dt>'+x[0]+'<span>'+x[1]+'</span></dt><dd>'+x[2]+'</dd></div>'}).join('')+'</dl>';h+='<div class="duo"><div><p class="tag cr">記録・研究</p><h3>どのくらい、出会う?</h3>'+(mt.length?'<dl class="mt">'+mt.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>':'<p>'+(n.length>4?'時計や車のナンバーには出ない、長い番号です。電話番号や、注文番号などで見かけます。':'0から始まる番号なので、車のナンバーにはありません。番号札やロッカーで見かけます。')+'</p>')+(pat(n)?'<p class="small">この形は「'+pat(n)+'」並び。目にとまりやすい形です。</p>':'')+'</div><div>'+(f?'<p class="tag cr">記録・研究</p><h3>'+n+'の、もうひとつの顔</h3><p>'+esc(f[0])+' '+lnk(f[1],f[2])+(f[3]?' '+lnk(f[3],f[4]):'')+'</p>':n.length===1?(function(){var q=D.land.filter(function(x){return x[0]===n&&x[1]!=='エンジェルナンバー'});return q.length?'<p class="tag cr">記録・研究</p><h3>国が変わると、'+n+'は?</h3><ul class="ls">'+q.map(function(x){return '<li><b>'+x[1]+'</b>'+esc(x[3])+' '+lnk(x[4])+'</li>'}).join('')+'</ul>':'<p class="tag cy">Myonの読み</p><h3>形から見ると</h3><p>'+D.dig[+n].w+'</p>'})():'<p class="tag cn">語り手の読みかた</p><h3>読みかたで、答えは変わる</h3>'+wy)+'</div></div>';
+if(w.length&&f)h+='<details class="fold"><summary>読みかたを変えると、答えも変わる</summary>'+wy+'</details>';
+h+='<div class="nr"><p>つづけて読む</p>'+near(n).map(function(x){return '<button type="button" data-n="'+x[0]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></button>'}).join('')+'</div><p class="bk">'+(back!=null?'<button type="button" class="lk" id="rBack">辞典の一覧にもどる</button>':'')+'<button type="button" class="lk" id="rTop">べつの数字を入れる</button></p>';
+var R=$('#result');R.innerHTML=h;R.hidden=false;
+$('#rLog').onclick=function(){var q=$('#qlog'),op=q.hidden;q.hidden=!op;this.setAttribute('aria-expanded',op);if(op){q.innerHTML=form('q',n,t);wire(q,'q');var m=$('.pl input',q);m&&m.focus()}};
+$('#rShare').onclick=function(){share('エンジェルナンバー '+(t||n)+'「'+c.t+'」',location.origin+location.pathname+'#'+n)};
+$('#rImg').onclick=function(){card(n,t,c)};
+$$('[data-tab]',R).forEach(function(b){b.onclick=function(){tab(b.dataset.tab);go(b.dataset.to?$(b.dataset.to).closest('section'):$('#tabs'));try{history.pushState(null,'','#'+b.dataset.tab)}catch(e){}}});
+$('#rTop').onclick=function(){go($('#top'));$('#num').focus({preventScroll:true});$('#num').select()};
+if($('#rBack'))$('#rBack').onclick=function(){tab('jiten');var y=back;back=null;scrollTo({top:y,behavior:'auto'})};
+document.title=(t||n)+'の意味「'+c.t+'」｜エンジェルナンバー辞典｜Myon ミュオン'}
+var T0=document.title;
+function tstr(n){var t=times(n);return null}
+function lookup(v,o){o=o||{};var q=norm(v),er=$('#err'),n=q.n;er.textContent='';
+if(!n){er.textContent='数字を入れてください。1けたから9けたまで、12:12のような時刻も読めます。';$('#num').setAttribute('aria-invalid','true');bad();return}
+if(n.length>9){er.textContent=n.length+'けたあります。9けたまでにしてください。';$('#num').setAttribute('aria-invalid','true');bad();return}
+$('#num').removeAttribute('aria-invalid');var tm=/[:：時]/.test(String(v))&&times(n)&&!times(n).bad?C.hm(times(n).t):null;
+if(!/[:：時]/.test(String(v)))$('#num').value=n;if(!o.keepBack)back=null;render(n,tm,bt(v)?bt(v)+'という時刻はないので、数字の'+n+'として読みました。':q.m?q.m:q.clean?'':'数字だけを取りだして、'+n+'として読みました。');
+hero.set({num:n.length<=(innerWidth<620?8:9)?n:null,lit:null,g:null});seg(null);
+if(!o.silent)try{history.pushState({n:n},'','#'+n)}catch(e){}
+var sees=$('#city').getBoundingClientRect(),R=$('#result');R.tabIndex=-1;R.focus({preventScroll:true});clearTimeout(gt);if(!still()&&!o.silent&&n.length<=9&&sees.top>innerHeight*.45&&sees.top<innerHeight*1.5)scrollBy({top:sees.bottom-innerHeight+20,behavior:'smooth'});if(!still()&&!o.silent&&n.length<=9&&sees.bottom>0)gt=setTimeout(function(){go(R)},seen++?500:1300);else go(R)}
+var gt,seen=0;addEventListener('wheel',function(){clearTimeout(gt)},{passive:true});addEventListener('touchmove',function(){clearTimeout(gt)},{passive:true});
+function bad(){if(/^#\d/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}hide()}
+function hide(){$('#result').hidden=true;$('#result').innerHTML='';cur=null;hero&&hero.set({num:null});document.title=T0}
+function share(t,u){if(navigator.share&&/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)){navigator.share({title:t,text:t,url:u}).catch(function(){});return}(navigator.clipboard?navigator.clipboard.writeText(t+'\n'+u):Promise.reject()).then(function(){toast('リンクをコピーしました')},function(){prompt('このリンクをコピーしてください',u)})}
 
-  /* ---------- 辞書 ---------- */
-  // n, キーワード, メッセージ, 恋愛, 仕事, お金, こんなときにおすすめ
-  var DICT = [
-    ['000', '新しいサイクルの入口', '何もないのではなく、何でも始められる状態です。古い流れがリセットされ、新しい章がまっ白なページで待っています。', '出会いも関係も、先入観なしに見つめなおせるとき。', '新しい企画や働き方を、白紙から考えてみて。', '家計を見直してゼロから組み立てるのに良いタイミング。', '手帳に「これから始めたいこと」を書き出す'],
-    ['111', '思いが形になる', '頭の中で考えていることが現実になりやすいサインです。不安より、望む未来に意識を向けましょう。', '理想の関係を具体的に思い描くと、行動が変わります。', 'アイデアをメモするだけでなく、小さく試してみて。', '「どう増やすか」を前向きに考えると流れが生まれます。', '今いちばん叶えたいことを1行で書く'],
-    ['222', '信じて待つ', '物事は見えないところで、ちゃんと進んでいます。焦って動くより、信頼してバランスを取るとき。', '相手を信じる気持ちが、関係を育てます。', 'チームや協力者との連携がうまくいく時期。', '急な出費より、コツコツ積み立てが向いています。', '身近な人に「ありがとう」を伝える'],
-    ['333', 'あなたは応援されている', '見えない存在や、まわりの人から背中を押されているサイン。自分の気持ちを素直に表現して大丈夫です。', '思っていることを言葉にすると、距離が縮まります。', '発信や創作に力を入れると、反応が返ってきます。', '好きなことにお金を使うと、気持ちも運も明るくなります。', 'SNSやノートに、好きなことを発信する'],
-    ['444', 'そばで守られている', '天使がすぐそばにいるという心強いサイン。日本では縁起が悪いといわれる数字ですが、ここでは「安心していい」というメッセージです。', '安定した関係を築く土台ができています。', '基礎を固める作業が、あとで大きく生きてきます。', '守りのお金(貯金・保険の見直し)に向いた時期。', '部屋や机まわりを整えて、足元を固める'],
-    ['555', '大きな変化がやってくる', '人生の流れが切りかわるタイミング。変化をこわがらずに受けとめると、新しい扉がひらきます。', '関係が新しい段階に進んだり、出会いが動いたりするとき。', '異動や転職、新しい役割のチャンスに目を向けて。', 'お金の使い方やもらい方が変わるきっかけがありそう。', 'いつもと違う道を通る・新しい店に入る'],
-    ['666', '心とバランスを見直す', '物やお金のことに意識が向きすぎていないか、立ち止まるサイン。悪い意味ではなく、心を整えなおす合図です。', '相手を思いやる気持ちを、行動で表してみて。', '働きすぎていないか、休み方を見直すとき。', '必要なものと、なんとなく買っているものを分けてみて。', '家族や自分をいたわる時間をとる'],
-    ['777', '幸運と正しい道', 'あなたの選んだ道は合っているというサイン。努力や学びが、うれしい形で返ってくるときです。', '直感で「いいな」と思う人を大切に。', '続けてきたことが評価されやすい時期。', '思いがけない臨時収入や、ラッキーな知らせがあるかも。', '直感で気になった本や場所にふれる'],
-    ['888', '豊かさが流れこむ', 'お金や成果、チャンスが集まってくるサイン。受けとったものを人に回すと、さらに大きな循環になります。', '与えあう関係が、さらに深まるとき。', '努力が数字や形になって表れます。', '収入アップのきっかけに注目。使い道も前向きに。', '感謝をこめて、小さな寄付やおごりをする'],
-    ['999', 'ひとつの章の完了', '長く続いていたことが、ひと区切りつくサイン。手放すことは失うことではなく、次の始まりの準備です。', '終わった関係に感謝して、気持ちを区切るとき。', 'プロジェクトの完了や、次のステージへの移行。', '不要なサブスクや物を手放すと、流れが軽くなります。', '使っていない物を整理する'],
-    ['0000', '大きなリセット', '000よりさらに大きな、人生単位の新しいサイクルの始まり。いままでの枠を外して考えてみて。', '関係の形にとらわれず、本音を見つめて。', '働き方そのものを見直す大きなチャンス。', 'お金の考え方を根本から整えるのに良い時期。', '「本当はどうしたい?」と自分に聞く'],
-    ['1111', '願いが叶う扉がひらく', 'エンジェルナンバーの中でも特に有名な、思いと現実がつながるサイン。この数字を見たときに考えていたことを、覚えておいて。', '理想の関係を思い描くと、引き寄せやすいとき。', '新しい挑戦のスタートにぴったり。', 'お金の目標を具体的な数字で決めてみて。', '見た瞬間に考えていたことをメモする'],
-    ['2222', '信頼が実を結ぶ', 'これまで信じて続けてきたことが、形になり始めるサイン。もう少しだけ、そのまま進みましょう。', '気持ちが通じあう、やさしい時期。', '協力して進めてきたことが実りそう。', '積み重ねてきた貯蓄や努力が報われます。', '続けていることを、もう一歩だけ続ける'],
-    ['3333', '自分らしさを解き放つ', '表現すること、楽しむことを全力で応援されています。遠慮せずに、好きなことを好きと言って。', '明るく素直な態度が魅力になります。', '創造的な仕事やアイデアが光るとき。', '好きなことが収入につながるヒントが。', '好きなことを人に話す'],
-    ['4444', '強く守られている', '444よりさらに強く、見守られているサイン。不安なときほど、ひとりではないと思い出して。', '安心できる相手との絆が深まります。', '地道な努力が、信頼という形で返ってきます。', '堅実な判断が、あとで大きな安心になります。', '深呼吸して、今日できることをひとつ'],
-    ['5555', '人生が大きく動く', 'ここ数年でいちばん大きな変化の波。流れに身をまかせると、思ってもみない場所へ運ばれます。', '関係が大きく進展する可能性。', '環境が変わるチャンスに、前向きに乗って。', 'お金の流れが大きく変わるきっかけが。', '新しいことにひとつ「はい」と言う'],
-    ['7777', '奇跡のような幸運', '777がさらに強まった、うれしいサイン。歩んできた道が正しかったことを、はっきり示しています。', '運命を感じる出会いやできごとが。', '大きな成果やチャンスに恵まれそう。', 'ラッキーな知らせを受けとりやすいとき。', '感謝の気持ちを言葉にする'],
-    ['8888', '豊かさの最高潮', '物も心も満たされる、豊かさの大きな波。受けとることを遠慮しないで。', '与えあう、満ちたりた関係に。', '大きな成果や昇進のチャンス。', '収入やお金まわりが大きく動く時期。', '受けとったものを、喜んで受けとる'],
-    ['9999', '大きな卒業', '人生のひとつの大きな章が終わりを迎えるサイン。次の章は、もうすぐそこまで来ています。', '過去の恋を手放し、新しい気持ちで。', '役目を終えた仕事から、次の使命へ。', 'お金の古い習慣を卒業するとき。', '「ありがとう」と言って区切りをつける'],
-    ['1010', '意識が目覚める', '自分の内側の声に気づくサイン。いまの気持ちに正直になると、進む方向が見えてきます。', '本当に大切にしたい人がわかるとき。', 'やりたいことと、やるべきことの整理を。', '自分にとって価値のあるものにお金を使って。', 'ひとりで静かに考える時間をとる'],
-    ['1212', '前向きさが道をひらく', '前を向いて進んでいることを応援するサイン。ポジティブな考え方が、次のステージに連れていってくれます。', '明るい気持ちで向きあうと、関係が進みます。', '新しい分野へのチャレンジに追い風。', '前向きな使い方が、お金の流れを良くします。', '「できる」と口に出してみる'],
-    ['1221', 'バランスと信頼', '鏡のように並んだ数字は、心と行動のバランスを表します。自分を信じることと、人を信じること、両方が大切なとき。', 'おたがいを尊重しあうことで深まります。', '一人で抱えず、頼ることも大切に。', '使う・貯めるのバランスを見直して。', '頼みたいことを1つ、人にお願いする'],
-    ['1234', '一歩ずつ、順調に進んでいる', '階段をのぼるような数字の並びは、物事が順番どおりに進んでいるサイン。焦らなくて大丈夫です。', '関係がゆっくり、確実に育っています。', '段取りどおりに進めると、うまくいきます。', 'コツコツ型の貯蓄が向いています。', '今日やることを3つだけ決める'],
-    ['123', 'シンプルに、一歩ずつ', '難しく考えず、できることから順に。小さな一歩が、ちゃんと次につながっていきます。', '気負わず、自然体で接して。', 'タスクを小さく分けると進みます。', '小さな節約から始めてみて。', 'いちばん簡単なことから手をつける'],
-    ['321', '肩の力をぬいて', 'カウントダウンのような並びは、手放しと準備のサイン。抱えこみすぎたものを、少し下ろしてみて。', '相手に求めすぎていないか、見直すとき。', '優先順位をつけて、やらないことを決めて。', '不要な出費をひとつ減らしてみて。', 'やらないことリストをつくる'],
-    ['717', '学びが実を結ぶ', '7の直感と1の始まり。学んできたことを、新しいことに生かすタイミングです。', '直感を信じた一歩が、良い流れに。', '勉強や資格が役に立つとき。', '知識への投資が、あとで返ってきます。', '気になっていた本を読みはじめる'],
-    ['818', '豊かさの扉がひらく', '8の豊かさが1の始まりをはさむ並び。新しい収入や、豊かさへの入口が見えてきます。', '与えることで、愛も返ってくるとき。', '新しい仕事のチャンスに注目。', '新しい収入源のアイデアを考えてみて。', 'お金の目標を書き出す'],
-    ['1122', '始まりと調和', '1の始まりが2の調和へ。新しく始めたことが、まわりとの協力でうまく育っていきます。', '出会いから関係へ、ゆっくり育つとき。', '新しいチームや仲間との連携がカギ。', '共同で何かを始めるのに向いています。', '協力してくれる人を思い浮かべる'],
-    ['2020', '信頼とつながり', '2の信頼と0の無限が重なり、大きな流れとつながっているサイン。ひとりで頑張りすぎなくて大丈夫。', '相手を信じて、ゆだねてみて。', '協力者が現れやすいとき。', 'まわりの人の知恵を借りると良い結果に。', '誰かに相談してみる'],
-    ['1515', '前向きな変化', '1の始まりと5の変化。新しいことを始めることで、人生が良い方向に動き出します。', '新しい一面を見せると、関係が変わります。', '変化を自分から起こすと、うまくいきます。', '新しい挑戦への投資が実りやすいとき。', '新しい習慣をひとつ始める'],
-    ['1818', '豊かさの始まり', '1の始まりと8の豊かさ。新しく始めたことが、豊かさにつながっていくサインです。', '豊かな気持ちで向きあえる関係に。', '新しい取り組みが成果に結びつきます。', '収入アップの兆し。前向きに動いて。', '始めたいことの最初の一歩を踏み出す']
-  ];
-  var BYN = {}; DICT.forEach(function (d) { BYN[d[0]] = d; });
+/* ---------- 画像 ---------- */
+function wrap(x,s,w){var o=[],l='';s.split('').forEach(function(c){if(x.measureText(l+c).width>w&&!/[、。」?]/.test(c)){o.push(l);l=c}else l+=c});o.push(l);return o}
+function card(n,t,c){var W=1080,H=1350,v=document.createElement('canvas');v.width=W;v.height=H;var x=v.getContext('2d'),img=new Image(),svg=C.num(n).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/class="dg" style="[^"]*"/g,'fill="#FFD94A" stroke="#7A4F00" stroke-width="1"');var vb=svg.match(/viewBox="0 0 (\d+(?:\.\d+)?) 212"/),vw=+vb[1];svg=svg.replace('<svg ','<svg width="'+vw*4+'" height="848" ');
+var f=document.fonts?Promise.all([document.fonts.load('900 40px "Zen Kaku Gothic New"',c.t+c.q),document.fonts.load('60px Shrikhand','0123456789:')]):Promise.resolve();
+f.catch(function(){}).then(function(){img.onload=function(){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2B2560');g.addColorStop(.3,'#8C5088');g.addColorStop(.52,'#F19B7C');g.addColorStop(.66,'#FBD9A5');g.addColorStop(1,'#FBD9A5');x.fillStyle=g;x.fillRect(0,0,W,H);for(var i=0;i<46;i++){x.fillStyle='rgba(255,255,255,'+(.3+(i*37%60)/100)+')';x.fillRect((i*271)%W,(i*97)%330,3+(i%3),3+(i%3))}
+var sc=Math.min(990/vw,3.9),iw=vw*sc,ih=212*sc,y=840-ih;x.drawImage(img,(W-iw)/2,y,iw,ih);x.fillStyle='#2A2321';x.fillRect(0,838,W,8);x.fillStyle='#FFFDF6';x.fillRect(0,846,W,H-846);x.fillStyle='#2A2321';x.textAlign='center';x.font='104px Shrikhand, Georgia, serif';x.fillText(t||n,W/2,968);var yy=1062,cm=D.nar[n]?D.nar[n].s:n.length===1?D.d1s[+n]:'';if(cm){x.font='900 42px "Zen Kaku Gothic New", sans-serif';x.fillStyle='#8A3B72';wrap(x,cm,980).slice(0,1).forEach(function(l){x.fillText(l,W/2,1038)});x.fillStyle='#2A2321';yy=1118}x.font='900 '+(cm?52:58)+'px "Zen Kaku Gothic New", sans-serif';wrap(x,c.t,960).forEach(function(l){x.fillText(l,W/2,yy);yy+=74});x.font='700 40px "Zen Kaku Gothic New", sans-serif';x.fillStyle='#5A4E47';yy+=16;wrap(x,c.q,940).forEach(function(l){x.fillText(l,W/2,yy);yy+=56});x.font='700 27px "Zen Kaku Gothic New", sans-serif';x.fillText('エンジェルナンバー辞典 ｜ spirit.u-aim.com/apps/angel',W/2,1316);
+v.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='angel-number-'+n+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast('画像を保存しました')},'image/png')};img.onerror=function(){toast('画像を作れませんでした')};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 
-  /* ---------- 読み解き ---------- */
-  function norm(v) { return String(v || '').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^0-9]/g, ''); }
-  function patterns(n) {
-    var p = [], ds = n.split('').map(Number);
-    if (n.length >= 2 && /^(\d)\1+$/.test(n)) p.push(['ゾロ目', '同じ数字がそろうと、その意味がとても強く出ているとされます。']);
-    if (n.length >= 3 && ds.every(function (d, i) { return i === 0 || d === ds[i - 1] + 1; })) p.push(['のぼり階段', '数字が1つずつ増える並びは、順調に前へ進んでいるサイン。']);
-    if (n.length >= 3 && ds.every(function (d, i) { return i === 0 || d === ds[i - 1] - 1; })) p.push(['くだり階段', '数字が1つずつ減る並びは、手放しと準備のサイン。']);
-    if (n.length >= 3 && n === n.split('').reverse().join('') && !/^(\d)\1+$/.test(n)) p.push(['鏡の数字', '左右対称の並びは、心と行動のバランスを表します。']);
-    if (n.length >= 4 && n.length % 2 === 0 && n.slice(0, n.length / 2) === n.slice(n.length / 2) && !/^(\d)\1+$/.test(n)) p.push(['くり返し', '同じ並びのくり返しは、その組み合わせの意味が強まっているサイン。']);
-    return p;
-  }
-  function render(n) {
-    var d = BYN[n], cnt = {};
-    n.split('').forEach(function (c) { cnt[c] = (cnt[c] || 0) + 1; });
-    var order = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || n.indexOf(a) - n.indexOf(b); });
-    var pats = patterns(n);
-    var big = '<div class="r-num">' + n.split('').map(function (c, i) { return '<span style="--bg:' + BLOBS[+c % 5] + ';animation-delay:' + (i * .07) + 's">' + c + '</span>'; }).join('') + '</div>';
-    var body;
-    if (d) {
-      body = '<p class="r-k"><span class="en">Message</span>' + d[1] + '</p><p class="r-m">' + d[2] + '</p>' +
-        '<div class="r-grid"><div style="--bg:#F5C2D6"><b>恋愛</b>' + d[3] + '</div><div style="--bg:#DCCFF6"><b>仕事</b>' + d[4] + '</div><div style="--bg:#F8E27F"><b>お金</b>' + d[5] + '</div></div>' +
-        '<p class="r-act"><b>おすすめの行動</b>' + d[6] + '</p>';
-    } else {
-      var main = order[0];
-      body = '<p class="r-k"><span class="en">Reading</span>' + DIG[main][0] + (order[1] ? 'と' + DIG[order[1]][0] : '') + '</p>' +
-        '<p class="r-m">この数字は辞書にのっていないので、1けたずつの意味から読み解きます。いちばん強く出ているのは「' + main + '」の' + DIG[main][1] + (order[1] ? 'そこに「' + order[1] + '」の、' + DIG[order[1]][1] : '') + '</p>';
-    }
-    var dl = '<div class="r-digits">' + order.map(function (c) { return '<div class="rd" style="--bg:' + BLOBS[+c % 5] + '"><span class="en">' + c + '</span><b>' + DIG[c][0] + (cnt[c] > 1 ? '<small>×' + cnt[c] + '</small>' : '') + '</b><p>' + DIG[c][1] + '</p></div>'; }).join('') + '</div>';
-    var pt = pats.length ? '<div class="r-pat">' + pats.map(function (p) { return '<p><span class="tag">' + p[0] + '</span>' + p[1] + '</p>'; }).join('') + '</div>' : '';
-    var near = DICT.filter(function (x) { return x[0] !== n && (x[0].indexOf(n) >= 0 || n.indexOf(x[0]) >= 0 || x[0][0] === n[0] && x[0].length === n.length); }).slice(0, 6);
-    var rel = near.length ? '<p class="r-near">近い数字: ' + near.map(function (x) { return '<button class="nb" data-n="' + x[0] + '">' + x[0] + '</button>'; }).join('') + '</p>' : '';
-    $('#result').innerHTML = '<div class="r-card">' + big + '<div class="r-body">' + body + pt + '<h3>数字ひとつずつの意味</h3>' + dl + rel +
-      '<div class="r-acts"><button class="btn btn-ghost" id="copy">意味をコピー</button></div><p class="msg" id="msg" aria-live="polite"></p></div></div>';
-    $('#result').hidden = false;
-    $('#copy').onclick = function () {
-      var t = 'エンジェルナンバー' + n + 'の意味: ' + (d ? d[1] + '。' + d[2] : DIG[order[0]][0] + '。' + DIG[order[0]][1]) + '\n' + location.origin + location.pathname + '#' + n;
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('#msg').textContent = 'コピーしました。'; }, function () { window.prompt('この文をコピーしてください', t); });
-    };
-    try { history.replaceState(null, '', '#' + n); } catch (e) {}
-    $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function lookup(v) {
-    var n = norm(v);
-    if (!n) { $('#err').textContent = '数字を入れてください(1〜9けた)。'; return; }
-    $('#err').textContent = '';
-    $('#num').value = n;
-    render(n);
-  }
-  $('#form').onsubmit = function (e) { e.preventDefault(); lookup($('#num').value); };
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-n]'); if (!b) return;
-    e.preventDefault(); lookup(b.dataset.n);
-  });
+/* ---------- 街 ---------- */
+var hero,tip=$('#tip');
+function tipf(m,p,pin){if(m==null){tip.hidden=true;return}var k=C.kind(m);tip.innerHTML='<b>'+C.hm(m)+'</b><span>'+(k.length?C.why(m):'ふつうの窓')+'</span>'+(pin?'<button type="button" data-n="'+C.hm(m)+'">読む</button>':'');tip.hidden=false;tip.classList.toggle('pin',!!pin);var w=$('#city').clientWidth,tw=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(w-tw-8,p.x-tw/2))+'px';tip.style.top=(p.y-tip.offsetHeight-12)+'px'}
+function mins(){return log.map(function(x){var t=x.t!=null?{t:x.t}:null;return t?t.t:null}).filter(function(x){return x!=null})}
+hero=C.make($('#city'),{key:true,label:'一日の街。左右の矢印で1分、上下で5分、Nで次の光る窓、Enterで読む',tip:tipf,pick:function(m){lookup(C.hm(m))}});
+function seg(g){$$('#kinds button').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.g||null)===g&&g!=null||(b.dataset.g==='all'&&g==='all')))})}
+$('#kinds').innerHTML='<button type="button" data-g="all" aria-pressed="true">ぜんぶ <i>54</i></button>'+C.kinds.map(function(k){return '<button type="button" data-g="'+k[0]+'" aria-pressed="false">'+k[1]+' <i>'+C.sp.filter(function(m){return C.kind(m).indexOf(k[0])>=0}).length+'</i></button>'}).join('')+(log.length?'<button type="button" data-g="me" aria-pressed="false">わたしが見た窓</button>':'');
+$('#kinds').onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=b.dataset.g;$('#kindsN').textContent=g==='all'?KA:g==='me'?'ノートに書いた時刻の窓が、ピンクに灯っています。':'「'+C.kinds.filter(function(k){return k[0]===g})[0][1]+'」は、'+C.kinds.filter(function(k){return k[0]===g})[0][2]+'の窓。';hero.set({num:null,lit:null,g:g==='all'?null:g});seg(g)};
+function now(){var d=new Date(),m=d.getHours()*60+d.getMinutes(),x=C.sp.filter(function(q){return q>m})[0],w=x==null?1440-m:x-m;if(x==null)x=0;var sp=C.kind(m).length;$('#nowT').innerHTML=(sp?'<b>いま、'+C.hm(m)+'。</b>光っている窓です。':'いま <b>'+C.hm(m)+'</b>。')+'次に光る窓は <button type="button" class="tl" data-n="'+C.hm(x)+'">'+C.hm(x)+'</button>、'+(w>=60?Math.floor(w/60)+'時間'+(w%60?w%60+'分':''):w+'分')+'後。';hero.set({now:m,me:mins()});var dt=String(d.getMonth()+1)+C.pad(d.getDate());$('#nowD').innerHTML='きょうの日付は <button type="button" class="tl" data-n="'+dt+'">'+dt+'</button>。'}
+var KA='ゾロ目、時と分が同じ、左右対称、階段。どれかにあてはまる窓が、54あります。';$('#kindsN').textContent=KA;now();setInterval(now,15000);$('#city').addEventListener('focus',function(){if(this.matches(':focus-visible'))$('#kindsN').textContent='左右の矢印で1分、上下で5分、Nで次の光る窓、Enterで読みます。'});$('#city').addEventListener('blur',function(){if(/^左右/.test($('#kindsN').textContent))$('#kindsN').textContent=KA});$('#wt').onclick=function(){go($('.faqs'));$('#faq-0').open=true};
+$('#form').onsubmit=function(e){e.preventDefault();lookup($('#num').value)};
+$('#quick').innerHTML=['111','222','333','444','555','666','777','888','999','1111','1212','1234'].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>'}).join('');
+document.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;e.preventDefault();tip.hidden=true;var y=b.closest('#list')?scrollY:null;back=y;lookup(b.dataset.n,{keepBack:y!=null})});
 
-  /* ---------- よく調べられる数字 ---------- */
-  $('#quick').innerHTML = ['111', '222', '333', '444', '555', '777', '888', '1111', '1234'].map(function (n, i) {
-    return '<button class="qb" data-n="' + n + '" style="--bg:' + BLOBS[i % 5] + '">' + n + '</button>';
-  }).join('');
+/* ---------- タブ ---------- */
+var TB=['jiten','note','naze','michi','hanashi'],done={};
+function tab(k){TB.forEach(function(x){var on=x===k,b=$('#t-'+x);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#p-'+x).hidden=!on});var tb=$('#tabs'),tn=$('#t-'+k);tb.scrollLeft=tn.offsetLeft-(tb.clientWidth-tn.offsetWidth)/2;tb.classList.toggle('mr',tb.scrollLeft+tb.clientWidth<tb.scrollWidth-4);if(!done[k]){done[k]=1;P[k]()}else if(k==='note')P.note()}
+$('#tabs').onclick=function(e){var b=e.target.closest('[role=tab]');if(!b)return;var k=b.id.slice(2);tab(k);if($('#tabs').getBoundingClientRect().top<=1)scrollTo({top:$('#p-'+k).getBoundingClientRect().top+scrollY-$('#tabs').offsetHeight-8,behavior:'auto'});try{history.replaceState(history.state,'','#'+k)}catch(x){}};
+$('#tabs').onkeydown=function(e){var i=TB.indexOf(document.activeElement.id.slice(2)),j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:TB.length-1}[e.key];if(j==null||i<0)return;e.preventDefault();j=(j+TB.length)%TB.length;tab(TB[j]);$('#t-'+TB[j]).focus({preventScroll:true});try{history.replaceState(history.state,'','#'+TB[j])}catch(x){}};
+$('#tabs').addEventListener('scroll',function(){this.classList.toggle('mr',this.scrollLeft+this.clientWidth<this.scrollWidth-4)},{passive:true});
+function hash(){var h=decodeURIComponent(location.hash.slice(1));if(TB.indexOf(h)>=0){tab(h);go($('#tabs'));return}if(/^[0-9０-９:]+$/.test(h)){if(norm(h).n!==cur||$('#result').hidden)lookup(h,{silent:true})}else if(!h&&cur)hide()}
+addEventListener('popstate',hash);addEventListener('hashchange',function(){var h=location.hash.slice(1);if(norm(h).n!==cur)hash()});
 
-  /* ---------- メインの絵: 浮かぶ数字 ---------- */
-  (function () {
-    var items = [['1', 90, 110, 70, '#DCCFF6'], ['7', 300, 90, 58, '#F8E27F'], ['4', 250, 250, 76, '#F5C2D6'], ['8', 110, 290, 60, '#C9DCB4'], ['3', 330, 320, 44, '#F8C4A8'], ['2', 190, 170, 46, '#F8E27F']];
-    var o = '';
-    items.forEach(function (it, i) {
-      o += '<g class="fl" style="animation-delay:-' + (i * 1.1) + 's"><circle cx="' + it[1] + '" cy="' + it[2] + '" r="' + it[3] + '" fill="' + it[4] + '" stroke="#2A2321" stroke-width="3"/>' +
-        '<text x="' + it[1] + '" y="' + (it[2] + it[3] * .36) + '" text-anchor="middle" font-size="' + it[3] * 1.05 + '" class="hn">' + it[0] + '</text></g>';
-    });
-    // 羽
-    o += '<g class="fl" style="animation-delay:-2s"><path d="M330 190c-26-8-40-30-38-52 18 4 34 18 38 52z" fill="#fff" stroke="#2A2321" stroke-width="3"/><path d="M330 190c10-24 32-36 52-32-4 18-20 32-52 32z" fill="#fff" stroke="#2A2321" stroke-width="3"/></g>';
-    [[40, 200, 10], [200, 40, 12], [370, 230, 9], [170, 360, 8], [60, 40, 7]].forEach(function (s) {
-      o += '<path class="tw" d="M' + s[0] + ' ' + (s[1] - s[2]) + 'Q' + (s[0] + s[2] * .2) + ' ' + (s[1] - s[2] * .2) + ' ' + (s[0] + s[2]) + ' ' + s[1] + 'Q' + (s[0] + s[2] * .2) + ' ' + (s[1] + s[2] * .2) + ' ' + s[0] + ' ' + (s[1] + s[2]) + 'Q' + (s[0] - s[2] * .2) + ' ' + (s[1] + s[2] * .2) + ' ' + (s[0] - s[2]) + ' ' + s[1] + 'Q' + (s[0] - s[2] * .2) + ' ' + (s[1] - s[2] * .2) + ' ' + s[0] + ' ' + (s[1] - s[2]) + 'Z" fill="#F5D66D" stroke="#2A2321" stroke-width="2.5"/>';
-    });
-    $('#heroArt').innerHTML = o;
-  })();
+/* ---------- 辞典 ---------- */
+var P={};
+P.jiten=function(){
+var all={};Object.keys(D.dict).forEach(function(n){all[n]=1});Object.keys(D.fact).forEach(function(n){all[n]=1});var tm={};C.sp.forEach(function(m){var n=tnum(m);all[n]=1;tm[n]=C.hm(m)});
+var L=Object.keys(all).sort(function(a,b){var o=[0,4,3,1,2];return (o[a.length]||9)-(o[b.length]||9)||(a<b?-1:1)}).map(function(n){var c=comp(n),v=D.nar[n],f=D.fact[n];return {n:n,c:c,v:v,f:f,t:tm[n],s:shape(n),x:n+c.t+c.r+(f?f[0]:'')+(v?v.s+v.v.map(function(r){return r[1]}).join(''):'')+(D.love[n]?'恋愛 恋 片思い 復縁 '+D.love[n][1]:'')}});
+var HP=[[/ツインレイ|ツインソウル|サイレント/,'「ツインレイ」や「サイレント」は、特別な縁を語る人たちの言葉です。数字との決まった結びつきは見つからなかったので、この辞典ではあつかっていません。連絡がないときは、数字よりも、相手の事情と自分の気持ちのほうを大事にしてください。',6],[/れんあい|恋|縁結び|えんむすび|良縁|片思|かたおも|ふくえん|復縁|けっこん|ケッコン|結婚|好きな人/,'恋愛について書かれた読みのある数字です。相手の気持ちは、数字ではわかりません。',6],[/しごと|仕事|転職|就職|勉強|受験|学校/,'仕事や目標の話をしている語り手がいる数字です。ほかの数字にも、仕事や学ぶことの問いがついています。',-1],[/おかね|お金|金運|収入|宝くじ|借金|貯金/,'お金や豊かさの話をしている語り手がいる数字です。お金の判断は、数字ではなく、家計や専門の窓口と相談してください。',-1],[/不安|怖|こわ|不吉|悪/,'こわい意味をさがしているなら、「よく聞く話」を先にどうぞ。',0],[/妊娠|病|体調|健康/,'体のことは、数字ではわかりません。気になることは、病院や薬局に相談してください。',9]];
+var G=[['zoro','ゾロ目',function(i){return i.s==='zoro'}],['line','階段とくり返し',function(i){return /up|down|abab|aba|mir|two/.test(i.s)&&i.n.length>2}],['one','ひとけた',function(i){return i.n.length===1}],['clock','時計の54',function(i){return i.t}],['life','暮らしの数字',function(i){return i.f}],['nar','語り手をくらべる',function(i){return i.v}],['all','ぜんぶ',function(){return true}]],g='zoro',q='',more=false,lim=innerWidth<620?10:24;
+$('#gs').innerHTML=G.map(function(x){return '<button type="button" data-g="'+x[0]+'" aria-pressed="'+(x[0]===g)+'">'+x[1]+' <i>'+L.filter(x[2]).length+'</i></button>'}).join('');
+var KW=[[/別れ|失恋|離婚/,'別れ','love'],[/ふくえん|復縁|よりを戻|元カ/,'復縁','love'],[/れんあい|恋|縁結び|えんむすび|良縁|片思|かたおも|好きな人|彼氏|彼女|出会い|出逢い|縁結び|えんむすび|良縁/,'恋愛','love'],[/けっこん|ケッコン|結婚|プロポーズ/,'結婚','love'],[/しごと|仕事|転職|就職|勉強|受験|学校/,'仕事',1],[/おかね|お金|金運|宝くじ|収入|借金|貯金/,'お金',2],[/ひっこし|引っ?越/,'変化',''],[/へんか/,'変化',''],[/ゆたか|豊か/,'豊かさ',''],[/スリーセブン/,'777',''],[/ラッキーセブン/,'7',''],[/はじまり|始ま/,'始まり',''],[/てばな|手放/,'手放','']],hit=null,sub=null;
+function mk(t,w){return esc(t).split(esc(w)).join('<mark>'+esc(w)+'</mark>')}
+function draw(){var qq=q,mode='',kw=q&&!/^\d+$/.test(q)&&KW.filter(function(x){return x[0].test(q)})[0];hit=null;sub=null;var r2=[],h2='';if(kw){qq=kw[1];mode=kw[2]}
+var F=G.filter(function(x){return x[0]===g})[0][2],r;if(!q)r=L.filter(F);else if(/^\d+$/.test(qq))r=L.filter(function(i){return i.n.indexOf(qq)>=0}).sort(function(a,b){return (b.n===qq)-(a.n===qq)||(b.n.indexOf(qq)===0)-(a.n.indexOf(qq)===0)||a.n.length-b.n.length});else if(mode==='love'){r=L.filter(function(i){return D.love[i.n]});if(qq!=='恋愛'){r2=r.filter(function(i){return D.love[i.n][1].indexOf(qq)<0});r=r.filter(function(i){return D.love[i.n][1].indexOf(qq)>=0});h2='恋愛の読みがある、ほかの数字'}sub=function(i){return mk(D.love[i.n][1],qq)+'<em>'+esc(wn(D.love[i.n][0]))+'</em>'};hit=function(i){return '<p class="i2"><span class="tag cn">恋愛では</span>'+mk(D.love[i.n][1],qq)+'。<span class="small">'+esc(D.love[i.n][0])+'</span></p>'}}
+else if(mode===1||mode===2){var RX=mode===1?/仕事|働|努力|成功|目標|計画|実り|達成|挑戦/:/お金|金運|収入|豊か|財|富/,fv=function(i){var wk=D.work[i.n]&&D.work[i.n][mode-1];return wk?[wn(wk[0]),wk[1]]:i.v&&(RX.test(i.v.s)?[['',i.v.s]]:i.v.v.filter(function(v){return RX.test(v[1])}))[0]};r=L.filter(fv);r.sort(function(a,b){var R=mode===1?/仕事/:/お金|金運|収入/;var W=function(i){return D.work[i.n]&&D.work[i.n][mode-1]?2:R.test(fv(i)[1])?1:0};return W(b)-W(a)||a.n.length-b.n.length||(a.n<b.n?-1:1)});var mr=function(t){return esc(t).replace(new RegExp(RX.source,'g'),'<mark>$&</mark>')};sub=function(i){var f=fv(i);return mr(f[1])+(f[0]?'<em>'+esc((D.who[f[0]]||[f[0]])[0])+'</em>':'')};hit=function(i){var z=scenes(i.n)[mode],a=fv(i);return '<p class="i2"><span class="tag cn">'+(a[0]?esc((D.who[a[0]]||[a[0]])[0]):'語り手')+'</span>'+mr(a[1])+'</p><p class="i2"><span class="tag cy">問い</span>'+z[1]+'</p>'}}
+else{r=L.filter(function(i){return i.x.indexOf(qq)>=0});sub=function(i){if(!i.v||i.v.s.indexOf(qq)>=0)return i.v?mk(i.v.s,qq):'';var a=i.v.v.filter(function(v){return v[1].indexOf(qq)>=0})[0];return a?mk(a[1],qq):''};hit=function(i){var a=i.v&&i.v.v.filter(function(v){return v[1].indexOf(qq)>=0})[0];return a?'<p class="i2"><span class="tag cn">'+esc((D.who[a[0]]||[a[0]])[0])+'</span>'+mk(a[1],qq)+'</p>':''}}
+var z=more||r.length<=lim+6?r:r.slice(0,lim);$('#gn').textContent=r.length+'件'+(q?'(ぜんぶの中から)':'');
+var hp=q&&HP.filter(function(x){return x[0].test(q)})[0],mh=q&&!/^\d+$/.test(q)?D.myth.filter(function(x){return (x[0]+x[1]+x[2]).indexOf(q)>=0}):[];if(hp&&hp[2]>=0&&mh.indexOf(D.myth[hp[2]])<0)mh.unshift(D.myth[hp[2]]);if(hp&&hp[2]<0)mh=[];$('#lh').innerHTML=(hp?'<p>'+hp[1]+'</p>':'')+(mh.length?'<div class="ac">'+mh.slice(0,3).map(function(x){return '<details><summary><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></summary><p>'+esc(x[2])+' '+lnk(x[3])+'</p></details>'}).join('')+'</div>':'');$('#lh').hidden=!hp&&!mh.length;if(!r.length&&mh.length)$('#gn').textContent='よく聞く話に'+mh.length+'件';var it1=function(i){return '<details class="it"><summary><span class="nm">'+(g==='clock'&&!q&&i.t?i.t:i.n)+'</span><span class="it-t">'+(i.v||i.n.length===1?'<span class="im">'+esc(i.v?i.v.s.replace(/\(.*\)/,''):D.d1s[+i.n])+'</span>':esc(i.c.t))+(sub&&sub(i)?'<small>'+sub(i)+'</small>':i.v||i.n.length===1?'<small class="my0">'+esc(i.c.t)+'</small>':'')+'</span></summary><div>'+(hit?hit(i):'')+'<p>'+(i.v||i.n.length===1?'<b>'+esc(i.c.t)+'。</b>':'')+esc(i.c.r)+'</p>'+(i.v?'<p class="i2"><span class="tag cn">語り手</span>'+(i.v.d?esc(i.v.d):esc((D.who[i.v.v[0][0]]||[i.v.v[0][0]])[0])+'の読みは、'+esc(i.v.v[0][1])+'。')+'</p>':'')+(i.f?'<p class="i2"><span class="tag cr">記録</span>'+esc(i.f[0])+'</p>':'')+'<button type="button" class="btn btn-s btn-g" data-n="'+(i.t&&g==='clock'&&!q?i.t:i.n)+'">くわしく読む</button></div></details>'};$('#list').innerHTML=z.map(it1).join('')+(r2.length?'<h4 class="r2h">'+h2+' <span>'+r2.length+'件</span></h4><div class="list">'+r2.map(it1).join('')+'</div>':'')||(hp||mh.length?'':'<p class="none">見つかりませんでした。'+(/^\d{1,9}$/.test(q)?'<button type="button" class="btn btn-s" data-n="'+q+'">'+q+'を読みとく</button>':'数字か、短い言葉で探してみてください。<span class="seg cd">'+['変化','豊かさ','始まり','復縁','仕事','777'].map(function(x){return '<button type="button" data-q="'+x+'">'+x+'</button>'}).join('')+'</span>')+'</p>');
+$('#moreB').hidden=more||r.length<=lim+6;$('#moreB').textContent='のこり'+(r.length-lim)+'件も見る'}
+$('#gs').onclick=function(e){var b=e.target.closest('button');if(!b)return;g=b.dataset.g;more=false;q='';$('#lq').value='';$$('#gs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()};
+$('#lq').oninput=function(){q=this.value.trim().replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/^[\d\s]+$/,function(x){return x.replace(/\s+/g,'')}).replace(/^0(\d)[:：]/,'$1:').replace(/^(\d+)[:：](\d+)$/,'$1$2');more=false;$$('#gs button').forEach(function(x){x.setAttribute('aria-pressed',!q&&x.dataset.g===g)});draw()};
+$('#list').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b){$('#lq').value=b.dataset.q;$('#lq').oninput();$('#lq').focus()}});
+$('#moreB').onclick=function(){more=true;draw();var x=$$('#list summary')[lim];x&&x.focus()};draw();
+/* 一けた */
+var HD=['バーチュー 2017','グレイ','ウォルムズリー','バリエット 1908'];
+$('#d10').innerHTML='<table class="tb"><caption class="vh">一けたの数字を、語り手がどう読むか</caption><thead><tr><th scope="col">数字</th><th scope="col">Myonの見出し</th>'+HD.map(function(h,i){return '<th scope="col">'+h+'</th>'}).join('')+'</tr></thead><tbody>'+D.d10.map(function(r,i){return '<tr><th scope="row"><button type="button" class="dn" data-n="'+i+'" aria-label="'+i+'をひらく">'+i+'</button></th><td data-l="Myonの見出し" class="my"><b>'+K[i]+'</b><span>'+D.dig[i].w+'</span></td>'+r.map(function(x,j){return '<td data-l="'+HD[j]+'">'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table><p class="small">出典: '+lnk(DU[0](0),'バーチューのブログ(日本語版)')+' '+lnk(DU[1],'グレイの取材記事')+' '+lnk(DU[2],'ウォルムズリーのブログ')+' '+lnk(DU[3],'バリエットの本(1908年)')+'</p>';
+/* 国 */
+var ks=['4','6','7','8','9','13','666'],kc='4';function land(){$('#lnB').innerHTML=ks.map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="'+(k===kc)+'">'+(k==='13'?'13と17':k)+'</button>'}).join('');var A=D.land.filter(function(x){return x[0]===kc||kc==='13'&&x[0]==='17'}),an=A.filter(function(x){return x[1]==='エンジェルナンバー'})[0];$('#lnR').innerHTML=A.filter(function(x){return x!==an}).map(function(x){return '<li class="ln l'+(x[2]+1)+'"><i aria-hidden="true"></i><p><b>'+x[1]+'</b><span class="fe">'+['避ける','まざる','好まれる'][x[2]+1]+'</span></p><p>'+esc(x[3])+' '+lnk(x[4],'出典')+'</p></li>'}).join('');$('#lnA').innerHTML=an?'<b>エンジェルナンバーでは</b>'+esc(an[3])+' '+lnk(an[4],'出典'):'';$('#lnA').hidden=!an}
+$('#lnB').onclick=function(e){var b=e.target.closest('button');if(b){kc=b.dataset.k;land();$('#lnB [data-k="'+kc+'"]').focus()}};land()};
 
-  /* ---------- 今日のナンバー(日付ごとに同じ) ---------- */
-  (function () {
-    var t = new Date(), k = t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate(), h = k;
-    h = (h ^ (h >>> 7)) * 2654435761 >>> 0;
-    var d = DICT[h % DICT.length];
-    $('#todayN').innerHTML = '<div class="tn"><p class="kicker">Today\'s number</p><p class="tn-t">今日のエンジェルナンバー</p>' +
-      '<button class="tn-n" data-n="' + d[0] + '"><span class="en">' + d[0] + '</span><span class="tn-k">' + d[1] + '</span><span class="tn-go">意味を見る →</span></button>' +
-      '<p class="small">日付ごとに1つ選ばれます。今日の気持ちと照らしてみて。</p></div>';
-  })();
+/* ---------- ノート ---------- */
+var PL=['時計','レシート','車','スマホ','番号札','そのほか'];
+function ld(d){return d.getFullYear()+'-'+C.pad(d.getMonth()+1)+'-'+C.pad(d.getDate())+'T'+C.pad(d.getHours())+':'+C.pad(d.getMinutes())}
+function form(id,n,t){var d=new Date();return '<form class="lf" data-id="'+id+'" novalidate>'+(id==='n'?'<label class="f1">見た数字<input class="field" name="n" inputmode="text" maxlength="12" autocomplete="off" placeholder="例 11:11、777"></label>':'<input type="hidden" name="n" value="'+esc(t||n)+'">')+'<fieldset class="pl"><legend>どこで見た?</legend>'+PL.map(function(p,i){return '<label><input type="radio" name="p'+id+'" value="'+p+'"'+((t||(times(n||'')&&!times(n||'').bad)?p==='時計':i===0)?' checked':'')+'><span>'+p+'</span></label>'}).join('')+'</fieldset><p class="small phn" aria-live="polite"></p><label class="f2">そのとき、考えていたこと(書かなくても大丈夫)<input class="field" name="w" maxlength="80" autocomplete="off" placeholder="例 晩ごはん、あの返事"></label><details class="dtm"><summary>いま見たのでなければ、日時をなおす</summary><label>見た日時<input class="field" type="datetime-local" name="d" max="'+ld(d)+'" value="'+ld(d)+'"></label></details><div class="act"><button class="btn btn-s" type="submit">ノートに書く</button></div><p class="msg" role="alert"></p></form>'}
+function wire(box,id){$('form',box).onsubmit=function(e){e.preventDefault();var f=this,raw=f.n.value,q=norm(raw),m=$('.msg',f);if(!q.n||q.n.length>9){m.textContent='1けたから9けたの数字を入れてください。';f.n.focus&&f.n.focus();return}var p=($('[name=p'+id+']:checked',f)||{}).value||PL[5],t=times(q.n);var it={id:Date.now(),n:q.n,p:p,w:f.w.value.trim(),d:(function(){var z=new Date($('.dtm',f).open&&f.d.value||NaN);return isNaN(z)||z>new Date()?new Date():z})().toISOString()};if(t&&!t.bad&&p==='時計')it.t=t.t;log.unshift(it);var ok=save(LK,log);hero.set({me:mins(),num:null,g:null,lit:null});seg('all');if(!$('#kinds [data-g=me]')){$('#kinds').insertAdjacentHTML('beforeend','<button type="button" data-g="me" aria-pressed="false">わたしが見た窓</button>')}toast(ok?'ノートに書きました':'この端末には保存できませんでした');if(id==='q'){box.hidden=true;$('#rLog').setAttribute('aria-expanded','false');$('#rLog').focus();if(done.note)P.note()}else{P.note();$('#p-note .field').focus()}}}
+function fd(s){var d=new Date(s);return isNaN(d)?'':(d.getMonth()+1)+'月'+d.getDate()+'日 '+C.hm(d.getHours()*60+d.getMinutes())}
+var undo=null;
+function band(){var b=[['朝',5,11],['昼',11,17],['夜',17,23],['真夜中',23,29]],k=[0,0,0,0],w=[];log.forEach(function(x){var h=x.t!=null?Math.floor(x.t/60):new Date(x.d).getHours();b.forEach(function(q,i){if(h>=q[1]&&h<q[2]||h+24>=q[1]&&h+24<q[2])k[i]++});if(x.w&&w.indexOf(x.w)<0)w.push(x.w)});if(log.length<7)return '';var m=Math.max.apply(null,k),t=b.filter(function(q,i){return k[i]===m}).map(function(q){return q[0]});return '<p class="bd">目が合うのは、<b>'+t.join('と')+'</b>が多いようです。'+(w.length>1?'そのとき考えていたのは、'+w.slice(0,3).map(function(q){return '「'+esc(q)+'」'}).join('')+(w.length>3?'など。':'。')+'並べると、気にしていることが見えてきませんか。':'')+'</p>'}
+P.note=function(){var b=$('#nform');if(!b.innerHTML||b.dataset.r!==String(log.length)){b.innerHTML=form('n');wire(b,'n');b.dataset.r=log.length;var ni=$('[name=n]',b),man=false;$('.pl',b).onchange=function(){man=true};ni.oninput=function(){if(man)return;var w=norm(this.value).n,t=times(w);$$('.pl input',b)[t&&!t.bad||!w?0:1].checked=true;var hn2=$('.phn',b);hn2.textContent=t&&!t.bad||!w?'':'時計には出ない数字なので、「レシート」を選んでおきました。ちがうときは、えらびなおしてください。'}}
+var c={},pl={};log.forEach(function(x){c[x.n]=(c[x.n]||0)+1;pl[x.p]=(pl[x.p]||0)+1});var tp=Object.keys(c).sort(function(a,b){return c[b]-c[a]});
+$('#nsum').innerHTML=log.length?'<p class="big"><b>'+log.length+'</b>回、数字と目が合いました。'+(c[tp[0]]>1?'いちばん多いのは '+tp.filter(function(n){return c[n]===c[tp[0]]}).slice(0,4).map(function(n){return '<button type="button" class="tl" data-n="'+n+'">'+n+'</button>'}).join('、')+' で'+c[tp[0]]+'回。':'')+'</p><ul class="bars">'+PL.filter(function(p){return pl[p]}).map(function(p){return '<li><span>'+p+'</span><i style="width:'+(pl[p]/log.length*100)+'%"></i><b>'+pl[p]+'</b></li>'}).join('')+'</ul>'+band():'<div class="emp">'+C.num('1111')+'<p>まだ、まっ暗な街です。数字を見たら、ひとつ書いてみてください。時計で見た時刻は、上の街の窓がピンクに灯ります。</p></div>';
+$('#nlist').innerHTML=log.slice(0,60).map(function(x){return '<li><button type="button" class="nm" data-n="'+(x.t!=null?C.hm(x.t):x.n)+'">'+(x.t!=null?C.hm(x.t):x.n)+'</button><p><span>'+(x.t!=null?fd(x.d).split(' ')[0]:fd(x.d))+'・'+esc(x.p)+'</span>'+(x.w?esc(x.w):'')+'</p><button type="button" class="del" data-id="'+x.id+'" aria-label="'+x.n+'の記録を消す">消す</button></li>'}).join('');
+$('#nact').hidden=!log.length&&!undo;$('#nund').hidden=!undo;$('#nsv').hidden=!log.length;exp()};
+$('#nlist').onclick=function(e){var b=e.target.closest('.del');if(!b)return;var i=log.findIndex(function(x){return x.id===+b.dataset.id});if(i<0)return;undo=[i,log[i]];log.splice(i,1);save(LK,log);hero.set({me:mins()});P.note();toast('消しました。「もとにもどす」で戻せます');$('#nund').focus()};
+$('#nund').onclick=function(){if(!undo)return;log.splice(undo[0],0,undo[1]);undo=null;save(LK,log);hero.set({me:mins()});P.note();toast('もとにもどしました')};
+$('#nsv').onclick=function(){var t=log.map(function(x){return fd(x.d)+'\t'+(x.t!=null?C.hm(x.t):x.n)+'\t'+x.p+'\t'+x.w}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+'日時\t数字\t場所\tメモ\n'+t],{type:'text/plain'}));a.download='angel-number-note.txt';document.body.appendChild(a);a.click();a.remove();toast('文字のファイルに保存しました')};
+/* 七日間のくらべっこ */
+function ctl(a){var L=a.length,x;do{x='';for(var i=0;i<L;i++)x+=Math.floor(Math.random()*(i?10:9)+(i?0:1));if(L>2&&times(a)&&!times(a).bad){var m=Math.floor(Math.random()*960)+420;if(L===3)m=Math.floor(Math.random()*180)+420;x=C.hm(m).replace(':','')}}while(x===a||D.dict[x]||x===String(new Date().getMonth()+1)+C.pad(new Date().getDate())||shape(x)!=='mix'&&L>2||x.length!==L);return x}
+function exp(){var E=load(EK,null),b=$('#exp');if(!E||!E.a){b.innerHTML='<form id="ef" novalidate><label>よく見る数字(2けたから4けた)<input class="field" name="a" inputmode="numeric" maxlength="5" value="'+(log[0]&&log[0].n.length>2&&log[0].n.length<5?log[0].n:'1111')+'"></label><button class="btn btn-s" type="submit">くらべる相手を選ぶ</button><p class="msg" role="alert"></p></form>';$('#ef').onsubmit=function(e){e.preventDefault();var n=norm(this.a.value).n;if(n.length<2||n.length>4){$('.msg',this).textContent='2けたから4けたの数字を入れてください。';return}save(EK,{a:n,b:ctl(n),x:0,y:0,s:new Date().toISOString()});exp();$('#exp .ex button').focus()};return}
+var dy=Math.floor((Date.now()-new Date(E.s))/864e5)+1;if(dy>7){fin(E,b);return}b.innerHTML='<p class="small"><b>'+dy+'日目</b>。見かけたら、どちらも同じように押します。7日たつと、結果が出ます。</p><div class="ex2">'+[['a','x'],['b','y']].map(function(k,i){return '<div class="ex"><p>'+(i?'くらべる数字':'よく見る数字')+'</p><b class="nm">'+E[k[0]]+'</b><p class="ct"><b>'+E[k[1]]+'</b>回</p><button type="button" class="btn btn-s'+(i?' btn-g':'')+'" data-k="'+k[1]+'" aria-label="'+E[k[0]]+'を見た">見た</button></div>'}).join('')+'</div>'+(E.x+E.y>=8?'<p class="dv"><b>ここまで</b>'+(Math.abs(E.x-E.y)<=2?'ほとんど同じ回数です。気にしていない数字も、数えはじめると見つかります。':E.x>E.y?E.a+'のほうが多く見つかりました。気にしている数字は、目が先に見つけます。相手の数字も、同じくらい探せていましたか。':'相手の'+E.b+'のほうが多く見つかりました。「よく見る」は、数えてみると変わることがあります。')+'</p>':'')+''+(E.l?'<button type="button" class="lk" id="exU">いまの1回を取り消す</button> ':'')+'<button type="button" class="lk" id="exR">最初からやりなおす</button>';
+b.onclick=function(e){var q=e.target.closest('[data-k]');if(q){E[q.dataset.k]++;E.l=q.dataset.k;save(EK,E);var k=q.dataset.k;exp();$('#exp [data-k='+k+']').focus()}if(e.target.id==='exU'&&E.l){E[E.l]--;E.l='';save(EK,E);exp()}if(e.target.id==='exR'){save(EK,{});exp()}}}
 
-  /* ---------- 一覧 ---------- */
-  var GROUPS = [['zoro3', '3けたのゾロ目', function (n) { return n.length === 3 && /^(\d)\1+$/.test(n); }],
-    ['zoro4', '4けたのゾロ目', function (n) { return n.length === 4 && /^(\d)\1+$/.test(n); }],
-    ['other', '並びの数字', function (n) { return !/^(\d)\1+$/.test(n); }]];
-  var gsel = 'zoro3';
-  function renderDict() {
-    $('#tabs').innerHTML = GROUPS.map(function (g) { return '<button role="tab" aria-selected="' + (g[0] === gsel) + '" data-g="' + g[0] + '">' + g[1] + '</button>'; }).join('');
-    var f = GROUPS.filter(function (g) { return g[0] === gsel; })[0][2];
-    $('#dict').innerHTML = DICT.filter(function (d) { return f(d[0]); }).map(function (d, i) {
-      return '<a class="di" href="#' + d[0] + '" data-n="' + d[0] + '" style="--bg:' + BLOBS[i % 5] + '"><span class="en">' + d[0] + '</span><b>' + d[1] + '</b><span class="di-m">' + d[2] + '</span></a>';
-    }).join('');
-  }
-  $('#tabs').onclick = function (e) { var b = e.target.closest('[data-g]'); if (!b) return; gsel = b.dataset.g; renderDict(); };
-  renderDict();
+function fin(E,b){var t=E.x+E.y,m=Math.max(E.x,E.y,1),g=Math.abs(E.x-E.y);b.innerHTML='<div class="fin" tabindex="-1"><p class="big">七日間の、結果</p><ul>'+[['a','x'],['b','y']].map(function(k,i){return '<li><b class="nm">'+E[k[0]]+'</b><i class="'+(i?'j':'')+'" style="width:'+(E[k[1]]/m*100)+'%"></i><span>'+E[k[1]]+'回</span></li>'}).join('')+'</ul><p><b>言えそうなこと</b> '+(t<4?'どちらも、あまり見かけませんでした。「いつも見る」と思っていても、数えると、このくらいのことがあります。':g<=2?'ほとんど同じ回数でした。気にしていない数字も、数えはじめると見つかります。':E.x>E.y?E.a+'のほうが、多く見つかりました。気にしている数字は、目が先に見つけます。':'相手の'+E.b+'のほうが、多く見つかりました。「よく見る」は、数えてみると変わることがあります。')+'</p><p><b>言えないこと</b> 七日間、ひとりの記録なので、数字に特別な力があるかどうかは、これではわかりません。</p><div class="act"><button type="button" class="btn btn-s" id="exN">べつの数字で、もういちど</button><button type="button" class="btn btn-s btn-g" id="exL">結果をノートに書く</button></div></div>';
+$('#exN').onclick=function(){save(EK,{});exp();$('#ef .field').value='';$('#ef .field').focus()};$('#exL').onclick=function(){log.unshift({id:Date.now(),n:E.a,p:'そのほか',w:'七日間のくらべっこ '+E.a+'は'+E.x+'回、'+E.b+'は'+E.y+'回',d:new Date().toISOString()});toast(save(LK,log)?'ノートに書きました':'この端末には保存できませんでした');save(EK,{});P.note()}}
 
-  $('#digits').innerHTML = Object.keys(DIG).map(function (c) {
-    return '<button class="dg" data-n="' + c + c + c + '" style="--bg:' + BLOBS[+c % 5] + '"><span class="en">' + c + '</span><b>' + DIG[c][0] + '</b><span>' + DIG[c][1] + '</span></button>';
-  }).join('');
+/* ---------- なぜ、よく見る? ---------- */
+P.naze=function(){
+var c2=C.make($('#city2'),{}),N=$('#sn');c2.set({now:null});
+function pct(p){return p>.995?'99%以上':p<.01?(p*100).toFixed(1)+'%':Math.round(p*100)+'%'}
+function tab1(){var n=+N.value,a=function(k,d){return 1-Math.pow(1-k/960,n*d)};$('#snV').textContent=n;$('#stb').innerHTML=[['一日で、光る窓のどれか',a(24,1)],['一日で、11:11',a(1,1)],['一週間で、11:11',a(1,7)],['30日で、11:11',a(1,30)]].map(function(x){return '<li><span>'+x[0]+'</span><i><em style="width:'+Math.max(1,x[1]*100)+'%"></em></i><b>'+pct(x[1])+'</b></li>'}).join('')}
+N.oninput=tab1;tab1();
+function one(){var o=[];for(var i=0;i<+N.value;i++)o.push(420+Math.floor(Math.random()*960));return o}
+$('#s1').onclick=function(){var o=one(),h=o.filter(function(m){return C.kind(m).length});c2.set({lit:o});$('#s30').setAttribute('aria-pressed','false');$('#sr').innerHTML='<p class="big">'+o.length+'回見て、光る窓に <span class="nw"><b>'+h.length+'</b>回。</span></p><p>'+(h.length?h.sort(function(a,b){return a-b}).filter(function(m,i){return h.indexOf(m)===i}).map(function(m){var q=h.filter(function(x){return x===m}).length;return '<button type="button" class="tl" data-n="'+C.hm(m)+'">'+C.hm(m)+'</button>'+(q>1?'<small>×'+q+'</small>':'')}).join(' '):'きょうは、ひとつも合いませんでした。そんな日もあります。')+'</p>'};
+$('#s30').onclick=function(){var o=[],e=0,al=[],mx=1;for(var i=0;i<30;i++){var d=one(),h=d.filter(function(m){return C.kind(m).length}),z=h.indexOf(671)>=0;if(z)e++;o.push([h.length,z]);al=al.concat(h);mx=Math.max(mx,h.length)}c2.set({lit:al});var tot=o.reduce(function(a,b){return a+b[0]},0);$('#sr').innerHTML='<p class="big">30日で、光る窓に <span class="nw"><b>'+tot+'</b>回。</span>11:11に会ったのは <span class="nw"><b>'+e+'</b>日。</span></p><div class="d30" role="img" aria-label="30日ぶんの棒グラフ。一日に合った回数">'+o.map(function(x){return '<i class="'+(x[1]?'el':'')+'" style="height:'+(x[0]/mx*100)+'%"></i>'}).join('')+'</div><p class="small">棒が一日ぶん。オレンジは、11:11に会った日です。</p>'};
+$('#s1').click();
+$('#stu').innerHTML=D.study.map(function(x){return '<li><h4>'+esc(x[0])+'</h4><p>'+esc(x[1])+'</p><p class="small">'+lnk(x[3],x[2])+(x[4]?' '+esc(x[4]):'')+'</p></li>'}).join('');
+game()};
+/* 街角の実験 */
+function game(){var A='1111',B,run=0,st=$('#gst'),ui=$('#gui');
+function car(n,i){var c=['#E87950','#7FA9D9','#F5D66D','#78966B','#D985A5','#EDE6DA','#5B5470'][i%7],s=n.length===4?n.slice(0,2)+'-'+n.slice(2):n,v=i%3;return '<svg viewBox="0 0 200 112" aria-hidden="true"><path d="'+(v===0?'M14 78V52q0-8 9-10l22-4 20-22q4-4 10-4h52q8 0 12 6l16 22 24 5q9 2 9 11v20z':v===1?'M12 78V22q0-10 10-10h116q10 0 16 8l20 26 8 4q8 3 8 11v17z':'M12 78V46q0-8 8-9l20-3 16-16q4-4 10-4h74q8 0 11 6l10 18 21 6q8 2 8 11v23z')+'" fill="'+c+'" stroke="#2A2321" stroke-width="3" stroke-linejoin="round"/><path d="'+(v===1?'M26 24h42v20H26zM78 24h44v20H78zM132 24h12l14 20h-26z':'M60 40l14-16h22v16zM104 24h24l12 16h-36z')+'" fill="#E8F4FA" stroke="#2A2321" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="82" r="15" fill="#2A2321"/><circle cx="50" cy="82" r="6" fill="#EDE6DA"/><circle cx="154" cy="82" r="15" fill="#2A2321"/><circle cx="154" cy="82" r="6" fill="#EDE6DA"/><rect x="70" y="50" width="66" height="30" rx="3" fill="#fff" stroke="#2A2321" stroke-width="2.5"/><text x="103" y="72" text-anchor="middle" font-size="20" font-weight="900" fill="#1F5B3A" font-family="Arial,sans-serif">'+s+'</text></svg>'}
+function rnd(){var x;do{x=String(1000+Math.floor(Math.random()*9000))}while(shape(x)!=='mix'||x===B);return x}
+function intro(){st.innerHTML='<div class="g0">'+car('1111',1)+'</div>';ui.innerHTML='<p>車が24台、通ります。<b>「11-11」が何台いるか</b>、数えてください。25秒くらいで終わります。</p><button type="button" class="btn" id="gGo">はじめる</button>';$('#gGo').onclick=start}
+function start(){run++;var me=run,k=3+Math.floor(Math.random()*2),o=[];B=null;B=rnd();for(var i=0;i<k;i++)o.push(A,B);while(o.length<24)o.push(rnd());do{for(i=23;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t}}while(o.some(function(x,i){return i&&(x===A||x===B)&&(o[i-1]===x)}));
+st.innerHTML='';ui.innerHTML='<p aria-live="polite"><b>「11-11」</b>をさがして。<span id="gN">1</span>/24台</p><button type="button" class="lk" id="gQ">やめる</button>';$('#gQ').onclick=function(){run++;intro();$('#gGo').focus()};$('#gQ').focus();var i2=0;(function next(){if(me!==run)return;if(i2>=24){setTimeout(function(){me===run&&ask(k)},still()?300:1500);return}$('#gN').textContent=i2+1;var d=document.createElement('div');d.className='car'+(still()?' stl':'');d.innerHTML=car(o[i2],i2*5+me);if(still())st.innerHTML='';st.appendChild(d);d.onanimationend=function(){d.remove()};i2++;setTimeout(next,still()?1100:980)})()}
+function ask(k){st.innerHTML='<div class="g0 two">'+car(A,1)+car(B,3)+'</div>';ui.innerHTML='<form id="gF"><p>何台、いましたか。じつは、もうひとつ聞きます。</p><div class="gq"><label>11-11 は<select class="field" name="a">'+opt()+'</select></label><label>'+B.slice(0,2)+'-'+B.slice(2)+' は<select class="field" name="b">'+opt()+'</select></label></div><button class="btn" type="submit">答えあわせ</button><p class="msg" role="alert"></p></form>';$('#gF select').focus();$('#gF').onsubmit=function(e){e.preventDefault();if(this.a.value===''||this.b.value===''){$('.msg',this).textContent='両方の台数をえらんでください。だいたいで大丈夫です。';return}var a=+this.a.value,b=+this.b.value;ui.innerHTML='<div role="status" tabindex="-1" id="gR"><p class="big">どちらも、<b>'+k+'</b>台でした。</p><p>'+(a===k&&b===k?'両方とも、ぴったりです。探していなかったほうまで覚えていたのは、すごい目です。':a===b?'どちらも'+a+'台と答えましたね。多い少ないの差は、感じなかったようです。もういちど、数えることに集中すると、変わるかもしれません。':a>b?'「11-11」は'+a+'台、もうひとつは'+b+'台と答えましたね。同じ回数だけ通ったのに、探していた数字のほうが、多く残りました。「よく見る」と感じるしくみのひとつです。':'「11-11」は'+a+'台、もうひとつは'+b+'台。探していないほうが、多く残りました。「もうひとつ聞きます」と言われて、多めに見積もったのかもしれません。')+'</p></div><button type="button" class="btn btn-g" id="gA">もういちど</button>';$('#gR').focus();$('#gA').onclick=start}}
+function opt(){var s='<option value="">えらぶ</option>';for(var i=0;i<=8;i++)s+='<option value="'+i+'">'+i+'台</option>';return s}
+intro()}
 
-  // URL の #1111 で直接開く
-  var h0 = norm(location.hash.slice(1)); if (h0) lookup(h0);
+/* ---------- 来た道・話 ---------- */
+var KN={n:['語り手','cn'],r:['記録・研究','cr'],k:['暮らし','ck']};
+P.michi=function(){$('#tl').innerHTML=D.tl.map(function(x,i){return '<li class="t-'+x[1]+'">'+ART(i)+'<div><p class="yr">'+x[0]+'<span class="tag '+KN[x[1]][1]+'">'+KN[x[1]][0]+'</span></p><h4>'+ph(x[2])+'</h4><p>'+esc(x[3])+' '+(x[4]?lnk(x[4],x[7]):x[6]?'<span class="small ib">'+x[6]+'</span>':'')+' '+lnk(x[5],x[8])+'</p></div></li>'}).join('');
+$('#shelf2').innerHTML=D.shelf2.map(function(x){return '<li><b>'+ph(x[0])+'</b><p>'+esc(x[1])+' '+lnk(x[2])+'</p></li>'}).join('');$('#shelf').innerHTML=D.shelf.map(function(x){return '<li><p class="small">'+x[1]+'</p><h4>'+esc(x[0])+'</h4><p>'+esc(x[2])+' '+lnk(x[3],'出典')+'</p><p class="small">'+esc(x[4])+'</p></li>'}).join('')};
+P.hanashi=function(){$('#my').innerHTML=D.myth.map(function(x,i){return '<details'+(i?'':' open')+'><summary><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></summary><p>'+esc(x[2])+' '+lnk(x[3],'出典')+'</p></details>'}).join('')};
+
+tab('jiten');if(location.hash)hash();
+window.AN={lookup:lookup,tab:tab,comp:comp,hero:hero,times:times,shape:shape,ctl:ctl};
 })();
