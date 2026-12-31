@@ -1,91 +1,296 @@
-(function () {
-  'use strict';
-  var M = {
-    1: ['リーダー', '独立心と行動力。自分の道を切りひらく開拓者。'], 2: ['調和', '協調性と繊細さ。人と人をつなぐ、おだやかな支え役。'],
-    3: ['創造', '明るさと表現力。楽しさを生みだすムードメーカー。'], 4: ['安定', '誠実さと努力。土台を築く、まじめな実務家。'],
-    5: ['自由', '好奇心と変化。新しい経験を求める冒険家。'], 6: ['愛情', '責任感と思いやり。家族や仲間を守る奉仕の人。'],
-    7: ['探究', '分析力と内省。真理を追いもとめる思索家。'], 8: ['達成', '実行力と影響力。成果と豊かさを手にする実力者。'],
-    9: ['博愛', '包容力と理想。広い視野で人を受けいれる賢者。'], 11: ['直感', '鋭いひらめきと感受性。人を照らすメッセンジャー。'],
-    22: ['実現', '大きな理想を形にする力。スケールの大きな建設者。'], 33: ['無償の愛', '深い慈愛と癒し。見返りを求めず与えるヒーラー。']
-  };
-  var COL = { lp: '#E5502E', de: '#3C64C8', so: '#D985A5', pe: '#78966B' }, BG = { lp: '#F8C4A8', de: '#CFE1F5', so: '#F5C2D6', pe: '#C9DCB4', bd: '#F8E27F', mt: '#DCCFF6', py: '#FBF1CC' };
-  var $ = function (id) { return document.getElementById(id); };
-  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var val = function (ch) { return (ch.charCodeAt(0) - 65) % 9 + 1; };
-  var VOW = 'AEIOU';
-  var dsum = function (n) { return String(n).split('').reduce(function (a, b) { return a + +b; }, 0); };
-  function red(n, keep) { keep = keep || [11, 22, 33]; var p = [n]; while (n > 9 && keep.indexOf(n) < 0) { n = dsum(n); p.push(n); } return { v: n, p: p }; }
-  var root = function (v) { return v > 9 ? dsum(v) : v; };
+(function(){
+'use strict';
+var N=window.NC,R=window.NR,T=window.ST,D=window.SD,$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+document.body.insertAdjacentHTML('afterbegin',T.defs());
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');function still(){return RM&&RM.matches}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function ph(t){return esc(t).replace(/[^、。]+[、。]?」?/g,function(x){return '<span class="ib">'+x+'</span>'})}
+function lnk(u,t){return u?'<a class="sr" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'<span class="vh">(新しいタブ)</span></a>':''}
+function go(el,fc,q){if(!el)return;el.scrollIntoView({behavior:q||still()?'auto':'smooth',block:'start'});if(fc){el.tabIndex=-1;el.focus({preventScroll:true})}}
+var tt;function toast(s){var t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2400)}
+function KB(n){return D.num[n].kb.split('|').map(function(x){return '<span class="ib">'+x+'</span>'}).join('')}
+function num(n,c){return '<span class="nn'+(c?' '+c:'')+'">'+n+'</span>'}
+var OK='uaim_suuhi_opt_v1',PK='uaim_suuhi_people_v1',BK='uaim_suuhi_blind_v1';
+var O=Object.assign({way:'A',sp:'p',sep:false,yv:false,tb:'P',at:'jan'},load(OK,{}));if('ABC'.indexOf(O.way)<0)O.way='A';if('phu'.indexOf(O.sp)<0)O.sp='p';if(O.tb!=='C')O.tb='P';if(O.at!=='bd')O.at='jan';
+function keepO(){save(OK,O)}
+/* 日本の、いまの日付 */
+function today(){var t=new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000);return [t.getFullYear(),t.getMonth()+1,t.getDate()]}
+var TD=today();
+(function(){var o='';for(var i=0;i<10;i++)o+='<g'+(i?' opacity=".5"':'')+'>'+T.use((i*5+1)%T.N,30+i*51,i?44:32,i?.72:1.1,i*47%50-25)+'</g>';$('#peb').innerHTML=o+'<path d="M58 74C66 34 96 30 130 40S210 26 262 38 350 28 402 40 480 30 524 38 600 44 700 34V90H50Z" fill="#A9D6D0" opacity=".72"/><path d="M58 74C66 34 96 30 130 40S210 26 262 38 350 28 402 40 480 30 524 38 600 44 700 34" stroke="#FFFEFA" stroke-width="5" stroke-linecap="round" fill="none"/>'})();
+var SAMPLE={y:1896,m:8,d:27,ln:'みやざわ',fn:'けんじ',sample:true},P=SAMPLE,ed={ln:null,fn:null};
+var ALL=[1,2,3,4,5,6,7,8,9,11,22,33];
 
-  $('chart').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<div class="h">' + n + '</div>'; }).join('') +
-    [0, 1, 2].map(function (r) { return [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { var c = 65 + r * 9 + n - 1; return '<div>' + (c <= 90 ? String.fromCharCode(c) : '') + '</div>'; }).join(''); }).join('');
-  $('tb').innerHTML = Object.keys(M).map(function (k) { return '<div><span class="n">' + k + '</span><b>' + M[k][0] + '</b><p>' + M[k][1] + '</p></div>'; }).join('');
+/* ---------- 小石の舞台 ---------- */
+var stage=$('#stage'),sea=$('#sea'),run=0,tm=[],G={};
+function clr(){tm.forEach(clearTimeout);tm=[]}
+function at(ms,f){var k=run;tm.push(setTimeout(function(){if(k===run)f()},ms))}
+function geo(){var w=stage.parentNode.clientWidth,m=w<520;G=m?{W:360,H:400,m:true,sp:34,rw:37,s:.62}:{W:640,H:470,m:false,sp:54,rw:58,s:.96};stage.setAttribute('viewBox','0 0 '+G.W+' '+G.H)}
+function seaTo(px){sea.style.setProperty('--sy',px==null?'':px+'px')}
+function pos(el,x,y,s,r,o){el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+(r||0)+'deg) scale('+s+')';el.style.opacity=o==null?1:o}
+function gridXY(i){return [(G.W-9*G.sp)/2+(i%10)*G.sp,(G.m?46:84)+Math.floor(i/10)*G.rw]}
+function heapXY(ds){var o=[],k,j;if(ds.length<8){var L=ds.length,U=G.W/L,st=G.m?19:22;for(k=0;k<L;k++){var cx=U*k+U/2,c=ds[k]>20?7:ds[k]>9?5:3;for(j=0;j<ds[k];j++){var rr=Math.floor(j/c),nn=Math.min(c,ds[k]-rr*c);o.push([cx+((j%c)-(nn-1)/2)*(c>5&&G.m?16:st),(G.m?116:150)+rr*st,G.m?.38:.5])}G['d'+k]=[cx,G.m?24:44]}return o}var u=G.m?78:69,s=G.m?.4:.52,step=G.m?19:22;for(k=0;k<8;k++){var x,y;if(G.m){var r=k<4?0:1,c=k%4;x=(r&&k>5?22:r?-8:0)+(G.W-4*u)/2+c*u+u/2;y=r?202:0}else{x=(G.W-8*u-44)/2+k*u+u/2+(k>3?22:0)+(k>5?22:0);y=40}
+ for(j=0;j<ds[k];j++){var row=Math.floor(j/3),n=Math.min(3,ds[k]-row*3);o.push([x+((j%3)-(n-1)/2)*step,y+(G.m?92:106)+row*step,s])}G['d'+k]=[x,y]}return o}
+function figXY(n){var p=T.F[n],b=T.box(p),bw=b[2]-b[0]+1.1,bh=b[3]-b[1]+1.1,mw=G.m?205:330,mh=G.m?300:350,u=Math.min(mw/bw,mh/bh,G.m?74:104),cx=G.m?118:210,cy=G.m?196:226;return p.map(function(q){return [cx+(q[0]-(b[0]+b[2])/2)*u,cy+(q[1]-(b[1]+b[3])/2)*u,Math.min(u/50,G.m?1.5:2.1)]})}
+function cap(h){$('#cap').innerHTML=h}
+function drawNum(n){var two=n>9,s=G.m?(two?.98:1.7):(two?1.62:2.5),w=(two?126:60)*s,x=(G.m?290:500)-w/2,y=(G.m?196:226)-47*s;$('#sn',stage).innerHTML=T.sand(n,'',x.toFixed(1),y.toFixed(1),s)}
+function stones(p){var A=N.lp(p.y,p.m,p.d,O.way),q=O.way==='C'?A.p.slice(1):A.p,L=[],i,a;for(i=0;i<q[0];i++)L.push(i);for(a=0;a<q.length-1;a++){var R0=Math.floor(q[a]/10)*10;L=L.filter(function(x,j){return !(j<R0&&j%10)})}return L.map(function(i){return (i*5+p.d*3+p.m)%T.N})}
+function play(L,quick){
+ clr();run++;geo();var A=N.lp(P.y,P.m,P.d,O.way),W=O.way,ds=W==='A'?A.digits:W==='B'?A.parts.map(function(x){return x.v}):String(A.sum).split('').map(Number),path=W==='C'?A.p.slice(1):A.p,tot=path[0],hp=heapXY(ds),i,h='<g id="dg">';
+ for(i=0;i<ds.length;i++){var g=G['d'+i],sc=G.m?.66:ds.length<8?.9:.72;h+=T.sand(ds[i],'',(g[0]-(ds[i]>9?63:30)*sc).toFixed(1),g[1].toFixed(1),sc)}
+ h+='</g><g id="sn"></g><g id="pb">';for(i=0;i<tot;i++)h+='<g class="pb"><use href="#st'+((i*5+P.d*3+P.m)%T.N)+'" x="-26" y="-26" width="52" height="52"/></g>';stage.innerHTML=h+'</g>';
+ var E=$$('.pb',stage),dg=$('#dg',stage),rot=E.map(function(_,k){return (k*47)%50-25}),live=E.map(function(_,k){return k}),H=G.H;
+ stage.setAttribute('aria-label',P.y+'年'+P.m+'月'+P.d+'日を小石で数えると、'+path.join('、')+'。残ったのは'+A.v+'です。');
+ function sg(l,v){return '<span class="sg">'+l.replace(/\+/g,'+<wbr>')+' = <b>'+v+'</b></span>'}
+ var steps=W==='A'?sg(ds.join('+'),tot):W==='B'?sg('年'+ds[0]+'+月'+ds[1]+'+日'+ds[2],tot):'<span class="sg">'+P.y+'+'+P.m+'+'+P.d+' = '+A.sum+'</span><i>→</i>'+sg(ds.join('+'),tot);path.slice(0,-1).forEach(function(n,k){steps+='<i>→</i>'+sg(String(n).split('').join('+'),path[k+1])});
+ function finish(){var F=figXY(A.v);live.forEach(function(k,j){pos(E[k],F[j][0],F[j][1],F[j][2],rot[k]*.7)});dg.style.opacity=0;drawNum(A.v);seaTo(null);$('#skip').hidden=true;$('#again').hidden=false;cap(last)}
+ var last='<span class="ck">'+KB(A.v)+'</span><span class="eq">'+steps+'</span>'+(A.v>9?'<span class="cs">'+A.v+'は、一けたにしないで残す数。ふつうに足すと'+N.r1(A.v)+'です。</span>':'')+'<button type="button" class="lk rd" data-read>この数の読みを見る ↓</button>'+(P.sample?'':'<button type="button" class="lk rd" data-bl>読む前に、目かくしで選ぶ</button>'),CP=$('.cap');CP.style.minHeight='';
+ function wash(a,done){var nn=path[a],keep=[],gone=[],k,rowsN=Math.floor(nn/10);live.forEach(function(id,j){if(j<rowsN*10&&j%10)gone.push(id);else keep.push(id)});
+  var hr=sea.parentNode.getBoundingClientRect(),sr=stage.getBoundingClientRect();seaTo(sr.top-hr.top-10);
+  at(850,function(){gone.forEach(function(id,j){E[id].style.transitionDuration='1.1s';pos(E[id],G.W*((j*37)%100)/100,H+90,G.s*.9,rot[id]+80,0)});seaTo(null)});
+  at(1900,function(){live=keep;done()})}
+ if(quick||still()){for(var a0=0;a0<path.length-1;a0++){var R0=Math.floor(path[a0]/10)*10;live=live.filter(function(x,j){return !(j<R0&&j%10)})}E.forEach(function(e,k){if(live.indexOf(k)<0)e.remove()});stage.classList.add('nt');finish();void stage.getBoundingClientRect();stage.classList.remove('nt');return}
+ cap(last);CP.style.minHeight=CP.offsetHeight+'px';$('#skip').hidden=false;$('#again').hidden=true;
+ stage.classList.add('nt');E.forEach(function(e,k){pos(e,hp[k][0],hp[k][1]-14,hp[k][2],rot[k],0)});void stage.getBoundingClientRect();stage.classList.remove('nt');
+ E.forEach(function(e,k){e.style.transitionDelay=(k*9)+'ms';pos(e,hp[k][0],hp[k][1],hp[k][2],rot[k],1)});
+ cap('<span class="cs">'+(W==='A'?'数字の分だけ小石を置きます。0は置きません。':W==='B'?'年・月・日を先に縮めました。'+ds.join('と')+'です。':'年と月と日を足すと、'+A.sum+'。その数字の分だけ置きます。')+'</span>');
+ at(1700,function(){E.forEach(function(e,k){e.style.transitionDelay=(k*13)+'ms';var q=gridXY(k);pos(e,q[0],q[1],G.s,rot[k])});dg.style.opacity=0;cap('<span class="cs">ぜんぶで<b>'+tot+'</b>個。十こずつ並べます。</span>')});
+ var t=3500,step=0;
+ (function next(){var n=path[step];
+  if(step===path.length-1){at(n>9?t+300:t,function(){live.forEach(function(id){E[id].style.transitionDelay='0ms';E[id].style.transitionDuration=''});if(n>9)cap('<span class="cs"><b>'+n+'</b>は、残す数。波はここで止めておきます。</span>');at(n>9?1300:250,finish)});return}
+  at(t,function(){var r=Math.floor(n/10);E.forEach(function(e){e.style.transitionDelay='0ms'});cap('<span class="cs">'+(r>1?'十の列が'+r+'本。どの列からも波が<strong>九つ</strong>持っていきます。':'十の列が一本。波が<strong>九つ</strong>持っていきます。')+'</span>');
+   wash(step,function(){live.forEach(function(id,j){E[id].style.transitionDuration='';var q=gridXY(j);pos(E[id],q[0],q[1],G.s,rot[id])});cap('<span class="cs">残った石は、<b>'+path[step+1]+'</b>個。</span>');step++;t=1300;next()})})})();
+}
 
-  function nameNum(name, filter) {
-    var ls = name.split('').filter(filter); if (!ls.length) return null;
-    var parts = ls.map(val), tot = parts.reduce(function (a, b) { return a + b; }, 0), r = red(tot);
-    return { v: r.v, how: ls.join('') + ' → ' + parts.join('+') + ' = ' + r.p.join(' → ') };
-  }
-  function ext(a, b) { for (var k in b) a[k] = b[k]; return a; }
-  function calc(dob, name) {
-    var ymd = dob.split('-').map(Number), y = ymd[0], m = ymd[1], d = ymd[2];
-    var digs = (String(y) + ('0' + m).slice(-2) + ('0' + d).slice(-2)).split('');
-    var s = digs.reduce(function (a, b) { return a + +b; }, 0), lp = red(s), out = {};
-    out.lp = { t: 'ライフパスナンバー', sub: '人生の使命と本質', v: lp.v, how: digs.join('+') + ' = ' + lp.p.join(' → ') };
-    var bd = red(d, [11, 22]); out.bd = { t: '誕生数', sub: '生まれ持った才能', v: bd.v, how: d + '日 → ' + bd.p.join(' → ') };
-    var cy = new Date().getFullYear(), py = red(dsum(m) + dsum(d) + dsum(cy), []);
-    out.py = { t: 'パーソナルイヤー(' + cy + '年)', sub: '今年のテーマ', v: py.v, how: m + '月' + d + '日 + ' + cy + '年 → ' + dsum(m) + '+' + dsum(d) + '+' + dsum(cy) + ' = ' + py.p.join(' → ') };
-    if (name) {
-      out.de = ext({ t: 'ディスティニーナンバー', sub: '社会での役割' }, nameNum(name, function () { return true; }));
-      var so = nameNum(name, function (c) { return VOW.indexOf(c) >= 0; }); if (so) out.so = ext({ t: 'ソウルナンバー', sub: '心の奥の願い' }, so);
-      var pe = nameNum(name, function (c) { return VOW.indexOf(c) < 0; }); if (pe) out.pe = ext({ t: 'パーソナリティナンバー', sub: 'まわりから見た印象' }, pe);
-      var mt = red(lp.v + out.de.v); out.mt = { t: 'マチュリティナンバー', sub: '人生の後半に開花するもの', v: mt.v, how: 'ライフパス ' + lp.v + ' + ディスティニー ' + out.de.v + ' = ' + mt.p.join(' → ') };
-    }
-    return out;
-  }
-  function wheel(o) {
-    var R = 148, pt = function (n) { var a = -Math.PI / 2 + (n - 1) * 2 * Math.PI / 9; return [200 + R * Math.cos(a), 200 + R * Math.sin(a)]; };
-    var s = '<path d="M200 14C306 10 390 92 386 200S306 392 200 386 12 306 16 200 94 18 200 14Z" fill="#F6F3EE" stroke="#2A2321" stroke-width="4"/>' +
-      '<circle cx="200" cy="200" r="' + R + '" fill="none" stroke="#2A2321" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="200" cy="200" r="92" fill="#fff" stroke="#2A2321" stroke-width="3"/>';
-    var keys = ['lp', 'de', 'so', 'pe'].filter(function (k) { return o[k]; }), pts = keys.map(function (k) { return pt(root(o[k].v)); });
-    if (pts.length > 1) s += '<polyline points="' + pts.concat([pts[0]]).map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="#2A2321" stroke-width="2.5" stroke-dasharray="6 6" stroke-linejoin="round"/>';
-    for (var n = 1; n <= 9; n++) {
-      var xy = pt(n), x = xy[0], y = xy[1], hit = keys.filter(function (k) { return root(o[k].v) === n; });
-      hit.slice(1).forEach(function (k, i) { s += '<circle cx="' + x + '" cy="' + y + '" r="' + (27 + i * 5) + '" fill="none" stroke="' + COL[k] + '" stroke-width="3"/>'; });
-      s += '<circle cx="' + x + '" cy="' + y + '" r="' + (hit.length ? 22 : 17) + '" fill="' + (hit.length ? COL[hit[0]] : '#fff') + '" stroke="#2A2321" stroke-width="3"/>';
-      s += '<text x="' + x + '" y="' + (y + 7) + '" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="20" fill="' + (hit.length ? '#fff' : '#2A2321') + '">' + n + '</text>';
-    }
-    $('wheel').innerHTML = s;
-    var nm = { lp: 'ライフパス', de: 'ディスティニー', so: 'ソウル', pe: 'パーソナリティ' };
-    $('lg').innerHTML = keys.map(function (k) { return '<span><i style="background:' + COL[k] + '"></i>' + nm[k] + ' ' + o[k].v + '</span>'; }).join('');
-  }
-  var last = null;
-  function render(o) {
-    last = o; wheel(o);
-    $('lpBig').textContent = o.lp.v; $('lpKw').textContent = M[o.lp.v][0];
-    var all = ['lp', 'de', 'so', 'pe', 'bd', 'mt', 'py'].map(function (k) {
-      return o[k] ? '<article class="nc" style="--bg:' + BG[k] + '"><span class="num">' + o[k].v + '</span><h3>' + esc(o[k].t) + '</h3><span class="kw">' + M[o[k].v][0] + ' <small>— ' + esc(o[k].sub) + '</small></span><p>' + M[o[k].v][1] + '</p><div class="how">' + esc(o[k].how) + '</div></article>' : '';
-    });
-    if (!o.de) all.push('<article class="nc off"><span class="num">?</span><h3>名前のナンバー</h3><p>ローマ字で名前を入れると、ディスティニー・ソウル・パーソナリティ・マチュリティも計算されます。</p></article>');
-    $('cards').innerHTML = all.join('');
-  }
-  function run() {
-    var dob = $('dob').value, raw = ($('ln').value + $('fn').value).trim(), name = raw.toUpperCase().replace(/[^A-Z]/g, '');
-    if (!dob) { $('err').textContent = '生年月日を入れてください。'; return false; }
-    if (raw && !name) { $('err').textContent = '名前はローマ字(アルファベット)で入れてください。'; return false; }
-    $('err').textContent = ''; render(calc(dob, name));
-    try { localStorage.setItem('numer', JSON.stringify({ dob: dob, ln: $('ln').value, fn: $('fn').value })); } catch (e) {}
-    return true;
-  }
-  $('f').addEventListener('submit', function (e) { e.preventDefault(); if (run()) { $('smp').textContent = ''; if (innerWidth < 860) document.querySelector('.discbox').scrollIntoView({ behavior: 'smooth' }); } });
-  $('clr').addEventListener('click', function () { ['dob', 'ln', 'fn'].forEach(function (i) { $(i).value = ''; }); $('err').textContent = ''; try { localStorage.removeItem('numer'); } catch (e) {} $('dob').focus(); });
-  $('copy').addEventListener('click', function () {
-    if (!last) return;
-    var t = ['lp', 'de', 'so', 'pe', 'bd', 'mt', 'py'].filter(function (k) { return last[k]; }).map(function (k) { return last[k].t + ': ' + last[k].v + '(' + M[last[k].v][0] + ')'; }).join('\n') + '\n' + location.origin + location.pathname;
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('err').textContent = '結果をコピーしました。'; }, function () { $('err').textContent = 'コピーできませんでした。'; });
-  });
-  var saved = null; try { saved = JSON.parse(localStorage.getItem('numer') || 'null'); } catch (e) {}
-  if (saved && saved.dob) { $('dob').value = saved.dob; $('ln').value = saved.ln || ''; $('fn').value = saved.fn || ''; $('smp').textContent = ''; }
-  else { $('dob').value = '1990-07-15'; $('ln').value = 'YAMADA'; $('fn').value = 'HANAKO'; }
-  run();
+/* ---------- 名前 ---------- */
+function words(p){var e=p===P?ed:{ln:null,fn:null};var a=R.read(p.ln,O.sp),b=R.read(p.fn,O.sp);return {a:a,b:b,w:[e.ln!=null?e.ln:a.r,e.fn!=null?e.fn:b.r]}}
+function hasName(p){return words(p).w.join('')!==''}
+function nm(w,k,o){return N.name(w,k,Object.assign({tb:O.tb,sep:O.sep,yv:O.yv},o||{}))}
+function lpv(p){return N.lp(p.y,p.m,p.d,O.way)}
+function dstr(p){return p.y+'年'+p.m+'月'+p.d+'日'}
+function who(p){return p.sample?'見本 石が好きだった宮沢賢治の生まれた日':dstr(p)}
+function pathS(q){return q.p.map(function(n,i){return i?'<i>→</i>'+num(n):num(n)}).join('')}
+
+/* ---------- わたしの石 ---------- */
+var TT={A:['ぜんぶの数字を足す','日本のサイトに多い足し方'],B:['年・月・日を先に縮めてから足す','1905年の本や、デコーズの足し方'],C:['数のまま足す','年と月と日を三つの数として足す']};
+function eqLP(p,w){var q=N.lp(p.y,p.m,p.d,w),t;
+ if(w==='A')t=q.digits.join('+')+' = '+q.p.join(' → ');
+ else if(w==='B')t='年 '+q.parts[0].p.join('→')+'、月 '+q.parts[1].p.join('→')+'、日 '+q.parts[2].p.join('→')+'<br>'+q.parts.map(function(x){return x.v}).join('+')+' = '+q.p.join(' → ');
+ else t=p.y+'+'+p.m+'+'+p.d+' = '+q.p.join(' → ');
+ return {v:q.v,t:t}}
+function eqN(q){if(!q)return '';var t=q.ws.map(function(w){return w.map(function(x){return x.n}).join('+')});if(q.red)return q.red.map(function(r,i){return t[i]+' = '+r.p.join(' → ')}).join('<br>')+'<br>'+q.red.map(function(r){return r.v}).join('+')+' = '+q.p.join(' → ');return t.join(' + ')+' = '+q.p.join(' → ')}
+function km(n){return '<p class="small">'+n+'は、「カルマの数」と呼ぶ本もあります。罰の数ではありません。<a class="sr" href="#my-3">くわしく</a></p>'}
+function bdx(d,b){if(d<10)return '';var a=Math.floor(d/10),c=d%10,s=d+'日は'+a+'と'+c+'。';s+=c===0?'0に石は置かないので、'+a+'の色がそのまま出ます。':a===c?D.dgt[a]+'がふたつ、向かいあう日です。':D.dgt[a]+'と'+D.dgt[c]+'を持ちよって、'+b.v+'になります。';return '<p>'+s+'</p>'+([13,14,16,19].indexOf(d)>=0?km(d):'')}
+function card(o){var n=D.num[o.v];return '<article class="nc" data-r="'+o.k+'"><div class="nch">'+T.sand(o.v,'ncn')+'<div><h4>'+o.t+'</h4><p class="al">'+o.al+'</p></div></div><p class="nk">'+KB(o.v)+(o.same?'<span class="same">'+o.same+'</span>':'')+'</p><p>'+n[o.k]+'</p>'+(o.ex||'')+'<details class="eqd"><summary>計算を見る</summary><p>'+o.eq+'</p></details></article>'}
+function paintMe(){
+ var p=P,L=lpv(p),v=L.v,n=D.num[v],W=words(p),w=W.w,has=w.join('')!=='',bd=N.bday(p.d),used={},h='';
+ function same(x,t){var k=N.r1(x),s=used[k]?used[k]+'と同じ'+(used[k+'v']===x?x:k+'の仲間'):'';if(!used[k]){used[k]=t;used[k+'v']=x}return s}
+ same(v,'ライフパス');
+ if(!p.sample)h+=todayS();
+ h+='<div class="mh" id="meTop"><div class="mhs">'+T.sand(v,'big')+T.fig(v,{cls:'mhf',label:v+'個の小石',col:(function(z){return function(i){return z[i]}})(stones(p))})+'</div><div class="mht"><p class="who2">'+(p.sample?'<b class="smp">見本</b>宮沢賢治 '+dstr(p):dstr(p)+'生まれ')+'</p><h2><span class="lpn">ライフパスの数 '+num(v)+'</span>'+KB(v)+'</h2><p class="small lpx">ライフパスは、生年月日ぜんぶから出す、いちばん基本の数です。</p><p class="tag cy">Myonの読み</p><span class="small tgn">占いとして楽しむ読みです</span><p class="fg">'+n.f+'</p><p>'+n.lp+'</p></div></div>';
+ h+='<div class="tri"><div><h3>仕事では</h3><p>'+n.work+'</p></div><div><h3>人といるとき</h3><p>'+n.love+'</p></div><div><h3>休むなら</h3><p>'+n.rest+'</p></div><div><h3>行きすぎると</h3><p>'+n.over+'</p></div></div>';
+ h+='<p class="qq"><b>小石からの質問</b>'+n.q+'</p>';
+ h+='<div class="dp">'+(D.dif[v]?'<div><h3>'+D.dif[v][0]+'</h3><p>'+D.dif[v][1]+'</p></div>':'')+(has?(function(){var s=nm(w,'v');if(!s)return '';var sv=s.v;return '<div><h3>外の姿と心の中</h3><p>'+(N.r1(sv)===N.r1(v)?'ライフパスもソウルも同じ'+num(N.r1(v))+'の仲間。歩きかたと願いが同じ向きです。迷いは少ないけれど、行きすぎても自分で気づきにくい組み合わせ。ときどき、ちがう数の人に意見を聞いてみてください。':'外から見えるのは、'+n.out+'姿。心の中では、「'+D.num[sv].want+'」と願っています('+num(sv)+'のソウル)。'+D.num[sv].br)+'</p></div>'})():'')+'<div><h3>語り手はどう読む?</h3><p>'+D.zk[v].spl.split('</p>')[0]+'</p><button type="button" class="lk" data-zk="'+v+'">図鑑で、'+v+'をくわしく見る</button></div></div>';
+ if(p.sample)h+='<p class="note">見本は子どものころ家族に「石っこ賢さん」と呼ばれた、宮沢賢治です。戸籍の誕生日は8月1日ですが、本当は8月27日と考えられています。上に生年月日を入れると、ここがあなたの数になります。'+lnk('https://tabi-mag.jp/kenji-geology/','あだ名の話')+' '+lnk('https://ja.wikipedia.org/wiki/宮沢賢治','誕生日の話(Wikipedia)')+'</p>';
+ /* 足し方 */
+ var ws=['A','B','C'].map(function(k){return [k,eqLP(p,k)]}),df=ws.some(function(x){return x[1].v!==ws[0][1].v});
+ h+='<section class="blk"><h3>足し方を三つくらべる</h3><p class="sub">'+(df?'この日は、<b>足し方で答えが分かれる日</b>です。どれも最後まで一けたにすると、'+N.r1(v)+'になります。':'この日はどの足し方でも答えが同じです。')+'</p><div class="ways'+(ws.some(function(x){return x[1].v>9})?' w2':'')+'" role="radiogroup" aria-label="足し方">'+ws.map(function(x){return '<button type="button" role="radio" aria-checked="'+(O.way===x[0])+'" data-w="'+x[0]+'"><span class="wn">'+num(x[1].v)+'</span><span class="wt"><b>'+TT[x[0]][0]+'</b><small>'+TT[x[0]][1]+'</small><span class="we">'+x[1].t+'</span></span></button>'}).join('')+'</div><p class="small">えらんだ足し方で上の浜も、このページのほかの数も変わります。1950年から2010年に生まれた日のうち、三つの足し方で答えが分かれるのは、およそ'+splitPct()+'%です。</p>'+(function(){var k=N.lp(p.y,p.m,p.d,O.way).p.filter(function(n){return [13,14,16,19].indexOf(n)>=0})[0];return k?'<p class="small">途中に出た'+km(k).slice(17):''})()+'</section>';
+ /* ほかの数 */
+ var sum='';var cs=[{k:'bd',v:bd.v,t:'誕生日の数',al:'生まれた「日」だけ。バースデーナンバー',same:same(bd.v,'誕生日の数'),eq:p.d+'日 '+(bd.p.length>1?'→ '+bd.p.slice(1).join(' → '):'は、そのまま'),ex:bdx(p.d,bd)}];
+ if(has){var a=nm(w,'all'),so=nm(w,'v'),pe=nm(w,'c'),mt=N.R(v+a.v);
+  cs.push({k:'de',v:a.v,t:'ディスティニー',al:'名前のぜんぶの文字。人の中での役目',same:same(a.v,'ディスティニー'),eq:eqN(a)});
+  if(so)cs.push({k:'so',v:so.v,t:'ソウル',al:'名前の母音。心の中の願い',same:same(so.v,'ソウル'),eq:eqN(so)});
+  if(pe)cs.push({k:'pe',v:pe.v,t:'パーソナリティ',al:'名前の子音。人から見た印象',same:same(pe.v,'パーソナリティ'),eq:eqN(pe)});
+  cs.push({k:'mt',v:mt.v,t:'マチュリティ',al:'ライフパスと名前の合計。人生の後半',same:same(mt.v,'マチュリティ'),eq:v+'+'+a.v+' = '+mt.p.join(' → ')});
+  var six=[v].concat(cs.map(function(c){return c.v})),ct={};six.forEach(function(x){var k=N.r1(x);ct[k]=(ct[k]||0)+1});var tp=Object.keys(ct).sort(function(x,y){return ct[y]-ct[x]}),tm0=ct[tp[0]],tl=tp.filter(function(k){return ct[k]===tm0});
+  sum='<article class="nc sum"><h4>'+(six.length===6?'六つ':six.length+'つ')+'の数を並べると</h4><p class="six">'+six.map(function(x){return num(x,tm0>1&&ct[N.r1(x)]===tm0?'hi':'')}).join('')+'</p><p>'+(tm0>1?'くり返し出たのは、'+tl.map(function(k){return num(k)+'「'+D.num[k].k+'」が'+ct[k]+'回'}).join('、')+'。同じ数が重なるほど、その色が濃く出る、と読みます。':'ぜんぶ、ちがう数です。場面ごとに顔が変わる、と読みます。')+'</p>'+(six.some(function(x){return x>9})?'<p class="small">11は2、22は4、33は6の仲間として数えました。</p>':'')+'</article>'}
+ h+='<section class="blk"><h3>'+(has?'あと五つの数':'もうひとつの数')+'</h3><div class="ncs">'+cs.map(card).join('')+(has?sum:'<div class="nc off"><h4>名前の数</h4><p>'+(p.nameErr?p.nameErr+'<br>':'')+'上で名前をひらがなで入れると、ディスティニー、ソウル、パーソナリティ、マチュリティの四つも数えられます。</p><button type="button" class="btn btn-s btn-g" data-go="ln">名前を入れる</button></div>')+'</div></section>';
+ if(has)h+='<section class="blk" id="nameB"></section>';
+ h+='<section class="blk" id="gridB"></section>';
+ h+='<section class="blk sv"><h3>'+(p.sample?'この見本をのこす':'この結果をのこす')+'</h3><div class="act"><button type="button" class="btn btn-s" id="png">画像で保存する</button><button type="button" class="btn btn-s btn-g" id="cpy">文字でコピーする</button><button type="button" class="btn btn-s btn-g" id="shr">リンクをコピーする</button></div><p class="small">リンクに入るのは出た数だけです。生年月日と名前は入りません。</p></section>';
+ $('#p-me').classList.remove('os');$('#p-me').innerHTML=h;if(has)paintName(W);paintGrid()}
+function todayS(){var y=N.pyAt(P.m,P.d,TD[0],TD[1],TD[2],O.at),m=N.pm(y,TD[1]),d=N.pd(m,TD[2]),l=D.day[d];return '<div class="tdy">'+T.fig(d,{min:120})+'<p><b>きょう '+TD[1]+'月'+TD[2]+'日は'+num(d)+'の日</b>'+l[(TD[2]+TD[1]+TD[0])%l.length]+'</p><button type="button" class="lk" data-nen>'+TD[0]+'年は'+num(y)+'、'+TD[1]+'月は'+num(m)+'。日ごとの数を見る</button></div>'}
+var _sp;function splitPct(){if(_sp)return _sp;var n=0,c=0,y,m,d;for(y=1950;y<=2010;y++)for(m=1;m<=12;m++)for(d=1;d<=N.days(y,m);d++){n++;var a=N.lp(y,m,d,'A').v;if(a!==N.lp(y,m,d,'B').v||a!==N.lp(y,m,d,'C').v)c++}return _sp=Math.round(c/n*100)}
+function paintName(W){
+ var b=$('#nameB');if(!b)return;W=W||words(P);var w=W.w,kana=W.a.kind==='kana'||W.b.kind==='kana',long=W.a.long||W.b.long,yq=/(^|[^AIUEO])Y([^AIUEO]|$)/.test(w[0]+' '+w[1]),h='<h3>名前を小石にすると</h3><div class="nmg"><div>';
+ h+='<div class="lts" role="img" aria-label="'+w.filter(Boolean).join(' ')+'の文字の数">'+w.filter(Boolean).map(function(x){return '<span class="lw" style="--n:'+(x.length>8?Math.ceil(x.length/2):x.length)+'">'+x.split('').map(function(c,i){var v=N.VAL[O.tb][c],o='';for(var j=0;j<v;j++)o+=T.use((j*3+c.charCodeAt(0))%T.N,(j%3)*17+9,(Math.floor(j/3))*15+8,.3,(j*47)%50-25);return '<span class="lt'+(N.vow(x,i,O.yv)?' vo':'')+'"><b>'+c+'</b><svg viewBox="0 0 52 48" aria-hidden="true">'+o+'</svg><i>'+v+'</i></span>'}).join('')+'</span>'}).join('')+'</div><p class="small lgd"><span class="lt vo"><b>A</b></span>母音(ソウルで数える) <span class="lt"><b>K</b></span>子音(パーソナリティで数える)</p>';
+ h+='<div class="opt">';
+ h+='<div class="oe"><label>姓のつづり<input class="field" id="eln" value="'+esc(w[0])+'" maxlength="40" spellcheck="false" autocomplete="off"></label><label>名のつづり<input class="field" id="efn" value="'+esc(w[1])+'" maxlength="40" spellcheck="false" autocomplete="off"></label><p class="small">'+(kana?'旅券のつづりに直しました。ちがっていたら、書きかえてください。':'つづりはここで書きかえられます。')+'</p></div>';
+ if(long){var q=['p','h','u'].map(function(m){var x=[R.read(P.ln,m).r,R.read(P.fn,m).r];return [m,x,nm(x,'all').v]}),Q=[];q.forEach(function(x){var e=Q.filter(function(z){return z[1].join(' ')===x[1].join(' ')})[0];if(e)e[3].push(x[0]);else Q.push(x.concat([[x[0]]]))});var allS=Q.every(function(x){return x[2]===Q[0][2]});if(Q.length>1)
+  h+='<div class="sp"><h4>'+(allS?'つづりを変えても、名前の数は同じです':'のばす音のつづりで数が変わります')+'</h4><div class="seg2" role="radiogroup" aria-label="のばす音のつづり">'+Q.map(function(x){return '<button type="button" role="radio" aria-checked="'+(x[3].indexOf(O.sp)>=0&&ed.ln==null&&ed.fn==null)+'" data-sp="'+x[0]+'"><b>'+x[1].filter(Boolean).join(' ')+'</b><small>'+x[3].map(function(m){return {p:'のばす音を書かない(旅券の基本)',h:'Hを入れる',u:'かなのとおり'}[m]}).join('、')+'</small><span>名前の数 '+num(x[2])+'</span></button>'}).join('')+'</div><p class="small">「とも・おき」のように、ことばの切れ目で母音が続く名前は「かなのとおり」が合います。</p></div>'}
+ if(/Y/.test(w.join('')))h+='<p class="small">日本の名前では、Yのあとに必ず母音が来るので、Yは子音で数えます。MaryやLynnのYは、母音とする人もいます。</p><div class="tg"><label><input type="checkbox" id="oSep"'+(O.sep?' checked':'')+'> 姓と名を別々に縮めてから足す</label>'+(yq?'<label><input type="checkbox" id="oY"'+(O.yv?' checked':'')+'> 母音がとなりにないYを母音に数える</label>':'')+'<label><input type="checkbox" id="oC"'+(O.tb==='C'?' checked':'')+'> カルデア式の表(1から8)で数える</label></div></div>';
+ var t=N.tray(w,O.tb),mx=Math.max.apply(null,t),mode=[],no=[],i;for(i=1;i<10;i++){if(t[i]===mx&&mx>1)mode.push(i);if(!t[i]&&!(O.tb==='C'&&i===9))no.push(i)}
+ var H0=Math.min(mx,8)*15+14;h+='</div><div><h4 class="h4t">名前に多い数とない数</h4><div class="tray">'+[1,2,3,4,5,6,7,8,9].map(function(k){var o='',j;for(j=0;j<Math.min(t[k],8);j++)o+=T.use((j*4+k)%T.N,22+(j%2?2:-2),H0-12-j*15,.42,(j*47+k*9)%40-20);return '<div'+(t[k]?'':' class="z"')+'><svg viewBox="0 0 44 '+H0+'" style="height:'+H0+'px" aria-hidden="true">'+(t[k]?o:'<ellipse cx="22" cy="'+(H0-12)+'" rx="12" ry="6" fill="none" stroke="#8A6F42" stroke-width="1.6" stroke-dasharray="3 3"/>')+'</svg><b>'+k+'</b><span>'+t[k]+'<span class="vh">個</span></span></div>'}).join('')+'</div>';
+ h+='<p>'+(mode.length>2?mode.map(function(k){return num(k)}).join('、')+'が、同じだけ多い名前です。ひとつに寄らず、いくつかの得意を使い分ける、と読みます。':mode.length?'いちばん多いのは、'+mode.map(function(k){return num(k)+'「'+D.num[k].k+'」'}).join('、')+'。言われなくても、つい手が動くところ、と読みます。':'出てきた数は、どれもひとつずつです。')+(no.length?'<br>名前にないのは、'+no.map(function(k){return num(k)}).join('、')+'。本では「カルミックレッスン」、つまり宿題と呼びます。Myonでは、これから浜で拾える石、と読みます。はじめのひとつは'+num(no[0])+'「'+D.num[no[0]].k+'」。':'<br>1から9までぜんぶそろった名前です。')+'</p></div></div>';
+ b.innerHTML=h}
+var AR=[['159','やりぬく線'],['357','ひとの気持ちに気づく線'],['369','考える線'],['258','気持ちの線'],['147','手を動かす線'],['123','計画の線'],['456','意志の線'],['789','行動の線']];
+function paintGrid(){var b=$('#gridB'),g=N.grid(P.y,P.m,P.d),XY={3:[0,0],6:[1,0],9:[2,0],2:[0,1],5:[1,1],8:[2,1],1:[0,2],4:[1,2],7:[2,2]},o='',bx='',k,C=110;
+ for(k=1;k<10;k++){var x=XY[k][0]*C,y=XY[k][1]*C,j,n=Math.min(g[k],9),cc=n<2?1:n<5?2:3,rr=Math.ceil(n/cc)||1,st=n<2?0:n<5?34:26;bx+='<rect x="'+(x+4)+'" y="'+(y+4)+'" width="'+(C-8)+'" height="'+(C-8)+'" rx="14" fill="'+(g[k]?'#F3E6CB':'none')+'" stroke="#B99B66" stroke-width="1.5"'+(g[k]?'':' stroke-dasharray="4 5"')+'/><text x="'+(x+16)+'" y="'+(y+27)+'" class="gk">'+k+'</text>';for(j=0;j<n;j++)o+=T.use((j*5+k*3)%T.N,x+C/2+((j%cc)-(cc-1)/2)*st+4,y+C/2+(Math.floor(j/cc)-(rr-1)/2)*st*.82+6,n<2?.95:n<5?.68:.5,(j*47+k*20)%50-25)}
+ var full=AR.filter(function(a){return a[0].split('').every(function(c){return g[+c]})}),none=AR.filter(function(a){return a[0]!=='123'&&a[0].split('').every(function(c){return !g[+c]})});
+ var ln=full.map(function(a){var p=XY[a[0][0]],q=XY[a[0][2]];return '<path d="M'+(p[0]*C+C/2)+' '+(p[1]*C+C/2)+'L'+(q[0]*C+C/2)+' '+(q[1]*C+C/2)+'" stroke="#C8462E" stroke-width="5" stroke-linecap="round" opacity=".55"/>'}).join('');
+ b.innerHTML='<h3>生まれた日の升目</h3><div class="gr"><svg viewBox="0 0 330 330" class="gsv" role="img" aria-label="生年月日に出てくる数字を、三かける三の升目に置いた図">'+bx+ln+o+'</svg><div><p>生年月日に出てくる数字を、九つの升目に置いていきます。0の場所はありません。たて・よこ・ななめに三つそろうと、線が一本引けます。</p><p>'+(full.length?'そろった線は、<b>'+full.map(function(a){return a[0].split('').join('-')+'の「'+a[1]+'」'}).join('、')+'</b>。':'そろった線はありません。めずらしいことではありません。')+'</p>'+(none.length?'<p>三つとも空いているのは、'+none.map(function(a){return a[0].split('').join('-')}).join('、')+'。本によっては弱みと読みますが、空いているぶん、好きに使える場所とも読めます。</p>':'')+'<p class="small">'+(P.y<2000?'1999年までに生まれた人は、かならず1があります。1900年代なら、9もあります。':'2000年からあとに生まれた人は、かならず2があります。')+'線がそろうかどうかは、人柄より、生まれた世紀で決まるところが大きい升目です。オーストラリアのヘティ・テンプルトンが広めた、とされています。'+lnk('https://www.ganeshaspeaks.com/numerology/numerology-arrows-in-grids/','占いサイトの解説')+'</p></div></div>'}
+
+/* ---------- 年と月 ---------- */
+var YY=TD[0]+(TD[1]===12?1:0),MM=null;
+function paintNen(){
+ var p=P,v=N.py(p.m,p.d,YY),raw=N.pyRaw(p.m,p.d,YY),rp=N.R(raw,[]).p,n=D.num[v],nowP=N.pyAt(p.m,p.d,TD[0],TD[1],TD[2],O.at),u=N.R(YY),h='';
+ var pq=rp.length>1&&(raw===11||raw===22)?raw:0;
+ h+='<h2>'+(p.sample?'見本の':'')+'年の数と月の数</h2><p class="sub">生まれた月と日に、その年の西暦を足した数です。1から9まで九年でひとめぐりします。'+(p.sample?'いまは宮沢賢治の8月27日で数えています。':'')+(YY===TD[0]+1&&TD[1]===12?'もうすぐ始まる'+YY+'年を先に出しています。左の矢印で、'+TD[0]+'年にもどれます。':'')+'</p>';
+ h+='<div class="yb"><button type="button" class="yb1" id="yp" aria-label="前の年">←</button><p id="yl" aria-live="polite"><b>'+YY+'</b>年</p><button type="button" class="yb1" id="yn" aria-label="次の年">→</button><div class="seg" role="group" aria-label="年の替わりかた"><button type="button" data-at="jan" aria-pressed="'+(O.at==='jan')+'">1月1日で替わる</button><button type="button" data-at="bd" aria-pressed="'+(O.at==='bd')+'">誕生日で替わる</button></div></div>';
+ h+='<div class="yh"><div class="mhs">'+T.sand(v,'big')+T.fig(v,{cls:'mhf'})+'</div><div class="mht"><p class="who2">'+(O.at==='jan'?YY+'年1月1日から12月31日まで':YY+'年'+(p.m===2&&p.d===29&&N.days(YY,2)<29?'3月1日':p.m+'月'+p.d+'日')+'から次の誕生日の前の日まで'+(p.m===2&&p.d===29?'(うるう年でない年は、3月1日で替えています)':''))+'</p><h3><span class="lpn">'+YY+'年の数 '+num(v)+'</span>'+KB(v)+'年</h3><p class="tag cy">Myonの読み</p><p>'+n.yr+'</p><p class="actl"><b>やってみるなら</b>'+n.act+'</p><details class="eqd"><summary>計算を見る</summary><p>月 '+N.R(p.m,[]).p.join('→')+'、日 '+N.R(p.d,[]).p.join('→')+'、年 '+N.R(YY,[]).p.join('→')+'<br>'+[N.r1(p.m),N.r1(p.d),N.r1(YY)].join('+')+' = '+rp.join(' → ')+'</p>'+(pq?'<p>途中で'+pq+'になる年です。'+pq+'のまま読む人もいます。'+D.num[pq].yr+'</p>':'')+'<p>1月1日に替わる、とする人が多く、誕生日で替わる、とする人もいます。どちらが正しいと決める材料はありません。</p></details></div></div>';
+ var st=YY-v+1,k,pth='';for(k=0;k<9;k++){var y=st+k,x=60+k*110,yy=96+Math.sin(k*1.15)*30;pth+=(k?'L':'M')+x+' '+yy.toFixed(0)}
+ h+='<div class="walk"><h4>九年の飛び石</h4><div class="wk">'+[0,1,2,3,4,5,6,7,8].map(function(k){var y=st+k;return '<button type="button" data-y="'+y+'"'+(y===YY?' aria-current="true"':'')+' style="--o:'+Math.round(Math.sin(k*1.15)*14)+'px"><svg viewBox="-26 -24 52 48" aria-hidden="true">'+T.use((k*3+2)%T.N,0,0,1.02,k*23%40-20)+'</svg><b>'+(k+1)+'</b><span>'+y+'</span><small>'+['始める','組む','見せる','固める','変わる','手入れ','考える','実る','返す'][k]+'</small></button>'}).join('')+'</div></div>';
+ h+='<section class="blk"><h3>'+YY+'年の十二か月</h3><p class="sub">年の数に月を足した数です。月を押すと日ごとの数がひらきます。</p><div class="ms" role="group" aria-label="月をえらぶ">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){var q=N.pm(yFor(YY,m,1),m),q2=N.pm(yFor(YY,m,N.days(YY,m)),m),ch=q!==q2;return '<button type="button" data-m="'+m+'" aria-expanded="'+(MM===m)+'"><i>'+m+'月</i>'+(ch?'<span class="n2">'+num(q)+'→'+num(q2)+'</span><span>'+p.d+'日から'+q2+'</span>':num(q)+'<span>'+D.mon[q].replace(/月$/,'')+'</span>')+'</button>'}).join('')+'</div><div id="mc" aria-live="polite"></div></section>';
+ h+='<section class="blk uy"><h3>みんなの'+YY+'年は、'+num(u.v)+'</h3><p>西暦の数字だけを足した数を、「世界の年」と呼びます。'+YY.toString().split('').join('+')+'='+u.p.slice(1).join('、')+'。'+(u.v>9?u.v+'で止めて読む人と、'+N.r1(u.v)+'まで足す人がいます。':'')+(YY===2027?'11になる年は2009年、2018年についで、2027年です。':'')+'これは西暦を使っているかぎりの話で、ほかの暦では別の数になります。'+(YY===2027?'令和なら、9年です。':'')+'</p></section>';
+ h+='<section class="blk"><h3>四つの山</h3><div id="hl"></div></section>';
+ $('#p-nen').innerHTML=h;if(MM)paintMon();paintHills()}
+function yFor(Y,m,d){return N.pyAt(P.m,P.d,Y,m,d,O.at)}
+function paintMon(){var b=$('#mc');if(!MM){b.innerHTML='';return}var n=N.days(YY,MM),off=new Date(Date.UTC(YY,MM-1,1)).getUTCDay(),h='',d,q=N.pm(yFor(YY,MM,1),MM),q2=N.pm(yFor(YY,MM,n),MM);for(d=0;d<off;d++)h+='<span class="em"></span>';
+ for(d=1;d<=n;d++){var v=N.pd(N.pm(yFor(YY,MM,d),MM),d),t=YY===TD[0]&&MM===TD[1]&&d===TD[2];h+='<button type="button" data-d="'+d+'" data-v="'+v+'" aria-pressed="false"'+(t?' class="td"':'')+' aria-label="'+MM+'月'+d+'日'+(t?' きょう':'')+' 数は'+v+'"><i>'+d+'</i><svg viewBox="-26 -24 52 48" aria-hidden="true">'+T.use((v*3+1)%T.N,0,0,.98,(d*31)%40-20)+'</svg><b>'+v+'</b></button>'}
+ b.innerHTML='<div class="mcw"><h4>'+YY+'年'+MM+'月は、'+num(q)+'「'+D.mon[q]+'」'+(q2!==q?'、'+P.d+'日から'+num(q2)+'「'+D.mon[q2]+'」':'')+'</h4><div class="mcg"><div class="wd">日月火水木金土'.replace(/[日月火水木金土]/g,'<i>$&</i>')+'</div><div class="mcd">'+h+'</div></div><p id="dl" class="dl" aria-live="polite">日を押すと、その日の「ひとつだけ」が出ます。</p></div>'
+ var t=$('.td',b);if(t)pickDay(t)}
+function pickDay(e){$$('.mcd button').forEach(function(x){x.setAttribute('aria-pressed',x===e)});var v=+e.dataset.v,d=+e.dataset.d,l=D.day[v];$('#dl').innerHTML='<b>'+MM+'月'+d+'日は、'+num(v)+'</b>'+l[(d+MM+YY)%l.length]}
+function paintHills(){var L=lpv(P),H=N.hills(P.y,P.m,P.d,L.v),age=TD[0]-P.y-((TD[1]<P.m||(TD[1]===P.m&&TD[2]<P.d))?1:0),cur=P.sample?-1:H.findIndex(function(x){return age>=x.from&&(x.to==null||age<=x.to)}),Hh=[96,128,150,120],o='',x0=[40,250,430,610],w=[260,230,240,300];
+ [3,0,1,2].forEach(function(i){var x=x0[i],W=w[i],y=230-Hh[i];o+='<path d="M'+(x-46)+' 240C'+(x+W*.18)+' 232 '+(x+W*.28)+' '+y+' '+(x+W*.5)+' '+y+'S'+(x+W*.84)+' 232 '+(x+W+46)+' 240Z" fill="'+(i===cur?'#E3A857':['#E9D3A6','#DFC491','#E9D3A6','#D9BC86'][i])+'" stroke="#fff" stroke-width="3"/>'});
+ H.forEach(function(q,i){o+='<g transform="translate('+(x0[i]+w[i]/2-(q.n>9?32:15))+' '+(230-Hh[i]+16)+') scale(.5)">'+T.sand(q.n,'',0,0,1)+'</g>'+(i===cur?'<text x="'+(x0[i]+w[i]/2)+'" y="'+(230-Hh[i]-14)+'" text-anchor="middle" class="hn">いまここ</text>':'')});
+ $('#hl').innerHTML='<p class="sub">一生を四つに分けて、時期ごとの数を見る読みかたです。本では「ピナクル(頂上)」と呼びます。境目の年は36からライフパスを引いて決めます。山の高さに、意味はありません。</p><svg viewBox="0 22 960 224" class="hls" aria-hidden="true">'+o+'</svg><ol class="hll">'+H.map(function(q,i){return '<li'+(i===cur?' class="on"':'')+'><b>'+(i+1)+'つめの山 '+num(q.n)+'</b><i>'+q.from+'歳'+(q.to==null?'から':'〜'+q.to+'歳')+(i===cur?'(いま)':'')+'</i><p>'+D.num[q.n].hl+'</p><p class="small">いっしょに読む宿題 '+num(q.c)+' '+D.chal[q.c]+'</p></li>'}).join('')+'</ol><p class="small">宿題(チャレンジ)は、月・日・年の数の引き算です。区切りの年は目安で、その年に何かが起こるという意味ではありません。'+lnk('https://worldnumerology.com/numerology-pinnacles','デコーズの説明')+'</p>'}
+
+/* ---------- ふたり ---------- */
+var PP=load(PK,[]);if(!Array.isArray(PP))PP=[];PP=PP.filter(function(x){return x&&x.y&&x.m&&x.d}).slice(0,8);var sel=[0,1];
+function ppl(){var me={n:P.sample?'宮沢賢治(見本)':'わたし',y:P.y,m:P.m,d:P.d,me:true},o=[me].concat(PP);if(o.length<2)o.push({n:'ゴッホ(見本)',y:1853,m:3,d:30,smp:true});return o}
+function paintFut(){var L=ppl();if(sel[0]>=L.length)sel[0]=0;if(sel[1]>=L.length||sel[1]===sel[0])sel[1]=sel[0]?0:1;
+ $('#p-fut').innerHTML='<h2>ふたりの石を並べる</h2><p class="sub">点数はつけません。ふたりの石が並ぶと、どんな景色になるか。話のきっかけにしてください。</p><form id="ff" class="ff" novalidate><label>呼び名<input id="fnm" class="field" maxlength="12" autocomplete="off" placeholder="ゆきちゃん"></label><fieldset><legend>生年月日</legend><div class="ymd s"><label><input id="fy" class="field" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1992"><span>年</span></label><label><input id="fm" class="field" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="3"><span>月</span></label><label><input id="fd" class="field" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="9"><span>日</span></label></div></fieldset><button class="btn btn-s" type="submit">浜に加える</button></form><p class="msg" id="fe" role="alert"></p><p class="small ffn">加えた人もこの端末の中だけに残ります。×で一人ずつ、上の「消す」で全員を消せます。</p><div class="pl" role="group" aria-label="ふたりをえらぶ">'+L.map(function(x,i){return '<span class="pi"><button type="button" data-i="'+i+'" aria-pressed="'+(sel.indexOf(i)>=0)+'">'+T.fig(N.r1(lpv(x).v),{min:150})+'<b>'+esc(x.n)+'</b>'+num(lpv(x).v)+'</button>'+(x.me||x.smp?'':'<button type="button" class="rm" data-rm="'+(i-1)+'" aria-label="'+esc(x.n)+'を消す">×</button>')+'</span>'}).join('')+'</div><div id="fr" aria-live="polite"></div>';paintPair()}
+function jd(k,a,b){var t=D.cm[k][a],i=[2,0,3,1].filter(function(i){return t[i]&&t[i].indexOf(b)>=0})[0];return i==null?'書かれていない':['よい','むずかしい','とてもよい','どちらでもない'][i]}
+function paintPair(){var L=ppl(),A=L[sel[0]],B=L[sel[1]],a=lpv(A).v,b=lpv(B).v,x=N.r1(a),y=N.r1(b),k=x<y?x+'-'+y:y+'-'+x,t=D.pair[k],s=N.r1(x+y),ms=(a>9||b>9);
+ var js=['N','L'].map(function(c){var p=jd(c,x,y),q=jd(c,y,x);return [c,p,q]}),js2=js.reduce(function(z,j){return z.concat(j.slice(1))},[]),gd=js2.filter(function(t){return /よい/.test(t)}).length,bd=js2.filter(function(t){return t==='むずかしい'}).length,sp=gd===4?'二つとも「よい」でした':bd===4?'二つとも「むずかしい」でした':gd&&bd?'答えが割れました':gd===2||bd===2?'片方だけ「'+(gd?'よい':'むずかしい')+'」でした':'はっきりしません';
+ $('#fr').innerHTML='<div class="pr"><div class="prs"><div>'+T.fig(a,{min:170,seed:3})+'<p>'+esc(A.n)+' '+num(a)+(a>9?'<small>'+x+'の仲間</small>':'')+'</p></div><span class="pp">+</span><div>'+T.fig(b,{min:170,seed:8})+'<p>'+esc(B.n)+' '+num(b)+(b>9?'<small>'+y+'の仲間</small>':'')+'</p></div></div><div class="prt"><h3>'+t[0]+'</h3><p class="tag cy">Myonの読み</p><p>'+t[1]+'</p>'+(ms?'<p class="small">'+[a,b].filter(function(q,i,z){return q>9&&z.indexOf(q)===i}).map(function(q){return q+'は'+N.r1(q)}).join('、')+'の仲間として、読みました。</p>':'')+'</div></div><div class="tri tri3"><div><h3>合うところ</h3><p>'+D.fit[k]+'</p></div><div><h3>すれちがうところ</h3><p>'+D.pxq[k][0]+'</p></div><div><h3>ふたりの'+YY+'年</h3><p>'+[A,B].map(function(q){var v=N.py(q.m,q.d,YY);return esc(q.n)+'は'+num(v)+'「'+D.num[v].k+'」'}).join('、')+'の年。'+(N.py(A.m,A.d,YY)===N.py(B.m,B.d,YY)?'同じ所を歩く一年です。':'歩く場所がちがう一年です。')+'</p></div></div><p class="qq"><b>話してみる質問</b>'+D.pxq[k][1]+'</p><div class="two pr2"><div><h4>ふたりの石を足すと '+num(s)+'</h4><p>'+(x+y>9?x+'+'+y+'='+(x+y)+'、'+String(x+y).split('').join('+')+'='+s:x+'+'+y+'='+s)+'。この数を「ふたりの数」と読む人がいます。'+s+'は「'+D.num[s].k+'」。ふたりで'+['新しいことを始める','ゆっくり待つ','人を呼んで楽しむ','長く続くものを作る','知らない所へ出かける','家や人の世話をする','何かを調べる','大きめの目標に取り組む','使い終えたものを片づける'][s-1]+'日をつくってみては。</p></div><div><h4>相性の表は、'+sp+'</h4><p class="tag cn">語り手の読み</p><ul class="cmp">'+js.map(function(j){return '<li><span>'+D.cmU[j[0]][0]+'</span><b>'+(j[1]===j[2]?j[1]:x+'から見ると「'+j[1]+'」、'+y+'から見ると「'+j[2]+'」')+'</b>'+lnk(D.cmU[j[0]][1],'表を見る')+'</li>'}).join('')+'</ul><p class="small">'+(x+'-'+y==='4-5'||x+'-'+y==='5-4'?'4と5は、私たちが読んだ五人の語り手が、そろって「むずかしい」とした、めずらしい組です。':'同じ表の中で、どちらから見るかで答えが変わる組もあります。')+'会うのをやめる理由にも、がまんする理由にも、しないでください。</p></div></div>'}
+
+/* ---------- 図鑑 ---------- */
+var ZN=1,zt=false;function mine(){return P.sample?0:N.lp(P.y,P.m,P.d,O.way).v}
+function paintZk(){$('#zg').innerHTML=ALL.map(function(n){return '<button type="button" data-n="'+n+'" aria-pressed="'+(n===ZN)+'">'+T.fig(n,{min:n>9?0:190})+num(n)+'<span class="zk">'+KB(n)+'</span>'+(n===mine()?'<em>あなたの数</em>':'')+'</button>'}).join('');paintZd()}
+function share(n){var o=N.dist(1950,2010,'A');return (o[n]/o.n*100).toFixed(1)}
+function paintZd(){var n=ZN,z=D.zk[n],q=D.num[n],pp=D.ppl.filter(function(p){return N.lp(p[1],p[2],p[3],'A').v===n}),h='';
+ h+='<div class="zh"><div class="mhs">'+T.sand(n,'big')+T.fig(n,{cls:'mhf',label:n+'個の小石の形'})+'</div><div class="mht"><h3>'+KB(n)+'</h3><p class="tag cy">Myonの読み</p><p class="fg">'+q.f+'</p><p>'+q.lp+'</p><p class="small">1950年から2010年までの日のうち、'+share(n)+'%がこの数になります(ぜんぶの数字を足した場合)。</p></div></div>';
+ h+='<div class="zz"><div><h4>語り手はどう読む?</h4><p class="tag cn">語り手の読み</p><ul class="nar">'+['B','C','Z','F','T','A'].filter(function(k){return z.nar[k]}).map(function(k){var w=D.who[k];return '<li><p>'+z.nar[k]+'</p><cite>'+w[0]+'<small>'+w[1]+'</small>'+lnk(w[2](n),'読む')+'</cite></li>'}).join('')+'</ul><div class="spl"><b>くらべると</b><p>'+z.spl+'</p>'+(n<10?'<p class="small">星や形からの説明は、Myonの見立てです。</p>':'')+'</div></div>';
+ h+='<div>'+(z.anc?'<h4>昔の呼び名</h4><p class="tag cr">記録・研究</p><p>'+z.anc+'。<span class="small">古代の終わりごろの『算術神学』などに残る、あだ名の一部です。</span> '+lnk(D.ancU,'あだ名の一覧')+'</p>':'')+'<h4>この数のたしかな話</h4>'+(z.anc?'':'<p class="tag cr">記録・研究</p>')+'<ul class="fct">'+z.mth.concat(z.cul).map(function(m){return '<li>'+m[0]+' '+(m[1]?lnk(m[1],'出典'):'')+'</li>'}).join('')+'</ul>';
+ h+='<div class="ppl"><h4>この数になる人</h4><p class="sub">'+'同じ数でも歩いた道はばらばらです。知っている人を選んだだけなので、この数に多い職業、という意味ではありません。</p><ul>'+pp.map(function(p){return '<li><b>'+p[0]+'</b><span>'+p[4]+'</span><i>'+p[1]+'年'+p[2]+'月'+p[3]+'日</i>'+lnk(p[5],'日付の出典')+'</li>'}).join('')+'</ul></div>';h+='</div></div>';
+ $('#zd').innerHTML=h}
+/* 目かくし */
+var BL=load(BK,{t:0,h:0}),bo=null,bs=[];if(typeof BL.t!=='number')BL={t:0,h:0};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function paintBl(done){var b=$('#blind'),v=N.r1(lpv(P).v);if(!bo)bo=shuffle([1,2,3,4,5,6,7,8,9]);
+ var h='<h3>目かくしで選んでみる</h3><p class="sub">数の名前をかくした、九つの文です。自分に合うものを三つ選んでください。あなたの数の文は入っているでしょうか。'+(P.sample?'<b>先に上で生年月日を入れてください。</b>':'')+'</p><div class="bl" role="group" aria-label="自分に合う文を三つ">'+bo.map(function(n){return '<button type="button" data-b="'+n+'" aria-pressed="'+(bs.indexOf(n)>=0)+'"'+(done?' disabled':'')+(done&&n===v?' class="hit"':'')+'>'+(done?num(n):'')+D.blind[n]+'</button>'}).join('')+'</div>';
+ if(done){var hit=bs.indexOf(v)>=0;h+='<div class="blr" role="status"><p><b>'+(hit?'入っていました。':'入っていませんでした。')+'</b>あなたの数は'+num(v)+'。でたらめに三つ選んでも、三回に一回は入ります。</p><p>これまで'+BL.t+'回やって、'+BL.h+'回入りました。'+(BL.t>2?'偶然なら、'+Math.round(BL.t/3)+'回くらいです。':'')+(BL.t<10?'家族や友だちにも順番にやってもらうと、くらべられます。':'')+'</p></div><div class="act"><button type="button" class="btn btn-s" id="blA">ほかの人がやってみる</button><button type="button" class="btn btn-s btn-g" id="blR">回数を0にもどす</button></div>'}
+ else h+='<div class="act"><button type="button" class="btn btn-s" id="blG"'+(bs.length===3&&!P.sample?'':' disabled')+'>'+(P.sample?'生年月日を入れると、選べます':bs.length===3?'目かくしをはずす':'あと'+(3-bs.length)+'つ選ぶ')+'</button></div><p class="small">先に自分の数の読みを見ていると、その文を選びやすくなります。まだ見ていない人にやってもらうのが、いちばん公平です。</p>';
+ b.innerHTML=h}
+
+/* ---------- しくみ ---------- */
+function paintMod(){var v=+($('#mr')||{value:41}).value||41,k=Math.floor((v-1)/9),r=v-k*9,o='',i;for(i=0;i<v;i++){var g=i<k*9,x=26+(i%9)*40,y=24+Math.floor(i/9)*37;o+='<g opacity="'+(g?.32:1)+'">'+T.use((i*5+3)%T.N,x,y,.7,(i*47)%50-25)+'</g>'}
+ if(!$('#mr'))$('#mod').innerHTML='<label class="mrl">小石の数 <b id="mv"></b><input type="range" id="mr" min="10" max="48" value="41"></label><svg id="ms" viewBox="0 0 372 232" class="modsv" role="img"></svg><p id="mt" aria-live="polite"></p>';
+ $('#ms').innerHTML=o;$('#ms').setAttribute('aria-label',v+'個の小石を九つずつ並べると、あまりは'+r+'個');$('#mv').textContent=v+'個';var p=N.R(v,[]).p;$('#mt').innerHTML='九つずつの列が'+k+'本、あまりは'+num(r)+(r===9?'(ぴったりなので9)':'')+'。足し算でも、'+p.slice(0,-1).map(function(n){return String(n).split('').join('+')}).map(function(s,i){return s+'='+p[i+1]}).join('、')+'。'}
+function paintYr3(){var y0=1930,y1=2040,o='',w=8.2,max=0,D3=[],y;for(y=y0;y<=y1;y++){var q=N.dist(y,y,'A');D3.push([y,q[11]||0,q[22]||0,q[33]||0]);max=Math.max(max,q[11]||0,q[22]||0,q[33]||0)}
+ var cols=['#2F7F86','#B9812A','#C8462E'],nm=['11','22','33'],me=P.sample?0:P.y,lb='';
+ [0,1,2].forEach(function(k){var by=136+k*176,yy;[20,40].forEach(function(g){yy=(by-g/max*96).toFixed(1);o+='<line x1="72" x2="986" y1="'+yy+'" y2="'+yy+'" stroke="#E4D9C0" stroke-dasharray="3 5"/>'});lb+='<div style="top:'+((by-134)/530*100).toFixed(2)+'%"><b>'+nm[k]+'</b>になる日 <small>いちばん多い年で'+Math.max.apply(null,D3.map(function(q){return q[k+1]}))+'日</small></div>'+[20,40].map(function(g){return '<i style="top:'+((by-g/max*96-9)/530*100).toFixed(2)+'%">'+g+'日</i>'}).join('');o+='<line x1="72" x2="986" y1="'+by+'" y2="'+by+'" stroke="#CDBB97"/>';D3.forEach(function(q,i){var h=q[k+1]/max*96;if(h)o+='<rect x="'+(76+i*w)+'" y="'+(by-h).toFixed(1)+'" width="'+(w-2)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+cols[k]+'"'+(q[0]===me?' stroke="#2B2622" stroke-width="2"':me?' opacity=".78"':'')+'><title>'+q[0]+'年 '+q[k+1]+'日</title></rect>'});
+  for(var t=1930;t<=2040;t+=10)o+='<text x="'+(76+(t-y0)*w+3)+'" y="'+(by+18)+'" text-anchor="middle" class="yt">'+t+'</text>'});
+ var row=D3.filter(function(q){return q[0]===me})[0];
+ $('#yr3').innerHTML='<p class="sch">← 横に動かせます →</p><div class="yrw"><div class="yrl" aria-hidden="true">'+lb+'</div><div class="scx" tabindex="0" role="group" aria-label="グラフ(横に動かせます)"><svg viewBox="66 0 940 530" class="yr3" role="img" aria-label="1930年から2040年までに生まれた日のうち、11・22・33になる日数">'+o+'</svg></div></div><p>'+(row?me+'年生まれでは、11が'+row[1]+'日、22が'+row[2]+'日、33が'+row[3]+'日です。':'')+'2000年から2028年に生まれた人に、33はひとりもいません。数字をぜんぶ足しても、33に届かないからです。次に33が生まれるのは、2029年9月29日。11も、2000年代の前半と1990年代では、出やすさがまるでちがいます。</p><p class="small">めずらしい数かどうかは、その人より先に西暦が決めています。</p>';var sx=$('#yr3 .scx'),fx=(10+((me||1995)-y0)*w)/940;sx.scrollLeft=fx*sx.scrollWidth-sx.clientWidth/2}
+function bars(vals,labels,hi,avg,unit,al){var mx=Math.max.apply(null,vals),w=560/vals.length,o='';vals.forEach(function(v,i){var h=v/mx*150,x=10+i*w;o+='<rect x="'+(x+w*.14).toFixed(1)+'" y="'+(180-h).toFixed(1)+'" width="'+(w*.72).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="5" fill="'+(labels[i]===hi?'#C8462E':'#6F9C98')+'"/><text x="'+(x+w/2).toFixed(1)+'" y="'+(avg?170:172-h).toFixed(1)+'" text-anchor="middle" class="bv'+(avg?' in':'')+'">'+v+unit+'</text><text x="'+(x+w/2).toFixed(1)+'" y="203" text-anchor="middle" class="bk">'+labels[i]+'</text>'});if(avg){var y=180-avg/mx*150;o+='<line x1="8" x2="572" y1="'+y+'" y2="'+y+'" stroke="#2B2622" stroke-width="1.6" stroke-dasharray="6 5"/>'}return '<svg viewBox="0 0 580 212" class="bars" role="img" aria-label="'+al+'">'+o+'</svg>'}
+function paintSiku(){paintMod();paintYr3();var o=N.dist(1950,2010,'A'),vs=ALL.map(function(n){return +(o[n]/o.n*100).toFixed(1)}),me=P.sample?null:N.lp(P.y,P.m,P.d,'A').v;
+ $('#rare').innerHTML='<div class="nmg"><div class="hb" role="img" aria-label="数ごとの割合。'+ALL.map(function(n,i){return n+'は'+vs[i].toFixed(1)+'%'}).join('、')+'">'+ALL.map(function(n,i){return '<div'+(n===me?' class="on"':'')+'>'+num(n)+'<i style="width:'+(vs[i]/11.2*100).toFixed(1)+'%"></i><b>'+vs[i].toFixed(1)+'%</b>'+(n===me?'<em>あなた</em>':'')+'</div>'}).join('')+'</div><p>2がとても少ないのは、2になるはずの人のほとんどが、手前の11で止まるからです。6も、33に人をとられて半分ほど。一けたまで足せば、どの数も、およそ11%ずつにそろいます。</p></div>';
+ $('#nob').innerHTML=bars(D.nobel,[1,2,3,4,5,6,7,8,9],null,806/9,'','ノーベル賞受賞者の数ごとの人数。'+D.nobel.map(function(v,i){return (i+1)+'は'+v+'人'}).join('、'))+'<p class="small">点線はかたよりがない場合の人数です。</p>';
+ $('#tbls').innerHTML=[['P','ピタゴラス式','1905年のバリエットの本にある表です。アルファベットを順に1から9へ。ピタゴラス本人のものではありません。',D.src.BA,'原書'],['C','カルデア式','カイロの本で広まった表です。9の文字がなく、ヘブライ文字の数に近い並び。古代バビロニアの証拠は、見つかっていません。','https://vedajyoti.org/chaldean-letter-table-and-why-no-letter-is-9/','占いサイトによる検証']].map(function(t){return '<div><h4>'+t[1]+'</h4><table class="lt0"><tbody>'+N.TB[t[0]].map(function(s,i){return '<tr><th scope="row">'+num(i+1)+'</th><td>'+s.split('').join(' ')+'</td></tr>'}).join('')+'</tbody></table><p class="small">'+t[2]+lnk(t[3],t[4])+'</p></div>'}).join('');
+ $('#names').innerHTML='<table class="tb"><thead><tr><th scope="col">このページ</th><th scope="col">何から出すか</th><th scope="col">ほかの呼び名</th></tr></thead><tbody>'+[['ライフパス','西暦の生年月日ぜんぶ','運命数、誕生数、現在数、バースパス'],['誕生日の数','生まれた「日」だけ','バースデーナンバー、誕生数、過去数'],['ディスティニー','名前のぜんぶの文字','エクスプレッション、表現数、姓名数、運命数'],['ソウル','名前の母音','ハートデザイア、ソウルアージ'],['パーソナリティ','名前の子音','ペルソナ、外見数'],['マチュリティ','ライフパス+ディスティニー','リアライゼーション、実現数'],['年の数','生まれた月と日+その年','パーソナルイヤー、個人年数'],['四つの山','月・日・年の組み合わせ','ピナクル、頂点数']].map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td data-l="何から出すか">'+r[1]+'</td><td data-l="ほかの呼び名">'+r[2].split('、').map(function(t,i,z){return '<span class="ib">'+t+(i<z.length-1?'、':'')+'</span>'}).join('')+'</td></tr>'}).join('')+'</tbody></table>';
+ $('#stu').innerHTML=D.stu.map(function(s){return '<li><h4>'+s[0]+'</h4><p>'+s[1]+' '+lnk(s[2],s[3])+'</p></li>'}).join('')}
+
+/* ---------- 来た道 ---------- */
+function pic(k){
+ if(k==='man')return T.fig(0,{pts:[[0,-2.6],[-.5,-1.9],[.5,-1.9],[0,-1.2],[-1,-.9],[1,-.9],[-1.8,-.4],[1.8,-.4],[0,-.3],[0,.6],[-.5,1.4],[.5,1.4],[-.9,2.3],[.9,2.3]],seed:4});
+ if(k==='tet')return T.fig(10);
+ if(k==='nine')return T.fig(9,{seed:6});
+ if(k==='33')return T.fig(33);
+ function wall(t,s,c){return '<svg class="fig wal" viewBox="0 0 240 150" aria-hidden="true"><path d="M6 14 60 6 180 10 234 18 230 138 120 146 10 140Z" fill="'+(c||'#C98A68')+'"/><path d="M6 14 60 6 180 10 234 18 233 44 8 40Z" fill="#fff" opacity=".12"/>'+t.map(function(x,i){return '<text x="120" y="'+x[1]+'" text-anchor="middle" fill="'+(s||'#3B211A')+'" style="font:'+x[2]+'">'+x[0]+'</text>'}).join('')+'</svg>'}
+ if(k==='pom')return wall([['ΦΜΕ',84,'500 54px Kiwi Maru,serif'],['500 + 40 + 5',122,'700 20px Zen Kaku Gothic New,sans-serif']]);
+ if(k==='hip')return wall([['ΑΓΑΜΕΜΝΩΝ',58,'500 25px Kiwi Maru,serif'],['1 3 1 4 5 4 5 8 5',90,'700 18px Zen Kaku Gothic New,sans-serif'],['36 → 9',126,'900 26px Zen Kaku Gothic New,sans-serif']],'#2B2622','#E9DEC6');
+ function slab(c,ts){return '<svg class="fig wal" viewBox="0 0 240 150" aria-hidden="true"><path d="M6 14 60 6 180 10 234 18 230 138 120 146 10 140Z" fill="'+c+'"/>'+ts.map(function(t){return '<text x="'+t[0]+'" y="'+t[1]+'" text-anchor="middle" class="'+(t[3]||'sl')+'">'+t[2]+'</text>'}).join('')+'</svg>'}
+ function disc(x,y,l,c){return '<circle cx="'+x+'" cy="'+y+'" r="25" fill="'+c+'"/><text x="'+x+'" y="'+(y-3)+'" text-anchor="middle" class="sm1">'+l[0]+'</text><text x="'+x+'" y="'+(y+15)+'" text-anchor="middle" class="sl">'+l[1]+'</text>'}
+ if(k==='agr')return '<svg class="fig wal" viewBox="0 0 240 150" aria-hidden="true">'+disc(33,42,['太陽','1・4'],'#F3D26B')+disc(91,42,['月','2・7'],'#DDE3E6')+disc(149,42,['木星','3'],'#E9C9A2')+disc(207,42,['水星','5'],'#BFD8D3')+disc(62,108,['金星','6'],'#F0C9C6')+disc(120,108,['土星','8'],'#CDBB97')+disc(178,108,['火星','9'],'#E5A08A')+'</svg>';
+ if(k==='bal'){var bt=[];['123456789','ABCDEFGHI','JKLMNOPQR','STUVWXYZ'].forEach(function(r,y){r.split('').forEach(function(c,x){bt.push([28+x*23,(y?52:36)+y*27,c,y?'sl':'sn'])})});return slab('#F2E7CC',bt)}
+ if(k==='cal'){var ct=[];N.TB.C.forEach(function(s,i){var X=i<4?24:140,Y=42+(i%4)*29;ct.push([X,Y,i+1,'snw']);s.split('').forEach(function(c,j){ct.push([X+22+j*16,Y,c,'slw'])})});return slab('#3F6E72',ct)}
+ if(k==='jpn')return wall([['西洋式',54,'500 27px Kiwi Maru,serif'],['数字姓名判断',92,'500 27px Kiwi Maru,serif'],['大正三年',126,'700 16px Zen Kaku Gothic New,sans-serif']],'#2B2622','#D9C7A0');
+ if(k==='nob')return '<svg class="fig wal" viewBox="0 0 240 150" aria-hidden="true">'+D.nobel.map(function(v,i){return '<rect x="'+(12+i*24.6)+'" y="'+(136-v*1.2)+'" width="17" height="'+v*1.2+'" rx="4" fill="#6F9C98"/>'}).join('')+'</svg>';return ''}
+function paintMich(){$('#tl').innerHTML=D.tl.map(function(t){return '<li><div class="tp">'+pic(t[3])+'</div><div><p class="ty">'+t[0]+'</p><h3>'+t[1]+'</h3><p>'+t[2]+' '+t[4].map(function(l){return lnk(l[0],l[1])}).join('')+'</p></div></li>'}).join('');
+ $('#my').innerHTML=D.my.map(function(m,i){return '<details id="my-'+i+'"><summary><b>'+m[0]+'</b><span>'+m[1]+'</span></summary><p>'+m[2]+' '+lnk(m[3],m[4])+'</p></details>'}).join('')}
+
+/* ---------- 全体 ---------- */
+function toc(k){var p=$('#p-'+k),L=$$('.blk>h3,.blk .toc-h',p).filter(function(x){return x.offsetParent});if(L.length<3)return;var o=$('.toc',p);if(o)o.remove();var n=document.createElement('nav');n.className='toc';n.setAttribute('aria-label','このタブの中身');n.innerHTML=L.map(function(h,i){return '<button type="button" data-t="'+i+'">'+esc(({'足し方を三つくらべる':'足し方','11・22・33は、生まれた年で出やすさがちがう':'11・22・33','同じ数の人はどのくらい?':'割合','文字を数にする二つの表':'文字の表','呼び名の対応表':'呼び名','たしかめた人たち':'研究','目かくしで選んでみる':'目かくし','名前を小石にすると':'名前','生まれた日の升目':'升目','この結果をのこす':'のこす','この見本をのこす':'のこす'})[h.textContent]||h.textContent)+'</button>'}).join('');n.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go($$('.blk>h3,.blk .toc-h',p).filter(function(x){return x.offsetParent})[+b.dataset.t])});var a=k==='me'?$('.qq',p):k==='siku'?$('h2',p):$('.sub',p);if(a)a.insertAdjacentElement('afterend',n)}
+var done={},cur='me',PT={me:paintMe,nen:paintNen,fut:paintFut,zukan:function(){if(!P.sample&&!zt)ZN=mine();paintZk()},siku:function(){paintSiku();paintBl()},mich:paintMich};
+function paint(k){done[k]=true;PT[k]();toc(k)}
+function dirty(){done={mich:done.mich};paint(cur)}
+function tab(k,fc){if(!PT[k])return;cur=k;$$('#tabs [role=tab]').forEach(function(b){var on=b.id==='t-'+k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&fc)b.focus({preventScroll:true});if(on){var q=b.parentNode;q.scrollLeft=b.offsetLeft-q.clientWidth/2+b.offsetWidth/2}});$$('.pn').forEach(function(p){p.hidden=p.id!=='p-'+k});$('.faqs').hidden=k!=='me'&&k!=='mich';if(!done[k])paint(k)}
+function toTabs(){var t=$('#tabs'),y=t.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)go(t)}
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(b){var k0=cur;tab(b.id.slice(2));if(cur!==k0)try{history.pushState(null,'','#'+cur)}catch(x){}var ty=$('#tabs').getBoundingClientRect().top;if(ty<=2)go($('#p-'+cur),0,true);else if(ty>innerHeight*.5)go($('#tabs'))}});
+$('#tabs').addEventListener('keydown',function(e){var ks=Object.keys(PT),i=ks.indexOf(cur),n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?ks.length-1:-9;if(n===-9)return;e.preventDefault();tab(ks[(n+ks.length)%ks.length],true)});
+
+function dig(s){return String(s||'').normalize('NFKC').replace(/[^0-9]/g,'')}
+function readD(a,b,c){var ys=dig(a),ms=dig(b),ds=dig(c),y=+ys,m=+ms,d=+ds;if(!ys||!ms||!ds)return {e:'年・月・日を数字で入れてください。',f:!ys?0:!ms?1:2};if(ys.length!==4||y<1583)return {e:'年は、西暦の四けたで入れてください(1583年から)。',f:0};if(m<1||m>12)return {e:'月は1から12で入れてください。',f:1};if(d<1||d>N.days(y,m))return {e:y+'年'+m+'月に、'+(d||0)+'日はありません。',f:2};return {y:y,m:m,d:d,fut:y>TD[0]||(y===TD[0]&&(m>TD[1]||(m===TD[1]&&d>TD[2])))}}
+function err(t,el){$('#err').innerHTML=t;$$('.form .field').forEach(function(x){x.removeAttribute('aria-invalid')});if(el){el.setAttribute('aria-invalid','true');el.focus()}}
+function setP(p){P=p;ed={ln:null,fn:null};sel=[0,1];bs=[];bo=null;MM=null;zt=false;done={mich:done.mich};var w=$('#who');w.innerHTML=p.sample?'<b class="smp">見本</b><span class="ib">石が好きだった宮沢賢治、</span><span class="ib">1896年8月27日</span>':dstr(p)}
+$('#form').addEventListener('submit',function(e){e.preventDefault();if(!$('#y').value.trim()&&$('#eraN').value.trim()){era();$('#eraN').focus();return}var q=readD($('#y').value,$('#m').value,$('#d').value),en=dig($('#eraN').value),eb=+$('#eraS').value,sw=q.e||!en?'':[[1911,15,1926,12,24,'昭和元年'],[1925,64,1989,1,7,'平成元年'],[1988,31,2019,4,30,'令和元年']].reduce(function(z,t){return eb===t[0]&&+en===t[1]&&(q.m>t[3]||(q.m===t[3]&&q.d>t[4]))?'その日は'+t[5]+'です。'+t[2]+'年として数えました。':z},'');if(q.e){err(q.e,[$('#y'),$('#m'),$('#d')][q.f]);return}
+ var L=$('#ln').value.trim(),F=$('#fn').value.trim(),a=R.read(L),b=R.read(F),bad='';
+ var K={kanji:'漢字は読みがわかりません。ひらがなで入れてください。',mix:'かなとローマ字は、どちらかにそろえてください。',none:'名前は、ひらがなかローマ字で入れてください。'};
+ var ne=(L&&K[a.kind])||(F&&K[b.kind])||((L&&!a.r)||(F&&!b.r)?'この名前はローマ字に直せませんでした。':''),nf=L&&(K[a.kind]||!a.r)?$('#ln'):$('#fn');
+ bad=ne?'':(a.bad||'')+(b.bad||'');err((ne?'生年月日は数えました。'+ne:'')+(bad?'「'+esc(bad)+'」は数えていません。':'')+(q.fut?'まだ来ていない日です。そのまま数えました。':'')+sw);
+ if(ne)nf.setAttribute('aria-invalid','true');setP({y:q.y,m:q.m,d:q.d,ln:ne?'':L,fn:ne?'':F,nameErr:ne});save('numer',{dob:q.y+'-'+N.pad(q.m)+'-'+N.pad(q.d),ln:L,fn:F});
+ tab('me');play();var st=$('#st').getBoundingClientRect();if(st.top<0||st.bottom>innerHeight+60)go($('#st'))});
+$('#clr').addEventListener('click',function(){['y','m','d','ln','fn','eraN'].forEach(function(i){$('#'+i).value=''});try{localStorage.removeItem('numer');localStorage.removeItem(PK);localStorage.removeItem(OK)}catch(e){}PP=[];O={way:'A',sp:'p',sep:false,yv:false,tb:'P',at:'jan'};err('');setP(SAMPLE);tab(cur);play(0,true);toast('日付も名前も「ふたり」の人も消して、数え方も元にもどしました');$('#y').focus()});
+$('#eraB').addEventListener('click',function(){var o=$('#era').hidden;$('#era').hidden=!o;this.setAttribute('aria-expanded',o);if(o)$('#eraN').focus()});
+function era(){var v=$('#eraN').value.trim(),b=+$('#eraS').value,n=/^元/.test(v)?1:+dig(v),mx={1911:15,1925:64,1988:31,2018:TD[0]-2018}[b];if(!v){err('');return}if(!n||n>mx){$('#y').value='';err($('#eraS').selectedOptions[0].textContent+'は、'+(b===2018?'まだ'+mx+'年までです。':mx+'年までです。'));return}err('');$('#y').value=b+n}$('#y').addEventListener('input',function(){$('#eraN').value=''});$('#eraN').addEventListener('input',era);$('#eraS').addEventListener('change',era);
+$('#again').addEventListener('click',function(){play()});$('#skip').addEventListener('click',function(){play(0,true);$('#again').focus()});
+$('#p-me').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w){O.way=b.dataset.w;keepO();dirty();play(0,true);var x=$('[data-w="'+O.way+'"]');x&&x.focus({preventScroll:true});toast('足し方を変えました')}
+ else if(b.dataset.sp){O.sp=b.dataset.sp;ed={ln:null,fn:null};keepO();dirty();x=$('[data-sp="'+O.sp+'"]');x&&x.focus({preventScroll:true})}
+ else if(b.dataset.nen!=null){YY=TD[0];MM=TD[1];tab('nen');paint('nen');go($('#mc'))}else if(b.dataset.go){$('#ln').focus()}else if(b.dataset.zk){ZN=+b.dataset.zk;zt=true;tab('zukan');paintZk();go($('#p-zukan'))}else if(b.id==='png')png();else if(b.id==='cpy')copy(txt(),'結果をコピーしました');else if(b.id==='shr')copy(location.origin+location.pathname+'#k-'+res().map(function(r){return r[1]}).join('-'),'リンクをコピーしました')});
+$('#p-me').addEventListener('keydown',function(e){var b=e.target.closest('[role=radio]');if(!b||!/^Arrow/.test(e.key))return;e.preventDefault();var L=$$('[role=radio]',b.parentNode),i=L.indexOf(b)+(/Right|Down/.test(e.key)?1:-1);L[(i+L.length)%L.length].click()});
+$('#p-me').addEventListener('change',function(e){var t=e.target,id=t.id;if(id==='oSep')O.sep=t.checked;else if(id==='oY')O.yv=t.checked;else if(id==='oC')O.tb=t.checked?'C':'P';else if(id==='eln'||id==='efn'){var r=R.latin(t.value).r;if(!r&&!((id==='eln'?words(P).w[1]:words(P).w[0]))){t.value=words(P).w[id==='eln'?0:1];return}ed[id==='eln'?'ln':'fn']=r}else return;keepO();dirty();var x=$('#'+id);if(x)x.focus({preventScroll:true})});
+$('#p-nen').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=null;
+ if(b.id==='yp'||b.id==='yn'){YY=Math.max(1900,Math.min(2100,YY+(b.id==='yn'?1:-1)));f='#'+b.id}else if(b.dataset.y){YY=+b.dataset.y;f='[data-y="'+YY+'"]'}else if(b.dataset.at){O.at=b.dataset.at;keepO();f='[data-at="'+O.at+'"]'}
+ else if(b.dataset.m){MM=MM===+b.dataset.m?null:+b.dataset.m;$$('.ms button').forEach(function(x){x.setAttribute('aria-expanded',+x.dataset.m===MM)});paintMon();return}else if(b.dataset.d){pickDay(b);return}else return;
+ paintNen();toc('nen');var x=$(f,$('#p-nen'));x&&x.focus({preventScroll:true})});
+$('#p-fut').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.rm!=null){var g=PP.splice(+b.dataset.rm,1)[0];save(PK,PP);paintFut();toast(g.n+'を消しました');return}if(b.dataset.i!=null){var i=+b.dataset.i;if(sel.indexOf(i)<0){sel=[sel[1],i]}$$('.pl [data-i]').forEach(function(x){x.setAttribute('aria-pressed',sel.indexOf(+x.dataset.i)>=0)});paintPair()}});
+$('#p-fut').addEventListener('submit',function(e){e.preventDefault();var q=readD($('#fy').value,$('#fm').value,$('#fd').value),m=$('#fe');if(q.e){m.textContent=q.e;[$('#fy'),$('#fm'),$('#fd')][q.f].focus();return}if(PP.length>=8){m.textContent='八人までです。だれかを消すと加えられます。';return}PP.push({n:($('#fnm').value.trim()||'だれか'+'ABCDEFGH'[PP.length]).slice(0,12),y:q.y,m:q.m,d:q.d});save(PK,PP);sel=[0,PP.length];paintFut();go($('#fr'))});
+$('#zg').addEventListener('click',function(e){var b=e.target.closest('button');if(b){ZN=+b.dataset.n;zt=true;$$('#zg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});paintZd();if(innerWidth<900||$('#zd').getBoundingClientRect().top>innerHeight*.7)go($('#zd'))}});
+$('#blind').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.b){var n=+b.dataset.b,i=bs.indexOf(n);if(i>=0)bs.splice(i,1);else if(bs.length<3)bs.push(n);else{toast('選べるのは三つまでです');return}paintBl();var x=$('[data-b="'+n+'"]');x&&x.focus({preventScroll:true})}
+ else if(b.id==='blG'){BL.t++;if(bs.indexOf(N.r1(lpv(P).v))>=0)BL.h++;save(BK,BL);paintBl(true)}else if(b.id==='blA'){bo=null;bs=[];paintBl();go($('#top'));toast('上でその人の生年月日を入れてください');$('#y').focus({preventScroll:true})}else if(b.id==='blR'){BL={t:0,h:0};save(BK,BL);bo=null;bs=[];paintBl();toast('回数を0にもどしました')}});
+$('#p-siku').addEventListener('input',function(e){if(e.target.id==='mr')paintMod()});
+
+/* のこす */
+function res(){var v=lpv(P).v,o=[['ライフパス',v,'lp'],['誕生日の数',N.bday(P.d).v,'bd']],w=words(P).w;if(w.join('')){var a=nm(w,'all').v,s=nm(w,'v'),c=nm(w,'c');o.push(['ディスティニー',a,'de'],['ソウル',s?s.v:0,'so'],['パーソナリティ',c?c.v:0,'pe'],['マチュリティ',N.R(v+a).v,'mt'])}return o}
+function txt(){return res().filter(function(r){return r[1]}).map(function(r){return r[0]+' '+r[1]+' '+D.num[r[1]].k}).join('\n')+'\n'+(YY!==TD[0]?TD[0]+'年の数 '+N.py(P.m,P.d,TD[0])+'\n':'')+YY+'年の数 '+N.py(P.m,P.d,YY)+'\n'+location.origin+location.pathname}
+function copy(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(m)},function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();toast(k?m:'コピーできませんでした')})}
+function cSand(c,n,x,y,s){String(n).split('').forEach(function(d,i){[[-1.6,-2,'#A78552',12],[2,2.4,'#FFF4DA',12],[0,0,'#CDAE79',10]].forEach(function(l){c.save();c.translate(x+i*66*s+l[0]*s,y+l[1]*s);c.scale(s,s);c.lineCap=c.lineJoin='round';c.lineWidth=l[3];c.strokeStyle=l[2];c.stroke(new Path2D(T.DG[+d]));c.restore()})})}
+function cStone(c,k,x,y,s,r){var q=T.K[k],p=new Path2D(T.P[k]);c.save();c.translate(x,y);c.rotate(r*Math.PI/180);c.scale(s,s);c.save();c.translate(1.6,3.4);c.globalAlpha=.32;c.fillStyle='#6B4E22';c.fill(p);c.restore();c.fillStyle=q[0];c.fill(p);c.clip(p);c.save();c.translate(-3,-4.5);c.scale(.88,.88);c.globalAlpha=.75;c.fillStyle=q[1];c.fill(p);c.restore();c.strokeStyle=q[3]||q[1];c.fillStyle=q[3];
+ if(q[2]==='band'){c.lineWidth=4.6;c.stroke(new Path2D('M-24 2C-10 -5 8 9 24 -2'))}if(q[2]==='two'){c.lineWidth=2.4;c.stroke(new Path2D('M-9 -22C-4 -8 -14 6 -7 22M1 -22C6 -6 -4 8 3 22'))}if(q[2]==='vein'){c.lineWidth=1.7;c.stroke(new Path2D('M-22 7C-8 -1 -2 4 6 -6S18 -12 24 -9M0 0C3 7 9 10 12 18'))}if(q[2]==='layer'){c.lineWidth=2.3;c.stroke(new Path2D('M-24 -6C-8 -10 8 -3 24 -7M-24 1C-8 -3 8 4 24 0M-24 8C-8 4 8 11 24 7'))}if(q[2]==='dots'){var sd=k*31+7,rr=function(){sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};for(var i=0;i<16;i++){var dx=rr()*36-18,dy=rr()*28-14;c.beginPath();c.arc(dx,dy,.6+rr()*1.3,0,7);c.fill()}}c.restore()}
+function png(){var go2=function(){var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d'),r=res().filter(function(q){return q[1]}),v=r[0][1],ZS=stones(P),F=T.F[v],b=T.box(F),i;x.fillStyle='#EAD9B8';x.fillRect(0,0,1080,1350);var sd=7,rn=function(){sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};for(i=0;i<1300;i++){x.fillStyle=i%2?'rgba(140,105,55,.4)':'rgba(255,250,235,.8)';x.beginPath();x.arc(rn()*1080,rn()*1350,1+rn()*1.6,0,7);x.fill()}
+ x.fillStyle='#8CC5C0';x.beginPath();x.moveTo(0,1240);x.bezierCurveTo(200,1200,380,1270,560,1235);x.bezierCurveTo(740,1200,900,1265,1080,1225);x.lineTo(1080,1350);x.lineTo(0,1350);x.fill();x.strokeStyle='#fff';x.lineWidth=12;x.beginPath();x.moveTo(0,1240);x.bezierCurveTo(200,1200,380,1270,560,1235);x.bezierCurveTo(740,1200,900,1265,1080,1225);x.stroke();
+ var u=Math.min(430/(b[2]-b[0]+1.1),430/(b[3]-b[1]+1.1),150);F.forEach(function(p,j){cStone(x,ZS[j],320+(p[0]-(b[0]+b[2])/2)*u,370+(p[1]-(b[1]+b[3])/2)*u,u/50,(j*47+v*65)%50-25)});var two=v>9,s=two?2.9:4;cSand(x,v,790-(two?126:60)*s/2,370-47*s,s);
+ x.fillStyle='#2B2622';x.textAlign='center';x.font='500 58px "Kiwi Maru",serif';x.fillText(D.num[v].k,540,700);x.font='700 28px "Zen Kaku Gothic New",sans-serif';x.fillText('ライフパスの数 '+v,540,110);
+ r.push([YY+'年の数',N.py(P.m,P.d,YY),'yr']);x.textAlign='left';r.slice(1).forEach(function(q,j){var X=j%2?570:110,Y=780+Math.floor(j/2)*150;x.fillStyle='rgba(255,253,246,.78)';x.beginPath();if(x.roundRect)x.roundRect(X,Y,410,128,22);else x.rect(X,Y,410,128);x.fill();x.fillStyle='#C8462E';x.font='62px Shrikhand,Georgia,serif';x.fillText(q[1],X+24,Y+86);x.fillStyle='#2B2622';x.font='900 26px "Zen Kaku Gothic New",sans-serif';x.fillText(q[0],X+128,Y+54);x.font='400 24px "Zen Kaku Gothic New",sans-serif';x.fillText(D.num[q[1]].k,X+128,Y+92)});
+ x.textAlign='center';x.fillStyle='#173F42';x.font='700 26px "Zen Kaku Gothic New",sans-serif';x.fillText('Myon 数秘術の計算  spirit.u-aim.com',540,1318);
+ c.toBlob(function(bl){if(!bl){toast('画像を作れませんでした');return}var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='suuhi-'+v+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);toast('画像を保存しました')},'image/png')};
+ if(document.fonts&&document.fonts.load)Promise.race([Promise.all([document.fonts.load('500 58px "Kiwi Maru"',D.num[lpv(P).v].k),document.fonts.load('62px Shrikhand','5')]),new Promise(function(r){setTimeout(r,2500)})]).then(go2,go2);else go2()}
+
+/* リンク */
+function shared(a){var K=[['ライフパス','lp'],['誕生日の数','bd'],['ディスティニー','de'],['ソウル','so'],['パーソナリティ','pe'],['マチュリティ','mt']],r=a.map(function(v,i){return [K[i],+v]}).filter(function(q){return ALL.indexOf(q[1])>=0&&D.num[q[1]][q[0][1]]});if(!r.length)return false;
+ tab('me');var o0=$('#shd');if(o0)o0.remove();if(P.sample)$('#p-me').classList.add('os');$('#p-me').insertAdjacentHTML('afterbegin','<section class="shd" id="shd">'+(r[0][0][1]==='lp'?(function(v){var n=D.num[v];return '<div class="mh"><div class="mhs">'+T.sand(v,'big')+T.fig(v,{cls:'mhf',label:v+'個の小石'})+'</div><div class="mht"><p class="who2">送られてきた石</p><h2><span class="lpn">ライフパスの数 '+num(v)+'</span>'+KB(v)+'</h2><p class="tag cy">Myonの読み</p><span class="small tgn">占いとして楽しむ読みです</span><p class="fg">'+n.f+'</p><p>'+n.lp+'</p></div></div>'})(r[0][1]):'<p class="who2">送られてきた石</p><h2>だれかの数</h2>')+'<div class="ncs">'+r.filter(function(q){return q[0][1]!=='lp'}).map(function(q){var n=D.num[q[1]];return '<article class="nc"><div class="nch">'+T.sand(q[1],'ncn')+'<div><h4>'+q[0][0]+'</h4><p class="al">'+n.k+'</p></div></div><p>'+n[q[0][1]]+'</p></article>'}).join('')+'</div><p class="act"><button type="button" class="btn btn-s" id="shG">自分の石をかぞえる</button></p></section>');$('#shG').onclick=function(){go($('#top'));$('#y').focus({preventScroll:true})};setTimeout(function(){go($('#shd'))},60);return true}
+function hash(){var h=decodeURIComponent(location.hash.slice(1)),m;if(h==='my'){tab('mich');go($('#my').parentNode);return}if(!h){if(cur!=='me')tab('me');return}if((m=/^k-(\d+(?:-\d+){0,5})$/.exec(h)))return shared(m[1].split('-'));if((m=/^n-(\d+)$/.exec(h))&&D.num[+m[1]]){ZN=+m[1];zt=true;tab('zukan');paintZk();setTimeout(function(){go($('#zd'))},60);return}if(PT[h]){tab(h);setTimeout(function(){go($('#tabs'))},60);return}if((m=/^my-(\d+)$/.exec(h))){tab('mich');var e=$('#'+h);if(e){e.open=true;setTimeout(function(){go(e)},60)}}}
+$('#cap').addEventListener('click',function(e){if(e.target.closest('[data-bl]')){tab('siku');go($('#blind'));return}if(e.target.closest('[data-read]')){tab('me');go($('#p-me'))}});
+window.addEventListener('hashchange',hash);
+var sv=load('numer',null);if(sv&&typeof sv.dob==='string'){var q=sv.dob.split('-'),z=readD(q[0],q[1],q[2]);if(!z.e){var l0=String(sv.ln||''),f0=String(sv.fn||'');$('#y').value=z.y;$('#m').value=z.m;$('#d').value=z.d;$('#ln').value=l0;$('#fn').value=f0;setP({y:z.y,m:z.m,d:z.d,ln:l0,fn:f0})}}
+if(P.sample)setP(SAMPLE);
+var rz,rw=innerWidth;window.addEventListener('resize',function(){if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rz);rz=setTimeout(function(){play(0,true)},200)});
+tab('me');play(0,true);
+if(!still()&&!location.hash&&scrollY<200)setTimeout(function(){if(run===1)play()},900);
+hash();
+window.SUUHI={tab:tab,get P(){return P},play:play,O:O};
 })();
