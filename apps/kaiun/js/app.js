@@ -1,198 +1,277 @@
 (function () {
   'use strict';
-  var D = window.KAIUN, KEYS = window.KAIUN_KEYS, PREF = 'uaim_kaiun_v1';
-  var $ = function (s) { return document.querySelector(s); };
-  var ROKUYO = ['大安', '赤口', '先勝', '友引', '先負', '仏滅'];
-  var STEM = '甲乙丙丁戊己庚辛壬癸', BRANCH = '子丑寅卯辰巳午未申酉戌亥';
-  var WEEK = '日月火水木金土';
+  var K = window.KY, M = K.M, D = window.KD, A = window.KA, P = window.KP, T = D.T, doc = document;
+  var $ = function (s, r) { return (r || doc).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || doc).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast('この端末では、保存できませんでした'); return false; } }
+  var tt = 0; function toast(s) { var e = $('#toast'); e.textContent = s; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { e.classList.remove('on'); }, 3200); }
+  var rm = matchMedia('(prefers-reduced-motion:reduce)').matches, PREF = 'uaim_kaiun_v1', MK = 'uaim_kaiun_marks_v1', PK = 'uaim_kaiun_pick_v1';
+  var LO = M.n2(1900, 1, 1), HI = M.n2(2100, 12, 31), clamp = function (n) { return Math.max(LO, Math.min(HI, n)); };
+  var today = clamp(M.dayOf(Date.now())), sel = today;
+  var WD = P.WN;
+  function f1(d, y) { return (y ? d.y + '年' : '') + d.m + '月' + d.d + '日(' + WD[d.w] + ')'; }
+  function red(d) { return d.w === 0 || d.hol; }
+  function src(a) { return a && a.length ? '<span class="srs">' + a.map(function (k) { var s = D.S[k]; return '<a class="sr" href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join('') + '</span>' : ''; }
+  function tag(k, sm) { var t = T[k]; return '<span class="tg' + (sm ? ' tg-s' : '') + '" style="--c:' + t.c + ';--f:' + t.fg + '">' + (sm ? t.s : t.n) + '</span>'; }
+  function pic(name, w, lab) { return '<canvas class="pic" data-a="' + name + '" data-w="' + w + '"' + (lab ? ' role="img" aria-label="' + lab + '"' : ' aria-hidden="true"') + '></canvas>'; }
+  function draws(r) { $$('canvas.pic', r).forEach(function (c) { if (c.dataset.ok) return; c.dataset.ok = 1; var w = +c.dataset.w, z = Math.min(2, window.devicePixelRatio || 1) * 1.5; c.width = w * z; c.height = w * .75 * z; c.style.width = w + 'px'; c.style.height = 'auto'; A.draw(c.getContext('2d'), c.dataset.a, 0, 0, w * z, P.pal()); }); }
 
-  // 開運日の種類(表示の順番・色・説明)
-  var T = {
-    tensha: { n: '天赦日', s: '天赦', c: '#E5502E', fg: '#fff', w: 5, y: 'てんしゃび',
-      d: '暦の上で最上の吉日。天がすべての罪を赦す日とされ、年に5〜6日しかありません。',
-      good: '新しいことを始める、入籍、開業、財布の新調', bad: '特になし(どんなことにも良いとされます)' },
-    ichi: { n: '一粒万倍日', s: '万倍', c: '#F5D66D', fg: '#2A2321', w: 2, y: 'いちりゅうまんばいび',
-      d: '一粒のもみが万倍に実るように、始めたことが大きく育つ日。月に4〜6回あります。',
-      good: '仕事始め、開店、種まき、口座をつくる、財布の新調', bad: '借金や借り物(苦労も万倍になるとされます)' },
-    taian: { n: '大安', s: '大安', c: '#F5C2D6', fg: '#2A2321', w: 1.5, y: 'たいあん',
-      d: '六曜のひとつで、一日じゅう何をしても良いとされる日。',
-      good: '結婚式、引っ越し、契約、お見舞い', bad: '特になし' },
-    tora: { n: '寅の日', s: '寅', c: '#E87950', fg: '#fff', w: 2, y: 'とらのひ',
-      d: '「虎は千里行って千里帰る」から、出したお金が戻ってくる日とされます。12日に一度。',
-      good: '財布の新調、旅行への出発、宝くじ', bad: '結婚や葬儀(戻ってくる意味から避ける人も)' },
-    mi: { n: '巳の日', s: '巳', c: '#C9DCB4', fg: '#2A2321', w: 1, y: 'みのひ',
-      d: '金運と芸事の神様・弁財天の縁日。白蛇は弁財天のお使いとされます。12日に一度。',
-      good: '弁財天へのお参り、お金の管理を見直す、習い事を始める', bad: '特になし' },
-    tsuchinotomi: { n: '己巳の日', s: '己巳', c: '#DCCFF6', fg: '#2A2321', w: 2, y: 'つちのとみのひ',
-      d: '巳の日の中でも特に弁財天の力が強いとされる日。60日に一度。',
-      good: '弁財天へのお参り、金運のお願い、芸事', bad: '特になし' },
-    kinoene: { n: '甲子の日', s: '甲子', c: '#3C64C8', fg: '#fff', w: 1, y: 'きのえねのひ',
-      d: '干支の60日のめぐりの最初の日。大黒天の縁日で、物事を始めるのに良い日。',
-      good: '新しいことを始める、大黒天へのお参り', bad: '特になし' },
-    full: { n: '満月', s: '満月', c: '#FFF3B0', fg: '#2A2321', w: 0, y: 'まんげつ',
-      d: '月が満ちる日。区切りやふり返り、感謝をするのに向いているといわれます。',
-      good: 'ふり返り、感謝を伝える、手放す', bad: '' },
-    'new': { n: '新月', s: '新月', c: '#33305A', fg: '#fff', w: 0, y: 'しんげつ',
-      d: '月が見えない、新しいサイクルの始まり。願いごとや目標を書くのに向いているといわれます。',
-      good: '願いや目標を書く、新しい習慣を始める', bad: '' },
-    fujo: { n: '不成就日', s: '不成就', c: '#E6E0D8', fg: '#6f6662', w: -3, y: 'ふじょうじゅび',
-      d: '何事も成就しにくいとされる注意の日。吉日と重なると、吉日の力を弱めると考える人もいます。',
-      good: '休む、準備をする', bad: '大事なことを始める、契約、願いごと' }
-  };
-  var ORDER = ['tensha', 'ichi', 'taian', 'tora', 'tsuchinotomi', 'mi', 'kinoene', 'new', 'full', 'fujo'];
-  var LUCKY = ['tensha', 'ichi', 'taian', 'tora', 'tsuchinotomi', 'mi', 'kinoene'];
+  /* ---------- 覚えておくもの ---------- */
+  var pref = get(PREF, {}); if (!pref || typeof pref !== 'object' || Array.isArray(pref)) pref = {};
+  var shown = (Array.isArray(pref.shown) ? pref.shown : D.OLD.concat('kishuku')).filter(function (k) { return D.ORDER.indexOf(k) >= 0; });
+  function savePref() { pref.shown = shown; put(PREF, pref); }
+  var marks = get(MK, {}); if (!marks || typeof marks !== 'object' || Array.isArray(marks)) marks = {};
 
-  /* ---------- 日付まわり ---------- */
-  function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  function parse(k) { var a = k.split('-'); return new Date(+a[0], a[1] - 1, +a[2]); }
-  function flags(r) { var f = []; KEYS.forEach(function (k, i) { if (r[5] & (1 << i)) f.push(k); }); return f; }
-  function info(k) {
-    var r = D[k]; if (!r) return null;
-    var f = flags(r);
-    if (f.indexOf('tsuchinotomi') >= 0) f = f.filter(function (x) { return x !== 'mi'; });   // 己巳の日は巳の日をふくむ
-    return { k: k, lm: r[0], ld: r[1], leap: r[2], ro: ROKUYO[r[3]], ks: STEM[r[4] % 10] + BRANCH[r[4] % 12], f: f, sekki: r[6], hol: r[7] };
+  /* ---------- なぜ、この日? ---------- */
+  var SEA = ['春', '夏', '秋', '冬'], SD = ['立春から立夏の前まで', '立夏から立秋の前まで', '立秋から立冬の前まで', '立冬から立春の前まで'], SM = ['立春から啓蟄の前', '啓蟄から清明の前', '清明から立夏の前', '立夏から芒種の前', '芒種から小暑の前', '小暑から立秋の前', '立秋から白露の前', '白露から寒露の前', '寒露から立冬の前', '立冬から大雪の前', '大雪から小寒の前', '小寒から立春の前'];
+  function setDays(k, d) { return K.TB[k][d.sm - 1].split('').join('と'); }
+  function why(k, d) {
+    var b = K.BR[d.br], r;
+    switch (k) {
+      case 'tensha': return 'いまは' + SEA[d.sea] + '(' + SD[d.sea] + ')。' + SEA[d.sea] + 'は「' + K.kn([14, 30, 44, 0][d.sea]) + '」の日が、天赦日です。';
+      case 'ichi': return 'いまは、' + SM[d.sm - 1] + '。このひと月は「' + setDays('ichi', d) + '」の日が当たります。';
+      case 'tora': case 'mi': case 'inu': return '十二支が「' + b + '」の番。12日ごとにめぐってきます。';
+      case 'tsuchinotomi': case 'kinoene': case 'koshin': return '干支が「' + d.kn + '」の番。60日に一度だけです。';
+      case 'kishuku': return '二十八宿が「鬼」の番。28日ごとで、いつも金曜日です。';
+      case 'new': return '月と太陽が同じ方角にならぶのは、' + M.hm(d.pt) + '。'; case 'full': return '月がまんまるになるのは、' + M.hm(d.pt) + '。';
+      case 'fujo': return '旧暦の' + d.l.m + '月は、' + ((d.l.d - 1) % 8 + 1) + '日から8日おき。' + d.l.d + '日も、そのひとつです。';
+      case 'sanrin': return 'いまは、' + SM[d.sm - 1] + '。このひと月は「' + K.TB.sanrin[d.sm - 1] + '」の日が当たります。';
+      case 'taian': case 'butsu': case 'shakku': case 'tomo': case 'sensho': case 'senbu': r = d.l.m + d.l.d; return '旧暦' + (d.l.leap ? '閏' : '') + d.l.m + '月' + d.l.d + '日。' + d.l.m + '+' + d.l.d + '=' + r + '。6で割ると' + (r % 6 ? 'あまり' + r % 6 : 'ちょうど割りきれる') + '。だから' + T[k].n + '。';
+    } return T[k].h;
   }
-  function fmt(k, withYear) { var d = parse(k); return (withYear ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日(' + WEEK[d.getDay()] + ')'; }
-  function score(i) { var s = 0; i.f.forEach(function (x) { s += T[x].w; }); return s; }
-  var todayKey = key(new Date()), allKeys = Object.keys(D).sort();
-  var firstKey = allKeys[0], lastKey = allKeys[allKeys.length - 1];
-  if (todayKey < firstKey) todayKey = firstKey; if (todayKey > lastKey) todayKey = lastKey;
-
-  function badge(x, short) { var t = T[x]; return '<span class="bdg" style="--c:' + t.c + ';--f:' + t.fg + '">' + (short ? t.s : t.n) + '</span>'; }
-
-  /* ---------- 今日 ---------- */
-  (function () {
-    var i = info(todayKey), d = parse(todayKey);
-    var lucky = i.f.filter(function (x) { return x !== 'fujo'; });
-    $('#today').innerHTML = '<div class="t-date"><p class="kicker">Today</p><p class="t-big"><span class="en">' + (d.getMonth() + 1) + '.' + d.getDate() + '</span><span class="t-w">' + WEEK[d.getDay()] + '</span></p>' +
-      '<p class="t-sub">' + d.getFullYear() + '年・旧暦' + (i.leap ? '閏' : '') + i.lm + '月' + i.ld + '日・' + i.ks + '</p></div>' +
-      '<div class="t-body"><p class="t-ro">' + i.ro + (i.hol ? '<span class="hol">' + i.hol + '</span>' : '') + (i.sekki ? '<span class="sk">' + i.sekki.split(' ')[0] + '</span>' : '') + '</p>' +
-      '<p class="t-b">' + (i.f.length ? i.f.map(function (x) { return badge(x); }).join('') : '<span class="muted">今日は特別な暦の日ではありません。ふだんどおりの一日を。</span>') + '</p>' +
-      (lucky.length ? '<p class="t-d">' + T[lucky[0]].d + '</p>' : '') + (i.f.indexOf('fujo') >= 0 ? '<p class="t-warn">今日は不成就日でもあります。大事な始めごとは、別の日にするのもひとつの方法です。</p>' : '') + '</div>';
-  })();
-
-  /* ---------- 次の開運日 ---------- */
-  (function () {
-    var list = ['tensha', 'ichi', 'tora', 'tsuchinotomi', 'full', 'new'];
-    $('#next').innerHTML = list.map(function (x) {
-      var k = allKeys.find(function (kk) { return kk >= todayKey && info(kk).f.indexOf(x) >= 0; });
-      if (!k) return '';
-      var days = Math.round((parse(k) - parse(todayKey)) / 864e5);
-      return '<button class="nx" data-k="' + k + '" style="--c:' + T[x].c + ';--f:' + T[x].fg + '"><span class="nx-n">' + T[x].n + '</span>' +
-        '<span class="nx-d">' + (days === 0 ? '<b>今日</b>' : 'あと<b>' + days + '</b>日') + '</span><span class="nx-k">' + fmt(k) + '</span></button>';
-    }).join('');
-  })();
-
-  /* ---------- 最強開運日 ---------- */
-  (function () {
-    var end = key(new Date(parse(todayKey).getTime() + 365 * 864e5));
-    var cand = allKeys.filter(function (k) { return k >= todayKey && k <= end; }).map(info)
-      .filter(function (i) { return i.f.indexOf('fujo') < 0 && i.f.filter(function (x) { return LUCKY.indexOf(x) >= 0; }).length >= 2 && score(i) >= 4; })
-      .sort(function (a, b) { return score(b) - score(a) || (a.k < b.k ? -1 : 1); }).slice(0, 6)
-      .sort(function (a, b) { return a.k < b.k ? -1 : 1; });
-    $('#best').innerHTML = cand.map(function (i) {
-      return '<li><button class="bl" data-k="' + i.k + '"><span class="bl-d">' + fmt(i.k, true) + '</span><span class="bl-b">' +
-        i.f.filter(function (x) { return x !== 'new' && x !== 'full'; }).map(function (x) { return badge(x); }).join('') + '</span></button></li>';
-    }).join('') || '<li class="muted">この先1年で、強い吉日が重なる日はありません。</li>';
-  })();
-
-  /* ---------- 月のカレンダー ---------- */
-  var pref = {}; try { pref = JSON.parse(localStorage.getItem(PREF)) || {}; } catch (e) {}
-  var shown = pref.shown || ORDER.slice();
-  var cur = parse(todayKey); cur.setDate(1);
-  var sel = todayKey;
-  function savePref() { try { localStorage.setItem(PREF, JSON.stringify({ shown: shown })); } catch (e) {} }
-  function renderFilters() {
-    $('#filters').innerHTML = ORDER.map(function (x) {
-      var on = shown.indexOf(x) >= 0;
-      return '<button class="chip' + (on ? ' on' : '') + '" data-x="' + x + '" aria-pressed="' + on + '" style="--c:' + T[x].c + ';--f:' + T[x].fg + '">' + T[x].n + '</button>';
-    }).join('');
+  function nextOf(k, n, no) { return K.next(function (x) { return x.f[k] && !(no && (x.f.fujo || x.f.butsu)); }, n, 1500); }
+  function nth(k, d) { var c = 0, i = 0; K.year(d.y).forEach(function (x) { if (x.f[k]) { c++; if (x.n <= d.n) i++; } }); return [i, c]; }
+  // 2033年問題の時期の、仮の旧暦(暦文協がすすめる閏11月)
+  var G33 = [['2033-08-25', 8], ['2033-09-23', 9], ['2033-10-23', 10], ['2033-11-22', 11], ['2033-12-22', 11, 1], ['2034-01-20', 12], ['2034-02-19', 1]].map(function (q) { return [M.parse(q[0]), q[1], q[2]]; });
+  function kari(n) { var r = null; G33.forEach(function (q) { if (q[0] <= n) r = q; }); return r && { m: r[1], leap: !!r[2], d: n - r[0] + 1, ro: (r[1] + n - r[0] + 1) % 6 }; }
+  function jn(a) { return a.map(function (k) { return T[k].n; }).join('、'); }
+  function thm(d) { var h = M.hm(d.term.t); return h === '0:00' && M.dayOf(d.term.t + 6e4) > d.n ? '24:00' : h; }
+  var NOTE = { 'new': '旧暦の一日。月の見えない夜です。', full: '月が、まんまるになる日です。', koshin: '昔の人が、眠らずにすごした夜です。', inu: '安産を願う日です。' };
+  function sug(x, s) { return '<button type="button" class="sug" data-n="' + x.n + '"><small>' + s + '</small><b>' + f1(x, x.y !== K.day(sel).y) + '</b><span>' + jn(P.names(x).main) + '</span></button>'; }
+  function clear(x) { var m = P.names(x); return x.l && x.n <= HI && m.main.length && !m.bad.length; }
+  function advice(d, N) {                                               // その日の見かた。[文, すすめる日]
+    var g = N.main.slice().sort(function (x, y) { return T[y].w - T[x].w; }), b = N.bad, x, y, q, s = '', o = '', NG = d.l ? '仏滅、赤口、不成就日、三隣亡とは、どれも重なりません。' : '三隣亡とは重なりません。六曜と不成就日は、この時期だけ、まだ決められません。';
+    if (!N.all.length) { q = K.year(d.y).filter(function (z) { return !P.names(z).all.length; }).length; return '<p class="adv">' + (d.ro == null ? '' : '六曜の' + K.RO[d.ro] + 'のほかには、') + '名前がひとつもつかない日。十二直のように毎日つく名と、土用のような期間の名は、のぞいています。' + d.y + '年には' + q + '日しかない、めずらしい白い紙です。何に使うかは、あなたが決めてください。</p>'; }
+    if (g.length) s = (g.length > 1 ? g.length + 'つの、よい名が重なる日。' : d.hol === '元日' ? jn(g) + '。' : '') + (b.length ? 'ただし、' + jn(b) + 'でもあります。どちらを見るかは、決めてよいところです。' : NG);
+    else if (N.note.length) s = NOTE[N.note[0]] + (b.length ? jn(b) + 'でもあるので、昔の暦では、ひかえめに。' : NG);
+    else if (b.length) s = jn(b) + '。昔の暦では、ひかえめにすごす日とされました。気にしなければ、ふだんどおりで大丈夫です。';
+    else s = 'めだつ名前のない、ふだんの日です。';
+    if (b.length || !g.length) { x = K.next(clear, d.n + 1, 260); if (x) o += sug(x, x.n - d.n > 90 ? 'いちばん近い日(六曜が決まらない時期は、とばしました)' : 'いちばん近い日'); if (d.f.tensha) { y = K.next(function (z) { return z.f.tensha && clear(z); }, d.n + 1, 1500); if (y && y.n !== x.n) o += sug(y, '重ならない、つぎの天赦日'); } }
+    return '<p class="adv">' + s + '</p>' + (o ? '<div class="sugs"><p>仏滅などと重ならない、いい日なら</p>' + o + '</div>' : '');
   }
-  $('#filters').onclick = function (e) {
-    var b = e.target.closest('.chip'); if (!b) return;
-    var x = b.dataset.x, p = shown.indexOf(x);
-    if (p >= 0) shown.splice(p, 1); else shown.push(x);
-    savePref(); renderFilters(); renderCal();
-  };
+  function head(d, N) { if (d.hol === '元日') return '元日'; if (!N.all.length) return '名前のない日'; var a = N.main.slice().sort(function (x, y) { return T[y].w - T[x].w; }).slice(0, 3), ex = N.main.length - a.length; if (!a.length) a = N.note.slice(0, 1); if (!a.length && d.ev.length) return d.ev[0]; return a.length ? a.map(function (k, i) { return '<span>' + T[k].n + (i < a.length - 1 ? '、' : '') + '</span>'; }).join('') + (ex > 0 ? '<small>ほか' + ex + 'つ</small>' : '') : d.ro == null ? 'ふだんの日' : K.RO[d.ro] + 'の日'; }
+  function dayHTML(d, h) {
+    var N = P.names(d), ro = d.ro == null ? null : ['taian', 'shakku', 'sensho', 'tomo', 'senbu', 'butsu'][d.ro], df = d.n - today, big = N.main.concat(N.note, N.bad), out;
+    if (ro && big.indexOf(ro) < 0) big.push(ro);
+    out = '<p class="k">' + f1(d, 1) + '<b>' + (df === 0 ? 'きょう' : Math.abs(df) > 730 ? Math.floor(Math.abs(df) / 365.2425) + (df > 0 ? '年後' : '年前') : df > 0 ? 'あと' + df + '日' : -df + '日前') + '</b></p><' + h + ' class="dh">' + head(d, N) + '</' + h + '>' + advice(d, N);
+    if (d.hol || d.term || d.ev.length) out += '<p class="small ev">' + [d.hol && d.hol !== '元日' ? d.hol : '', d.term ? d.term.nm + '(' + thm(d) + ')' : '', d.ev.join('、')].filter(Boolean).join('、') + '</p>';
+    var cut = big.length > 3 || N.bad.length && N.main.length ? 2 : 3, li = big.map(function (k) { var t = T[k]; return '<li class="w-' + t.k + '"><button type="button" class="wn" data-k="' + k + '" aria-label="' + t.n + 'を図鑑で見る">' + tag(k) + '</button><p>' + t.d + '</p><p class="why">' + why(k, d) + '</p></li>'; }); out += '<ul class="wl">' + li.slice(0, cut).join('') + '</ul>' + (li.length > cut ? '<details class="lo mo"><summary>' + jn(big.slice(cut)) + 'のわけ</summary><ul class="wl">' + li.slice(cut).join('') + '</ul></details>' : '');
+    var lo = N.low.concat(N.lowb), ch = D.CHOKU[d.ch];
+    out += '<details class="lo"><summary>昔の暦の、こまかい名前<small>' + (lo.length + 2 + (d.mabi ? 1 : 0)) + '</small></summary><ul>' + lo.map(function (k) { return '<li><b>' + T[k].n + '</b>' + T[k].d + '</li>'; }).join('') + '<li><b>十二直の「' + K.CH[d.ch] + '」</b>(' + ch[0] + ')' + ch[1] + '、とされます。</li><li><b>二十八宿の「' + K.XIU[d.xi] + '」</b>空の星を28に分けた、その日の当番です。</li>' + (d.mabi ? '<li><b>土用の間日</b>土をさわってもよい日。</li>' : '') + '</ul></details>';
+    if (d.n < M.n2(1948, 7, 20)) out += '<p class="small">国民の祝日は、法律ができた1948年7月から先をのせています。</p>';
+    if (!d.l) { var q3 = kari(d.n); out += '<p class="small">この時期は、旧暦の月の数えかたに国の答えがなく、六曜と不成就日を数えていません(2033年問題)。日本カレンダー暦文化振興協会がすすめる「閏11月」で数えると、旧暦' + (q3.leap ? '閏' : '') + q3.m + '月' + q3.d + '日、六曜は' + K.RO[q3.ro] + 'です。' + src(['nao33']) + '</p>'; }
+    return out;
+  }
+
+  /* ---------- 日めくり ---------- */
+  function wide() { return getComputedStyle($('.hl')).display !== 'contents'; }
+  var pad = new P.Pad($('#pad'), { n: sel, rm: rm, width: function () { var w = innerWidth; return wide() ? Math.min(430, (innerHeight - 190) * .68, w * .31) | 0 : Math.min(360, w - 76); }, mark: function (n) { return !!marks[M.key(n)]; }, set: function (n) { go(n, { pad: true }); }, pick: function (x) { step(x); } });
+  function step(x) { var n = clamp(sel + x); if (n === sel) { toast('1900年から2100年までの暦です'); return; } go(n); }
+  function renderDay() {
+    var d = K.day(sel), m = marks[M.key(sel)]; $('#why').innerHTML = dayHTML(d, 'h2'); $('#dt').innerHTML = dayHTML(d, 'h3'); $('#dd').value = M.key(sel); $('#tod').hidden = sel === today;
+    $$('.mkb').forEach(function (b) { b.setAttribute('aria-pressed', String(!!m)); b.textContent = m ? '赤丸をけす' : '赤えんぴつで丸をつける'; }); $('#memo').hidden = !m; $('#mt').value = m && m.t || '';
+    $('#pad').setAttribute('aria-label', f1(d, 1) + 'の日めくり。' + (d.ro == null ? '' : K.RO[d.ro] + '。') + P.names(d).main.map(function (k) { return T[k].n; }).join('、'));
+  }
+  function go(n, o) { o = o || {}; n = clamp(n); var oy = M.ymd(sel).y, d = M.ymd(n); sel = n; if (!o.pad) pad.go(n, o.fast); renderDay(); if (oy !== d.y && o.year !== false) { setYear(d.y); } drawEdge(); cur = { y: d.y, m: d.m }; renderCal(); if (!o.quiet) hash('d-' + M.key(n)); }
+  function hash(h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
+  $('#bk').onclick = function () { step(-1); }; $('#fw').onclick = function () { step(1); }; $('#tod').onclick = function () { go(today); };
+  $('#dd').onchange = function () { var n = M.parse(this.value); if (n == null || n < LO || n > HI) { toast('1900年から2100年までの日づけを入れてください'); this.value = M.key(sel); return; } go(n, { fast: true }); };
+  $('#pad').onkeydown = function (e) { var x = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7, Enter: 1, ' ': 1 }[e.key]; if (x) { e.preventDefault(); step(x); } };
+  function mark() { var k = M.key(sel); if (marks[k]) { var old = marks[k]; if (old.t && !confirm('メモもいっしょに消えます。赤丸をけしますか?')) return; delete marks[k]; } else { marks[k] = { t: '' }; } put(MK, marks); pad.clear(); renderDay(); renderMarks(); renderCal(); if (marks[k]) toast('丸をつけました'); }
+  $$('.mkb').forEach(function (b) { b.onclick = mark; });
+  $('#mt').oninput = function () { var k = M.key(sel); if (marks[k]) { marks[k].t = this.value.slice(0, 60); put(MK, marks); renderMarks(); } };
+  function copy(s, ok) { function no() { var t = doc.createElement('textarea'); t.value = s; doc.body.appendChild(t); t.select(); try { doc.execCommand('copy'); toast(ok); } catch (e) { toast('コピーできませんでした'); } t.remove(); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { toast(ok); }, no); else no(); }
+  var URL0 = 'https://spirit.u-aim.com/apps/kaiun/';
+  $('#lnk').onclick = function () { var d = K.day(sel), N = P.names(d), ob = N.bad.filter(function (k) { return k !== 'butsu' && k !== 'shakku'; }), s = f1(d, 1) + ' ' + (d.ro == null ? '' : K.RO[d.ro]) + (N.main.filter(function (k) { return k !== 'taian'; }).length ? '、' + N.main.filter(function (k) { return k !== 'taian'; }).map(function (k) { return T[k].n; }).join('、') : '') + (ob.length ? '(' + jn(ob) + 'でもある)' : ''), u = URL0 + '#d-' + M.key(sel); if (navigator.share && innerWidth < 980) navigator.share({ title: '開運日カレンダー', text: s, url: u }).catch(function () {}); else copy(s + '\n' + u, 'この日のリンクをコピーしました'); };
+  function save(cv, name) { cv.toBlob(function (b) { var a = doc.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; doc.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast('画像を保存しました'); }); }
+  $('#img').onclick = function () { var c = doc.createElement('canvas'), x; c.width = 1080; c.height = 1420; x = c.getContext('2d'); x.fillStyle = '#CFE0D8'; x.fillRect(0, 0, 1080, 1420); x.fillStyle = 'rgba(20,50,40,.18)'; x.fillRect(102, 72, 880, 1200); x.save(); x.translate(90, 56); x.scale(2, 2); x.scale(1.022, 1.022); P.page(x, K.day(sel), !!marks[M.key(sel)]); x.restore(); x.fillStyle = '#17352B'; x.font = '700 28px ' + P.GO; x.textAlign = 'center'; x.fillText('ミュオンの開運日カレンダー  spirit.u-aim.com', 540, 1356); save(c, 'himekuri-' + M.key(sel) + '.png'); };
+  function ics(list, name) {                                            // list: [{n,title,desc}]
+    var now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', q = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n'); }, fold = function (l) { var o = '', b = 0; for (var i = 0; i < l.length; i++) { var w = l.charCodeAt(i) > 127 ? 3 : 1; if (b + w > 73) { o += '\r\n '; b = 1; } o += l[i]; b += w; } return o; }, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Myon//kaiun//JA', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + q(name)];
+    list.forEach(function (x) { L.push('BEGIN:VEVENT', 'UID:' + M.key(x.n) + '-' + (x.id || 'd') + '@spirit.u-aim.com', 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + M.key(x.n).replace(/-/g, ''), 'DTEND;VALUE=DATE:' + M.key(x.n + 1).replace(/-/g, ''), fold('SUMMARY:' + q(x.title)), fold('DESCRIPTION:' + q(x.desc || '')), 'TRANSP:TRANSPARENT', 'END:VEVENT'); }); L.push('END:VCALENDAR');
+    var a = doc.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar' })); a.download = name + '.ics'; doc.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000); toast(list.length + '日ぶんの予定を書き出しました');
+  }
+  $('#ic1').onclick = function () { var d = K.day(sel), N = P.names(d), m = marks[M.key(sel)]; ics([{ n: sel, id: 'day', title: (m && m.t ? m.t + ' / ' : '') + (N.main.map(function (k) { return T[k].n; }).join('、') || (d.ro == null ? '' : K.RO[d.ro])) + (N.bad.length ? '(' + jn(N.bad) + 'でもある)' : ''), desc: URL0 + '#d-' + M.key(sel) }], '開運日-' + M.key(sel)); };
+
+  /* ---------- 束を横から ---------- */
+  var ey = M.ymd(sel).y, hov = null;
+  function drawEdge() { P.edge($('#edge'), { y: ey, sel: hov != null ? hov : sel, today: today, shown: shown }); $('#edge').setAttribute('aria-valuenow', sel - M.n2(ey, 1, 1) + 1); $('#edge').setAttribute('aria-valuemax', K.year(ey).length); $('#edge').setAttribute('aria-valuetext', f1(K.day(sel), 1)); }
+  function setYear(y) { ey = y; $('#ey').textContent = y; $('#bt').textContent = y; cy2.value = y; renderAll(); renderBest(); renderAv(); }
+  function eAt(e) { var r = $('#edge').getBoundingClientRect(), N = K.year(ey).length; return M.n2(ey, 1, 1) + Math.max(0, Math.min(N - 1, Math.floor((e.clientX - r.left) / r.width * N))); }
+  function snap(e) { var n = eAt(e), i, j; if (e.pointerType !== 'touch') return n; for (i = 0; i < 4; i++) for (j = -1; j < 2; j += 2) { var d = K.day(clamp(n + i * j)); if (d.y === ey && P.names(d).pt >= 3) return d.n; } return n; }
+  function tip(n, x) { var t = $('#etip'), d; if (n == null) { t.hidden = true; return; } d = K.day(n); t.hidden = false; var N = P.names(d).main.map(function (k) { return T[k].n; }); t.innerHTML = '<b>' + f1(d) + '</b>' + (N.length ? N.join('、') : d.ro == null ? '' : K.RO[d.ro]); var w = $('#edge').clientWidth, tw = t.offsetWidth; t.style.left = Math.max(0, Math.min(w - tw, x - tw / 2)) + 'px'; }
+  (function () {
+    var e = $('#edge'), down = false; e.addEventListener('pointerdown', function (v) { down = true; try { e.setPointerCapture(v.pointerId); } catch (_) {} mv(v); });
+    function mv(v) { var n = snap(v); hov = n; tip(n, v.clientX - e.getBoundingClientRect().left); if (down && n !== pad.n) { pad.go(n, true); $('#why').classList.add('dim'); } P.edge(e, { y: ey, sel: n, today: today, shown: shown }); }
+    e.addEventListener('pointermove', function (v) { if (down || v.pointerType === 'mouse') mv(v); }); e.addEventListener('pointerup', function () { if (down) { down = false; $('#why').classList.remove('dim'); var n = hov; hov = null; go(n, { fast: true }); edgo(); if (innerWidth < 981) setTimeout(function () { tip(null); }, 1600); } }); e.addEventListener('pointercancel', function () { down = false; $('#why').classList.remove('dim'); hov = null; tip(null); pad.go(sel, true); drawEdge(); }); e.addEventListener('pointerleave', function () { if (!down) { hov = null; tip(null); drawEdge(); } });
+    e.addEventListener('keydown', function (v) { var x = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: 7, ArrowDown: -7, PageUp: 30, PageDown: -30, Home: M.n2(ey, 1, 1) - sel, End: M.n2(ey, 12, 31) - sel }[v.key]; if (x != null) { v.preventDefault(); go(sel + x, { fast: true }); } });
+  })();
+  function edgo() { $('#edgo').hidden = false; $('#edgo').textContent = f1(K.day(sel), M.ymd(sel).y !== M.ymd(today).y) + 'の紙を見る'; }
+  $('#edgo').onclick = function () { toPad(sel); };
+  function hop(x) { for (var n = sel + x; n >= LO && n <= HI; n += x) if (P.names(K.day(n)).pt >= 3) { go(n, { fast: true }); edgo(); var i = (n - M.n2(ey, 1, 1) + .5) / K.year(ey).length; tip(n, i * $('#edge').clientWidth); return; } }
+  $('#ebk').onclick = function () { hop(-1); }; $('#efw').onclick = function () { hop(1); };
+  $('#yp').onclick = function () { if (ey > 1900) { setYear(ey - 1); drawEdge(); } }; $('#yn').onclick = function () { if (ey < 2100) { setYear(ey + 1); drawEdge(); } };
+  function chips() { $('#fl').innerHTML = $('#fl2').innerHTML = D.ORDER.map(function (k) { var on = shown.indexOf(k) >= 0; return '<button type="button" class="chip" data-k="' + k + '" aria-pressed="' + on + '" style="--c:' + T[k].c + ';--f:' + T[k].fg + '"><i>' + T[k].s + '</i>' + T[k].n + '</button>'; }).join('') + '<button type="button" class="lk" data-all="1">' + (shown.length ? 'ぜんぶ消す' : 'ぜんぶ出す') + '</button>'; }
+  $('#fl').onclick = $('#fl2').onclick = function (e) { var b = e.target.closest('button'), k; if (!b) return; if (b.dataset.all) { shown = shown.length ? [] : D.ORDER.slice(); } else { k = b.dataset.k; var i = shown.indexOf(k); if (i >= 0) shown.splice(i, 1); else shown.push(k); } savePref(); chips(); (k ? $('[data-k=' + k + ']', this) : $('[data-all]', this)).focus(); drawEdge(); renderCal(); renderAll(); };
+
+  /* ---------- つぎのいい日 ---------- */
+  function renderNext() {
+    $('#nx').innerHTML = [['tensha', 'tensha'], ['ichi', 'ichi'], ['tora', 'tora'], ['mi', 'mi'], ['kinoene', 'kinoene'], ['taian', 'taian']].map(function (q) { var x = nextOf(q[0], today), df = x.n - today, al = P.names(x), o = al.main.filter(function (k) { return k !== q[0] && !(q[0] === 'mi' && k === 'tsuchinotomi'); }); return '<button type="button" class="nxb" data-n="' + x.n + '" style="--c:' + T[q[0]].c + ';--f:' + T[q[0]].fg + '">' + pic(q[1], 116) + '<span class="nm">' + (q[0] === 'mi' && x.f.tsuchinotomi ? '己巳の日' : T[q[0]].n) + '</span><span class="nd">' + (df ? 'あと<b>' + df + '</b>日' : '<b>きょう</b>') + '</span><span class="nk">' + f1(x, x.y !== K.day(today).y) + '</span><span class="no">' + o.slice(0, 2).map(function (k) { return '+' + T[k].n; }).join(' ') + (x.f.fujo ? ' 不成就日でも' : '') + '</span></button>'; }).join(''); draws($('#nx'));
+  }
+  function toPad(n) { go(n); var y = $('.hero').getBoundingClientRect().top + scrollY; if (!wide()) y = $('.padw').getBoundingClientRect().top + scrollY - 30; scrollTo({ top: Math.max(0, y), behavior: rm ? 'auto' : 'smooth' }); }
+  var ret = null, skip = false;
+  function bye() { ret = null; $('#back').hidden = true; }
+  $('#back').onclick = function () { history.back(); };
+  addEventListener('popstate', function () { if (!ret) return; skip = true; setTimeout(function () { skip = false; }, 60); var y = ret.y, e = ret.e; bye(); scrollTo({ top: y, behavior: 'auto' }); if (e && doc.contains(e)) e.focus({ preventScroll: true }); });
+  doc.addEventListener('click', function (e) { var b = e.target.closest('[data-n]'); if (b && !b.classList.contains('c')) { if (b.closest('.pn')) { ret = { y: scrollY, e: b }; $('#back').textContent = ct === 'pick' ? '候補にもどる' : 'もとの場所にもどる'; $('#back').hidden = false; try { history.pushState(null, '', location.hash); } catch (_) {} } toPad(+b.dataset.n); return; } b = e.target.closest('.wn'); if (b) openType(b.dataset.k); });
+
+  /* ---------- カレンダー ---------- */
+  var cur = { y: M.ymd(sel).y, m: M.ymd(sel).m }, view = 'm';
   function renderCal() {
-    var y = cur.getFullYear(), m = cur.getMonth();
-    $('#ch').innerHTML = '<span class="en">' + y + '.' + (m + 1) + '</span>' + y + '年' + (m + 1) + '月';
-    var first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), out = '';
-    for (var i = 0; i < first.getDay(); i++) out += '<span class="cell nil"></span>';
-    for (var dd = 1; dd <= days; dd++) {
-      var k = key(new Date(y, m, dd)), I = info(k);
-      if (!I) { out += '<span class="cell nil out">' + dd + '</span>'; continue; }
-      var f = I.f.filter(function (x) { return shown.indexOf(x) >= 0; });
-      var dow = new Date(y, m, dd).getDay();
-      var lucky = f.filter(function (x) { return LUCKY.indexOf(x) >= 0; }).length;
-      out += '<button class="cell' + (k === todayKey ? ' today' : '') + (k === sel ? ' sel' : '') + (lucky >= 3 && I.f.indexOf('fujo') < 0 ? ' strong' : '') + (f.indexOf('tensha') >= 0 ? ' tensha' : '') + '" data-k="' + k + '">' +
-        '<span class="cd' + (dow === 0 || I.hol ? ' sun' : dow === 6 ? ' sat' : '') + '">' + dd + '</span><span class="cr">' + I.ro + '</span>' +
-        '<span class="cb">' + f.map(function (x) { return badge(x, true); }).join('') + '</span>' +
-        '<span class="dots" aria-hidden="true">' + f.map(function (x) { return '<i style="background:' + T[x].c + '"></i>'; }).join('') + '</span></button>';
-    }
-    $('#grid').innerHTML = out;
-    var minM = parse(firstKey), maxM = parse(lastKey);
-    $('#prev').disabled = y === minM.getFullYear() && m === 0;
-    $('#nextm').disabled = y === maxM.getFullYear() && m === 11;
+    var a = M.n2(cur.y, cur.m, 1), e = cur.m === 12 ? M.n2(cur.y + 1, 1, 1) : M.n2(cur.y, cur.m + 1, 1), w = M.ymd(a).w, o = '', n, stc = 0; for (n = 0; n < w; n++) o += '<span class="c nil" role="presentation"></span>';
+    for (n = a; n < e; n++) { var d = K.day(n), N = P.names(d), fs = D.ORDER.filter(function (k) { return shown.indexOf(k) >= 0 && d.f[k] && !(k === 'mi' && d.f.tsuchinotomi && shown.indexOf('tsuchinotomi') >= 0); }); if (N.pt >= 4) { stc++; N.bad.forEach(function (k) { if (D.ORDER.indexOf(k) >= 0 && fs.indexOf(k) < 0) fs.push(k); }); } o += '<button type="button" class="c' + (n === today ? ' td' : '') + (N.pt >= 4 ? ' st' : '') + (marks[M.key(n)] ? ' mk' : '') + '" data-c="' + n + '" tabindex="' + (n === sel || (M.ymd(sel).m !== cur.m || M.ymd(sel).y !== cur.y) && n === a ? 0 : -1) + '"' + (n === sel ? ' aria-current="date"' : '') + ' aria-label="' + f1(d, 1) + (n === today ? '、きょう' : '') + (d.hol ? '、' + d.hol : '') + (d.ro == null ? '' : '、' + K.RO[d.ro]) + fs.filter(function (k) { return k !== 'taian'; }).map(function (k) { return '、' + T[k].n; }).join('') + (marks[M.key(n)] ? '、赤丸' : '') + '"><span class="cd' + (red(d) ? ' su' : d.w === 6 ? ' sa' : '') + '">' + d.d + '</span>' + (d.hol ? '<span class="hn">' + d.hol + '</span>' : '') + '<span class="cr' + (d.f.taian && shown.indexOf('taian') >= 0 ? ' ta' : '') + '">' + (d.ro == null ? '' : K.RO[d.ro]) + '</span><span class="cb">' + fs.filter(function (k) { return k !== 'taian'; }).map(function (k) { return '<span class="tg" style="--c:' + T[k].c + ';--f:' + T[k].fg + '"><i>' + T[k].s + '</i><em>' + T[k].n + '</em></span>'; }).join('') + '</span></button>'; }
+    $('#mg').innerHTML = o; $('#stn').hidden = !stc; var HL = []; for (n = a; n < e; n++) if (K.day(n).hol) HL.push(M.ymd(n).d + '日 ' + K.day(n).hol); $('#mhol').textContent = HL.length ? 'この月の祝日: ' + HL.join('、') : ''; $('#mkey').innerHTML = D.ORDER.filter(function (k) { return k !== 'taian' && shown.indexOf(k) >= 0; }).map(function (k) { return '<span>' + tag(k, 1) + T[k].n + '</span>'; }).join(''); cy.value = cur.y; cm.value = cur.m; $('#pv').disabled = cur.y === 1900 && cur.m === 1; $('#nm').disabled = cur.y === 2100 && cur.m === 12;
   }
-  function renderDetail(k) {
-    var I = info(k);
-    $('#detail').innerHTML = '<div class="dt-head"><p class="dt-date">' + fmt(k, true) + '</p><p class="dt-sub">' + I.ro + '・旧暦' + (I.leap ? '閏' : '') + I.lm + '月' + I.ld + '日・' + I.ks +
-      (I.hol ? '・' + I.hol : '') + (I.sekki ? '・' + I.sekki.replace(' ', '(') + ')' : '') + '</p></div>' +
-      (I.f.length ? '<div class="dt-list">' + I.f.map(function (x) {
-        var t = T[x];
-        return '<div class="dt-item" style="--c:' + t.c + '">' + badge(x) + '<p>' + t.d + '</p>' + (t.good ? '<p class="gd"><b>向いていること</b>' + t.good + '</p>' : '') + (t.bad && t.bad !== '特になし' ? '<p class="bd"><b>避けたいこと</b>' + t.bad + '</p>' : '') + '</div>';
-      }).join('') + '</div>' : '<p class="muted">この日は特別な暦の日ではありません。</p>');
-  }
-  function select(k, scroll) {
-    sel = k; var d = parse(k);
-    if (d.getFullYear() !== cur.getFullYear() || d.getMonth() !== cur.getMonth()) { cur = new Date(d.getFullYear(), d.getMonth(), 1); }
-    renderCal(); renderDetail(k);
-    if (scroll) $('.cal').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  $('#grid').onclick = function (e) { var b = e.target.closest('.cell[data-k]'); if (b) select(b.dataset.k); };
-  $('#prev').onclick = function () { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); renderCal(); };
-  $('#nextm').onclick = function () { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); renderCal(); };
-  $('#tobtn').onclick = function () { select(todayKey); };
-  document.addEventListener('click', function (e) { var b = e.target.closest('.nx, .bl, .yl'); if (b) select(b.dataset.k, true); });
+  var cy = $('#cy'), cm = $('#cm'), cy2 = $('#cy2'); (function () { var o = ''; for (var y = 1900; y <= 2100; y++) o += '<option value="' + y + '">' + y + '年</option>'; cy.innerHTML = cy2.innerHTML = o; o = ''; for (y = 1; y <= 12; y++) o += '<option value="' + y + '">' + y + '月</option>'; cm.innerHTML = o; cy2.value = ey; })();
+  function mv(x) { var t = cur.y * 12 + cur.m - 1 + x; cur = { y: Math.floor(t / 12), m: t % 12 + 1 }; var q = M.ymd(sel), last = M.ymd((cur.m === 12 ? M.n2(cur.y + 1, 1, 1) : M.n2(cur.y, cur.m + 1, 1)) - 1).d, cu = cur; go(M.n2(cu.y, cu.m, Math.min(q.d, last)), { fast: true, quiet: true }); }
+  $('#pv').onclick = function () { mv(-1); }; $('#nm').onclick = function () { mv(1); }; cy.onchange = cm.onchange = function () { cur = { y: +cy.value, m: +cm.value }; mv(0); }; $('#cnow').onclick = function () { go(today, { fast: true }); };
+  $('#mg').onclick = function (e) { var b = e.target.closest('[data-c]'); if (!b) return; var n = +b.dataset.c; go(n, { fast: true }); $('[data-c="' + n + '"]').focus({ preventScroll: true }); if (innerWidth <= 980) { var r = $('#dt').getBoundingClientRect(); if (r.top > innerHeight - 170) scrollBy({ top: r.top - innerHeight + 330, behavior: rm ? 'auto' : 'smooth' }); } };
+  $('#mg').onkeydown = function (e) { var q = M.ymd(sel), ld = (cur.m === 12 ? M.n2(cur.y + 1, 1, 1) : M.n2(cur.y, cur.m + 1, 1)) - M.n2(cur.y, cur.m, 1), x = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7, Home: 1 - q.d, End: ld - q.d }[e.key]; if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); mv(e.key === 'PageUp' ? -1 : 1); hash('d-' + M.key(sel)); x = 0; } if (x == null) return; e.preventDefault(); if (x) go(sel + x, { fast: true }); var b = $('[data-c="' + sel + '"]'); if (b) b.focus(); };
+  function setView(v) { view = v; $$('#vw button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); }); ['m', 'y', 'l', 'b', 'k'].forEach(function (k) { $('#v' + k).hidden = k !== v; }); $('#mnav').hidden = v !== 'm'; $('#ynav').hidden = v === 'm' || v === 'k'; $('#dt').hidden = v !== 'm'; $('#cols').classList.toggle('one', v !== 'm'); renderAll(); }
+  $('#vw').onclick = function (e) { var b = e.target.closest('button'); if (b) setView(b.dataset.v); };
+  cy2.onchange = function () { setYear(+cy2.value); drawEdge(); }; $('#yp2').onclick = function () { $('#yp').click(); }; $('#yn2').onclick = function () { $('#yn').click(); };
+  function renderAll() { if (view === 'y') sheet($('#yc'), false); if (view === 'l') renderList(); if (view === 'b') renderBest(); if (view === 'k') renderMarks(); }
 
-  /* ---------- 1年分 ---------- */
-  var years = []; allKeys.forEach(function (k) { var y = k.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
-  $('#ytype').innerHTML = ORDER.map(function (x) { return '<option value="' + x + '">' + T[x].n + '</option>'; }).join('');
-  $('#yyear').innerHTML = years.map(function (y) { return '<option' + (y === todayKey.slice(0, 4) ? ' selected' : '') + '>' + y + '</option>'; }).join('');
-  function yearList() {
-    var x = $('#ytype').value, y = $('#yyear').value;
-    return allKeys.filter(function (k) { return k.slice(0, 4) === y && info(k).f.indexOf(x) >= 0; });
+  // 一年を一枚に
+  var yf = false;
+  function sheet(cv, white) {
+    var nar = !white && innerWidth < 700, col = nar ? 2 : 4, z = white ? 2 : Math.min(2, window.devicePixelRatio || 1), cw = nar ? 180 : 290, ch = nar ? 188 : 258, H0 = nar ? 46 : 74, BG = K.year(ey).map(function (d) { return { d: d, N: P.names(d) }; }).filter(function (q) { return q.d.f.tensha || q.N.pt >= 4; }), bc = nar ? 1 : 3, bl = nar ? 17 : 24, lb = Math.ceil(BG.length / bc) * bl + (nar ? 34 : 44), lg = (nar ? 110 : 62) + lb, W = col * cw + 30, H = 12 / col * ch + H0 + lg, c = cv.getContext('2d'), s = nar ? 24 : 38, r0 = nar ? 22 : 31, FS = function (p, q) { c.font = '700 ' + (nar ? p : q) + 'px ' + P.GO; };
+    cv.width = W * z; cv.height = H * z; cv.style.aspectRatio = W + '/' + H; c.scale(z, z); c.fillStyle = white ? '#fff' : '#FFFDF5'; c.fillRect(0, 0, W, H); c.fillStyle = '#17352B'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.font = '400 ' + (nar ? 24 : 36) + 'px ' + P.NUM; c.fillText(ey, 20, H0 / 2 + 2); c.font = '400 ' + (nar ? 15 : 20) + 'px ' + P.KJ; c.fillText('年の開運日', nar ? 76 : 106, H0 / 2 + 4); cv._r = []; cv._m = []; var late = [];
+    for (var m = 1; m <= 12; m++) { var X = 20 + (m - 1) % col * cw, Y = H0 + Math.floor((m - 1) / col) * ch, a = M.n2(ey, m, 1), w = M.ymd(a).w, e = m === 12 ? M.n2(ey + 1, 1, 1) : M.n2(ey, m + 1, 1), g = s - 3, hh = r0 - 3; cv._m.push([(X - 6) / W, (Y - 6) / H, (X + cw - 8) / W, (Y + ch - 8) / H, a]); c.fillStyle = '#17352B'; c.textAlign = 'left'; c.font = '400 ' + (nar ? 15 : 19) + 'px ' + P.KJ; c.fillText(m + '月', X, Y + 8);
+      FS(10, 12); c.textAlign = 'center'; for (var v = 0; v < 7; v++) { c.fillStyle = v === 0 ? '#C4232E' : v === 6 ? '#1F57A6' : '#4D6259'; c.fillText(WD[v], X + v * s + g / 2, Y + (nar ? 26 : 32)); }
+      for (var n = a; n < e; n++) { var d = K.day(n), i = n - a + w, x = X + i % 7 * s, y = Y + (nar ? 34 : 42) + Math.floor(i / 7) * r0, pt = P.names(d).pt, big = d.f.tensha || pt >= 4, fs = shown.filter(function (k) { return d.f[k] && !(k === 'mi' && d.f.tsuchinotomi); }).sort(function (p, q) { return (T[q].w - T[p].w) || D.ORDER.indexOf(p) - D.ORDER.indexOf(q); });
+        if (fs.length) { c.fillStyle = T[fs[0]].c; c.fillRect(x, y, g, hh); fs.slice(1, 4).forEach(function (k, j, A) { var bw = g / A.length, bh = nar ? 4 : 6; c.fillStyle = '#FFFDF5'; c.fillRect(x, y + hh - bh - 1, g, 1.2); c.fillStyle = T[k].c; c.fillRect(x + j * bw, y + hh - bh, bw - (j < A.length - 1 ? 1 : 0), bh); }); c.fillStyle = T[fs[0]].fg; } else c.fillStyle = red(d) ? '#C4232E' : d.w === 6 ? '#1F57A6' : '#17352B';
+        var two = fs.length && (!nar || big); c.textAlign = 'center'; FS(11, 14); if (two) { c.font = '400 ' + (nar ? 9.5 : 12) + 'px ' + P.KJ; c.fillText(T[fs[0]].s, x + g * .75, y + hh / 2 + (fs.length > 1 ? -2 : .5)); FS(10, 14); } c.fillText(d.d, x + g * (two ? .32 : .5), y + hh / 2 + (fs.length > 1 ? (nar ? -1.5 : -2) : .5)); if (big) late.push([x, y, g, hh, '#17352B', nar ? 2.4 : 3, []]); if (n === today && !white) late.push([x, y, g, hh, '#C4232E', 2, [3, 2]]); if (yf && n === sel && !white) late.push([x - 1, y - 1, g + 2, hh + 2, '#1B6FE0', 4, []]); cv._r.push([x / W, y / H, (x + g) / W, (y + hh) / H, n]); } }
+    late.forEach(function (q) { c.strokeStyle = q[4]; c.lineWidth = q[5]; c.setLineDash(q[6]); c.strokeRect(q[0], q[1], q[2], q[3]); }); c.setLineDash([]);
+    c.fillStyle = '#17352B'; c.textAlign = 'left'; var by = H - lb; c.fillRect(20, by, W - 40, 1.5); c.font = '400 ' + (nar ? 14 : 18) + 'px ' + P.KJ; c.fillText('天赦日と、よく重なる日', 20, by + (nar ? 17 : 22)); FS(11, 14); BG.forEach(function (q, i) { var bx = 20 + (i % bc) * (W - 40) / bc, yy = by + (nar ? 36 : 46) + Math.floor(i / bc) * bl; c.fillStyle = red(q.d) ? '#C4232E' : q.d.w === 6 ? '#1F57A6' : '#17352B'; c.fillText(q.d.m + '/' + q.d.d + '(' + WD[q.d.w] + ')', bx, yy); c.fillStyle = '#17352B'; c.fillText(jn(q.N.main) + (q.N.bad.length ? ' (' + jn(q.N.bad) + ')' : ''), bx + (nar ? 62 : 80), yy, (W - 40) / bc - (nar ? 64 : 90)); });
+    var lx = 20, ly = H - lg + 22; c.textAlign = 'left'; FS(11, 14); D.ORDER.filter(function (k) { return shown.indexOf(k) >= 0; }).concat('*').forEach(function (k) { var t = k === '*' ? '太いわく=天赦日と、よく重なる日' : T[k].n, w1 = c.measureText(t).width + (nar ? 24 : 36); if (lx + w1 > W - 10) { lx = 20; ly += nar ? 20 : 24; } if (k === '*') { c.strokeStyle = '#17352B'; c.lineWidth = 3; c.strokeRect(lx + 1, ly - 6, 11, 11); } else { c.fillStyle = T[k].c; c.fillRect(lx, ly - 7, 13, 13); } c.fillStyle = '#17352B'; c.fillText(t, lx + 18, ly); lx += w1; }); if (white) { c.textAlign = 'right'; c.font = '700 13px ' + P.GO; c.fillText('ミュオン 開運日カレンダー spirit.u-aim.com', W - 20, H0 / 2 + 4); }
+    cv.setAttribute('aria-label', ey + '年の開運日を一枚にまとめた表。矢印キーで日を動かし、Enterでひらきます');
   }
-  function renderYear() {
-    var x = $('#ytype').value, y = $('#yyear').value, ks = yearList();
-    $('#ycount').textContent = y + '年の' + T[x].n + 'は ' + ks.length + '日です。';
-    $('#ylist').innerHTML = ks.map(function (k) {
-      var I = info(k), others = I.f.filter(function (o) { return o !== x && o !== 'taian'; });
-      return '<li><button class="yl' + (k < todayKey ? ' past' : '') + '" data-k="' + k + '"><span>' + fmt(k) + '</span><span class="yo">' + I.ro + '</span><span class="yb">' + others.map(function (o) { return badge(o, true); }).join('') + '</span></button></li>';
-    }).join('');
+  function yopen(n) { go(n, { fast: true }); setView('m'); $('#vw').scrollIntoView({ block: 'start' }); }
+  $('#yc').onclick = function (e) { var r = this.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, h = (this._r || []).filter(function (q) { return x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]; })[0]; if (h) yopen(h[4]); else { h = (this._m || []).filter(function (q) { return x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]; })[0]; if (h) yopen(h[4]); } };
+  $('#yc').onfocus = function () { yf = this.matches(':focus-visible'); if (yf) { if (M.ymd(sel).y !== ey) go(M.n2(ey, 1, 1), { fast: true, quiet: true }); sheet(this, false); } }; $('#yc').onblur = function () { if (yf) { yf = false; sheet(this, false); } };
+  $('#yc').onkeydown = function (e) { var x = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7, Home: M.n2(ey, 1, 1) - sel, End: M.n2(ey, 12, 31) - sel }[e.key]; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); yopen(sel); $('#mg [aria-current]').focus(); return; } if (x == null) return; e.preventDefault(); yf = true; go(Math.max(M.n2(ey, 1, 1), Math.min(M.n2(ey, 12, 31), sel + x)), { fast: true, quiet: true }); sheet(this, false); var d = K.day(sel); $('#yl').textContent = f1(d) + ' ' + jn(P.names(d).main.concat(P.names(d).bad)); };
+  $('#ysv').onclick = function () { var c = doc.createElement('canvas'); sheet(c, true); save(c, 'kaiunbi-' + ey + '.png'); };
+
+  // 名前ごとの一覧
+  var lk = 'tensha'; $('#lt').innerHTML = D.ORDER.concat(['butsu', 'tomo']).map(function (k) { return '<option value="' + k + '">' + T[k].n + '</option>'; }).join(''); $('#lt').onchange = function () { lk = this.value; renderList(); };
+  function renderList() {
+    $('#lt').value = lk; var Y = K.year(ey).filter(function (d) { return d.f[lk]; }), o = '', m = 0, gap = ey === 2033 || ey === 2034; $('#lc').innerHTML = ey + '年の' + T[lk].n + 'は、<b>' + Y.length + '</b>日。' + (lk === 'mi' ? 'うち' + Y.filter(function (d) { return d.f.tsuchinotomi; }).length + '日は、己巳の日です。' : lk === 'tora' && ey >= 1900 ? 'はじめの一回が「初寅」です。' : '') + (gap && (T[lk].h.indexOf('旧暦') >= 0) ? '旧暦が決まっていない時期は、数えていません。' : '');
+    Y.forEach(function (d) { if (d.m !== m) { if (m) o += '</ul></section>'; m = d.m; o += '<section class="lm"><h4>' + m + '月</h4><ul>'; } var N = P.names(d), x = N.main.filter(function (k) { return k !== lk && !(lk === 'mi' && k === 'tsuchinotomi'); }); if (lk === 'mi' && d.f.tsuchinotomi) x.unshift('tsuchinotomi'); o += '<li><button type="button" data-n="' + d.n + '"' + (d.n < today ? ' class="pa"' : '') + '><b class="' + (red(d) ? 'su' : d.w === 6 ? 'sa' : '') + '">' + d.d + '<small>' + WD[d.w] + '</small></b><span>' + x.map(function (k) { return tag(k, 1); }).join('') + N.bad.map(function (k) { return tag(k, 1); }).join('') + '</span></button></li>'; }); $('#ll').innerHTML = o + (m ? '</ul></section>' : ''); $('#lkey').innerHTML = D.ORDER.filter(function (k) { return k !== 'new' && k !== 'full' && k !== 'inu' && k !== 'koshin'; }).concat(['butsu', 'shakku']).map(function (k) { return '<span>' + tag(k, 1) + T[k].n + '</span>'; }).join('');
   }
-  $('#ytype').onchange = renderYear; $('#yyear').onchange = renderYear;
-  $('#ics').onclick = function () {
-    var x = $('#ytype').value, y = $('#yyear').value, ks = yearList(), now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//U-AIM APP//kaiun//JA', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + T[x].n + ' ' + y];
-    ks.forEach(function (k) {
-      var a = k.replace(/-/g, ''), b = key(new Date(parse(k).getTime() + 864e5)).replace(/-/g, '');
-      lines.push('BEGIN:VEVENT', 'UID:' + x + '-' + a + '@app.u-aim.com', 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + a, 'DTEND;VALUE=DATE:' + b,
-        'SUMMARY:' + T[x].n, 'DESCRIPTION:' + T[x].d.replace(/[,;]/g, ' '), 'TRANSP:TRANSPARENT', 'END:VEVENT');
-    });
-    lines.push('END:VCALENDAR');
-    var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'kaiun-' + x + '-' + y + '.ics'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-  };
+  $('#lic').onclick = function () { ics(K.year(ey).filter(function (d) { return d.f[lk]; }).map(function (d) { var N = P.names(d); return { n: d.n, id: lk, title: T[lk].n, desc: T[lk].d + '\n' + N.main.concat(N.bad).map(function (k) { return T[k].n; }).join('、') }; }), T[lk].n + '-' + ey); };
 
-  /* ---------- 解説 ---------- */
-  $('#guide').innerHTML = ORDER.map(function (x) {
-    var t = T[x];
-    return '<article class="gi" style="--c:' + t.c + '"><h3>' + t.n + '<small>' + t.y + '</small></h3><p>' + t.d + '</p>' +
-      (t.good ? '<p class="gd"><b>向いていること</b>' + t.good + '</p>' : '') + (t.bad && t.bad !== '特になし' ? '<p class="bd"><b>避けたいこと</b>' + t.bad + '</p>' : '') + '</article>';
-  }).join('');
+  // 重なる日
+  var noF = false, bm = false; $('#bf').onchange = function () { noF = this.checked; renderBest(); };
+  function renderBest() {
+    if (view !== 'b') return; var L = K.year(ey).map(function (d) { return { d: d, N: P.names(d) }; }).filter(function (x) { return x.N.pt >= (bm ? 3 : 4) && x.N.main.length > 1 && !(noF && x.N.bad.length) || x.d.f.tensha && !(noF && x.N.bad.length); }), mx = Math.max.apply(null, L.map(function (x) { return x.N.pt; }).concat(0)); $('#bt').textContent = ey;
+    $('#bl').innerHTML = L.map(function (x) { var d = x.d; return '<li class="' + (d.n < today ? 'pa' : '') + (x.N.pt === mx ? ' top' : '') + '"><button type="button" data-n="' + d.n + '">' + pic(A.pick(d), 104) + '<span class="bd"><b>' + f1(d) + '</b>' + (x.N.pt === mx ? '<em>' + ey + '年で、いちばん重なる日</em>' : '') + '</span><span class="bn">' + x.N.main.map(function (k) { return tag(k); }).join('') + '</span><span class="bb">' + (x.N.bad.length ? x.N.bad.map(function (k) { return T[k].n; }).join('、') + 'でもある' : x.d.l ? '仏滅などと重ならない' : '六曜は、まだ決められない時期') + '</span><span class="bp" ><em>重なり' + x.N.pt + '</em>' + new Array(x.N.pt + 1).join('<i></i>') + '</span></button></li>'; }).join('') || '<li class="none">この年には、ありません。</li>'; draws($('#bl')); $('#bmo').textContent = bm ? '大きな重なりだけにする' : '小さな重なりも見る';
+  }
+  $('#bmo').onclick = function () { bm = !bm; renderBest(); }; $('#bic').onclick = function () { ics(K.year(ey).filter(function (d) { var N = P.names(d); return d.f.tensha || N.pt >= 4; }).map(function (d) { var N = P.names(d); return { n: d.n, id: 'kasanaru', title: N.main.map(function (k) { return T[k].n; }).join('、'), desc: N.bad.length ? N.bad.map(function (k) { return T[k].n; }).join('、') + 'でもある' : '' }; }), '重なる日-' + ey); };
 
-  renderFilters(); renderCal(); renderDetail(todayKey); renderYear();
+  // 丸をつけた日
+  function renderMarks() { var L = Object.keys(marks).map(function (k) { return { n: M.parse(k), t: marks[k] && marks[k].t || '' }; }).filter(function (x) { return x.n != null; }).sort(function (a, b) { return a.n - b.n; }); $('#mkn').textContent = L.length || ''; $('#mkl').innerHTML = L.length ? L.map(function (x) { var d = K.day(x.n); return '<li class="' + (x.n < today ? 'pa' : '') + '"><button type="button" data-n="' + x.n + '"><b>' + f1(d, 1) + '</b><span>' + (esc(x.t) || '<i>メモなし</i>') + '</span><span>' + P.names(d).main.concat(P.names(d).bad).map(function (k) { return tag(k, 1); }).join('') + '</span></button></li>'; }).join('') : '<li class="none">まだ丸がありません。日めくりの横の「赤えんぴつで丸をつける」から、気になる日に丸をつけてください。</li>'; $('#mka').hidden = !L.length; }
+  $('#mkc').onclick = function () { copy(Object.keys(marks).sort().map(function (k) { var d = K.day(M.parse(k)); return f1(d, 1) + ' ' + (marks[k].t || '') + ' ' + P.names(d).main.map(function (q) { return T[q].n; }).join('、'); }).join('\n'), '丸をつけた日をコピーしました'); };
+  $('#mki').onclick = function () { ics(Object.keys(marks).sort().map(function (k) { var n = M.parse(k); return { n: n, id: 'mark', title: marks[k].t || '赤丸の日', desc: P.names(K.day(n)).main.map(function (q) { return T[q].n; }).join('、') }; }), '赤丸の日'); };
+
+  /* ---------- 日をえらぶ ---------- */
+  var pk = get(PK, {}); if (!pk || typeof pk !== 'object') pk = {}; var po = D.P.filter(function (p) { return p.id === pk.id; })[0] || D.P[0], good = [], bad = [], pday = 'any', pmo = 6, pmore = 6, pso = 'g', SH = { taian: '一日じゅう、何をするにもよい日', tomo: 'お祝いによい日。お昼どきはのぞく', sensho: '午前中がよい日', tensha: '古い暦で、いちばん格の高い吉日' }; $('#pf').value = M.key(today);
+  $('#pu').innerHTML = D.P.map(function (p) { return '<button type="button" data-p="' + p.id + '">' + pic(p.a, 92) + '<span>' + p.n + '</span></button>'; }).join('');
+  function setP(p, keep) { po = p; if (!keep) { good = Object.keys(p.g); bad = p.b.slice(); pday = p.day || 'any'; pmo = p.m || 6; $('#pf').value = M.key(today + (p.lead || 0)); } pmore = 6; $$('#pu button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.p === p.id)); }); $('#pn').innerHTML = p.note + src(p.src); $('#pt').textContent = p.n; pchips(); find(); put(PK, { id: p.id }); }
+  function pchips() { var G = Object.keys(po.g), BB = po.b.slice(); ['butsu', 'shakku', 'fujo', 'sanrin'].forEach(function (k) { if (BB.indexOf(k) < 0 && BB.length < 6 && po.id !== 'houji') BB.push(k); }); (po.x || []).forEach(function (k) { BB.push(k); }); $('#pgw').hidden = !G.length; $('#pg').innerHTML = G.map(function (k) { return '<button type="button" class="chip" data-g="' + k + '" aria-pressed="' + (good.indexOf(k) >= 0) + '" style="--c:' + T[k].c + ';--f:' + T[k].fg + '"><i>' + T[k].s + '</i>' + T[k].n + '</button>'; }).join(''); $('#pb').innerHTML = BB.map(function (k) { return '<button type="button" class="chip" data-b="' + k + '" aria-pressed="' + (bad.indexOf(k) >= 0) + '" style="--c:#55544C;--f:#fff"><i>' + T[k].s + '</i>' + T[k].n + '</button>'; }).join(''); $$('#pd button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.d === pday)); }); $$('#pm button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.m === pmo)); }); }
+  $('#pu').onclick = function (e) { var b = e.target.closest('button'); if (b) { setP(D.P.filter(function (p) { return p.id === b.dataset.p; })[0]); hash('p-' + po.id); if (innerWidth <= 980) $('#pr').scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); } };
+  function tog(a, k) { var i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else a.push(k); }
+  $('#pg').onclick = function (e) { var b = e.target.closest('button'), k; if (b) { k = b.dataset.g; tog(good, k); pchips(); find(); $('[data-g=' + k + ']').focus(); } }; $('#pb').onclick = function (e) { var b = e.target.closest('button'), k; if (b) { k = b.dataset.b; tog(bad, k); pchips(); find(); $('[data-b=' + k + ']').focus(); } };
+  $('#pd').onclick = function (e) { var b = e.target.closest('button'); if (b) { pday = b.dataset.d; pchips(); find(); } }; $('#pm').onclick = function (e) { var b = e.target.closest('button'); if (b) { pmo = +b.dataset.m; pchips(); find(); } }; $('#ps').onclick = function (e) { var b = e.target.closest('button'); if (b) { pso = b.dataset.s; pmore = 6; find(); } };
+  $('#pf').onchange = function () { var n = M.parse(this.value); if (n == null || n < today || n > HI) { toast(n != null && n > HI ? '2100年までの日づけを入れてください' : 'きょうから先の日づけを入れてください'); this.value = M.key(today); } find(); };
+  var res = [];
+  function find() {
+    var st = M.parse($('#pf').value); if (st == null || st < today) st = today; st = Math.min(st, HI); var q = M.ymd(st), en = Math.min(HI, M.n2(q.y + Math.floor((q.m - 1 + pmo) / 12), (q.m - 1 + pmo) % 12 + 1, 1) + q.d - 1), all = 0, L = [], miss = [], seen = {};
+    var mus = (po.main || []).filter(function (k) { return good.indexOf(k) >= 0; }); if (!mus.length) mus = good.filter(function (k) { return D.LOW.indexOf(k) < 0; }); if (!mus.length) mus = good; var tp = Math.max.apply(null, good.map(function (k) { return po.g[k]; }).concat(0));
+    for (var n = st; n <= en; n++) { var d = K.day(n), off = red(d) || d.w === 6; if (pday === 'hol' && !off || pday === 'wk' && off) continue; if (po.id === 'houji' && d.m === 1 && d.d < 4) continue; all++; var b = bad.filter(function (k) { return d.f[k]; }); if (b.length) { if (d.f.tensha && good.indexOf('tensha') >= 0) miss.push(f1(d, d.y !== K.day(today).y) + 'は' + jn(b).replace('、', 'と')); continue; } var g = good.filter(function (k) { return d.f[k] && !(k === 'mi' && d.f.tsuchinotomi && good.indexOf('tsuchinotomi') >= 0); }), s = g.reduce(function (a, k) { return a + po.g[k]; }, 0); if (good.length && !g.some(function (k) { return mus.indexOf(k) >= 0; })) continue; if (g.length) s -= 2.5 * P.names(d).bad.filter(function (k) { return bad.indexOf(k) < 0; }).length; L.push({ d: d, g: g, s: s }); }
+    L.sort(function (a, b) { return (pso === 'g' ? b.s - a.s : 0) || a.d.n - b.d.n; }); $$('#ps button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === pso)); }); $('#ps').hidden = !good.length || !L.length; res = L; var c = L.slice(0, pmore), mx = L.length ? L[0].s : 0;
+    $('#pc').innerHTML = L.length ? f1(K.day(st), M.ymd(st).y !== M.ymd(today).y) + 'から' + (pmo === 12 ? '1年' : pmo + 'か月') + 'の' + (pday === 'hol' ? '土日と祝日' : pday === 'wk' ? '平日' : '') + all + '日のうち、合う日は<b>' + L.length + '</b>日。' + (po.lead && st === today + po.lead ? '準備の時間をみて、' + (po.lead > 99 ? '4か月先' : po.lead + '日先') + 'からさがしています。' : '') + (good.length && pso === 'g' ? jn(good.filter(function (k) { return po.g[k] === tp; })) + 'を重く数えました。' + (function (o) { return o.length ? jn(o) + 'と重なる日は、後ろです。' : ''; })(['butsu', 'shakku', 'fujo', 'sanrin'].filter(function (k) { return bad.indexOf(k) < 0; })) : '早い順です。') : '合う日がありません。さけたい名を減らすか、期間をのばしてみてください。';
+    if (L.some(function (x) { return !x.d.l; })) $('#pc').innerHTML += '2033年8月25日から2034年3月19日は、六曜と不成就日がまだ決められないので、それをのぞいて見ています。';
+    $('#pms').innerHTML = (miss.length ? '候補からはずした天赦日もあります。' + miss.slice(0, 4).join('、') + 'です。' : '') + (po.id === 'houji' ? '三が日は、のぞいています。' : ''); $('#pms').hidden = !$('#pms').innerHTML; var ea = L.slice().sort(function (a, b) { return a.d.n - b.d.n; })[0]; $('#pea').innerHTML = ea && pso === 'g' && good.length && ea !== L[0] ? '<button type="button" class="sug" data-n="' + ea.d.n + '"><small>いちばん早い、合う日</small><b>' + f1(ea.d, ea.d.y !== K.day(today).y) + '</b><span>' + jn(ea.g) + (P.names(ea.d).bad.length ? '。ただし、' + jn(P.names(ea.d).bad) + 'でもある' : '') + '</span></button>' : '';
+    $('#pl').innerHTML = c.map(function (x, i) { var d = x.d, ot = P.names(d).bad.filter(function (k) { return bad.indexOf(k) < 0 && (x.g.length || k !== 'butsu' && k !== 'shakku'); }); return '<li' + (i < 1 && mx && pso === 'g' ? ' class="top"' : '') + '><div class="pdt">' + (d.y !== K.day(today).y ? '<em class="py">' + d.y + '年</em>' : '') + '<b class="' + (red(d) ? 'su' : d.w === 6 ? 'sa' : '') + '">' + d.m + '/' + d.d + '<small>' + WD[d.w] + '</small></b>' + (d.hol ? '<em>' + d.hol + '</em>' : '') + '<span>' + (d.n === today ? 'きょう' : 'あと' + (d.n - today) + '日') + '</span></div><div class="prs">' + x.g.map(function (k) { var f = !seen[k]; seen[k] = 1; return '<p>' + tag(k) + '<span' + (f ? '' : ' hidden') + '>' + (po.sh && po.sh[k] || SH[k] || T[k].d.split('。')[0]) + '</span></p>'; }).join('') + (x.g.length ? '' : '<p class="small">' + (d.ro == null ? '' : K.RO[d.ro] + 'の日') + '</p>') + (ot.length ? '<p class="small">ただし、' + ot.map(function (k) { return T[k].n; }).join('、') + 'でもあります。</p>' : '') + (po.x || []).filter(function (k) { return d.f[k] && bad.indexOf(k) < 0; }).map(function (k) { return '<p class="small">' + (k === 'kishuku' ? '鬼宿日。結婚をさける、という話もあります。' : '天一天上の期間。結婚をさける、とした説明もあります。') + '</p>'; }).join('') + '</div><button type="button" class="btn btn-s btn-g" data-n="' + d.n + '" aria-label="' + f1(d) + 'を日めくりで見る">日めくりで見る</button></li>'; }).join(''); $('#pmo').hidden = L.length <= pmore; $('#pac').hidden = !L.length;
+  }
+  $('#pmo').onclick = function () { pmore += 12; find(); };
+  $('#pcp').onclick = function () { copy('「' + po.n + '」の候補\n' + res.slice(0, 6).map(function (x) { return f1(x.d, 1) + ' ' + (x.d.ro == null ? '' : K.RO[x.d.ro]) + ' ' + x.g.filter(function (k) { return ['taian', 'tomo', 'sensho', 'senbu'].indexOf(k) < 0; }).map(function (k) { return T[k].n; }).join('、'); }).map(function (s) { return s.trim(); }).join('\n') + '\n' + URL0 + '#p-' + po.id, '候補をコピーしました。家族に送れます'); };
+  $('#pic').onclick = function () { ics(res.slice(0, 6).map(function (x) { return { n: x.d.n, id: 'pick', title: po.n + '(候補) ' + jn(x.g), desc: x.g.map(function (k) { return T[k].n; }).join('、') }; }), po.n + 'の候補'); };
+
+  /* ---------- 図鑑 ---------- */
+  function openType(k) { tab('zukan', true); hash('k-' + k); var e = $('#z-' + k); if (!e) return; var d = e.closest('details') || $('details.zr', e); if (d) d.open = true; e.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); e.classList.add('hit'); setTimeout(function () { e.classList.remove('hit'); }, 2200); var h = $('h3,h4', e); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  $$('.zn').forEach(function (e) { var x = nextOf(e.dataset.z, today); if (x) { var c = nth(e.dataset.z, K.day(M.n2(M.ymd(today).y, 12, 31)))[1]; e.innerHTML = '<button type="button" class="lk" data-n="' + x.n + '">' + (x.n === today ? 'きょう' : 'つぎは ' + f1(x, x.y !== M.ymd(today).y)) + '</button><span>' + M.ymd(today).y + '年は' + c + '日</span>'; } });
+
+  if (innerWidth <= 640) $$('.zr').forEach(function (d) { d.open = false; });
+  if (innerWidth <= 980) $('#pcd').open = false; if (innerWidth <= 640) $('#fld').open = false;
+
+  /* ---------- しくみ ---------- */
+  var gn = today, gs = today, ga = null, GC = $('#gear');
+  function gear() {
+    var w = GC.clientWidth; if (!w) return; var h = w < 560 ? w * .78 : w * .5, z = Math.min(2, window.devicePixelRatio || 1); GC.width = w * z; GC.height = h * z; GC.style.height = h + 'px'; var c = GC.getContext('2d'); c.scale(z, z); var u = Math.min(w / 660, h / 318), cy0 = h / 2, r1 = 118 * u, r2 = 141.6 * u, mx = w / 2 - (r2 - r1) / 2 + 0, c1 = mx - r1, c2 = mx + r2, f = gs, n = Math.round(f), d = K.day(clamp(n));
+    function wheel(cx, r, N, lab, pos, colr, dir, yo) { var t = 2 * Math.PI / N, i, a; c.save(); c.translate(cx, cy0); c.rotate(dir * pos * t); c.fillStyle = colr; c.beginPath(); for (i = 0; i < N; i++) { a = (dir > 0 ? 0 : Math.PI) + i * t; c.arc(0, 0, r + 9 * u, a - t * .2, a + t * .2); c.arc(0, 0, r - 8 * u, a + t * .3, a + t * .7); } c.closePath(); c.fill(); c.strokeStyle = '#17352B'; c.lineWidth = 2.4 * u; c.stroke(); c.fillStyle = '#FFFDF5'; c.beginPath(); c.arc(0, 0, r * .46, 0, 7); c.fill(); c.stroke(); for (i = 0; i < N; i++) { a = (dir > 0 ? 0 : Math.PI) + i * -dir * t; c.save(); c.rotate(a); c.translate(r * .78, 0); c.rotate(-a - dir * pos * t); var on = K.mod(i - Math.round(pos), N) === 0; c.fillStyle = on ? '#C4232E' : '#FFFDF5'; c.beginPath(); c.arc(0, 0, 15.5 * u, 0, 7); c.fill(); c.lineWidth = 1.6 * u; c.stroke(); c.fillStyle = on ? '#FFFDF5' : '#17352B'; c.font = '400 ' + 18 * u + 'px ' + P.KJ; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lab[i], 0, 1 * u); c.restore(); } c.restore(); }
+    var k = K.mod(f + 17, 60); wheel(c1, r1, 10, K.ST, K.mod(f + 17, 10), '#F2B632', 1); wheel(c2, r2, 12, K.BR, K.mod(f + 17, 12), '#7FBF9F', -1);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#17352B'; c.font = '400 ' + 22 * u + 'px ' + P.KJ; c.fillText('十干', c1, cy0 - 12 * u); c.fillText('十二支', c2, cy0 - 12 * u); c.font = '700 ' + 13 * u + 'px ' + P.GO; c.fillText('10日で一周', c1, cy0 + 16 * u); c.fillText('12日で一周', c2, cy0 + 16 * u);
+    void k; if (ga == null) { var N = P.names(d), hit = N.main.filter(function (q) { return ['tensha', 'ichi', 'tora', 'mi', 'tsuchinotomi', 'kinoene'].indexOf(q) >= 0; }); $('#gt').innerHTML = '<p class="k">' + f1(d, 1) + '、' + SEA[d.sea] + '(' + SD[d.sea] + ')</p><p class="gk">' + d.kn + '<small>' + d.ky + '</small></p><p>' + (hit.length ? hit.map(function (q) { return tag(q); }).join(' ') : 'この組みあわせに、吉日の名はつきません。') + '</p><p>' + (d.f.tensha ? SEA[d.sea] + 'に「' + d.kn + '」が来ました。天赦日です。' : SEA[d.sea] + 'の天赦日は「' + K.kn([14, 30, 44, 0][d.sea]) + '」の日。' + (function () { var x = nextOf('tensha', d.n + 1); return 'つぎの天赦日は、' + (x.n - d.n) + '日あとの' + f1(x, x.y !== d.y) + '。' + SEA[x.sea] + 'の「' + x.kn + '」です。'; })()) + '</p>'; }
+  }
+  function spin(to) { cancelAnimationFrame(ga); to = clamp(to); var from = gs, t0 = performance.now(), ms = rm ? 0 : Math.min(3600, 260 + Math.abs(to - from) * 46); gn = to; ga = 1; $('#gt').classList.add('go'); (function f(t) { var k = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; gs = from + (to - from) * e; if (k >= 1) { gs = to; ga = null; $('#gt').classList.remove('go'); gear(); } else { gear(); ga = requestAnimationFrame(f); } })(t0); }
+  $('#g1').onclick = function () { spin(gn + 1); }; $('#g2').onclick = function () { spin(nextOf('tensha', gn + 1).n); }; $('#g3').onclick = function () { spin(nextOf('ichi', gn + 1).n); }; $('#g4').onclick = function () { spin(gn + 60); }; $('#g0').onclick = function () { spin(sel); };
+
+  // 全部さけると
+  var AV = ['butsu', 'shakku', 'fujo', 'sanrin', 'jushi', 'juushi', 'kiko', 'chiimi', 'hassen', 'jippo', 'choku', 'doyo'], av = ['butsu', 'fujo'], an = { choku: '十二直の破、危、閉' };
+  function avHit(d, a) { return a.some(function (k) { return k === 'choku' ? [6, 7, 11].indexOf(d.ch) >= 0 : d.f[k]; }); }
+  function renderAv() { var Y = K.year(ey), L = Y.filter(function (d) { return !avHit(d, av); }), c = $('#avc'); $('#avb').innerHTML = AV.map(function (k) { return '<button type="button" class="chip" data-v="' + k + '" aria-pressed="' + (av.indexOf(k) >= 0) + '" style="--c:#55544C;--f:#fff">' + (an[k] || T[k].n) + '</button>'; }).join('') + '<button type="button" class="lk" data-v="all">' + (av.length === AV.length ? 'ぜんぶ気にしない' : 'ぜんぶさける') + '</button>'; $('#avn').innerHTML = ey + '年に、うごける日は<b>' + L.length + '</b>日'; $('#avm').textContent = av.length === AV.length ? '一年の' + Math.round(100 - L.length / Y.length * 100) + '%が、消えました。' : av.length ? Y.length - L.length + '枚が、束から消えました。' : '一枚も消えていません。ぜんぶ使えます。'; P.edge(c, { y: ey, shown: [], today: -1e6, noTorn: true, out: function (d) { return avHit(d, av); } }); c.setAttribute('aria-label', ey + '年の束。うごける日は' + L.length + '日'); }
+  $('#avb').onclick = function (e) { var b = e.target.closest('button'), k; if (!b) return; k = b.dataset.v; if (k === 'all') av = av.length === AV.length ? [] : AV.slice(); else tog(av, k); renderAv(); $('[data-v=' + k + ']').focus(); };
+  function renderBlank() { var y = M.ymd(today).y, Y = K.year(y), L = Y.filter(function (d) { return !P.names(d).all.length; }), g = Y.filter(function (d) { var N = P.names(d); return N.main.length + N.low.filter(function (k) { return k !== 'tenichi'; }).length; }).length; $('#bkn').innerHTML = y + '年は、' + Y.length + '日のうち<b>' + g + '</b>日に、何かしらよい名前がつきます。のこりは、仏滅や戌の日など、ほかの名前だけの日が' + (Y.length - g - L.length) + '日。そして、名前のない日です。'; var Z = L.slice(); for (var w = y + 1; Z.length < 8 && w < y + 9; w++) if (w !== 2033 && w !== 2034) Z = Z.concat(K.year(w).filter(function (d) { return !P.names(d).all.length; })); $('#bky').textContent = y; $('#bkl').innerHTML = Z.slice(0, 8).map(function (d) { return '<button type="button" data-n="' + d.n + '"><small>' + d.y + '</small><b>' + d.m + '/' + d.d + '</b><span>' + WD[d.w] + '</span></button>'; }).join(''); $('#bkc').textContent = L.length; }
+
+  $('#tbi').innerHTML = SM.map(function (s, i) { return '<tr><th scope="row">' + s + '</th><td>' + K.TB.ichi[i].split('').join('、') + '</td></tr>'; }).join('');
+  $('#tbf').innerHTML = [3, 2, 1, 4, 5, 6].map(function (a, i) { return '<tr><th scope="row">' + (i + 1) + '月と' + (i + 7) + '月</th><td>' + [0, 8, 16, 24].map(function (x) { return a + x + '日'; }).join('、') + '</td></tr>'; }).join('');
+  $('#hzi').onclick = function (e) { var b = e.target.closest('button'); if (b) { var t = $('#h-' + b.dataset.h); t.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); var h = $('h3', t); h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+
+  /* ---------- よく聞く話 ---------- */
+  var vf = null; $('#vls').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; vf = vf === b.dataset.v ? null : b.dataset.v; $$('#vls button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.v === vf)); }); var n = 0; $$('.tk').forEach(function (t) { var on = vf == null || t.dataset.v === vf; t.hidden = !on; if (on) n++; }); $('#vlc').textContent = vf == null ? '札をおすと、その話だけにしぼれます。' : n + 'つの話が見つかりました。'; };
+
+  /* ---------- タブ ---------- */
+  var TB = $$('#tabs [role=tab]').map(function (b) { return b.id.slice(2); }), ct = 'cal';
+  function tab(k, quiet) { if (TB.indexOf(k) < 0) return; bye(); $('#toast').classList.remove('on'); ct = k; TB.forEach(function (x) { var on = x === k, b = $('#t-' + x); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $('#p-' + x).hidden = !on; }); var b = $('#t-' + k), s = $('#tabs'); s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: 'auto' }); if (k === 'how') { gear(); renderAv(); } if (k === 'cal') renderAll(); if (!quiet) hash(k); }
+  $('#tabs').onclick = function (e) { var b = e.target.closest('[role=tab]'); if (!b) return; tab(b.id.slice(2)); var t = $('#tabs'); if (t.getBoundingClientRect().top < 2) $('#p-' + ct).scrollIntoView({ block: 'start' }); };
+  $('#tabs').onkeydown = function (e) { var i = TB.indexOf(ct), x = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: TB.length - 1 - i }[e.key]; if (x == null) return; e.preventDefault(); tab(TB[(i + x + TB.length) % TB.length]); $('#t-' + ct).focus(); };
+  $$('[data-tab]').forEach(function (b) { b.onclick = function () { tab(b.dataset.tab); if (b.dataset.view) setView(b.dataset.view); $('#tabs').scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); }; });
+  (function () { var s = $('#tabs'), f = function () { s.classList.toggle('end', s.scrollLeft + s.clientWidth >= s.scrollWidth - 6); }; s.addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); })();
+  function route() {
+    var h, n; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = ''; } if (!h) return false; if (h.slice(0, 2) === 'd-') { n = M.parse(h.slice(2)); if (n != null && n >= LO && n <= HI) { go(n, { fast: true, quiet: true }); return true; } toast('その日づけは見つかりません。きょうの紙をひらきました'); return false; }
+    if (h.slice(0, 2) === 'k-' && T[h.slice(2)]) { openType(h.slice(2)); return true; } if (h.slice(0, 2) === 'p-') { var p = D.P.filter(function (q) { return q.id === h.slice(2); })[0]; if (p) { setP(p); tab('pick', true); $('#tabs').scrollIntoView({ block: 'start' }); return true; } } if (TB.indexOf(h) >= 0) { tab(h, true); $('#tabs').scrollIntoView({ block: 'start' }); return true; } return false;
+  }
+  addEventListener('hashchange', function () { if (!skip) route(); });
+
+  /* ---------- はじめる ---------- */
+  (function () { var d = K.day(today), N = P.names(d), a = (d.hol ? [d.hol] : []).concat(N.main.concat(N.note, N.bad).map(function (k) { return T[k].n; })); if (!a.length || !N.bad.length && !N.main.length) a.push(d.ro == null ? 'ふだんの日' : K.RO[d.ro]); $('#tl').innerHTML = '<b>きょう</b>' + f1(d) + 'は、' + a.join('、'); })();
+  chips(); setP(po); setView('m'); renderDay(); renderCal(); renderNext(); renderMarks(); renderBlank(); $('#ey').textContent = ey; draws(doc); pad.size(); drawEdge(); route();
+  var TX = '〇一二三四五六七八九十元年月日曜旧閏令和平成昭大正明治金木水火土' + K.ST + K.BR + K.CH + K.XIU + '先勝友引負仏滅安赤口' + Object.keys(T).map(function (k) { return T[k].n; }).join('') + 'ぁあいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばひびふぶへべほぼまみむめもゃやゅゆょよらりるれろわをんー、。重枚';
+  var SAYT = ''; for (var i = 0; i < 400; i += 1) SAYT += P.say(K.day(today + i)); SAYT = SAYT.split('').filter(function (c, j, a) { return a.indexOf(c) === j; }).join('');
+  if (doc.fonts && doc.fonts.load) Promise.all([doc.fonts.load('400 40px "Abril Fatface"', '0123456789JANUARYFEBMSTOCDVPLHGWI'), doc.fonts.load('400 40px "Shippori Antique B1"', TX + SAYT), doc.fonts.load('700 12px "Zen Kaku Gothic New"', TX + 'ミュオンの日めくりどし'), doc.fonts.load('900 12px "Zen Kaku Gothic New"', 'JANUARYFEBMSTOCDVPLHG')]).then(function () { pad.clear(); drawEdge(); if (ct === 'how') { gear(); renderAv(); } renderAll(); $$('canvas.pic[data-a=h_himekuri]').forEach(function (c) { delete c.dataset.ok; }); draws(doc); }, function () {});
+  var rz = 0, lw = innerWidth; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (innerWidth === lw && innerWidth < 981) return; lw = innerWidth; pad.size(); drawEdge(); if (ct === 'how') { gear(); renderAv(); } renderAll(); }, 160); });
+  setInterval(function () { var t = clamp(M.dayOf(Date.now())); if (t !== today) { var was = sel === today; today = t; renderNext(); if (was) go(t, { quiet: true }); else { renderDay(); renderCal(); drawEdge(); } } }, 60000);
+  window.KAPP = { go: go, tab: tab, sel: function () { return sel; }, pad: pad, view: setView };
 })();
