@@ -814,6 +814,13 @@ def eyecatch(p, cls="eye", eager=False, label=True):
     return f'<span class="cv">{img}<span class="cv-k">{esc(cover_phrase(p))}</span></span>'
 
 
+# 商品の名前から選ぶ絵(先に当たったもの)。どれにも当たらなければ、front matter の motif、なければ記事の絵
+PROD_MOTIF = [("hashi", "箸"), ("bowl", "椀|土鍋"), ("jubako", "^三段のお重"), ("soba", "そばざる|乾麺のそば"), ("takarabune", "宝船の絵はがき"), ("letter", "はがき$|便箋|便せん|封筒|一筆箋"),
+              ("fude", "^書道|半紙$|^筆ペン|色紙"), ("calendar", "カレンダー"), ("note", "手帳|ノート|日記帳|万年筆|ボールペン|付せん"), ("book", "本$|図鑑|入門書|訳|年鑑|画集|随筆集|写真集|事典|ガイドブック"),
+              ("constellation", "星座早見盤"), ("candle", "キャンドル|ろうそく"), ("citrus", "ゆず"), ("mochi", "鏡餅"), ("hina", "雛"), ("sheep", "ひつじ"), ("bell", "おりん"), ("gem", "アクセサリー|ジュエリー"),
+              ("broom", "はたき"), ("hourglass", "砂時計"), ("sakazuki", "屠蘇器|^木の枡"), ("oke", "手桶"), ("fish", "焼き網"), ("kozuchi", "木づち")]
+
+
 def product_box(prod, p, n):
     """カエレバ風の商品紹介: 絵・名前・ひとこと・3つのお店のボタン。"""
     from urllib.parse import quote
@@ -827,7 +834,7 @@ def product_box(prod, p, n):
     yahoo_search = f"https://shopping.yahoo.co.jp/search?p={q}"
     yahoo = (f"https://ck.jp.ap.valuecommerce.com/servlet/referral?sid={a['vc_sid']}&pid={a['vc_pid']}&vc_url={quote(yahoo_search, safe='')}"
              if a["vc_sid"] and a["vc_pid"] else yahoo_search)
-    mo = prod.get("motif") if prod.get("motif") in illus.MOTIFS else p["motif"]
+    mo = next((m for m, ws in PROD_MOTIF if re.search(ws, prod["name"])), None) or (prod.get("motif") if prod.get("motif") in illus.MOTIFS else p["motif"])
     bg = [illus.Y, illus.P, illus.LAV, illus.G, illus.O][n % 5]
     art = illus.art(mo, bg, f"{p['slug']}-prod{n}", 200, 200, uid=f"pr{n}", pattern="rays")
     rel = 'rel="sponsored nofollow noopener" target="_blank"'
@@ -1914,9 +1921,9 @@ def post_page(p, prev, nxt, related):
 <div class="post-wrap">
   {ev_bar(p, ALL)}
   {pr}
-  {embed}
   <div class="resume" id="resume" hidden></div>
   {pts}
+  {embed}
   <div class="body">{with_toc(place_products(p), back + toc)}</div>
   <div class="tags" aria-label="この記事のタグ">{tags}</div>
   {rel}
